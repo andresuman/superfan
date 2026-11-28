@@ -10,6 +10,8 @@ Product and gameplay decisions live in [DESIGN.md](DESIGN.md).
 
 Superfan is a free, educational fan project. It is not affiliated with, endorsed by or sponsored by the NFL, MLB or any team. Team names and logos are trademarks of their respective owners. For removal requests, contact andresuman@gmail.com.
 
+Visits are counted anonymously, without cookies, with [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/).
+
 ## Run locally
 
 ES modules need a local server (opening `index.html` as a file does not work):
@@ -43,6 +45,7 @@ tests/               engine tests
 ## Code guidelines
 
 - Plain HTML, CSS and JavaScript (ES modules). No framework, no dependencies, no build step.
+- The only external script is Cloudflare Web Analytics, at the end of `index.html`, with the same token as the other `andresuman.github.io` projects. The game must work when it is blocked.
 - Engine and UI stay separate: everything in `js/engine/` is a pure function and is covered by tests.
 - No league-specific code. Anything about a league comes from its data folder.
 - No UI text in code: every string lives in `i18n/`.

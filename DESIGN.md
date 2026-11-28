@@ -131,6 +131,7 @@ Stadium names and team details change. Review the data at least once per season.
 
 - Static site: HTML, CSS and JavaScript (ES modules). No framework, no build step, no backend.
 - Hosted on GitHub Pages.
+- Cloudflare Web Analytics counts visits anonymously, without cookies. If it fails or is blocked, the game is unaffected.
 - `localStorage` for records, medals and language choice; every read and write is wrapped in try/catch, and the game works if storage is unavailable.
 
 ## Supported devices
