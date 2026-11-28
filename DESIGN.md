@@ -56,11 +56,11 @@ It should feel like a game hub, not an app menu.
 6. **Wrong:** the chosen button turns red with ✕ and shakes; the right one turns green with ✓. This stays on screen for about 1.2 s, so the player sees the right answer; a tap skips it. Then the end screen.
 7. **End screen** (fits a 320×568 screen without scrolling, content centered on taller screens):
    - A short reaction headline based on the score (e.g. "So close to silver!" / "Quase prata!").
-   - Result (`19/32`), medal and time, whether it is a new record and, in a challenge, the difference to the friend (`+4` or `−2`).
+   - Result (`19/32`), medal and time, whether it is a new record and, in a challenge, the difference to the friend (`+4 vs your friend` / `+4 no desafio`).
    - The next goal: "2 more for 🥈" / "Faltam 2 para a 🥈".
    - A card with what was missed: the player's answer, the right answer and the right team's logo, with a context line built from the data: full team name, division, stadium and where it is (e.g. `New England Patriots · AFC East · Gillette Stadium, Foxborough, MA`).
    - Right below it, **Again** and **Challenge** side by side, same size. **Other games** as a text link.
-8. **Gold screen** (every team right): the gold medal with a confetti burst behind it, "You're a Superfan!" / "Você é Superfan!", "Perfect score: 32/32" / "Gabaritou: 32/32", the time large, "Can you do it faster?", **Challenge friends** as the primary button, then **Again** and a link to the next game.
+8. **Gold screen** (every team right): the gold medal with a confetti burst behind it, "You're a Superfan!" / "Você é Superfan!", "Perfect score: 32/32" / "Gabaritou: 32/32", the time large, "Can you do it faster?", **Challenge friends** / **Desafiar a galera** as the primary button, then **Again** and a link to the next game.
 
 Correct/wrong feedback uses color plus an icon, never color alone. With reduced motion there is no pulse, shake, slide or confetti.
 
@@ -97,7 +97,7 @@ Beat me: andresuman.github.io/superfan/nfl/divisions/#c=23.72.k9f2
 **How it is shared.** The **Challenge** button opens the device share sheet with the text, link included in the text. Where that is not available, the text is copied and a "Copied!" toast shows. Closing the share sheet does nothing.
 
 **Challenge link.** The link carries the score, the time in seconds and the run's seed: `#c=<score>.<seconds>.<seed>`. Opening it:
-- Shows a challenge screen before the first question, all in the game's color: a target icon, "Number to beat", the friend's score large (`23/32`), "🥈 Your friend did it in 1:12", the game and level, "Beat it." and a single **Start** button.
+- Shows a challenge screen before the first question, all in the game's color: a target icon, "Number to beat", the friend's score large (`23/32`), "🥈 Your friend did it in 1:12" / "🥈 Quem te desafiou fez em 1:12", the game and level, "Beat it." and a single **Start** button.
 - Replays exactly the same run, so the comparison is fair.
 - Shows the friend's score as the tick on the progress bar, "Passed!" when beating it and the difference on the end screen.
 - An invalid link is ignored and the game starts normally.
@@ -169,6 +169,7 @@ Stadium names and team details change. Review the data against official team and
 - Code, data keys, README and this document are in English.
 - The game UI is available in Portuguese and English. Default comes from the device language (`pt*` → Portuguese, otherwise English), with a manual toggle.
 - All UI strings live in one file per language.
+- Portuguese copy is gender-neutral when it talks about people (e.g. "Quem te desafiou", not "Seu amigo").
 - Team, location and stadium names always use their official English names, in both languages. Only UI text is translated, including game and level names.
 
 ## Look and feel
