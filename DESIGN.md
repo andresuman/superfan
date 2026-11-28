@@ -183,15 +183,3 @@ Stadium names and team details change. Review the data against official team and
 Superfan is a free, educational fan project. It is not affiliated with, endorsed by or sponsored by the NFL, MLB or any team. Team names and logos are trademarks of their respective owners. For removal requests, contact andresuman@gmail.com.
 
 Avoid league trademarks in the product name and promotion (e.g. "NFL", "Gameday", "RedZone", "Super Bowl").
-
-## Out of MVP
-
-- Daily challenge (same run for everyone)
-- Difficulty ramp inside a run (e.g. distractors from the same conference in the second half)
-- Rules and referee signals quiz
-- Map game (tap where the team plays)
-- Timeline games (Super Bowl winners, founding years)
-- Connections-style division grouping
-- Hall of Fame players → team
-- Other leagues (MLB first)
-- Online leaderboards and accounts
