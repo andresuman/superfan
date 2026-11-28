@@ -41,7 +41,7 @@ Superfan (brand)
 5. **Wrong:** chosen button turns red, correct one turns green, then the end screen.
 6. **End screen:**
    - Result (`14/32`, time) and whether it is a new record.
-   - What was missed: the player's answer, the correct answer, a one-line fact for context and the correct team's logo.
+   - What was missed: the player's answer, the correct answer and the correct team's logo, with a context line built from the data: full team name, division, stadium and where it is (e.g. `New England Patriots · AFC East · Gillette Stadium, Foxborough, MA`).
    - Buttons: **Play again** (primary, large), **Other games**, **Share**.
 7. Getting every team right ends the run with the gold medal screen.
 
@@ -77,7 +77,7 @@ All four are generated from the same league data.
 ### 2. Cities — Rookie
 - **Question:** team name.
 - **Options:** 4 locations.
-- The answer is the location the team represents (a city, state or region, e.g. `Baltimore`, `Carolina`, `New England`); the fact line covers where the stadium actually is (e.g. Patriots play in Foxborough; Giants and Jets play in New Jersey).
+- The answer is the location the team represents (a city, state or region, e.g. `Baltimore`, `Carolina`, `New England`); the context line shows where the stadium actually is (e.g. Patriots play in Foxborough; Giants and Jets play in New Jersey).
 
 ### 3. Stadiums — Pro
 - **Question:** stadium name.
@@ -107,7 +107,6 @@ Each team entry:
 | `stadiumCity` | City where the stadium is |
 | `sharedStadiumWith` | Team `id`, if the stadium is shared |
 | `colors` | Main colors as hex values, in order |
-| `fact` | One-line fact, in `pt` and `en` |
 | `logo` | Logo file name (optional) |
 
 Stadium names and team details change. Review the data at least once per season.
@@ -125,7 +124,7 @@ Stadium names and team details change. Review the data at least once per season.
 - Code, data keys, README and this document are in English.
 - The game UI is available in Portuguese and English. Default comes from the device language (`pt*` → Portuguese, otherwise English), with a manual toggle.
 - All UI strings live in one file per language.
-- Team, location and stadium names always use their official English names, in both languages. Only facts and UI text are translated.
+- Team, location and stadium names always use their official English names, in both languages. Only UI text is translated.
 
 ## Tech
 
