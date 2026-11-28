@@ -56,7 +56,7 @@ It should feel like a game hub, not an app menu.
 6. **Wrong:** the chosen button turns red with ✕ and shakes; the right one turns green with ✓. This stays on screen for about 1.2 s, so the player sees the right answer; a tap skips it. Then the end screen.
 7. **End screen** (fits a 320×568 screen without scrolling, content centered on taller screens):
    - A short reaction headline based on the score (e.g. "So close to silver!" / "Quase prata!").
-   - Result (`19/32`), medal and time, whether it is a new record and, in a challenge, the difference to the friend (`+4 vs your friend` / `+4 no desafio`).
+   - Result (`19/32`), medal and time, whether it is a new record and, in a challenge, the difference to the friend (`+4 vs your friend` / `+4 vs desafiante`).
    - The next goal: "2 more for 🥈" / "Faltam 2 para a 🥈".
    - A card with what was missed: the player's answer, the right answer and the right team's logo, with a context line built from the data: full team name, division, stadium and where it is (e.g. `New England Patriots · AFC East · Gillette Stadium, Foxborough, MA`).
    - Right below it, **Again** and **Challenge** side by side, same size. **Other games** as a text link.

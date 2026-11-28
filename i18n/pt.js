@@ -18,7 +18,7 @@ export default {
   challenge: 'Desafiar',
   challengeFriends: 'Desafiar a galera',
   otherGames: 'Outros jogos',
-  vsFriend: (diff) => `${diff > 0 ? '+' : ''}${diff} no desafio`,
+  vsFriend: (diff) => `${diff > 0 ? '+' : ''}${diff} vs desafiante`,
   superfan: 'Você é Superfan!',
   perfectScore: (score) => `Gabaritou: ${score}`,
   faster: 'Consegue mais rápido?',
