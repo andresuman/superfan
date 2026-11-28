@@ -76,7 +76,7 @@ function countUp(el, to) {
 export function renderEnd(ctx, game, run, challenge) {
   const { league } = ctx;
   const total = league.teams.length;
-  const record = saveResult(league.id, game.id, run);
+  const record = saveResult(league.id, game.id, run) && run.score > 0;
   const medal = medalFor(run.score, total);
   const perfect = isPerfect(run);
   const next = nextMedal(run.score, total);
