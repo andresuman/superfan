@@ -1,0 +1,43 @@
+{
+  "id": "nfl",
+  "name": "NFL",
+  "emoji": "🏈",
+  "conferences": [
+    "AFC",
+    "NFC"
+  ],
+  "divisions": [
+    {
+      "name": "AFC East",
+      "conference": "AFC"
+    },
+    {
+      "name": "AFC North",
+      "conference": "AFC"
+    },
+    {
+      "name": "AFC South",
+      "conference": "AFC"
+    },
+    {
+      "name": "AFC West",
+      "conference": "AFC"
+    },
+    {
+      "name": "NFC East",
+      "conference": "NFC"
+    },
+    {
+      "name": "NFC North",
+      "conference": "NFC"
+    },
+    {
+      "name": "NFC South",
+      "conference": "NFC"
+    },
+    {
+      "name": "NFC West",
+      "conference": "NFC"
+    }
+  ]
+}
