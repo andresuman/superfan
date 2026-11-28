@@ -10,14 +10,14 @@ const teamOption = (label) => (team) => ({ key: team.id, label: label(team) });
 export const games = [
   {
     id: 'teams',
-    level: 'rookie',
+    level: 'easy',
     question: (team) => ({ text: team.location, colors: team.colors }),
     answer: teamOption((t) => t.name),
     wrongOptions: (team, league) => league.teams.filter((t) => t.id !== team.id).map(teamOption((t) => t.name)),
   },
   {
     id: 'cities',
-    level: 'rookie',
+    level: 'easy',
     question: (team) => ({ text: fullName(team) }),
     answer: (team) => ({ key: team.location, label: team.location }),
     wrongOptions: (team, league) =>
@@ -27,7 +27,7 @@ export const games = [
   },
   {
     id: 'stadiums',
-    level: 'pro',
+    level: 'medium',
     question: (team) => ({ text: team.stadium }),
     answer: teamOption(fullName),
     // Excluding every team that plays there keeps the other sharing team out of the options.
@@ -35,7 +35,7 @@ export const games = [
   },
   {
     id: 'divisions',
-    level: 'all-pro',
+    level: 'hard',
     question: (team) => ({ text: fullName(team) }),
     answer: (team) => ({ key: team.division, label: team.division }),
     wrongOptions: (team, league) =>

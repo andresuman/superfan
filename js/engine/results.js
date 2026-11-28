@@ -12,6 +12,12 @@ export function medalFor(score, total) {
   return MEDALS.find((m) => score > 0 && score >= Math.floor(m.share * total)) ?? null;
 }
 
+// The next medal still to win and how many right answers it needs, or null after gold.
+export function nextMedal(score, total) {
+  const next = [...MEDALS].reverse().find((m) => score < Math.floor(m.share * total));
+  return next ? { medal: next, missing: Math.floor(next.share * total) - score } : null;
+}
+
 // Higher score wins; a tie goes to the lower time. Results look like { score, timeMs }.
 export function isBetter(result, best) {
   if (!best) return true;

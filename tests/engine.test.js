@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { games, findGame } from '../js/engine/games.js';
 import { newRun, current, answer, isPerfect } from '../js/engine/run.js';
-import { medalFor, medalThreshold, isBetter, formatTime, resultGrid, shareText } from '../js/engine/results.js';
+import { medalFor, medalThreshold, nextMedal, isBetter, formatTime, resultGrid, shareText } from '../js/engine/results.js';
 import { challengeHash, parseChallenge } from '../js/engine/challenge.js';
 import { contextLine } from '../js/engine/teams.js';
 import { load, save } from '../js/storage.js';
@@ -111,6 +111,13 @@ test('medals: thirds rounded down', () => {
   assert.equal(medalFor(32, 32).id, 'gold');
 });
 
+test('next medal and how many are missing', () => {
+  assert.deepEqual([0, 9, 10, 19, 21, 31].map((s) => [nextMedal(s, 32).medal.id, nextMedal(s, 32).missing]), [
+    ['bronze', 10], ['bronze', 1], ['silver', 11], ['silver', 2], ['gold', 11], ['gold', 1],
+  ]);
+  assert.equal(nextMedal(32, 32), null);
+});
+
 test('best result: higher score wins, a tie goes to the lower time', () => {
   assert.ok(isBetter({ score: 5, timeMs: 9000 }, null));
   assert.ok(isBetter({ score: 6, timeMs: 9000 }, { score: 5, timeMs: 1000 }));
@@ -134,14 +141,14 @@ test('result grid: rows of 8, the miss in red, the rest blank', () => {
 
 test('share text', () => {
   const url = 'andresuman.github.io/superfan/nfl/divisions/#c=23.72.k9f2';
-  const base = { emoji: '🏈', gameName: 'Divisions', level: 'All-Pro', total: 32, url, cta: 'Beat me:', perfect: 'Perfect season! ⚡' };
+  const base = { emoji: '🏈', gameName: 'Divisions', level: 'Hard', total: 32, url, cta: 'Beat me:', perfect: 'Perfect score! ⚡' };
   assert.equal(
     shareText({ ...base, score: 23, timeMs: 72_000 }),
-    ['🏈 Superfan · Divisions (All-Pro)', '23/32 🥈 · 1:12', resultGrid(23, 32), `Beat me: ${url}`].join('\n'),
+    ['🏈 Superfan · Divisions (Hard)', '23/32 🥈 · 1:12', resultGrid(23, 32), `Beat me: ${url}`].join('\n'),
   );
   assert.equal(
     shareText({ ...base, score: 32, timeMs: 108_000, reply: 'Beat your 23 with 32 😤' }),
-    ['🏈 Superfan · Divisions (All-Pro)', 'Beat your 23 with 32 😤', '32/32 🥇 · 1:48', 'Perfect season! ⚡', resultGrid(32, 32), `Beat me: ${url}`].join('\n'),
+    ['🏈 Superfan · Divisions (Hard)', 'Beat your 23 with 32 😤', '32/32 🥇 · 1:48', 'Perfect score! ⚡', resultGrid(32, 32), `Beat me: ${url}`].join('\n'),
   );
   assert.ok(!shareText({ ...base, score: 3, timeMs: 9_000 }).includes('NFL'), 'no league trademark');
   assert.ok(shareText({ ...base, score: 3, timeMs: 9_000 }).includes('3/32 · 0:09'), 'no medal below bronze');
