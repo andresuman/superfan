@@ -52,15 +52,16 @@ It should feel like a game hub, not an app menu.
    - In the middle: a short question line ("Which team?"), then the question, large.
    - At the bottom: 4 stacked answer buttons, at least 56 px tall.
 4. **Correct:** the button fills green with ✓ and pulses; the next question slides in about 400 ms after the tap.
-5. **Medal reached mid-run:** when the score hits the bronze or silver threshold, the medal pops on the progress bar. In a challenge, passing the friend's score shows "Passed!".
+5. **Medal reached mid-run:** when the score hits the bronze or silver threshold, a badge flashes over the question ("🥉 Bronze!") and the mark on the bar lights up. The bar grows with each right answer. In a challenge, passing the friend's score flashes "Passed!" next to the count.
 6. **Wrong:** the chosen button turns red with ✕ and shakes; the right one turns green with ✓. This stays on screen for about 1.2 s, so the player sees the right answer; a tap skips it. Then the end screen.
 7. **End screen** (fits a 320×568 screen without scrolling, content centered on taller screens):
    - A short reaction headline based on the score (e.g. "So close to silver!" / "Quase prata!").
-   - Result (`19/32`), medal and time, whether it is a new record and, in a challenge, the difference to the friend (`+4` or `−2`).
+   - Result (`19/32`, counting up from 0), medal and time (no time when the score is 0), whether it is a new record and, in a challenge, the difference to the friend (`+4 vs your friend` / `+4 vs desafiante`; on a tie, who won on time).
    - The next goal: "2 more for 🥈" / "Faltam 2 para a 🥈".
    - A card with what was missed: the player's answer, the right answer and the right team's logo, with a context line built from the data: full team name, division, stadium and where it is (e.g. `New England Patriots · AFC East · Gillette Stadium, Foxborough, MA`).
    - Right below it, **Again** and **Challenge** side by side, same size. **Other games** as a text link.
-8. **Gold screen** (every team right): the gold medal with a confetti burst behind it, "You're a Superfan!" / "Você é Superfan!", "Perfect score: 32/32" / "Gabaritou: 32/32", the time large, "Can you do it faster?", **Challenge friends** as the primary button, then **Again** and a link to the next game.
+   - In a challenge, **Again** is a rematch of the same run against the same friend's score; a **New run** link starts a fresh one.
+8. **Gold screen** (every team right): the gold medal with a confetti burst behind it that then falls away, "You're a Superfan!" / "Você é Superfan!", "Perfect score: 32/32" / "Gabaritou: 32/32", the time large with a "New record!" chip when it is one, "Can you do it faster?", **Challenge friends** / **Desafiar a galera** as the primary button, then **Again** and a link to the next game.
 
 Correct/wrong feedback uses color plus an icon, never color alone. With reduced motion there is no pulse, shake, slide or confetti.
 
@@ -97,7 +98,7 @@ Beat me: andresuman.github.io/superfan/nfl/divisions/#c=23.72.k9f2
 **How it is shared.** The **Challenge** button opens the device share sheet with the text, link included in the text. Where that is not available, the text is copied and a "Copied!" toast shows. Closing the share sheet does nothing.
 
 **Challenge link.** The link carries the score, the time in seconds and the run's seed: `#c=<score>.<seconds>.<seed>`. Opening it:
-- Shows a challenge screen before the first question, all in the game's color: a target icon, "Number to beat", the friend's score large (`23/32`), "🥈 Your friend did it in 1:12", the game and level, "Beat it." and a single **Start** button.
+- Shows a challenge screen before the first question, all in the game's color: a target icon, "Score to beat" / "Placar pra bater", the friend's score large (`23/32`), "🥈 Your friend's time: 1:12" / "🥈 Tempo de quem te desafiou: 1:12", the game and level, "Beat it." / "Duvido você bater." and a single **Start** button.
 - Replays exactly the same run, so the comparison is fair.
 - Shows the friend's score as the tick on the progress bar, "Passed!" when beating it and the difference on the end screen.
 - An invalid link is ignored and the game starts normally.
@@ -161,7 +162,7 @@ Stadium names and team details change. Review the data against official team and
 - Logos appear only in answer feedback, to identify the correct team. Never in the Superfan brand, icon or promotion.
 - Logo files live in their own folder (`assets/logos/<league>/`), separate from code and data, so they can be removed on request without affecting anything else.
 - The game must work without logos: if an image is missing, show a circle with the team's colors and abbreviation.
-- A one-line disclaimer is in the footer of every screen, linking to the full text.
+- A one-line disclaimer is in the footer of the home and challenge screens (where people arrive from a shared link), linking to the full text.
 - The project is free and non-commercial. Adding ads, sponsorship or paid features requires revisiting the use of logos first.
 
 ## Languages
@@ -169,12 +170,13 @@ Stadium names and team details change. Review the data against official team and
 - Code, data keys, README and this document are in English.
 - The game UI is available in Portuguese and English. Default comes from the device language (`pt*` → Portuguese, otherwise English), with a manual toggle.
 - All UI strings live in one file per language.
+- Portuguese copy is gender-neutral when it talks about people (e.g. "Quem te desafiou", not "Seu amigo").
 - Team, location and stadium names always use their official English names, in both languages. Only UI text is translated, including game and level names.
 
 ## Look and feel
 
 - Light theme only. Warm off-white background (`#F7F5F0`) and near-black text (`#15171A`).
-- Each game has its own color, used for its tile, progress bar, buttons and challenge screen: Teams orange `#D9480F`, Cities teal `#0B7285`, Stadiums blue `#1971C2`, Divisions purple `#5F3DC4`. Game colors never use green or red, which mean right (`#1E9E5A`) and wrong (`#D63B3B`).
+- Each game has its own color, used for its tile, progress bar, buttons and challenge screen: Teams orange `#C2410C`, Cities teal `#0B7285`, Stadiums blue `#1971C2`, Divisions purple `#5F3DC4`. Game colors never use green or red, which mean right (`#178045`) and wrong (`#D63B3B`).
 - Medals: gold `#C9962B`, silver `#9AA3AE`, bronze `#B0703A`.
 - Icons from Phosphor Icons (fill style, MIT license); only the icons used are copied into the project. Game icons: football helmet (Teams), map pin (Cities), ticket (Stadiums), tree structure (Divisions).
 - The system font for text. Scores, time and headings use a condensed display font (Barlow Condensed Bold, Latin subset with Portuguese accents, self-hosted). Numbers that change use tabular figures, so they don't jump.
@@ -195,6 +197,7 @@ Stadium names and team details change. Review the data against official team and
 - Light enough for low-end phones and slow connections: the first load is under 300 KB, logos and preview images excluded. Logos load only when shown.
 - Touch targets of at least 48 px. Answer taps are ignored while feedback is showing.
 - Animations are short, and there are none when the device asks for reduced motion.
+- Text and buttons meet WCAG AA contrast. Screen readers hear right and wrong answers and the progress, and focus moves to each new question.
 
 ## Disclaimer (README and game "about")
 

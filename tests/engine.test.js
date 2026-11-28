@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { games, findGame } from '../js/engine/games.js';
 import { newRun, current, answer, isPerfect } from '../js/engine/run.js';
 import { medalFor, medalThreshold, nextMedal, isBetter, formatTime, resultGrid, shareText } from '../js/engine/results.js';
-import { challengeHash, parseChallenge } from '../js/engine/challenge.js';
+import { challengeHash, parseChallenge, beatsChallenge } from '../js/engine/challenge.js';
 import { contextLine } from '../js/engine/teams.js';
 import { load, save } from '../js/storage.js';
 
@@ -159,6 +159,20 @@ test('challenge link round trip', () => {
   assert.equal(hash, '#c=23.72.k9f2');
   assert.deepEqual(parseChallenge(hash, 32), { score: 23, timeMs: 72_000, seed: 'k9f2' });
   assert.deepEqual(parseChallenge('c=0.5.a', 32), { score: 0, timeMs: 5_000, seed: 'a' });
+});
+
+test('beating a challenge: score first, then whole seconds', () => {
+  const friend = parseChallenge('#c=23.72.k9f2', 32);
+  assert.ok(beatsChallenge({ score: 24, timeMs: 200_000 }, friend));
+  assert.ok(!beatsChallenge({ score: 22, timeMs: 1_000 }, friend));
+  assert.ok(beatsChallenge({ score: 23, timeMs: 71_900 }, friend));
+  assert.ok(!beatsChallenge({ score: 23, timeMs: 72_400 }, friend), 'same whole second is not faster');
+});
+
+test('cities: the question never contains the answer', () => {
+  for (const q of newRun(findGame('cities'), nfl, 'k9f2').questions) {
+    assert.ok(!q.prompt.text.includes(q.answer.label), `${q.prompt.text} gives away ${q.answer.label}`);
+  }
 });
 
 test('invalid challenge links are ignored', () => {
