@@ -132,7 +132,15 @@ Stadium names and team details change. Review the data at least once per season.
 - Static site: HTML, CSS and JavaScript (ES modules). No framework, no build step, no backend.
 - Hosted on GitHub Pages.
 - `localStorage` for records, medals and language choice; every read and write is wrapped in try/catch, and the game works if storage is unavailable.
-- Touch targets of at least 48 px.
+
+## Supported devices
+
+- iPhone Safari (iOS 15+), Chrome and Samsung Internet on Android (8+), desktop Chrome.
+- Screens from 320 px wide, with no horizontal scroll. At the default font size, the question and all 4 answers fit on screen without scrolling.
+- Long names wrap instead of being cut. The layout works with enlarged system font sizes.
+- Light enough for low-end phones and slow connections: the first load is under 300 KB, logos excluded. Logos load only when shown.
+- Touch targets of at least 48 px. Taps are ignored while answer feedback is showing.
+- Animations are short, and there are none when the device asks for reduced motion.
 
 ## Disclaimer (README and game footer)
 
