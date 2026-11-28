@@ -22,7 +22,7 @@ python3 -m http.server
 
 Open http://localhost:8000.
 
-Tests (Node 20+, no install needed):
+Tests (Node 22+, no install needed):
 
 ```
 node --test
@@ -39,7 +39,7 @@ js/                  entry point, routing, storage, i18n
 i18n/                UI strings, one file per language (en, pt)
 leagues/<league>/    league.json and teams.json
 assets/logos/<league>/
-tests/               engine tests
+tests/               engine and data tests
 ```
 
 ## Code guidelines

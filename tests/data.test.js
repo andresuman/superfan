@@ -1,0 +1,59 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+
+const root = new URL('../', import.meta.url);
+const read = (path) => JSON.parse(readFileSync(new URL(path, root), 'utf8'));
+const leagues = readdirSync(new URL('leagues/', root));
+
+const required = ['id', 'name', 'location', 'conference', 'division', 'stadium', 'stadiumCity', 'stadiumState', 'colors'];
+
+for (const league of leagues) {
+  const info = read(`leagues/${league}/league.json`);
+  const teams = read(`leagues/${league}/teams.json`);
+  const byId = new Map(teams.map((t) => [t.id, t]));
+
+  test(`${league}: every team has the required fields`, () => {
+    for (const t of teams) {
+      for (const field of required) assert.ok(t[field], `${t.id} is missing ${field}`);
+      assert.ok(t.colors.length >= 2, `${t.id} needs at least 2 colors`);
+      for (const c of t.colors) assert.match(c, /^#[0-9A-F]{6}$/, `${t.id} has a bad color ${c}`);
+    }
+  });
+
+  test(`${league}: ids and full names are unique`, () => {
+    assert.equal(byId.size, teams.length);
+    const names = teams.map((t) => `${t.location} ${t.name}`);
+    assert.equal(new Set(names).size, names.length);
+  });
+
+  test(`${league}: divisions and conferences match league.json`, () => {
+    const divisions = new Map(info.divisions.map((d) => [d.name, d.conference]));
+    for (const t of teams) {
+      assert.ok(info.conferences.includes(t.conference), `${t.id}: unknown conference ${t.conference}`);
+      assert.equal(divisions.get(t.division), t.conference, `${t.id}: division ${t.division} is not in ${t.conference}`);
+    }
+    for (const d of info.divisions) assert.ok(teams.some((t) => t.division === d.name), `${d.name} has no teams`);
+  });
+
+  test(`${league}: a stadium is shared only when both teams say so`, () => {
+    for (const t of teams) {
+      const others = teams.filter((o) => o !== t && o.stadium === t.stadium);
+      if (t.sharedStadiumWith) {
+        const other = byId.get(t.sharedStadiumWith);
+        assert.ok(other, `${t.id} shares with unknown ${t.sharedStadiumWith}`);
+        assert.equal(other.sharedStadiumWith, t.id, `${other.id} does not share back with ${t.id}`);
+        assert.equal(other.stadium, t.stadium, `${t.id} and ${other.id} name different stadiums`);
+        assert.equal(others.length, 1, `${t.stadium} has more than 2 teams`);
+      } else {
+        assert.equal(others.length, 0, `${t.stadium} is used by ${t.id} and ${others.map((o) => o.id)} but not marked shared`);
+      }
+    }
+  });
+
+  test(`${league}: every logo file exists`, () => {
+    for (const t of teams) {
+      if (t.logo) assert.ok(existsSync(new URL(`assets/logos/${league}/${t.logo}`, root)), `${t.id}: missing ${t.logo}`);
+    }
+  });
+}

@@ -100,16 +100,16 @@ Each team entry:
 | `id` | Short stable key, e.g. `bal` |
 | `name` | Team name, e.g. `Ravens` |
 | `location` | Place the team represents: city, state or region (e.g. `Baltimore`, `New England`) |
-| `state` | State or region |
 | `conference` | Conference / league side |
 | `division` | Division name |
 | `stadium` | Current stadium name |
 | `stadiumCity` | City where the stadium is |
+| `stadiumState` | State or province where the stadium is, abbreviated (e.g. `MA`) |
 | `sharedStadiumWith` | Team `id`, if the stadium is shared |
-| `colors` | Main colors as hex values, in order |
+| `colors` | Main colors as hex values, in order (at least 2) |
 | `logo` | Logo file name (optional) |
 
-Stadium names and team details change. Review the data at least once per season.
+Stadium names and team details change. Review the data against official team and league sources at least once per season.
 
 ## Logos
 
