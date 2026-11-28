@@ -1,4 +1,4 @@
-// Share sheet where there is one; otherwise copy the text. Returns 'shared', 'copied' or 'cancelled'.
+// Share sheet where there is one; otherwise copy the text. Returns 'shared', 'copied', 'cancelled' or 'failed'.
 export async function shareOrCopy(text) {
   if (navigator.share) {
     try {
@@ -16,8 +16,8 @@ export async function shareOrCopy(text) {
     area.style.cssText = 'position:fixed;opacity:0';
     document.body.append(area);
     area.select();
-    document.execCommand('copy');
+    const copied = document.execCommand('copy');
     area.remove();
-    return 'copied';
+    return copied ? 'copied' : 'failed';
   }
 }

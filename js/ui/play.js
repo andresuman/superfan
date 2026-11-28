@@ -3,21 +3,20 @@ import { newSeed } from '../engine/random.js';
 import { medalThreshold, formatTime } from '../engine/results.js';
 import { t } from '../i18n.js';
 import { load, save } from '../storage.js';
-import { esc, toast, reducedMotion } from './dom.js';
+import { esc } from './dom.js';
 import { icon } from './icons.js';
-import { footer, wireChrome } from './chrome.js';
 import { bestFor } from './records.js';
 import { renderEnd } from './end.js';
 
 const NEXT_DELAY = 400;
 const MISS_HOLD = 1200;
+const EMOJI = { bronze: '🥉', silver: '🥈', gold: '🥇' };
 
-// challenge: { score, timeMs, seed } when the run answers a friend's link.
+// challenge: { score, timeMs, seed } when the run answers a friend's link; a rematch passes the same one again.
 export function startRun(ctx, game, challenge = null) {
   const total = ctx.league.teams.length;
   const state = {
     run: newRun(game, ctx.league, challenge?.seed ?? newSeed()),
-    best: bestFor(ctx.league.id, game.id),
     showIntro: !load('intro-seen'),
     shownAt: 0,
     locked: false,
@@ -26,19 +25,22 @@ export function startRun(ctx, game, challenge = null) {
   save('intro-seen', true);
 
   const marks = ['bronze', 'silver', 'gold'].map((m) => ({ id: m, at: medalThreshold(m, total) }));
-  const emoji = { bronze: '🥉', silver: '🥈', gold: '🥇' };
-  const target = challenge ? challenge.score : state.best?.score;
+  const target = challenge ? challenge.score : bestFor(ctx.league.id, game.id)?.score;
+  const pct = (n) => `${(n / total) * 100}%`;
+
+  // False once the player has left the run (back button, wordmark), so late timers do nothing.
+  const onScreen = () => ctx.app.querySelector('.play')?.dataset.seed === state.run.seed;
 
   function bar() {
-    const pct = (n) => `${(n / total) * 100}%`;
+    const score = state.run.score;
     return `
       <div class="bar">
-        <span class="count">${state.run.score}/${total}</span>
-        <div class="track">
-          <div class="fill" style="width:${pct(state.run.score)}"></div>
+        <span class="count">${score}/${total}</span>
+        <div class="track" role="progressbar" aria-label="${esc(t().sr.progress)}" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${score}">
+          <div class="fill" style="transform:scaleX(${score / total})"></div>
           ${target ? `<span class="tick" style="left:${pct(target)}"></span>` : ''}
           ${marks
-            .map((m) => `<span class="pin ${state.run.score >= m.at ? 'got' : ''}" data-medal="${m.id}" style="left:min(${pct(m.at)}, 94%)">${emoji[m.id]}${m.at}</span>`)
+            .map((m) => `<span class="pin ${score >= m.at ? 'got' : ''}" style="left:min(${pct(m.at)}, 94%)">${EMOJI[m.id]}${m.at}</span>`)
             .join('')}
         </div>
         <span class="time">${formatTime(state.run.timeMs)}</span>
@@ -49,16 +51,19 @@ export function startRun(ctx, game, challenge = null) {
     const strip = q.prompt.colors
       ? `<div class="jersey" style="--p:${q.prompt.colors[0]};--s:${q.prompt.colors[1]}"></div>`
       : '';
+    const intro = state.showIntro
+      ? `<p class="intro">${esc(t().intro)}<br>${marks.map((m) => `${EMOJI[m.id]}${m.at}`).join(' · ')}</p>`
+      : '';
     return `
       <div class="prompt">
-        ${state.showIntro ? `<p class="intro">${esc(t().intro)}<br>🥉${marks[0].at} · 🥈${marks[1].at} · 🥇${marks[2].at}</p>` : ''}
+        ${intro}
         <p class="ask">${esc(t().ask[game.id])}</p>
-        <p class="big">${esc(q.prompt.text)}</p>
+        <h1 class="big" tabindex="-1">${esc(q.prompt.text)}</h1>
         ${strip}
       </div>`;
   }
 
-  function show() {
+  function show(announce = '') {
     const q = current(state.run);
     ctx.app.innerHTML = `
       <section class="screen play game-${game.id}" data-seed="${state.run.seed}">
@@ -67,10 +72,10 @@ export function startRun(ctx, game, challenge = null) {
         <div class="answers">
           ${q.options.map((o) => `<button type="button" class="answer" data-key="${esc(o.key)}">${esc(o.label)}</button>`).join('')}
         </div>
-        ${footer()}
+        <p class="sr-only" aria-live="polite">${esc(announce)}</p>
       </section>`;
-    wireChrome(ctx, show);
     ctx.app.querySelectorAll('.answer').forEach((b) => b.addEventListener('click', () => pick(b)));
+    ctx.app.querySelector('.big').focus({ preventScroll: true });
     state.shownAt = performance.now();
     state.locked = false;
     clearInterval(state.timer);
@@ -95,35 +100,41 @@ export function startRun(ctx, game, challenge = null) {
 
     if (state.run.score > before) {
       celebrate(before);
-      setTimeout(() => onScreen() && (state.run.over ? finish() : show()), NEXT_DELAY);
+      const said = t().sr.right(state.run.score, total);
+      setTimeout(() => onScreen() && (state.run.over ? finish() : show(said)), NEXT_DELAY);
       return;
     }
     button.classList.add('wrong');
     button.insertAdjacentHTML('beforeend', icon('x'));
+    ctx.app.querySelector('[aria-live]').textContent = t().sr.wrong(q.answer.label);
+    // A tap skips the hold. Listening for the click (not the touch start) keeps that same tap from also
+    // pressing a button on the end screen that appears under the finger.
     const skip = () => {
       clearTimeout(hold);
-      document.removeEventListener('pointerdown', skip);
+      document.removeEventListener('click', skip, true);
       if (onScreen()) finish();
     };
     const hold = setTimeout(skip, MISS_HOLD);
-    setTimeout(() => document.addEventListener('pointerdown', skip), 150);
+    setTimeout(() => document.addEventListener('click', skip, true), 150);
   }
 
-  // False once the player has left the run (back button, wordmark), so late timers do nothing.
-  const onScreen = () => ctx.app.querySelector('.play')?.dataset.seed === state.run.seed;
-
-  // Medal marks and the friend's score light up as soon as they are passed.
+  // The bar grows, and medals and the friend's score are celebrated as soon as they are passed.
   function celebrate(before) {
     const score = state.run.score;
     ctx.app.querySelector('.count').textContent = `${score}/${total}`;
-    ctx.app.querySelector('.fill').style.width = `${(score / total) * 100}%`;
+    ctx.app.querySelector('.fill').style.transform = `scaleX(${score / total})`;
     const reached = marks.find((m) => m.id !== 'gold' && m.at === score);
     if (reached) {
-      const pin = ctx.app.querySelector(`.pin[data-medal="${reached.id}"]`);
-      pin.classList.add('got');
-      if (!reducedMotion()) pin.classList.add('pop');
+      ctx.app.querySelectorAll('.pin')[marks.indexOf(reached)].classList.add('got');
+      flash(`${EMOJI[reached.id]} ${t().medalReached[reached.id]}`, 'medal-flash');
     }
-    if (challenge && before === challenge.score) toast(t().passed);
+    if (challenge && before === challenge.score) flash(t().passed, 'passed');
+  }
+
+  function flash(text, className) {
+    const el = Object.assign(document.createElement('div'), { className, textContent: text });
+    el.setAttribute('aria-hidden', 'true');
+    ctx.app.querySelector('.play').append(el);
   }
 
   function finish() {

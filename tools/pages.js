@@ -63,7 +63,8 @@ function page({ depth, league, previewId, path, teamCount }) {
 // Returns { 'path/index.html': html } for every entry page.
 export function pages() {
   const out = {};
-  for (const league of readdirSync(new URL('leagues/', root))) {
+  const leagues = readdirSync(new URL('leagues/', root), { withFileTypes: true }).filter((d) => d.isDirectory());
+  for (const { name: league } of leagues) {
     const teamCount = JSON.parse(readFileSync(new URL(`leagues/${league}/teams.json`, root), 'utf8')).length;
     out[`${league}/index.html`] = page({ depth: 1, league, previewId: 'home', path: `${league}/`, teamCount });
     for (const game of games) {

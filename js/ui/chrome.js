@@ -8,7 +8,7 @@ export function topBar(ctx) {
   return `
     <header class="top">
       <a class="wordmark" href="${ctx.urlFor(ctx.league.id)}" data-nav>SUPER<span>FAN</span></a>
-      <button class="lang" type="button" data-lang="${other}" aria-label="Language / Idioma">
+      <button class="lang" type="button" data-lang="${other}" lang="${other === 'pt' ? 'pt-BR' : 'en'}" aria-label="${esc(t().sr.language)}">
         <b>${lang().toUpperCase()}</b> | ${other.toUpperCase()}</button>
     </header>`;
 }
@@ -26,7 +26,8 @@ export function wireChrome(ctx, rerender) {
   ctx.app.querySelector('.about-link')?.addEventListener('click', openAbout);
 }
 
-function openAbout() {
+function openAbout(event) {
+  const opener = event.currentTarget;
   const panel = document.createElement('div');
   panel.className = 'about';
   panel.innerHTML = `
@@ -34,8 +35,16 @@ function openAbout() {
       ${t().aboutText.map((p) => `<p>${esc(p)}</p>`).join('')}
       <button type="button" class="btn primary">${esc(t().close)}</button>
     </div>`;
-  const close = () => panel.remove();
+  const close = () => {
+    panel.remove();
+    opener.focus();
+  };
   panel.addEventListener('click', (e) => (e.target === panel || e.target.closest('button')) && close());
+  // The panel has a single control, so Tab stays on it and Esc closes.
+  panel.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') close();
+    if (e.key === 'Tab') e.preventDefault();
+  });
   document.body.append(panel);
   panel.querySelector('button').focus();
 }

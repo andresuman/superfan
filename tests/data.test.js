@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => JSON.parse(readFileSync(new URL(path, root), 'utf8'));
-const leagues = readdirSync(new URL('leagues/', root));
+const leagues = readdirSync(new URL('leagues/', root), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
 
 const required = ['id', 'name', 'location', 'conference', 'division', 'stadium', 'stadiumCity', 'stadiumState', 'colors'];
 

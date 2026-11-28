@@ -32,7 +32,12 @@ export function renderHome(ctx) {
       ${topBar(ctx)}
       <h1 class="headline">${esc(t().headline)}</h1>
       <div class="shelf">
-        ${medals.map((m) => (m ? `<span class="slot">${m.emoji}</span>` : '<span class="slot empty"></span>')).join('')}
+        ${medals
+          .map((m, i) => {
+            const label = esc(t().sr.shelf(t().games[games[i].id], m && t().medals[m.id]));
+            return `<span class="slot${m ? '' : ' empty'}" role="img" aria-label="${label}">${m ? m.emoji : ''}</span>`;
+          })
+          .join('')}
         <p>${esc(t().golds(golds, games.length))}</p>
       </div>
       <nav class="tiles">

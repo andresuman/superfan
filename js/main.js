@@ -8,10 +8,15 @@ import { renderChallenge } from './ui/challenge.js';
 const root = new URL('../', import.meta.url);
 const app = document.querySelector('#app');
 const leagues = new Map();
+const defaultLeague = document.documentElement.dataset.league;
 
 async function loadLeague(id) {
   if (!leagues.has(id)) {
-    const get = (file) => fetch(new URL(`leagues/${id}/${file}`, root)).then((r) => r.json());
+    const get = (file) =>
+      fetch(new URL(`leagues/${id}/${file}`, root)).then((r) => {
+        if (!r.ok) throw new Error(`No league ${id}`);
+        return r.json();
+      });
     const [info, teams] = await Promise.all([get('league.json'), get('teams.json')]);
     leagues.set(id, { ...info, teams });
   }
@@ -20,8 +25,11 @@ async function loadLeague(id) {
 
 // Paths: '' (default league home), '<league>/' (home) and '<league>/<game>/' (a run).
 function route() {
-  const parts = location.pathname.slice(new URL(root).pathname.length).split('/').filter(Boolean);
-  return { leagueId: parts[0] ?? document.documentElement.dataset.league, gameId: parts[1] ?? null };
+  const parts = location.pathname
+    .slice(new URL(root).pathname.length)
+    .split('/')
+    .filter((part) => part && part !== 'index.html');
+  return { leagueId: parts[0] ?? defaultLeague, gameId: parts[1] ?? null };
 }
 
 export function urlFor(leagueId, gameId) {
@@ -35,7 +43,15 @@ export function navigate(href) {
 
 export async function render() {
   const { leagueId, gameId } = route();
-  const league = await loadLeague(leagueId);
+  let league;
+  try {
+    league = await loadLeague(leagueId);
+  } catch (error) {
+    if (leagueId === defaultLeague) throw error;
+    // An unknown address goes to the default league's home.
+    history.replaceState(null, '', urlFor(defaultLeague));
+    return render();
+  }
   const game = gameId && findGame(gameId);
   const ctx = { app, root, league, navigate, urlFor, render };
   window.scrollTo(0, 0);

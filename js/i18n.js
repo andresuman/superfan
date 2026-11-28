@@ -18,10 +18,15 @@ export function t() {
   return strings[current];
 }
 
+function applyLang() {
+  document.documentElement.lang = current === 'pt' ? 'pt-BR' : 'en';
+}
+
+// Only a choice made with the toggle is saved; otherwise the game keeps following the device language.
 export function setLang(code) {
   current = code;
   save('lang', code);
-  document.documentElement.lang = code === 'pt' ? 'pt-BR' : 'en';
+  applyLang();
 }
 
-setLang(current);
+applyLang();
