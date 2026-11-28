@@ -27,6 +27,9 @@ export function startRun(ctx, game, challenge = null) {
   const marks = ['bronze', 'silver', 'gold'].map((m) => ({ id: m, at: medalThreshold(m, total) }));
   const target = challenge ? challenge.score : bestFor(ctx.league.id, game.id)?.score;
   const pct = (n) => `${(n / total) * 100}%`;
+  // Pins are centered on their mark (translateX(-50%) in CSS). The gold pin sits at 100%, so centering
+  // it would push half of it past the end of the track and into the time; it is right-aligned instead.
+  const pinStyle = (m) => (m.id === 'gold' ? 'left:100%;transform:translateX(-100%)' : `left:min(${pct(m.at)}, 94%)`);
 
   // False once the player has left the run (back button, wordmark), so late timers do nothing.
   const onScreen = () => ctx.app.querySelector('.play')?.dataset.seed === state.run.seed;
@@ -40,7 +43,7 @@ export function startRun(ctx, game, challenge = null) {
           <div class="fill" style="transform:scaleX(${score / total})"></div>
           ${target ? `<span class="tick" style="left:${pct(target)}"></span>` : ''}
           ${marks
-            .map((m) => `<span class="pin ${score >= m.at ? 'got' : ''}" style="left:min(${pct(m.at)}, 94%)">${EMOJI[m.id]}${m.at}</span>`)
+            .map((m) => `<span class="pin ${score >= m.at ? 'got' : ''}" style="${pinStyle(m)}">${EMOJI[m.id]}${m.at}</span>`)
             .join('')}
         </div>
         <span class="time">${formatTime(state.run.timeMs)}</span>
