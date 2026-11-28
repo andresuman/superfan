@@ -21,7 +21,7 @@ export default {
   challengeFriends: 'Desafiar a galera',
   otherGames: 'Outros jogos',
   vsFriend: (diff) => `${diff > 0 ? '+' : '−'}${Math.abs(diff)} vs desafiante`,
-  tie: (won) => (won ? 'Empate no placar · ganhou no tempo' : 'Empate no placar · perdeu no tempo'),
+  tie: (won) => (won ? 'Empate no placar · ganhou no tempo' : 'Empate · não superou'),
   superfan: 'Você é Superfan!',
   perfectScore: (score) => `Gabaritou: ${score}`,
   faster: 'Consegue mais rápido?',

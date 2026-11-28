@@ -7,10 +7,11 @@ export function bestFor(leagueId, gameId) {
   return load(key(leagueId, gameId));
 }
 
-// Saves the result if it beats the best one. Returns true when it beats an earlier record (not on a first play).
+// Saves the result if it beats the best one. Returns true when a new record was saved, including on a
+// first play — except a 0, which is a record on paper but nothing to celebrate.
 export function saveResult(leagueId, gameId, result) {
   const best = bestFor(leagueId, gameId);
   if (!isBetter(result, best)) return false;
   save(key(leagueId, gameId), { score: result.score, timeMs: result.timeMs });
-  return best !== null;
+  return result.score > 0;
 }

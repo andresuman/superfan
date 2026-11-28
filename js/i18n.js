@@ -8,7 +8,8 @@ function deviceLanguage() {
   return (navigator.language || '').toLowerCase().startsWith('pt') ? 'pt' : 'en';
 }
 
-let current = strings[load('lang')] ? load('lang') : deviceLanguage();
+const savedLang = load('lang');
+let current = strings[savedLang] ? savedLang : deviceLanguage();
 
 export function lang() {
   return current;

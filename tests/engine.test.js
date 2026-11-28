@@ -7,6 +7,7 @@ import { medalFor, medalThreshold, nextMedal, isBetter, formatTime, resultGrid, 
 import { challengeHash, parseChallenge, beatsChallenge } from '../js/engine/challenge.js';
 import { contextLine } from '../js/engine/teams.js';
 import { load, save } from '../js/storage.js';
+import { saveResult, bestFor } from '../js/ui/records.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
 const nfl = { ...read('leagues/nfl/league.json'), teams: read('leagues/nfl/teams.json') };
@@ -124,6 +125,23 @@ test('best result: higher score wins, a tie goes to the lower time', () => {
   assert.ok(!isBetter({ score: 4, timeMs: 1000 }, { score: 5, timeMs: 9000 }));
   assert.ok(isBetter({ score: 5, timeMs: 1000 }, { score: 5, timeMs: 2000 }));
   assert.ok(!isBetter({ score: 5, timeMs: 2000 }, { score: 5, timeMs: 2000 }));
+});
+
+test('new record: a first play counts, but a 0 does not', (t) => {
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  t.after(() => (original ? Object.defineProperty(globalThis, 'localStorage', original) : delete globalThis.localStorage));
+  const data = new Map();
+  Object.defineProperty(globalThis, 'localStorage', {
+    value: { getItem: (k) => data.get(k) ?? null, setItem: (k, v) => data.set(k, v) },
+    configurable: true,
+  });
+
+  assert.equal(saveResult('nfl', 'teams', { score: 5, timeMs: 9000 }), true, 'first play 5/32 is a record');
+  assert.deepEqual(bestFor('nfl', 'teams'), { score: 5, timeMs: 9000 });
+  assert.equal(saveResult('nfl', 'cities', { score: 0, timeMs: 1000 }), false, 'first play 0/32 is not');
+  assert.equal(saveResult('nfl', 'teams', { score: 4, timeMs: 1000 }), false, 'a worse second play is not');
+  assert.equal(saveResult('nfl', 'teams', { score: 6, timeMs: 9000 }), true, 'a better second play is');
+  assert.deepEqual(bestFor('nfl', 'teams'), { score: 6, timeMs: 9000 });
 });
 
 test('time format', () => {

@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { games } from '../js/engine/games.js';
 
 export const SITE = 'https://andresuman.github.io/superfan/';
+const sitePath = new URL(SITE).pathname; // '/superfan/' — the absolute prefix for the 404 page.
 const DEFAULT_LEAGUE = 'nfl';
 const ANALYTICS_TOKEN = '1c06d0ff92384caaaf9b6f12019e3e96';
 const root = new URL('../', import.meta.url);
@@ -23,8 +24,11 @@ const copy = {
   divisions: { title: 'Divisions · Divisões', description: (n) => `Put all ${n} teams in their divisions. One miss and it's over. · Qual é a divisão de cada time?` },
 };
 
-function page({ depth, league, previewId, path, teamCount }) {
-  const rel = '../'.repeat(depth);
+function page({ depth, league, previewId, path, teamCount, absolute = false }) {
+  // Entry pages use relative asset paths from their own folder. The 404 page is different: GitHub Pages
+  // serves it under whatever bad URL was asked for, so relative paths would resolve under that URL and
+  // break. It uses absolute paths from the site root instead.
+  const rel = absolute ? sitePath : '../'.repeat(depth);
   const { title, description } = copy[previewId];
   const fullTitle = previewId === 'home' ? title : `Superfan · ${title}`;
   return `<!doctype html>
@@ -60,18 +64,26 @@ function page({ depth, league, previewId, path, teamCount }) {
 `;
 }
 
-// Returns { 'path/index.html': html } for every entry page.
+// Returns { 'path/index.html': html } for every entry page, plus 404.html.
 export function pages() {
   const out = {};
   const leagues = readdirSync(new URL('leagues/', root), { withFileTypes: true }).filter((d) => d.isDirectory());
+  let defaultTeamCount;
   for (const { name: league } of leagues) {
     const teamCount = JSON.parse(readFileSync(new URL(`leagues/${league}/teams.json`, root), 'utf8')).length;
     out[`${league}/index.html`] = page({ depth: 1, league, previewId: 'home', path: `${league}/`, teamCount });
     for (const game of games) {
       out[`${league}/${game.id}/index.html`] = page({ depth: 2, league, previewId: game.id, path: `${league}/${game.id}/`, teamCount });
     }
-    if (league === DEFAULT_LEAGUE) out['index.html'] = page({ depth: 0, league, previewId: 'home', path: '', teamCount });
+    if (league === DEFAULT_LEAGUE) {
+      out['index.html'] = page({ depth: 0, league, previewId: 'home', path: '', teamCount });
+      defaultTeamCount = teamCount;
+    }
   }
+  // The 404 page is the home page with absolute asset paths, so the app boots under any bad URL and the
+  // router sends the player home. It is generated once, outside the per-league loop. GitHub Pages still
+  // answers 404 for the URL itself, which is the correct status.
+  out['404.html'] = page({ depth: 0, league: DEFAULT_LEAGUE, previewId: 'home', path: '', teamCount: defaultTeamCount, absolute: true });
   return out;
 }
 

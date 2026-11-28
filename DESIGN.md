@@ -23,7 +23,7 @@ Superfan (brand)
 
 - One game engine shared by all leagues. A league is a data folder.
 - Nothing assumes a team count. The NFL has 32 teams, MLB 30; the goal is always "all teams".
-- League picker screen exists but stays hidden while only one league is available.
+- League picker screen will be added with the second league; while only one league is available, the league's home is the entry point.
 - Every league and game has its own URL, e.g. `/nfl/` and `/nfl/divisions/`. Each is a small static entry page with its own link preview (see Sharing) that boots the same app.
 
 ## Home screen
@@ -56,7 +56,7 @@ It should feel like a game hub, not an app menu.
 6. **Wrong:** the chosen button turns red with ✕ and shakes; the right one turns green with ✓. This stays on screen for about 1.2 s, so the player sees the right answer; a tap skips it. Then the end screen.
 7. **End screen** (fits a 320×568 screen without scrolling, content centered on taller screens):
    - A short reaction headline based on the score (e.g. "So close to silver!" / "Quase prata!").
-   - Result (`19/32`, counting up from 0), medal and time (no time when the score is 0), whether it is a new record and, in a challenge, the difference to the friend (`+4 vs your friend` / `+4 vs desafiante`; on a tie, who won on time).
+   - Result (`19/32`, counting up from 0), medal and time (no time when the score is 0), whether it is a new record and, in a challenge, the difference to the friend (`+4 vs your friend` / `+4 vs desafiante`; on a tie, the friend was not beaten).
    - The next goal: "2 more for 🥈" / "Faltam 2 para a 🥈".
    - A card with what was missed: the player's answer, the right answer and the right team's logo, with a context line built from the data: full team name, division, stadium and where it is (e.g. `New England Patriots · AFC East · Gillette Stadium, Foxborough, MA`).
    - Right below it, **Again** and **Challenge** side by side, same size. **Other games** as a text link.
@@ -88,7 +88,7 @@ Correct/wrong feedback uses color plus an icon, never color alone. With reduced 
 🟩🟩🟩🟩🟩🟩🟩🟩
 🟩🟩🟩🟩🟩🟩🟩🟥
 ⬜⬜⬜⬜⬜⬜⬜⬜
-Beat me: andresuman.github.io/superfan/nfl/divisions/#c=23.72.k9f2
+Beat me: https://andresuman.github.io/superfan/nfl/divisions/#c=23.72.k9f2
 ```
 
 - Portuguese: `🏈 Superfan · Divisões (Difícil)` and `Duvido você bater:`.

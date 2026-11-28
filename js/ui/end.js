@@ -20,9 +20,10 @@ function reaction(run, total) {
   return t().reactions.start;
 }
 
-// The team's logo, or a circle in its colors with its id when the file is missing.
+// The team's logo, or a circle in its colors with its id when the file is missing. The id is always
+// white with a dark halo: the secondary color on the primary fails contrast on most teams.
 function logo(ctx, team) {
-  const fallback = `<span class="logo-fallback" style="background:${team.colors[0]};color:${team.colors[1]}">${esc(team.id.toUpperCase())}</span>`;
+  const fallback = `<span class="logo-fallback" style="background:${team.colors[0]};color:#fff;text-shadow:1px 0 0 #000,-1px 0 0 #000,0 1px 0 #000,0 -1px 0 #000,1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000">${esc(team.id.toUpperCase())}</span>`;
   if (!team.logo) return fallback;
   const src = new URL(`assets/logos/${ctx.league.id}/${team.logo}`, ctx.root).href;
   return `<img class="logo" src="${src}" alt="" data-fallback="${esc(fallback)}">`;
@@ -76,7 +77,7 @@ function countUp(el, to) {
 export function renderEnd(ctx, game, run, challenge) {
   const { league } = ctx;
   const total = league.teams.length;
-  const record = saveResult(league.id, game.id, run);
+  const record = saveResult(league.id, game.id, run) && run.score > 0;
   const medal = medalFor(run.score, total);
   const perfect = isPerfect(run);
   const next = nextMedal(run.score, total);
