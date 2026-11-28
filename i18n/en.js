@@ -21,7 +21,7 @@ export default {
   challengeFriends: 'Challenge friends',
   otherGames: 'Other games',
   vsFriend: (diff) => `${diff > 0 ? '+' : '−'}${Math.abs(diff)} vs your friend`,
-  tie: (won) => (won ? 'Tie · you won on time' : 'Tie · they won on time'),
+  tie: (won) => (won ? 'Tie · you won on time' : "Tie · you didn't beat them"),
   superfan: "You're a Superfan!",
   perfectScore: (score) => `Perfect score: ${score}`,
   faster: 'Can you do it faster?',
