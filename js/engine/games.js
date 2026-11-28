@@ -1,0 +1,48 @@
+import { fullName } from './teams.js';
+
+// Each game says what the question shows, what the right answer is, and which wrong options are allowed.
+// wrongOptions must never contain anything that would also be a right answer.
+
+const teamOption = (label) => (team) => ({ key: team.id, label: label(team) });
+
+export const games = [
+  {
+    id: 'teams',
+    level: 'rookie',
+    question: (team) => ({ text: team.location, colors: team.colors }),
+    answer: teamOption((t) => t.name),
+    wrongOptions: (team, league) => league.teams.filter((t) => t.id !== team.id).map(teamOption((t) => t.name)),
+  },
+  {
+    id: 'cities',
+    level: 'rookie',
+    question: (team) => ({ text: fullName(team) }),
+    answer: (team) => ({ key: team.location, label: team.location }),
+    wrongOptions: (team, league) =>
+      [...new Set(league.teams.map((t) => t.location))]
+        .filter((location) => location !== team.location)
+        .map((location) => ({ key: location, label: location })),
+  },
+  {
+    id: 'stadiums',
+    level: 'pro',
+    question: (team) => ({ text: team.stadium }),
+    answer: teamOption(fullName),
+    // Excluding every team that plays there keeps the other sharing team out of the options.
+    wrongOptions: (team, league) => league.teams.filter((t) => t.stadium !== team.stadium).map(teamOption(fullName)),
+  },
+  {
+    id: 'divisions',
+    level: 'all-pro',
+    question: (team) => ({ text: fullName(team) }),
+    answer: (team) => ({ key: team.division, label: team.division }),
+    wrongOptions: (team, league) =>
+      league.divisions
+        .filter((d) => d.name !== team.division)
+        .map((d) => ({ key: d.name, label: d.name })),
+  },
+];
+
+export function findGame(id) {
+  return games.find((g) => g.id === id);
+}

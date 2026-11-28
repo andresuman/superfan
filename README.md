@@ -61,7 +61,7 @@ tests/               engine and data tests
 
 - `main` is what is live: GitHub Pages serves it as is.
 - Work on a short-lived branch and open a pull request to `main`. One change per pull request.
-- Before merging: tests pass. For UI changes, the pull request includes screenshots at 320 px and at common iPhone and Android sizes, plus a slow-phone check.
+- Before merging: tests pass (they run on every pull request). For UI changes, the pull request includes screenshots at 320 px and at common iPhone and Android sizes, plus a slow-phone check.
 - After merging a UI change: check it on a real iPhone through GitHub Pages.
 - If a change alters product behavior, update `DESIGN.md` in the same pull request. It describes how things are, not their history.
 - No changelog. Git history is the record.
