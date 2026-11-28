@@ -1,7 +1,9 @@
 import { fullName } from './teams.js';
+import { sample } from './random.js';
 
 // Each game says what the question shows, what the right answer is, and which wrong options are allowed.
-// wrongOptions must never contain anything that would also be a right answer.
+// wrongOptions must never contain anything that would also be a right answer. pickWrong, when present,
+// replaces the plain random pick of 3 wrong options.
 
 const teamOption = (label) => (team) => ({ key: team.id, label: label(team) });
 
@@ -39,7 +41,14 @@ export const games = [
     wrongOptions: (team, league) =>
       league.divisions
         .filter((d) => d.name !== team.division)
-        .map((d) => ({ key: d.name, label: d.name })),
+        .map((d) => ({ key: d.name, label: d.name, conference: d.conference })),
+    // At least one wrong division from the team's own conference, so knowing only the conference is not enough.
+    pickWrong(pool, team, count, rng) {
+      const same = pool.filter((d) => d.conference === team.conference);
+      const first = same.length ? sample(same, 1, rng) : [];
+      const rest = sample(pool.filter((d) => !first.includes(d)), count - first.length, rng);
+      return [...first, ...rest].map(({ key, label }) => ({ key, label }));
+    },
   },
 ];
 

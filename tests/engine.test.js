@@ -3,22 +3,15 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { games, findGame } from '../js/engine/games.js';
 import { newRun, current, answer, isPerfect } from '../js/engine/run.js';
-import { medalFor, medalThreshold, isBetter, formatTime, shareText } from '../js/engine/results.js';
+import { medalFor, medalThreshold, isBetter, formatTime, resultGrid, shareText } from '../js/engine/results.js';
+import { challengeHash, parseChallenge } from '../js/engine/challenge.js';
 import { contextLine } from '../js/engine/teams.js';
 import { load, save } from '../js/storage.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
 const nfl = { ...read('leagues/nfl/league.json'), teams: read('leagues/nfl/teams.json') };
 
-// Small seeded generator, so a failing run can be replayed.
-function seeded(seed) {
-  return () => {
-    seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+const seed = (n) => n.toString(36);
 
 // An independent check of "this option would also be right", per game.
 const alsoRight = {
@@ -30,35 +23,56 @@ const alsoRight = {
 
 for (const game of games) {
   test(`${game.id}: every team once, 4 distinct options, exactly one right answer (500 runs)`, () => {
-    for (let seed = 1; seed <= 500; seed++) {
-      const run = newRun(game, nfl, seeded(seed));
+    for (let n = 1; n <= 500; n++) {
+      const run = newRun(game, nfl, seed(n));
       assert.deepEqual(run.questions.map((q) => q.team.id).sort(), nfl.teams.map((t) => t.id).sort());
       for (const q of run.questions) {
         assert.equal(q.options.length, 4);
-        assert.equal(new Set(q.options.map((o) => o.key)).size, 4, `seed ${seed}: repeated option`);
-        assert.equal(new Set(q.options.map((o) => o.label)).size, 4, `seed ${seed}: repeated label`);
+        assert.equal(new Set(q.options.map((o) => o.key)).size, 4, `seed ${n}: repeated option`);
+        assert.equal(new Set(q.options.map((o) => o.label)).size, 4, `seed ${n}: repeated label`);
         const right = q.options.filter((o) => alsoRight[game.id](q.team, o));
-        assert.equal(right.length, 1, `seed ${seed}: ${q.team.id} has ${right.length} right answers`);
+        assert.equal(right.length, 1, `seed ${n}: ${q.team.id} has ${right.length} right answers`);
         assert.equal(right[0].key, q.answer.key);
       }
     }
   });
 }
 
+test('divisions: at least one wrong option is from the same conference', () => {
+  const game = findGame('divisions');
+  const conferenceOf = new Map(nfl.divisions.map((d) => [d.name, d.conference]));
+  for (let n = 1; n <= 500; n++) {
+    for (const q of newRun(game, nfl, seed(n)).questions) {
+      const same = q.options.filter((o) => o.key !== q.answer.key && conferenceOf.get(o.key) === q.team.conference);
+      assert.ok(same.length >= 1, `seed ${n}: ${q.team.id} has no same-conference option`);
+    }
+  }
+});
+
+test('the same seed replays the same run; different seeds differ', () => {
+  for (const game of games) {
+    const a = newRun(game, nfl, 'k9f2');
+    const b = newRun(game, nfl, 'k9f2');
+    assert.deepEqual(a.questions, b.questions);
+    assert.equal(a.seed, 'k9f2');
+    assert.notDeepEqual(a.questions.map((q) => q.team.id), newRun(game, nfl, 'k9f3').questions.map((q) => q.team.id));
+  }
+});
+
 test('the first question is not always the same team', () => {
   const firsts = new Set();
-  for (let seed = 1; seed <= 50; seed++) firsts.add(newRun(games[0], nfl, seeded(seed)).questions[0].team.id);
+  for (let n = 1; n <= 50; n++) firsts.add(newRun(games[0], nfl, seed(n)).questions[0].team.id);
   assert.ok(firsts.size > 10);
 });
 
 test('the right answer is not always in the same position', () => {
   const positions = new Set();
-  for (const q of newRun(games[0], nfl, seeded(7)).questions) positions.add(q.options.indexOf(q.answer));
+  for (const q of newRun(games[0], nfl, seed(7)).questions) positions.add(q.options.indexOf(q.answer));
   assert.equal(positions.size, 4);
 });
 
 test('a right answer moves on and adds the time; a wrong one ends the run', () => {
-  let run = newRun(findGame('divisions'), nfl, seeded(1));
+  let run = newRun(findGame('divisions'), nfl, seed(1));
   const first = current(run);
   run = answer(run, first.answer.key, 1500);
   assert.equal(run.score, 1);
@@ -78,7 +92,7 @@ test('a right answer moves on and adds the time; a wrong one ends the run', () =
 });
 
 test('answering every team right is a perfect run', () => {
-  let run = newRun(findGame('teams'), nfl, seeded(3));
+  let run = newRun(findGame('teams'), nfl, seed(3));
   while (!run.over) run = answer(run, current(run).answer.key, 1000);
   assert.equal(run.score, 32);
   assert.equal(run.timeMs, 32000);
@@ -105,14 +119,45 @@ test('best result: higher score wins, a tie goes to the lower time', () => {
   assert.ok(!isBetter({ score: 5, timeMs: 2000 }, { score: 5, timeMs: 2000 }));
 });
 
-test('time and share text', () => {
+test('time format', () => {
   assert.equal(formatTime(0), '0:00');
   assert.equal(formatTime(72_999), '1:12');
   assert.equal(formatTime(108_000), '1:48');
-  const url = 'https://andresuman.github.io/superfan/#/nfl/divisions';
-  const base = { emoji: '🏈', leagueName: 'NFL', gameName: 'Divisions', total: 32, url };
-  assert.equal(shareText({ ...base, score: 23, timeMs: 72_000 }), `🏈 Superfan NFL · Divisions 23/32 🥈 · 1:12\n${url}`);
-  assert.equal(shareText({ ...base, score: 3, timeMs: 9_000 }), `🏈 Superfan NFL · Divisions 3/32 · 0:09\n${url}`);
+});
+
+test('result grid: rows of 8, the miss in red, the rest blank', () => {
+  assert.equal(resultGrid(10, 16), '🟩🟩🟩🟩🟩🟩🟩🟩\n🟩🟩🟥⬜⬜⬜⬜⬜');
+  assert.equal(resultGrid(0, 8), '🟥⬜⬜⬜⬜⬜⬜⬜');
+  assert.equal(resultGrid(8, 8), '🟩🟩🟩🟩🟩🟩🟩🟩');
+  assert.equal(resultGrid(29, 30).split('\n').at(-1), '🟩🟩🟩🟩🟩🟥', 'a team count that is not a multiple of 8');
+});
+
+test('share text', () => {
+  const url = 'andresuman.github.io/superfan/nfl/divisions/#c=23.72.k9f2';
+  const base = { emoji: '🏈', gameName: 'Divisions', level: 'All-Pro', total: 32, url, cta: 'Beat me:', perfect: 'Perfect season! ⚡' };
+  assert.equal(
+    shareText({ ...base, score: 23, timeMs: 72_000 }),
+    ['🏈 Superfan · Divisions (All-Pro)', '23/32 🥈 · 1:12', resultGrid(23, 32), `Beat me: ${url}`].join('\n'),
+  );
+  assert.equal(
+    shareText({ ...base, score: 32, timeMs: 108_000, reply: 'Beat your 23 with 32 😤' }),
+    ['🏈 Superfan · Divisions (All-Pro)', 'Beat your 23 with 32 😤', '32/32 🥇 · 1:48', 'Perfect season! ⚡', resultGrid(32, 32), `Beat me: ${url}`].join('\n'),
+  );
+  assert.ok(!shareText({ ...base, score: 3, timeMs: 9_000 }).includes('NFL'), 'no league trademark');
+  assert.ok(shareText({ ...base, score: 3, timeMs: 9_000 }).includes('3/32 · 0:09'), 'no medal below bronze');
+});
+
+test('challenge link round trip', () => {
+  const hash = challengeHash({ score: 23, timeMs: 72_900, seed: 'k9f2' });
+  assert.equal(hash, '#c=23.72.k9f2');
+  assert.deepEqual(parseChallenge(hash, 32), { score: 23, timeMs: 72_000, seed: 'k9f2' });
+  assert.deepEqual(parseChallenge('c=0.5.a', 32), { score: 0, timeMs: 5_000, seed: 'a' });
+});
+
+test('invalid challenge links are ignored', () => {
+  for (const bad of [null, '', '#', '#c=', '#c=23.72', '#c=33.72.k9f2', '#c=a.72.k9f2', '#c=23.72.K9F2', '#c=23.72.k9f2x9z99', '#x=23.72.k9f2']) {
+    assert.equal(parseChallenge(bad, 32), null, String(bad));
+  }
 });
 
 test('context line', () => {
