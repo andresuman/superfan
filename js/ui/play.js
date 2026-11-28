@@ -137,7 +137,18 @@ export function startRun(ctx, game, challenge = null) {
   function flash(text, className) {
     const el = Object.assign(document.createElement('div'), { className, textContent: text });
     el.setAttribute('aria-hidden', 'true');
-    ctx.app.querySelector('.play').append(el);
+    const play = ctx.app.querySelector('.play');
+    play.append(el);
+    if (className === 'passed') {
+      // "Passed!" belongs next to the count it describes. Measure the count at flash time, so the badge
+      // sits right after the score whatever its width is ("9/32" vs "32/32"). Position with left/top,
+      // never transform: the flash animation owns transform.
+      const count = play.querySelector('.count');
+      if (count) {
+        el.style.left = `${count.offsetLeft + count.offsetWidth + 8}px`;
+        el.style.top = `${count.offsetTop}px`;
+      }
+    }
   }
 
   function finish() {
