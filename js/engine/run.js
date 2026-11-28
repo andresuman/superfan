@@ -1,15 +1,17 @@
-import { shuffle, sample } from './random.js';
+import { shuffle, sample, seededRandom } from './random.js';
 
 const OPTIONS = 4;
 
-// league: { teams, divisions } as loaded from the league folder.
-export function newRun(game, league, rng = Math.random) {
+// league: { teams, divisions } as loaded from the league folder. The same seed always gives the same run.
+export function newRun(game, league, seed) {
+  const rng = seededRandom(seed);
+  const pick = game.pickWrong ?? ((pool, team, count) => sample(pool, count, rng));
   const questions = shuffle(league.teams, rng).map((team) => {
     const answer = game.answer(team);
-    const wrong = sample(game.wrongOptions(team, league), OPTIONS - 1, rng);
+    const wrong = pick(game.wrongOptions(team, league), team, OPTIONS - 1, rng);
     return { team, prompt: game.question(team), answer, options: shuffle([answer, ...wrong], rng) };
   });
-  return { gameId: game.id, questions, index: 0, score: 0, timeMs: 0, missed: null, over: false };
+  return { gameId: game.id, seed, questions, index: 0, score: 0, timeMs: 0, missed: null, over: false };
 }
 
 export function current(run) {

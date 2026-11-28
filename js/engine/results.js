@@ -24,10 +24,25 @@ export function formatTime(ms) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
-export function shareText({ emoji, leagueName, gameName, score, total, timeMs, url }) {
+// Rows of 8: right answers, then the miss (if any), then the teams not reached.
+export function resultGrid(score, total) {
+  const cells = Array.from({ length: total }, (_, i) => (i < score ? '🟩' : i === score ? '🟥' : '⬜'));
+  const rows = [];
+  for (let i = 0; i < total; i += 8) rows.push(cells.slice(i, i + 8).join(''));
+  return rows.join('\n');
+}
+
+// Words come from the UI language: gameName, level, cta ("Beat me:"), and optional reply and perfect lines.
+export function shareText({ emoji, gameName, level, score, total, timeMs, url, cta, reply, perfect }) {
   const medal = medalFor(score, total);
-  const parts = [`${emoji} Superfan ${leagueName} · ${gameName} ${score}/${total}`];
-  if (medal) parts[0] += ` ${medal.emoji}`;
-  parts.push(formatTime(timeMs));
-  return `${parts.join(' · ')}\n${url}`;
+  return [
+    `${emoji} Superfan · ${gameName} (${level})`,
+    reply,
+    `${score}/${total}${medal ? ` ${medal.emoji}` : ''} · ${formatTime(timeMs)}`,
+    score === total ? perfect : null,
+    resultGrid(score, total),
+    `${cta} ${url}`,
+  ]
+    .filter(Boolean)
+    .join('\n');
 }
