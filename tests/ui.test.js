@@ -251,6 +251,33 @@ test('the bar marks bronze and silver with small ticks inside the track, and no 
   assert.match(css, /\.tick \{[^}]*background: var\(--ink\)/, 'the friend tick stays black');
 });
 
+test('the fill keeps a rounded left end at every fill level', () => {
+  const fake = fakeApp();
+  const { ctx } = ctxFor(fake);
+  startRun(ctx, findGame('teams'));
+  // The fill is sized with scaleX, which collapses its own border-radius to ~1px in the
+  // render (the live bar showed a square left end at 3/32, 5/32 and 10/32), so the
+  // rounding must live on an untransformed clip wrapper around the fill.
+  const clip = '<div class="fillclip"><div class="fill" style="transform:scaleX(0)"></div></div>';
+  const clipAt = fake.html.indexOf(clip);
+  assert.ok(clipAt >= 0, 'the fill sits inside a clip wrapper');
+  assert.ok(fake.html.indexOf('class="mtick', clipAt + clip.length) > clipAt, 'the medal ticks are outside the wrapper, so they are not clipped');
+  assert.ok(fake.html.indexOf('class="pin', clipAt + clip.length) > clipAt, 'the medal pins are outside the wrapper');
+  const css = readFileSync(new URL('../css/style.css', import.meta.url), 'utf8');
+  assert.match(css, /\.fillclip \{[^}]*overflow: hidden/, 'the wrapper clips the fill to the pill shape');
+  assert.match(css, /\.fillclip \{[^}]*border-radius: 99px/, 'the wrapper carries the pill rounding');
+  assert.doesNotMatch(css, /\.fillclip \{[^}]*transform:/, 'the rounding lives on an untransformed element, so it survives the fill growing');
+});
+
+test('the gold pin is positioned by .pin alone, not by the gold screen', () => {
+  const css = readFileSync(new URL('../css/style.css', import.meta.url), 'utf8');
+  // A bare .gold rule (display:flex + position:relative, for the perfect-run screen)
+  // used to beat .pin on equal specificity — it comes later in the file — and turned
+  // the gold pin into a full-track-width flex box parked at 50% of the bar.
+  assert.doesNotMatch(css, /^\.gold \{/m, 'no bare .gold rule that can hijack the gold pin');
+  assert.match(css, /\.gold-screen \{[^}]*position: relative/, 'the perfect-run screen keeps its own scoped class');
+});
+
 test('the bar fills continuously as the score grows', async () => {
   const fake = fakeApp();
   const { ctx } = ctxFor(fake);
@@ -413,4 +440,5 @@ test('a perfect run lights the gold medal, then the gold screen', async () => {
   assert.ok(!fake.pins[2].classes.includes('pulse'), 'gold does not pulse mid-run');
   await sleep(150);
   assert.match(fake.html, /is-gold/, 'the gold screen follows');
+  assert.match(fake.html, /class="gold-screen"/, 'the gold screen keeps its own scoped class');
 });

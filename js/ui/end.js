@@ -105,7 +105,7 @@ export function renderEnd(ctx, game, run, challenge) {
   const body = perfect
     ? `
       ${confetti()}
-      <div class="gold">
+      <div class="gold-screen">
         <p class="medal-big">🥇</p>
         <h1 class="gold-title">${esc(t().superfan)}</h1>
         <p class="gold-sub">${esc(t().perfectScore(`${run.score}/${total}`))}</p>
