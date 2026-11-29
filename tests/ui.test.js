@@ -297,6 +297,14 @@ test('only the subject and the answers slide in per question', async () => {
   assert.equal((fake.html.match(/class="ask"/g) || []).length, 1, 'the phrase is still a single plain element');
 });
 
+test('the subject area has a fixed min-height per game', () => {
+  const css = readFileSync(new URL('../css/style.css', import.meta.url), 'utf8');
+  assert.match(css, /\.game-teams \.subject \{[^}]*min-height:/, 'teams fixes its subject height');
+  assert.match(css, /\.game-cities \.subject, \.game-divisions \.subject \{[^}]*min-height:/, 'cities and divisions fix theirs');
+  assert.match(css, /\.game-stadiums \.subject \{[^}]*min-height:/, 'stadiums fixes its subject height');
+  assert.match(css, /\.subject\.enter, \.answers\.enter \{ animation: slide 200ms both; \}/, 'only the subject and the answers slide in');
+});
+
 test('a 0/32 first play is not saved, so the NEW sticker stays', () => {
   assert.equal(saveResult('nfl', 'cities', { score: 0, timeMs: 5000 }), false);
   assert.equal(bestFor('nfl', 'cities'), null, 'nothing was stored');
