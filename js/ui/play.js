@@ -28,29 +28,15 @@ export function startRun(ctx, game, challenge = null) {
 
   const marks = ['bronze', 'silver', 'gold'].map((m) => ({ id: m, at: medalThreshold(m, total) }));
   const target = challenge ? challenge.score : bestFor(ctx.league.id, game.id)?.score;
+  const pct = (n) => `${(n / total) * 100}%`;
 
   // False once the player has left the run (back button, wordmark), so late timers do nothing.
   const onScreen = () => ctx.app.querySelector('.play')?.dataset.seed === state.run.seed;
 
-  // The bar is three segments, one per medal stretch, with a medal node sitting on each
-  // boundary (bronze and silver between segments, gold at the finish line). No numbers:
-  // the count next to the bar is the exact score, the bar is the position in the run.
-  const segLen = [marks[0].at, marks[1].at - marks[0].at, total - marks[1].at];
-  const segFill = (i, score) => {
-    const start = i === 0 ? 0 : marks[i - 1].at;
-    const end = i < 2 ? marks[i].at : total;
-    return Math.round(Math.min(1, Math.max(0, (score - start) / (end - start))) * 10000) / 10000;
-  };
-  // x position of score n on the segmented track. The segments take (W - 20px); each
-  // boundary crossed adds one 10px gap.
-  const r3 = (x) => Math.round(x * 1000) / 1000;
-  const pos = (n) => {
-    const gaps = marks.filter((m) => m.at < n).length;
-    const base = r3((n / total) * 100);
-    const inset = r3((n / total) * 20);
-    return gaps ? `calc(${base}% - ${inset}px + ${gaps * 10}px)` : `calc(${base}% - ${inset}px)`;
-  };
-
+  // The bar is one continuous track, filled in the game's color. Each medal threshold is
+  // marked by its emoji alone — no number: the count next to the bar is the exact score,
+  // the bar is the position in the run. Gold stays capped at 94% as before, so its mark
+  // never runs off the end of the track.
   function bar() {
     const score = state.run.score;
     return `
@@ -58,52 +44,44 @@ export function startRun(ctx, game, challenge = null) {
         <button type="button" class="quit" aria-label="${esc(t().quit)}">✕</button>
         <span class="count">${score}/${total}</span>
         <div class="track" role="progressbar" aria-label="${esc(t().sr.progress)}" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${score}">
-          ${segLen.map((g, i) => `<div class="seg" style="flex-grow:${g}"><div class="fill" style="transform:scaleX(${segFill(i, score)})"></div></div>`).join('')}
-          ${target ? `<span class="tick" style="left:${pos(target)}"></span>` : ''}
+          <div class="fill" style="transform:scaleX(${score / total})"></div>
+          ${target ? `<span class="tick" style="left:${pct(target)}"></span>` : ''}
           ${marks
-            .map((m) => `<span class="pin ${m.id}${score >= m.at ? ' got' : ''}" style="left:${m.id === 'gold' ? '100%' : pos(m.at)}">${EMOJI[m.id]}</span>`)
+            .map((m) => `<span class="pin ${score >= m.at ? 'got' : ''}" style="left:min(${pct(m.at)}, 94%)">${EMOJI[m.id]}</span>`)
             .join('')}
         </div>
         <span class="time">${formatTime(state.run.timeMs)}</span>
       </div>`;
   }
 
-  // The shell is rendered once per run: the bar, the question phrase and the answers frame stay
-  // put for the whole run; only the subject and the answer buttons change per question.
-  function renderShell() {
-    ctx.app.innerHTML = `
-      <section class="screen play game-${game.id}" data-seed="${state.run.seed}">
-        ${bar()}
-        ${state.showIntro ? `<p class="intro">${esc(t().intro)}</p>` : ''}
-        <div class="prompt">
-          <p class="ask">${esc(t().ask[game.id])}</p>
-          <div class="subject"></div>
-        </div>
-        <div class="answers"></div>
-      </section>`;
-    ctx.app.querySelector('.quit')?.addEventListener('click', quit);
-  }
-
-  function subjectHtml(q) {
+  function prompt(q) {
     const strip = q.prompt.colors
       ? `<div class="jersey" style="--p:${q.prompt.colors[0]};--s:${q.prompt.colors[1]}"></div>`
       : '';
     // A question about a team shows its logo above the name. The name stays the question; the logo is a cue.
     const logo = q.prompt.team ? teamLogo(ctx, q.prompt.team, 'prompt-logo') : '';
-    return `${logo}<h1 class="big" tabindex="-1">${esc(q.prompt.text)}</h1>${strip}`;
+    const heading = `${logo}<h1 class="big" tabindex="-1">${esc(q.prompt.text)}</h1>`;
+    return `
+      <div class="prompt">
+        <p class="ask">${esc(t().ask[game.id])}</p>
+        ${heading}
+        ${strip}
+      </div>`;
   }
 
   function show(said = '') {
     const q = current(state.run);
-    // Only the subject and the answers change; the phrase above them was rendered once.
-    const subject = ctx.app.querySelector('.subject');
-    subject.innerHTML = subjectHtml(q);
-    const answers = ctx.app.querySelector('.answers');
-    answers.innerHTML = q.options.map((o) => `<button type="button" class="answer" data-key="${esc(o.key)}">${esc(o.label)}</button>`).join('');
-    enter(subject);
-    enter(answers);
-    if (!state.showIntro) ctx.app.querySelector('.intro')?.remove();
+    ctx.app.innerHTML = `
+      <section class="screen play game-${game.id}" data-seed="${state.run.seed}">
+        ${bar()}
+        ${state.showIntro ? `<p class="intro">${esc(t().intro)}</p>` : ''}
+        ${prompt(q)}
+        <div class="answers">
+          ${q.options.map((o) => `<button type="button" class="answer" data-key="${esc(o.key)}">${esc(o.label)}</button>`).join('')}
+        </div>
+      </section>`;
     ctx.app.querySelectorAll('.answer').forEach((b) => b.addEventListener('click', () => pick(b)));
+    ctx.app.querySelector('.quit')?.addEventListener('click', quit);
     wireLogos(ctx.app);
     preloadLogo(ctx, state.run.questions[state.run.index + 1]?.prompt.team);
     ctx.app.querySelector('.big').focus({ preventScroll: true });
@@ -116,13 +94,6 @@ export function startRun(ctx, game, challenge = null) {
       if (!time.isConnected) return clearInterval(state.timer);
       time.textContent = formatTime(state.run.timeMs + performance.now() - state.shownAt);
     }, 250);
-  }
-
-  // Restart the entrance animation on an element that stays in the page.
-  function enter(el) {
-    el.classList.remove('enter');
-    void el.offsetWidth;
-    el.classList.add('enter');
   }
 
   function pick(button) {
@@ -164,10 +135,8 @@ export function startRun(ctx, game, challenge = null) {
   function celebrate(before) {
     const score = state.run.score;
     ctx.app.querySelector('.count').textContent = `${score}/${total}`;
-    ctx.app.querySelectorAll('.fill').forEach((el, i) => {
-      el.style.transform = `scaleX(${segFill(i, score)})`;
-    });
-    const reached = marks.find((m) => m.at === score);
+    ctx.app.querySelector('.fill').style.transform = `scaleX(${score / total})`;
+    const reached = marks.find((m) => m.id !== 'gold' && m.at === score);
     if (reached) {
       ctx.app.querySelectorAll('.pin')[marks.indexOf(reached)].classList.add('got', 'pulse');
       return reached;
@@ -188,6 +157,5 @@ export function startRun(ctx, game, challenge = null) {
     ctx.navigate(ctx.urlFor(ctx.league.id));
   }
 
-  renderShell();
   show();
 }
