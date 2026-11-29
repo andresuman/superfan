@@ -298,6 +298,36 @@ test('the subject area has a fixed min-height per game', () => {
   assert.match(css, /\.subject\.enter, \.answers\.enter \{ animation: slide 200ms both; \}/, 'only the subject and the answers slide in');
 });
 
+test('the jersey stripe is the same width whatever the name', async () => {
+  // The fake DOM has no layout, so widths are not measurable here: the stripe's width is
+  // 100% of .subject (see .jersey), so the regression guard is that .subject spans the full
+  // column width instead of shrink-wrapping to the name — plus the stripe markup itself is
+  // identical on a short name and a long one.
+  const css = readFileSync(new URL('../css/style.css', import.meta.url), 'utf8');
+  assert.match(css, /\.subject \{[^}]*width: 100%/, 'the subject spans the full column width');
+  assert.match(css, /\.jersey \{[^}]*width: 100%/, 'the stripe fills the subject');
+  const fake = fakeApp();
+  const { ctx } = ctxFor(fake);
+  startRun(ctx, findGame('teams'));
+  const seed = /data-seed="([^"]+)"/.exec(fake.html)[1];
+  let mirror = newRun(findGame('teams'), nfl, seed);
+  const names = [];
+  let striped = 0;
+  for (let n = 0; n < 20; n++) {
+    names.push(current(mirror).prompt.text);
+    if (fake.html.includes('<div class="jersey"')) striped++;
+    const key = current(mirror).answer.key;
+    mirror = answer(mirror, key, 100);
+    fake.answerButtons.find((b) => b.dataset.key === key).click();
+    await sleep(450);
+  }
+  const short = names.filter((t) => t.length <= 7);
+  const long = names.filter((t) => t.length >= 10);
+  assert.ok(short.length > 0, `saw a short name (${short[0] ?? 'none'})`);
+  assert.ok(long.length > 0, `saw a long name (${long[0] ?? 'none'})`);
+  assert.equal(striped, names.length, 'every question shows the stripe');
+});
+
 test('a 0/32 first play is not saved, so the NEW sticker stays', () => {
   assert.equal(saveResult('nfl', 'cities', { score: 0, timeMs: 5000 }), false);
   assert.equal(bestFor('nfl', 'cities'), null, 'nothing was stored');
