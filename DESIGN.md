@@ -49,9 +49,9 @@ It should feel like a game hub, not an app menu.
 2. Each team appears once per run, in an order and with options generated from a random seed, so the same seed replays the same run.
 3. **Question screen:**
    - At the top: a ✕ that quits the run at any time (nothing is saved, the player goes home), `14/32`, the running time, and a progress bar in the game's color with the medal marks (🥉, 🥈, 🥇) and a tick at the player's best score (or the friend's score in a challenge).
-   - In the middle: a short question line ("Which team?"), then the question, large.
+   - In the middle: a short question line ("Which team?") that stays put for the whole run, then the question, large, in a subject area with a fixed height per game so the answers never move.
    - At the bottom: 4 stacked answer buttons, at least 56 px tall.
-4. **Correct:** the button fills green with ✓ and pulses; the next question slides in about 400 ms after the tap.
+4. **Correct:** the button fills green with ✓ and pulses; about 400 ms after the tap only the subject and the answers slide in — the question line stays where it is.
 5. **Medal reached mid-run:** when the score hits the bronze or silver threshold, the mark on the bar lights up and pulses, and the medal is announced to screen readers with the next question. The bar grows with each right answer. In a challenge, passing the friend's score pulses the tick on the bar. Nothing written appears over the question mid-run.
 6. **Wrong:** the chosen button turns red with ✕ and shakes; the right one turns green with ✓. This stays on screen for about 1.2 s, so the player sees the right answer; a tap skips it. Then the end screen.
 7. **End screen** (fits a 320×568 screen without scrolling, content centered on taller screens):

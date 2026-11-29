@@ -133,7 +133,18 @@ h1:focus { outline: none; }
 .pin.got { color: var(--ink); opacity: 1; }
 .pin.pulse { animation: pinpulse 600ms; }
 .tick.pulse { animation: tickpulse 600ms; }
-.prompt { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 0.7rem; padding: 0.5rem 0; animation: slide 200ms both; }
+.prompt { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 0.7rem; padding: 0.5rem 0; }
+/* The subject (logo, name, jersey stripe) keeps a fixed height per game, measured from its tallest
+   content, so the answers never move when the question changes. Only the subject and the answers
+   slide in per question; the phrase above them stays put. */
+.subject { display: flex; flex-direction: column; align-items: center; gap: 0.7rem; }
+.game-teams .subject {
+  min-height: calc(clamp(2.2rem, 11vw, 3rem) * 2 + 0.7rem + clamp(3.5rem, 13vh, 5.6rem));
+  min-height: calc(clamp(2.2rem, 11vw, 3rem) * 2 + 0.7rem + clamp(3.5rem, 13dvh, 5.6rem));
+}
+.game-cities .subject, .game-divisions .subject { min-height: calc(3.5rem + 0.7rem + clamp(2.2rem, 11vw, 3rem) * 2); }
+.game-stadiums .subject { min-height: calc(clamp(2.2rem, 11vw, 3rem) * 2); }
+.subject.enter, .answers.enter { animation: slide 200ms both; }
 .intro { font-size: 0.85rem; color: var(--muted); text-align: center; }
 .ask { font-weight: 700; color: var(--game); }
 .big { font-family: var(--display); font-weight: 700; font-size: clamp(2.2rem, 11vw, 3rem); line-height: 1; overflow-wrap: anywhere; }
@@ -217,6 +228,12 @@ h1:focus { outline: none; }
   .tile-name { font-size: 1.6rem; margin: 0.25rem 0 0.5rem; }
   .bar { padding-bottom: 0.85rem; }
   .prompt { gap: 0.45rem; }
+  .subject { gap: 0.45rem; }
+  .game-teams .subject {
+    min-height: calc(clamp(2.2rem, 11vw, 3rem) * 2 + 0.45rem + clamp(3.5rem, 13vh, 5.6rem));
+    min-height: calc(clamp(2.2rem, 11vw, 3rem) * 2 + 0.45rem + clamp(3.5rem, 13dvh, 5.6rem));
+  }
+  .game-cities .subject, .game-divisions .subject { min-height: calc(2.75rem + 0.45rem + clamp(2.2rem, 11vw, 3rem) * 2); }
   .logo.prompt-logo, .logo-fallback.prompt-logo { width: 2.75rem; height: 2.75rem; }
   .answers { gap: 0.5rem; }
 }
