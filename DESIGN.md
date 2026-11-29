@@ -204,7 +204,7 @@ Stadium names and team details change. Review the data against official team and
 - Touch targets of at least 48 px. Answer taps are ignored while feedback is showing.
 - Animations are short, and there are none when the device asks for reduced motion.
 - Text and buttons meet WCAG AA contrast. Screen readers hear right and wrong answers and the progress, and focus moves to each new question.
-- If the league data can't be loaded (a dropped connection), a short message with a **Try again** button shows instead of a blank page; the address, and any challenge in it, is kept.
+- If the league data can't be loaded (a dropped connection), or anything fails before the first render, a short message with a **Try again** button shows instead of a blank page; the address, and any challenge in it, is kept.
 
 ## Disclaimer (README and game "about")
 

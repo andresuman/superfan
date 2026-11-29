@@ -92,6 +92,8 @@ h1:focus { outline: none; }
 .icon-link { display: inline-flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; margin: -1rem 0; vertical-align: middle; font-size: 1rem; }
 
 /* Load error */
+/* Shown until the first render replaces it. */
+.loading { display: flex; align-items: center; justify-content: center; min-height: 100vh; min-height: 100dvh; color: var(--muted); text-align: center; }
 .load-error { justify-content: center; gap: 1rem; text-align: center; }
 
 /* Home */

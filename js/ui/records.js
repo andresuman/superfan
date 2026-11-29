@@ -8,10 +8,10 @@ export function bestFor(leagueId, gameId) {
 }
 
 // Saves the result if it beats the best one. Returns true when a new record was really stored, including
-// on a first play, except a 0, which is a record on paper but nothing to celebrate.
+// on a first play. A 0 is never saved: it would show as "Best 0/32" and drop the NEW sticker.
 export function saveResult(leagueId, gameId, result) {
+  if (result.score === 0) return false;
   const best = bestFor(leagueId, gameId);
   if (!isBetter(result, best)) return false;
-  const saved = save(key(leagueId, gameId), { score: result.score, timeMs: result.timeMs });
-  return saved && result.score > 0;
+  return save(key(leagueId, gameId), { score: result.score, timeMs: result.timeMs });
 }

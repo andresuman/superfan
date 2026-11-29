@@ -119,7 +119,8 @@ export function renderEnd(ctx, game, run, challenge) {
           <button type="button" class="btn secondary" data-act="again">${icon('again')} ${esc(t().again)}</button>
           <a class="btn secondary" href="${ctx.urlFor(league.id, nextGame.id)}" data-nav>${esc(t().games[nextGame.id])} ▸</a>
         </div>
-      </div>`
+      </div>
+      <div class="links"><a class="home-link" href="${ctx.urlFor(league.id)}" data-nav aria-label="${esc(t().home)}">${icon('home')}</a></div>`
     : `
       <div class="result">
         <h1 class="react">${esc(reaction(run, total, challenge))}</h1>
