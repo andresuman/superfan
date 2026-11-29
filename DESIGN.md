@@ -56,7 +56,7 @@ It should feel like a game hub, not an app menu.
 6. **Wrong:** the chosen button turns red with ✕ and shakes; the right one turns green with ✓. This stays on screen for about 1.2 s, so the player sees the right answer; a tap skips it. Then the end screen.
 7. **End screen** (fits a 320×568 screen without scrolling, content centered on taller screens):
    - A short reaction headline based on the score (e.g. "So close to silver!" / "Quase prata!").
-   - Result (`19/32`, counting up from 0), medal and time (no time when the score is 0), whether it is a new record and, in a challenge, the difference to the friend (`+4 vs your friend` / `+4 vs desafiante`; on a tie, the friend was not beaten).
+   - Result (`19/32`, counting up from 0), medal and time (no time when the score is 0), whether it is a new record and, in a challenge, the difference to the friend (`+4 vs your friend` / `+4 vs rival`; on a tie, the friend was not beaten).
    - The next goal: "2 more for 🥈" / "Faltam 2 para a 🥈".
    - A card with what was missed: the player's answer, the right answer and the right team's logo, with a context line built from the data: full team name, division, stadium and where it is (e.g. `New England Patriots · AFC East · Gillette Stadium, Foxborough, MA`).
    - Right below it, **Again** and **Challenge** side by side, same size. **Other games** as a text link.
@@ -91,14 +91,14 @@ Correct/wrong feedback uses color plus an icon, never color alone. With reduced 
 Beat me: https://andresuman.github.io/superfan/nfl/divisions/#c=23.72.k9f2
 ```
 
-- Portuguese: `🏈 Superfan · Divisões (Difícil)` and `Duvido você bater:`.
+- Portuguese: `🏈 Superfan · Divisões (Difícil)` and `Supera meu recorde:`.
 - Gold adds a line: "Perfect score! ⚡" / "Gabaritei! ⚡".
-- Answering a challenge, the first line after the title answers the friend: "Beat your 23 with 27 😤" / "Bati seus 23 com 27 😤" (or "Couldn't beat your 23 😅" / "Não bati seus 23 😅").
+- Answering a challenge, the first line after the title answers the friend: "Beat your 23 with 27 😤" / "Superei seus 23 com 27 😤" (or "Couldn't beat your 23 😅" / "Não superei seus 23 😅").
 
 **How it is shared.** The **Challenge** button opens the device share sheet with the text, link included in the text. Where that is not available, the text is copied and a "Copied!" toast shows. Closing the share sheet does nothing.
 
 **Challenge link.** The link carries the score, the time in seconds and the run's seed: `#c=<score>.<seconds>.<seed>`. Opening it:
-- Shows a challenge screen before the first question, all in the game's color: a target icon, one line with the score to beat, the game and the level ("Score to beat · Teams, Easy" / "Placar pra bater · Times, Fácil"), the friend's score large (`23/32`), "🥈 Your friend's time: 1:12" / "🥈 Tempo de quem te desafiou: 1:12", "Accept the challenge?" / "Aceita o desafio?" and a single **Start** button.
+- Shows a challenge screen before the first question, all in the game's color: a target icon, one line with the score to beat, the game and the level ("Score to beat · Teams, Easy" / "Recorde para superar · Times, Fácil"), the friend's score large (`23/32`), "🥈 Your friend's time: 1:12" / "🥈 Tempo de quem te desafiou: 1:12", "Accept the challenge?" / "Aceita o desafio?" and a single **Start** button.
 - Replays exactly the same run, so the comparison is fair.
 - Shows the friend's score as the tick on the progress bar, which pulses when the player passes it, and the difference on the end screen.
 - An invalid link is ignored and the game starts normally.
