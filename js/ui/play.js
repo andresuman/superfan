@@ -38,6 +38,9 @@ export function startRun(ctx, game, challenge = null) {
   // tick inside the track, in the medal's color, centered with the emoji pin below it;
   // gold has no tick — the end of the bar IS gold, so its emoji sits flush with the end.
   // The friend's tick is black, centered on the bar, and uncapped.
+  // The fill is sized with scaleX, which collapses its own border-radius to ~1px, so the
+  // rounding lives on an untransformed clip wrapper (.fillclip) around it instead; the
+  // ticks and pins stay siblings of the wrapper, outside it, so they are not clipped.
   function bar() {
     const score = state.run.score;
     return `
@@ -45,7 +48,7 @@ export function startRun(ctx, game, challenge = null) {
         <button type="button" class="quit" aria-label="${esc(t().quit)}">✕</button>
         <span class="count">${score}/${total}</span>
         <div class="track" role="progressbar" aria-label="${esc(t().sr.progress)}" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${score}">
-          <div class="fill" style="transform:scaleX(${score / total})"></div>
+          <div class="fillclip"><div class="fill" style="transform:scaleX(${score / total})"></div></div>
           ${marks
             .filter((m) => m.id !== 'gold')
             .map((m) => `<span class="mtick ${m.id} ${score >= m.at ? 'got' : ''}" style="left:${pct(m.at)}"></span>`)
