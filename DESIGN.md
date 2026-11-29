@@ -33,7 +33,7 @@ It should feel like a game hub, not an app menu.
 - Superfan wordmark, with the language toggle (`PT | EN`) at the top right.
 - A headline question: "How well do you know your football?" / "Quanto você sabe de futebol americano?".
 - A trophy shelf: one medal slot per game, filled with the best medal won or empty, and a count of golds ("1 of 4 golds").
-- The league's games as 4 colored tiles in a 2×2 grid that fills the rest of the screen, in difficulty order. Each tile has:
+- The league's games as 4 colored tiles in a 2×2 grid that fills the rest of the screen, in difficulty order. On wide screens (above ~600 px) the tile rows are capped at 11 rem and the grid stops stretching, so the home screen stays compact instead of growing long; on phones nothing changes. Each tile has:
   - the level, as a word plus pips: **Easy ●○○**, **Medium ●●○**, **Hard ●●●**;
   - the game's icon, large;
   - the game name;
@@ -48,15 +48,15 @@ It should feel like a game hub, not an app menu.
 1. Tapping a game starts the run immediately. First time only: a one-line instruction ("Get every team right. One miss and it's over."). A challenge link shows the challenge card first (see Sharing).
 2. Each team appears once per run, in an order and with options generated from a random seed, so the same seed replays the same run.
 3. **Question screen:**
-   - At the top: `14/32`, the running time, and a progress bar in the game's color with the medal marks (🥉10, 🥈21, 🥇32) and a tick at the player's best score (or the friend's score in a challenge).
+   - At the top: a ✕ that quits the run at any time (nothing is saved, the player goes home), `14/32`, the running time, and a progress bar in the game's color with the medal marks (🥉10, 🥈21, 🥇32) and a tick at the player's best score (or the friend's score in a challenge).
    - In the middle: a short question line ("Which team?"), then the question, large.
    - At the bottom: 4 stacked answer buttons, at least 56 px tall.
 4. **Correct:** the button fills green with ✓ and pulses; the next question slides in about 400 ms after the tap.
-5. **Medal reached mid-run:** when the score hits the bronze or silver threshold, a badge flashes over the question ("🥉 Bronze!") and the mark on the bar lights up. The bar grows with each right answer. In a challenge, passing the friend's score flashes "Passed!" next to the count.
+5. **Medal reached mid-run:** when the score hits the bronze or silver threshold, the mark on the bar lights up and pulses, and the medal is announced to screen readers with the next question. The bar grows with each right answer. In a challenge, passing the friend's score pulses the tick on the bar. Nothing written appears over the question mid-run.
 6. **Wrong:** the chosen button turns red with ✕ and shakes; the right one turns green with ✓. This stays on screen for about 1.2 s, so the player sees the right answer; a tap skips it. Then the end screen.
 7. **End screen** (fits a 320×568 screen without scrolling, content centered on taller screens):
    - A short reaction headline based on the score (e.g. "So close to silver!" / "Quase prata!").
-   - Result (`19/32`, counting up from 0), medal and time (no time when the score is 0), whether it is a new record and, in a challenge, the difference to the friend (`+4 vs your friend` / `+4 vs desafiante`; on a tie, the friend was not beaten).
+   - Result (`19/32`, counting up from 0), medal and time (no time when the score is 0), whether it is a new record and, in a challenge, the difference to the friend (`+4 vs your friend` / `+4 vs rival`; on a tie, the friend was not beaten).
    - The next goal: "2 more for 🥈" / "Faltam 2 para a 🥈".
    - A card with what was missed: the player's answer, the right answer and the right team's logo, with a context line built from the data: full team name, division, stadium and where it is (e.g. `New England Patriots · AFC East · Gillette Stadium, Foxborough, MA`).
    - Right below it, **Again** and **Challenge** side by side, same size. **Other games** as a text link.
@@ -91,16 +91,16 @@ Correct/wrong feedback uses color plus an icon, never color alone. With reduced 
 Beat me: https://andresuman.github.io/superfan/nfl/divisions/#c=23.72.k9f2
 ```
 
-- Portuguese: `🏈 Superfan · Divisões (Difícil)` and `Duvido você bater:`.
+- Portuguese: `🏈 Superfan · Divisões (Difícil)` and `Supera meu recorde:`.
 - Gold adds a line: "Perfect score! ⚡" / "Gabaritei! ⚡".
-- Answering a challenge, the first line after the title answers the friend: "Beat your 23 with 27 😤" / "Bati seus 23 com 27 😤" (or "Couldn't beat your 23 😅" / "Não bati seus 23 😅").
+- Answering a challenge, the first line after the title answers the friend: "Beat your 23 with 27 😤" / "Superei seus 23 com 27 😤" (or "Couldn't beat your 23 😅" / "Não superei seus 23 😅").
 
 **How it is shared.** The **Challenge** button opens the device share sheet with the text, link included in the text. Where that is not available, the text is copied and a "Copied!" toast shows. Closing the share sheet does nothing.
 
 **Challenge link.** The link carries the score, the time in seconds and the run's seed: `#c=<score>.<seconds>.<seed>`. Opening it:
-- Shows a challenge screen before the first question, all in the game's color: a target icon, "Score to beat" / "Placar pra bater", the friend's score large (`23/32`), "🥈 Your friend's time: 1:12" / "🥈 Tempo de quem te desafiou: 1:12", the game and level, "Beat it." / "Duvido você bater." and a single **Start** button.
+- Shows a challenge screen before the first question, all in the game's color: a target icon, one line with the score to beat, the game and the level ("Score to beat · Teams, Easy" / "Recorde para superar · Times, Fácil"), the friend's score large (`23/32`), "🥈 Your friend's time: 1:12" / "🥈 Tempo de quem te desafiou: 1:12", "Accept the challenge?" / "Aceita o desafio?" and a single **Start** button.
 - Replays exactly the same run, so the comparison is fair.
-- Shows the friend's score as the tick on the progress bar, "Passed!" when beating it and the difference on the end screen.
+- Shows the friend's score as the tick on the progress bar, which pulses when the player passes it, and the difference on the end screen.
 - An invalid link is ignored and the game starts normally.
 
 **Link previews.** Each game's entry page has its own title, description and preview image (1200×630), so WhatsApp, iMessage and X show which game was shared.
@@ -123,6 +123,7 @@ All four are generated from the same league data.
 ### 2. Cities — Easy
 - **Question:** team name.
 - **Options:** 4 locations.
+- The team's logo sits next to its name; the name stays, the logo is only a visual cue.
 - The answer is the location the team represents (a city, state or region, e.g. `Baltimore`, `Carolina`, `New England`); the context line shows where the stadium actually is (e.g. Patriots play in Foxborough; Giants and Jets play in New Jersey).
 
 ### 3. Stadiums — Medium
@@ -133,6 +134,7 @@ All four are generated from the same league data.
 ### 4. Divisions — Hard
 - **Question:** team name.
 - **Options:** 4 divisions.
+- The team's logo sits above its name, small; the name stays big because the name is the question. It fits on a 320×568 screen without scrolling (the prompt grows by the logo's 2.75 rem, about 44 px, and the short-screen rules shrink it further).
 - The end screen shows the whole division with its 4 teams.
 
 ## Data
@@ -159,7 +161,7 @@ Stadium names and team details change. Review the data against official team and
 
 ## Logos
 
-- Logos appear only in answer feedback, to identify the correct team. Never in the Superfan brand, icon or promotion.
+- Logos appear in answer feedback, to identify the correct team, and in the Cities and Divisions questions, next to or above the team name — the name always stays. Never in the Superfan brand, icon or promotion.
 - Logo files live in their own folder (`assets/logos/<league>/`), separate from code and data, so they can be removed on request without affecting anything else.
 - The game must work without logos: if an image is missing, show a circle with the team's colors and abbreviation.
 - A one-line disclaimer is in the footer of the home and challenge screens (where people arrive from a shared link), linking to the full text.

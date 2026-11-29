@@ -193,6 +193,20 @@ test('cities: the question never contains the answer', () => {
   }
 });
 
+test('cities: the question carries the team for its logo, next to the name', () => {
+  for (const q of newRun(findGame('cities'), nfl, 'k9f2').questions) {
+    assert.equal(q.prompt.team.id, q.team.id);
+    assert.equal(q.prompt.logo, 'side');
+  }
+});
+
+test('divisions: the question carries the team for its logo, above the name', () => {
+  for (const q of newRun(findGame('divisions'), nfl, 'k9f2').questions) {
+    assert.equal(q.prompt.team.id, q.team.id);
+    assert.equal(q.prompt.logo, 'above');
+  }
+});
+
 test('invalid challenge links are ignored', () => {
   for (const bad of [null, '', '#', '#c=', '#c=23.72', '#c=33.72.k9f2', '#c=a.72.k9f2', '#c=23.72.K9F2', '#c=23.72.k9f2x9z99', '#x=23.72.k9f2']) {
     assert.equal(parseChallenge(bad, 32), null, String(bad));

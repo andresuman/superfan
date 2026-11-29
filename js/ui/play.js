@@ -38,6 +38,7 @@ export function startRun(ctx, game, challenge = null) {
     const score = state.run.score;
     return `
       <div class="bar">
+        <button type="button" class="quit" aria-label="${esc(t().quit)}">✕</button>
         <span class="count">${score}/${total}</span>
         <div class="track" role="progressbar" aria-label="${esc(t().sr.progress)}" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${score}">
           <div class="fill" style="transform:scaleX(${score / total})"></div>
@@ -57,13 +58,31 @@ export function startRun(ctx, game, challenge = null) {
     const intro = state.showIntro
       ? `<p class="intro">${esc(t().intro)}<br>${marks.map((m) => `${EMOJI[m.id]}${m.at}`).join(' · ')}</p>`
       : '';
+    // Cities shows the team's logo next to its name, Divisions above it. The name always stays —
+    // the logo only adds a visual cue, it never replaces the question.
+    const logo = q.prompt.team ? teamLogo(q.prompt.team) : '';
+    const heading =
+      q.prompt.logo === 'above'
+        ? `<div class="prompt-team above">${logo}<h1 class="big" tabindex="-1">${esc(q.prompt.text)}</h1></div>`
+        : q.prompt.logo === 'side'
+          ? `<div class="prompt-team">${logo}<h1 class="big" tabindex="-1">${esc(q.prompt.text)}</h1></div>`
+          : `<h1 class="big" tabindex="-1">${esc(q.prompt.text)}</h1>`;
     return `
       <div class="prompt">
         ${intro}
         <p class="ask">${esc(t().ask[game.id])}</p>
-        <h1 class="big" tabindex="-1">${esc(q.prompt.text)}</h1>
+        ${heading}
         ${strip}
       </div>`;
+  }
+
+  // The team's logo, or a circle in its colors with its id when the file is missing — the same
+  // fallback as the end screen's missed card.
+  function teamLogo(team) {
+    const fallback = `<span class="logo-fallback prompt-logo" style="background:${team.colors[0]};color:#fff;text-shadow:1px 0 0 #000,-1px 0 0 #000,0 1px 0 #000,0 -1px 0 #000,1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000">${esc(team.id.toUpperCase())}</span>`;
+    if (!team.logo) return fallback;
+    const src = new URL(`assets/logos/${ctx.league.id}/${team.logo}`, ctx.root).href;
+    return `<img class="logo prompt-logo" src="${src}" alt="" data-fallback="${esc(fallback)}">`;
   }
 
   function show(announce = '') {
@@ -78,6 +97,10 @@ export function startRun(ctx, game, challenge = null) {
         <p class="sr-only" aria-live="polite">${esc(announce)}</p>
       </section>`;
     ctx.app.querySelectorAll('.answer').forEach((b) => b.addEventListener('click', () => pick(b)));
+    ctx.app.querySelector('.quit')?.addEventListener('click', quit);
+    ctx.app.querySelector('img[data-fallback]')?.addEventListener('error', (e) => {
+      e.target.outerHTML = e.target.dataset.fallback;
+    });
     ctx.app.querySelector('.big').focus({ preventScroll: true });
     state.shownAt = performance.now();
     state.locked = false;
@@ -102,8 +125,8 @@ export function startRun(ctx, game, challenge = null) {
     right.insertAdjacentHTML('beforeend', icon('check'));
 
     if (state.run.score > before) {
-      celebrate(before);
-      const said = t().sr.right(state.run.score, total);
+      const reached = celebrate(before);
+      const said = t().sr.right(state.run.score, total) + (reached ? ` ${t().sr.medal(reached.id)}` : '');
       setTimeout(() => onScreen() && (state.run.over ? finish() : show(said)), NEXT_DELAY);
       return;
     }
@@ -122,38 +145,32 @@ export function startRun(ctx, game, challenge = null) {
   }
 
   // The bar grows, and medals and the friend's score are celebrated as soon as they are passed.
+  // Mid-run feedback is animation only: the pin (or the friend's tick) pulses on the bar. Nothing
+  // written appears over the question; the medal is announced to screen readers with the next
+  // question instead. Returns the medal reached, if any.
   function celebrate(before) {
     const score = state.run.score;
     ctx.app.querySelector('.count').textContent = `${score}/${total}`;
     ctx.app.querySelector('.fill').style.transform = `scaleX(${score / total})`;
     const reached = marks.find((m) => m.id !== 'gold' && m.at === score);
     if (reached) {
-      ctx.app.querySelectorAll('.pin')[marks.indexOf(reached)].classList.add('got');
-      flash(`${EMOJI[reached.id]} ${t().medalReached[reached.id]}`, 'medal-flash');
+      ctx.app.querySelectorAll('.pin')[marks.indexOf(reached)].classList.add('got', 'pulse');
+      return reached;
     }
-    if (challenge && before === challenge.score) flash(t().passed, 'passed');
-  }
-
-  function flash(text, className) {
-    const el = Object.assign(document.createElement('div'), { className, textContent: text });
-    el.setAttribute('aria-hidden', 'true');
-    const play = ctx.app.querySelector('.play');
-    play.append(el);
-    if (className === 'passed') {
-      // "Passed!" belongs next to the count it describes. Measure the count at flash time, so the badge
-      // sits right after the score whatever its width is ("9/32" vs "32/32"). Position with left/top,
-      // never transform: the flash animation owns transform.
-      const count = play.querySelector('.count');
-      if (count) {
-        el.style.left = `${count.offsetLeft + count.offsetWidth + 8}px`;
-        el.style.top = `${count.offsetTop}px`;
-      }
-    }
+    if (challenge && before === challenge.score) ctx.app.querySelector('.tick')?.classList.add('pulse');
+    return null;
   }
 
   function finish() {
     clearInterval(state.timer);
     renderEnd(ctx, game, state.run, challenge);
+  }
+
+  // Quitting abandons the run: nothing is saved (records are only written on the end screen)
+  // and the player goes back home.
+  function quit() {
+    clearInterval(state.timer);
+    ctx.navigate(ctx.urlFor(ctx.league.id));
   }
 
   show();
