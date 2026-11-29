@@ -68,34 +68,42 @@ export function startRun(ctx, game, challenge = null) {
       </div>`;
   }
 
-  function prompt(q) {
+  // The shell is rendered once per run: the bar, the question phrase and the answers frame stay
+  // put for the whole run; only the subject and the answer buttons change per question.
+  function renderShell() {
+    ctx.app.innerHTML = `
+      <section class="screen play game-${game.id}" data-seed="${state.run.seed}">
+        ${bar()}
+        ${state.showIntro ? `<p class="intro">${esc(t().intro)}</p>` : ''}
+        <div class="prompt">
+          <p class="ask">${esc(t().ask[game.id])}</p>
+          <div class="subject"></div>
+        </div>
+        <div class="answers"></div>
+      </section>`;
+    ctx.app.querySelector('.quit')?.addEventListener('click', quit);
+  }
+
+  function subjectHtml(q) {
     const strip = q.prompt.colors
       ? `<div class="jersey" style="--p:${q.prompt.colors[0]};--s:${q.prompt.colors[1]}"></div>`
       : '';
     // A question about a team shows its logo above the name. The name stays the question; the logo is a cue.
     const logo = q.prompt.team ? teamLogo(ctx, q.prompt.team, 'prompt-logo') : '';
-    const heading = `${logo}<h1 class="big" tabindex="-1">${esc(q.prompt.text)}</h1>`;
-    return `
-      <div class="prompt">
-        <p class="ask">${esc(t().ask[game.id])}</p>
-        ${heading}
-        ${strip}
-      </div>`;
+    return `${logo}<h1 class="big" tabindex="-1">${esc(q.prompt.text)}</h1>${strip}`;
   }
 
   function show(said = '') {
     const q = current(state.run);
-    ctx.app.innerHTML = `
-      <section class="screen play game-${game.id}" data-seed="${state.run.seed}">
-        ${bar()}
-        ${state.showIntro ? `<p class="intro">${esc(t().intro)}</p>` : ''}
-        ${prompt(q)}
-        <div class="answers">
-          ${q.options.map((o) => `<button type="button" class="answer" data-key="${esc(o.key)}">${esc(o.label)}</button>`).join('')}
-        </div>
-      </section>`;
+    // Only the subject and the answers change; the phrase above them was rendered once.
+    const subject = ctx.app.querySelector('.subject');
+    subject.innerHTML = subjectHtml(q);
+    const answers = ctx.app.querySelector('.answers');
+    answers.innerHTML = q.options.map((o) => `<button type="button" class="answer" data-key="${esc(o.key)}">${esc(o.label)}</button>`).join('');
+    enter(subject);
+    enter(answers);
+    if (!state.showIntro) ctx.app.querySelector('.intro')?.remove();
     ctx.app.querySelectorAll('.answer').forEach((b) => b.addEventListener('click', () => pick(b)));
-    ctx.app.querySelector('.quit')?.addEventListener('click', quit);
     wireLogos(ctx.app);
     preloadLogo(ctx, state.run.questions[state.run.index + 1]?.prompt.team);
     ctx.app.querySelector('.big').focus({ preventScroll: true });
@@ -108,6 +116,13 @@ export function startRun(ctx, game, challenge = null) {
       if (!time.isConnected) return clearInterval(state.timer);
       time.textContent = formatTime(state.run.timeMs + performance.now() - state.shownAt);
     }, 250);
+  }
+
+  // Restart the entrance animation on an element that stays in the page.
+  function enter(el) {
+    el.classList.remove('enter');
+    void el.offsetWidth;
+    el.classList.add('enter');
   }
 
   function pick(button) {
@@ -173,5 +188,6 @@ export function startRun(ctx, game, challenge = null) {
     ctx.navigate(ctx.urlFor(ctx.league.id));
   }
 
+  renderShell();
   show();
 }

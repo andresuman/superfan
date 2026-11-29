@@ -60,7 +60,9 @@ function elementStub() {
 }
 
 function fakeApp() {
-  let html = '';
+  let shell = '';
+  let subjectHtml = '';
+  let answersHtml = '';
   const quit = elementStub();
   const big = elementStub();
   const time = elementStub();
@@ -68,21 +70,47 @@ function fakeApp() {
   const fills = [elementStub(), elementStub(), elementStub()];
   const tick = elementStub();
   const pins = [elementStub(), elementStub(), elementStub()];
+  const subject = elementStub();
+  const answers = elementStub();
   let answerButtons = [];
-  const app = {
-    set innerHTML(v) {
-      html = v;
+  Object.defineProperty(subject, 'innerHTML', {
+    set(v) {
+      subjectHtml = v;
+    },
+    get() {
+      return subjectHtml;
+    },
+  });
+  Object.defineProperty(answers, 'innerHTML', {
+    set(v) {
+      answersHtml = v;
       answerButtons = [...v.matchAll(/data-key="([^"]+)"/g)].map((m) => {
         const b = elementStub();
         b.dataset.key = m[1];
         return b;
       });
     },
+    get() {
+      return answersHtml;
+    },
+  });
+  const app = {
+    set innerHTML(v) {
+      shell = v;
+    },
     get innerHTML() {
-      return html;
+      // The shell's bar is rendered once; celebrate() updates the live fill elements instead of
+      // re-rendering, so the composed markup mirrors their transforms.
+      let out = shell
+        .replace('<div class="subject"></div>', `<div class="subject">${subjectHtml}</div>`)
+        .replace('<div class="answers"></div>', `<div class="answers">${answersHtml}</div>`);
+      let i = 0;
+      return out.replace(/transform:scaleX\([\d.]+\)/g, () => `transform:${fills[i++]?.style.transform ?? 'scaleX(0)'}`);
     },
     querySelector(sel) {
       if (sel === '.quit') return quit;
+      if (sel === '.subject') return subject;
+      if (sel === '.answers') return answers;
       if (sel === '.big') return big;
       if (sel === '.time') return time;
       if (sel === '.count') return count;
@@ -92,7 +120,7 @@ function fakeApp() {
       if (sel === '[data-act="share"]' || sel === '[data-act="again"]') return elementStub();
       if (sel === '.play') {
         const el = elementStub();
-        el.dataset.seed = /data-seed="([^"]+)"/.exec(html)?.[1];
+        el.dataset.seed = /data-seed="([^"]+)"/.exec(app.innerHTML)?.[1];
         return el;
       }
       const m = /^\.answer\[data-key="([^"]+)"\]$/.exec(sel);
@@ -106,7 +134,7 @@ function fakeApp() {
       return [];
     },
   };
-  return { app, quit, pins, tick, fills, get html() { return html; }, get answerButtons() { return answerButtons; } };
+  return { app, quit, pins, tick, fills, subject, answers, get html() { return app.innerHTML; }, get answerButtons() { return answerButtons; } };
 }
 
 function ctxFor(fake) {
@@ -231,6 +259,42 @@ test("the friend's tick sits on the segmented track", () => {
   const { ctx } = ctxFor(fresh);
   startRun(ctx, findGame('teams'), { score: 0, timeMs: 0, seed: 'k9f2' });
   assert.equal(tickIn(fresh.html), null, 'a friend on 0 has no tick');
+});
+
+test('the question phrase is rendered once and stays put across questions', async () => {
+  const fake = fakeApp();
+  const { ctx } = ctxFor(fake);
+  startRun(ctx, findGame('teams'));
+  const ask = /<p class="ask">([^<]*)<\/p>/.exec(fake.html);
+  assert.ok(ask, 'the phrase is rendered');
+  assert.equal((fake.html.match(/class="ask"/g) || []).length, 1, 'the phrase appears once');
+  const seed = /data-seed="([^"]+)"/.exec(fake.html)[1];
+  let mirror = newRun(findGame('teams'), nfl, seed);
+  const key = current(mirror).answer.key;
+  mirror = answer(mirror, key, 100);
+  fake.answerButtons.find((b) => b.dataset.key === key).click();
+  await sleep(450);
+  const ask2 = /<p class="ask">([^<]*)<\/p>/.exec(fake.html);
+  assert.equal(ask2[1], ask[1], 'the phrase is identical on the next question');
+  assert.equal((fake.html.match(/class="ask"/g) || []).length, 1, 'the phrase still appears once');
+});
+
+test('only the subject and the answers slide in per question', async () => {
+  const fake = fakeApp();
+  const { ctx } = ctxFor(fake);
+  startRun(ctx, findGame('teams'));
+  assert.ok(fake.subject.classes.includes('enter'), 'the subject slides in');
+  assert.ok(fake.answers.classes.includes('enter'), 'the answers slide in');
+  assert.match(fake.html, /<p class="ask">/, 'the phrase carries no entrance class');
+  const seed = /data-seed="([^"]+)"/.exec(fake.html)[1];
+  let mirror = newRun(findGame('teams'), nfl, seed);
+  const key = current(mirror).answer.key;
+  mirror = answer(mirror, key, 100);
+  fake.answerButtons.find((b) => b.dataset.key === key).click();
+  await sleep(450);
+  assert.ok(fake.subject.classes.includes('enter'), 'the subject slides in again');
+  assert.ok(fake.answers.classes.includes('enter'), 'the answers slide in again');
+  assert.equal((fake.html.match(/class="ask"/g) || []).length, 1, 'the phrase is still a single plain element');
 });
 
 test('a 0/32 first play is not saved, so the NEW sticker stays', () => {
