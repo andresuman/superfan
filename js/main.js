@@ -12,6 +12,20 @@ const app = document.querySelector('#app');
 const leagues = new Map();
 const defaultLeague = document.documentElement.dataset.league;
 
+// A throw before the first render would otherwise leave a blank page: show the load-error screen
+// instead. Errors from other origins (the analytics beacon) and errors after the game has rendered
+// are ignored — they are not the app failing to start.
+let rendered = false;
+addEventListener('error', (event) => {
+  if (rendered || !(event instanceof ErrorEvent) || !event.filename) return;
+  renderLoadError(app, render);
+});
+addEventListener('unhandledrejection', (event) => {
+  if (rendered) return;
+  event.preventDefault();
+  renderLoadError(app, render);
+});
+
 async function loadLeague(id) {
   if (!leagues.has(id)) {
     const get = (file) =>
@@ -57,6 +71,7 @@ export async function render() {
     }
     return renderLoadError(app, render);
   }
+  rendered = true;
   const game = gameId && findGame(gameId);
   const ctx = { app, root, league, navigate, urlFor, render };
   window.scrollTo(0, 0);

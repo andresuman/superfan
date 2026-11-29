@@ -34,6 +34,7 @@ Object.defineProperty(globalThis, 'localStorage', {
 
 const { startRun } = await import('../js/ui/play.js');
 const { renderHome } = await import('../js/ui/home.js');
+const { renderLoadError } = await import('../js/ui/error.js');
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
 const nfl = { ...read('leagues/nfl/league.json'), teams: read('leagues/nfl/teams.json') };
@@ -157,4 +158,25 @@ test('a 0/32 first play is not saved, so the NEW sticker stays', () => {
   assert.match(fake.html, /class="sticker"/, 'the NEW sticker still shows with no saved best');
   assert.equal(saveResult('nfl', 'cities', { score: 5, timeMs: 5000 }), true);
   assert.deepEqual(bestFor('nfl', 'cities'), { score: 5, timeMs: 5000 });
+});
+
+test('the load-error screen retries', () => {
+  const button = elementStub();
+  const app = {
+    html: '',
+    set innerHTML(v) {
+      this.html = v;
+    },
+    get innerHTML() {
+      return this.html;
+    },
+    querySelector: () => button,
+  };
+  let retried = false;
+  renderLoadError(app, () => {
+    retried = true;
+  });
+  assert.match(app.html, /Try again/, 'the retry button is in the error screen');
+  button.click();
+  assert.equal(retried, true, 'clicking it calls the retry');
 });
