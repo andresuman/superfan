@@ -207,6 +207,12 @@ h1:focus { outline: none; }
   .answers { gap: 0.5rem; }
 }
 
+/* Wide screens: the column is already centered and capped at 30rem. Stop the tiles from stretching
+   to fill a tall viewport, so the home screen stays compact instead of growing long. */
+@media (min-width: 600px) {
+  .tiles { grid-auto-rows: minmax(8.5rem, 11rem); flex: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

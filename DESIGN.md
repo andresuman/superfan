@@ -33,7 +33,7 @@ It should feel like a game hub, not an app menu.
 - Superfan wordmark, with the language toggle (`PT | EN`) at the top right.
 - A headline question: "How well do you know your football?" / "Quanto você sabe de futebol americano?".
 - A trophy shelf: one medal slot per game, filled with the best medal won or empty, and a count of golds ("1 of 4 golds").
-- The league's games as 4 colored tiles in a 2×2 grid that fills the rest of the screen, in difficulty order. Each tile has:
+- The league's games as 4 colored tiles in a 2×2 grid that fills the rest of the screen, in difficulty order. On wide screens (above ~600 px) the tile rows are capped at 11 rem and the grid stops stretching, so the home screen stays compact instead of growing long; on phones nothing changes. Each tile has:
   - the level, as a word plus pips: **Easy ●○○**, **Medium ●●○**, **Hard ●●●**;
   - the game's icon, large;
   - the game name;
