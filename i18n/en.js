@@ -6,7 +6,7 @@ export default {
   levels: { easy: 'Easy', medium: 'Medium', hard: 'Hard' },
   games: { teams: 'Teams', cities: 'Cities', stadiums: 'Stadiums', divisions: 'Divisions' },
   ask: { teams: 'Which team?', cities: 'Where are they from?', stadiums: 'Whose stadium is it?', divisions: 'Which division?' },
-  intro: "Get every team right. One miss and it's over.",
+  intro: "One miss and it's over.",
   medals: { bronze: 'bronze', silver: 'silver', gold: 'gold' },
   reactions: { close: (medal) => `So close to ${medal}!`, great: 'Great run!', good: 'Nice run!', warm: 'Keep going!', start: 'Rough start!' },
   newRecord: 'New record!',
