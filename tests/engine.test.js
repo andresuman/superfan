@@ -155,7 +155,7 @@ test('time format', () => {
 test('share case: plain results and challenge replies', () => {
   const friend = { score: 23, timeMs: 72_000 };
   const cases = [
-    [{ score: 0, timeMs: 1_000 }, null, 'zero'],
+    [{ score: 0, timeMs: 1_000 }, null, 'normal'],
     [{ score: 19, timeMs: 58_000 }, null, 'normal'],
     [{ score: 32, timeMs: 108_000 }, null, 'perfect'],
     [{ score: 27, timeMs: 90_000 }, friend, 'beat'],
@@ -168,15 +168,16 @@ test('share case: plain results and challenge replies', () => {
 });
 
 test('share sentences: every case exists in both languages, names the game and Superfan, no league trademark', () => {
-  const args = { game: 'Divisions', score: '19/32', medal: ' 🥉', friend: 23, time: '1:48' };
+  const args = { title: 'Divisions', score: '19/32', medal: ' 🥉', friend: 23, time: '1:48' };
   for (const strings of [en, pt]) {
-    for (const kind of ['zero', 'normal', 'perfect', 'beat', 'beatPerfect', 'lost', 'tieWon', 'tieLost']) {
+    for (const kind of ['normal', 'perfect', 'beat', 'beatPerfect', 'lost', 'tieWon', 'tieLost']) {
       const sentence = strings.share[kind](args);
       assert.ok(sentence.includes('Divisions') && sentence.includes('Superfan'), sentence);
       assert.ok(!/\bNFL\b|undefined/.test(sentence), sentence);
     }
   }
-  assert.equal(pt.share.normal(args), 'Fiz 19/32 🥉 em Divisions no Superfan. Consegue me superar?');
+  assert.equal(pt.share.normal({ ...args, title: pt.gameTitles.divisions }), 'Fiz 19/32 🥉 no Desafio das Divisões do Superfan. Consegue me superar?');
+  assert.equal(en.share.normal({ ...args, title: en.gameTitles.divisions }), 'I got 19/32 🥉 in the Divisions Challenge on Superfan. Can you beat me?');
 });
 
 test('challenge link round trip', () => {

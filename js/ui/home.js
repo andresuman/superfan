@@ -29,7 +29,7 @@ export function renderHome(ctx) {
   ctx.app.innerHTML = `
     <section class="screen home">
       ${topBar(ctx)}
-      <h1 class="headline">${esc(t().headline)}</h1>
+      <h1 class="headline">${league.icon ? icon(league.icon, 'sport') : ''}${esc(t().headline)}</h1>
       <nav class="tiles">
         ${games
           .map(

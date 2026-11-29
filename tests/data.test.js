@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { icon } from '../js/ui/icons.js';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => JSON.parse(readFileSync(new URL(path, root), 'utf8'));
@@ -19,6 +20,10 @@ for (const league of leagues) {
       assert.ok(t.colors.length >= 2, `${t.id} needs at least 2 colors`);
       for (const c of t.colors) assert.match(c, /^#[0-9A-F]{6}$/, `${t.id} has a bad color ${c}`);
     }
+  });
+
+  test(`${league}: the league's sport icon exists`, () => {
+    if (info.icon) assert.ok(!icon(info.icon).includes('undefined'), `unknown icon ${info.icon}`);
   });
 
   test(`${league}: ids and full names are unique`, () => {

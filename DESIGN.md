@@ -31,8 +31,8 @@ Superfan (brand)
 It should feel like a game hub, not an app menu.
 
 - Superfan wordmark, with the language toggle (`PT | EN`) at the top right.
-- A headline question: "How well do you know your football?" / "Quanto você sabe de futebol americano?".
-- The league's games as 4 colored tiles in a 2×2 grid, in difficulty order. The tiles grow with the screen up to a limit, so tall screens get compact game cards (centered in the free space) rather than tall posters. Each tile has:
+- A headline starting with the league's sport icon (a football, in orange; it comes from `league.json`): "Pick your football challenge" / "Escolha seu desafio de futebol americano". The sport stays in the words too: the icon is not read by screen readers and "football" alone is ambiguous outside the US. The Superfan wordmark itself stays sport-neutral.
+- The league's games as 4 colored tiles in a 2×2 grid, in difficulty order. The tiles sit right under the headline and grow with the screen up to a limit, so tall screens get compact game cards rather than tall posters; any free space goes above the footer. Each tile has:
   - the level, as a word plus pips: **Easy ●○○**, **Medium ●●○**, **Hard ●●●**;
   - the game's icon, large;
   - the game name;
@@ -78,33 +78,32 @@ Correct/wrong feedback uses color plus an icon, never color alone. With reduced 
 
 ## Sharing
 
-**Share text.** One sentence, like a person talking, then the challenge link alone on the next line (messaging apps build the preview from it, so the visual comes from the game's preview image). It always names the game and Superfan, because messages get forwarded; it never names the league (🏈 stands for it). The time appears only with a perfect score.
+**Share text.** One sentence, like a person talking, then the challenge link alone on the next line (messaging apps build the preview from it). It names the challenge and Superfan, because messages get forwarded; it never names the league (🏈 stands for it). The time appears only with a perfect score. A 0 uses the normal sentence.
 
 ```
-🏈 Fiz 19/32 🥉 em Divisões no Superfan. Consegue me superar?
+🏈 Fiz 19/32 🥉 no Desafio das Divisões do Superfan. Consegue me superar?
 https://andresuman.github.io/superfan/nfl/divisions/#c=19.58.k9f2
 ```
 
 | Case | English | Portuguese |
 |---|---|---|
-| Result | I got 19/32 🥉 in Divisions on Superfan. Can you beat me? | Fiz 19/32 🥉 em Divisões no Superfan. Consegue me superar? |
-| 0 | Missed the very first one in Divisions on Superfan 😅 Can you do better? | Errei logo a primeira em Divisões no Superfan 😅 Consegue fazer melhor? |
-| Perfect | Perfect score in Divisions on Superfan: 32/32 🥇 in 1:48. Can you do it faster? | Gabaritei Divisões no Superfan: 32/32 🥇 em 1:48. Consegue mais rápido? |
-| Beat a challenge | Beat your 23 in Divisions on Superfan: I got 27/32 🥈. Your turn! | Superei seus 23 em Divisões no Superfan: fiz 27/32 🥈. Sua vez! |
-| Beat it with a perfect score | Beat your 23 in Divisions on Superfan: perfect 32/32 🥇 in 1:48. Your turn! | Superei seus 23 em Divisões no Superfan: gabaritei 32/32 🥇 em 1:48. Sua vez! |
-| Lost a challenge | I got 21/32 in Divisions on Superfan and couldn't beat your 23. Rematch? | Fiz 21/32 em Divisões no Superfan e não superei seus 23. Revanche? |
-| Tie, won on time | Tied your 23 in Divisions on Superfan and won on time. Your turn! | Empatei seus 23 em Divisões no Superfan e ganhei no tempo. Sua vez! |
-| Tie, lost on time | Tied your 23 in Divisions on Superfan but lost on time. Rematch? | Empatei seus 23 em Divisões no Superfan, mas perdi no tempo. Revanche? |
+| Result | I got 19/32 🥉 in the Divisions Challenge on Superfan. Can you beat me? | Fiz 19/32 🥉 no Desafio das Divisões do Superfan. Consegue me superar? |
+| Perfect | Perfect score in the Divisions Challenge on Superfan: 32/32 🥇 in 1:48. Can you do it faster? | Gabaritei o Desafio das Divisões do Superfan: 32/32 🥇 em 1:48. Consegue mais rápido? |
+| Beat a challenge | Beat your 23 in the Divisions Challenge on Superfan: I got 27/32 🥈. Your turn! | Superei seus 23 no Desafio das Divisões do Superfan: fiz 27/32 🥈. Sua vez! |
+| Beat it with a perfect score | Beat your 23 in the Divisions Challenge on Superfan: perfect 32/32 🥇 in 1:48. Your turn! | Superei seus 23 no Desafio das Divisões do Superfan: gabaritei 32/32 🥇 em 1:48. Sua vez! |
+| Lost a challenge | I got 21/32 in the Divisions Challenge on Superfan and couldn't beat your 23. Rematch? | Fiz 21/32 no Desafio das Divisões do Superfan e não superei seus 23. Revanche? |
+| Tie, won on time | Tied your 23 in the Divisions Challenge on Superfan and won on time. Your turn! | Empatei seus 23 no Desafio das Divisões do Superfan e ganhei no tempo. Sua vez! |
+| Tie, lost on time | Tied your 23 in the Divisions Challenge on Superfan but lost on time. Rematch? | Empatei seus 23 no Desafio das Divisões do Superfan, mas perdi no tempo. Revanche? |
 
 **How it is shared.** The **Challenge** button opens the device share sheet with the text, link included in the text. Where that is not available, the text is copied and a "Copied!" toast shows. Closing the share sheet does nothing.
 
 **Challenge link.** The link carries the score, the time in seconds and the run's seed: `#c=<score>.<seconds>.<seed>`. Opening it:
-- Shows a challenge screen before the first question, all in the game's color: a target icon, one line with the score to beat, the game and the level ("Score to beat · Teams, Easy" / "Placar para superar · Times, Fácil"), the friend's score large (`23/32`), "🥈 Your friend's time: 1:12" / "🥈 Tempo de quem te desafiou: 1:12", "Accept the challenge?" / "Aceita o desafio?" and a single **Start** button.
+- Shows a challenge screen before the first question, all in the game's color, so someone arriving from a link knows what this is: the challenge name ("Divisions Challenge" / "Desafio das Divisões"), the game's one-line description, "Score to beat" / "Placar para superar", the friend's score large (`23/32`), "🥈 Your friend's time: 1:12" / "🥈 Tempo de quem te desafiou: 1:12" (no time line when the friend scored 0), "You in?" / "Topa?" and a single **Start** button.
 - Replays exactly the same run, so the comparison is fair.
 - Shows the friend's score as the tick on the progress bar, which pulses when the player passes it, and the difference on the end screen.
 - An invalid link is ignored and the game starts normally.
 
-**Link previews.** Each game's entry page has its own title, description and preview image (1200×630), so WhatsApp, iMessage and X show which game was shared.
+**Link previews.** Each game's entry page has its own title, description and preview image (1200×630), so WhatsApp, iMessage and X show which challenge was shared. A preview is fixed (it cannot follow the receiver's language), so it is bilingual with English leading: "Divisions Challenge" large, "Desafio das Divisões" below and "Football quiz · Quiz de futebol americano". The "one miss and it's over" rule is told once, when the first run starts, not on the challenge screen or in previews. Messaging apps cache previews per page for a while.
 
 ## Answer options
 
@@ -114,25 +113,29 @@ https://andresuman.github.io/superfan/nfl/divisions/#c=19.58.k9f2
 
 ## Games (NFL MVP)
 
-All four are generated from the same league data.
+All four are generated from the same league data. Each is a "challenge" with a one-line description, shown on the challenge screen and in its link preview; the home tiles use the short names.
 
 ### 1. Teams — Easy
+- **Name:** Teams Challenge / Desafio dos Times. **Description:** "Name the team from its city and colors." / "Acerte o time pela cidade e pelas cores."
 - **Question:** the team's location plus its colors as jersey stripes (e.g. "Baltimore" + purple/black).
 - **Options:** 4 team names.
 - Colors disambiguate locations with two teams (New York, Los Angeles).
 
 ### 2. Cities — Easy
+- **Name:** Cities Challenge / Desafio das Cidades. **Description:** "Name where each team is from." / "Acerte de onde é cada time."
 - **Question:** team name.
 - **Options:** 4 locations.
 - The team's logo sits above its name; the name stays the question. Some logos hint at the answer (e.g. a city's initials); that is accepted in this easy game, since it also teaches the logos.
 - The answer is the location the team represents (a city, state or region, e.g. `Baltimore`, `Carolina`, `New England`); the context line shows where the stadium actually is (e.g. Patriots play in Foxborough; Giants and Jets play in New Jersey).
 
 ### 3. Stadiums — Medium
+- **Name:** Stadiums Challenge / Desafio dos Estádios. **Description:** "Name each stadium's team." / "Acerte de quem é cada estádio."
 - **Question:** stadium name.
 - **Options:** 4 teams.
 - For shared stadiums, only one of the sharing teams can appear among the options, so there is never more than one correct answer.
 
 ### 4. Divisions — Hard
+- **Name:** Divisions Challenge / Desafio das Divisões. **Description:** "Name each team's division." / "Acerte a divisão de cada time."
 - **Question:** team name.
 - **Options:** 4 divisions.
 - The team's logo sits above its name, as in Cities; the name stays the question.
@@ -140,7 +143,7 @@ All four are generated from the same league data.
 
 ## Data
 
-One file per league: `leagues/<league>/teams.json`, plus `leagues/<league>/league.json` for league-level structure (conferences, divisions, display name, emoji).
+One file per league: `leagues/<league>/teams.json`, plus `leagues/<league>/league.json` for league-level structure (conferences, divisions, display name, emoji, sport icon).
 
 Each team entry:
 

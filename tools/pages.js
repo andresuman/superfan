@@ -14,14 +14,26 @@ const root = new URL('../', import.meta.url);
 
 const copy = {
   home: {
-    title: 'Superfan',
+    title: 'Superfan · Pick your football challenge',
     description: (n) =>
-      `How well do you know your football? Teams, cities, stadiums and divisions: get all ${n} right. · Quanto você sabe de futebol americano?`,
+      `A football quiz: teams, cities, stadiums and divisions. Get all ${n} right. · Escolha seu desafio de futebol americano.`,
   },
-  teams: { title: 'Teams · Times', description: (n) => `Name all ${n} teams from their colors. One miss and it's over. · Acerte os ${n} times pelas cores.` },
-  cities: { title: 'Cities · Cidades', description: (n) => `Where does each of the ${n} teams come from? One miss and it's over. · De onde é cada time?` },
-  stadiums: { title: 'Stadiums · Estádios', description: (n) => `Whose stadium is it? All ${n} teams. One miss and it's over. · De quem é o estádio?` },
-  divisions: { title: 'Divisions · Divisões', description: (n) => `Put all ${n} teams in their divisions. One miss and it's over. · Qual é a divisão de cada time?` },
+  teams: {
+    title: 'Teams Challenge · Desafio dos Times',
+    description: (n) => `Football quiz: name all ${n} teams from their city and colors. · Quiz de futebol americano: acerte o time pela cidade e pelas cores.`,
+  },
+  cities: {
+    title: 'Cities Challenge · Desafio das Cidades',
+    description: (n) => `Football quiz: name where each of the ${n} teams is from. · Quiz de futebol americano: acerte de onde é cada time.`,
+  },
+  stadiums: {
+    title: 'Stadiums Challenge · Desafio dos Estádios',
+    description: (n) => `Football quiz: name the team of each of the ${n} stadiums. · Quiz de futebol americano: acerte de quem é cada estádio.`,
+  },
+  divisions: {
+    title: 'Divisions Challenge · Desafio das Divisões',
+    description: (n) => `Football quiz: name the division of each of the ${n} teams. · Quiz de futebol americano: acerte a divisão de cada time.`,
+  },
 };
 
 function page({ depth, league, previewId, path, teamCount, absolute = false }) {
@@ -30,7 +42,7 @@ function page({ depth, league, previewId, path, teamCount, absolute = false }) {
   // break. It uses absolute paths from the site root instead.
   const rel = absolute ? sitePath : '../'.repeat(depth);
   const { title, description } = copy[previewId];
-  const fullTitle = previewId === 'home' ? title : `Superfan · ${title}`;
+  const fullTitle = previewId === 'home' ? title : `${title} · Superfan`;
   return `<!doctype html>
 <html lang="en" data-league="${league}">
 <head>

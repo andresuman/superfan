@@ -77,7 +77,7 @@ export function renderEnd(ctx, game, run, challenge) {
 
   const share = async () => {
     const sentence = t().share[shareCase(run, total, challenge)]({
-      game: t().games[game.id],
+      title: t().gameTitles[game.id],
       score: `${run.score}/${total}`,
       medal: medal ? ` ${medal.emoji}` : '',
       friend: challenge?.score,

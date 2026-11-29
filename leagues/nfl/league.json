@@ -2,6 +2,7 @@
   "id": "nfl",
   "name": "NFL",
   "emoji": "🏈",
+  "icon": "football",
   "conferences": [
     "AFC",
     "NFC"
