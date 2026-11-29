@@ -184,10 +184,11 @@ h1:focus { outline: none; }
 .challenge .lang b { color: #fff; }
 .challenge .footer { color: #fff; }
 .dare { margin: auto; text-align: center; }
-.target { font-size: 3.5rem; }
 .kicker { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.8rem; opacity: 0.85; }
-.num { font-family: var(--display); font-weight: 700; font-size: 6rem; line-height: 0.95; }
+.num { font-family: var(--display); font-weight: 700; font-size: 5rem; line-height: 0.95; }
 .num small { font-size: 2.1rem; opacity: 0.7; }
+.dare-game { font-family: var(--display); font-size: 2.2rem; line-height: 1; }
+.dare-rule { margin: 0.5rem auto 1.25rem; max-width: 20rem; }
 .dare-title { font-family: var(--display); font-size: 1.9rem; margin-top: 1rem; }
 .btn.start { background: #fff; color: var(--game); margin-top: 1.25rem; }
 

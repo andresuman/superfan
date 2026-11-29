@@ -33,7 +33,7 @@ export function formatTime(ms) {
 }
 
 // Which share sentence fits the run: a challenge reply (beat, lost or tie decided on time) or, without a
-// challenge, a plain result (zero, normal or perfect). The words live in the UI language files.
+// challenge, a plain result (normal or perfect). The words live in the UI language files.
 export function shareCase(run, total, challenge) {
   const perfect = run.score === total;
   if (challenge) {
@@ -41,6 +41,5 @@ export function shareCase(run, total, challenge) {
     if (run.score > challenge.score) return perfect ? 'beatPerfect' : 'beat';
     return 'lost';
   }
-  if (run.score === 0) return 'zero';
   return perfect ? 'perfect' : 'normal';
 }

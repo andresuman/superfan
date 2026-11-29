@@ -2,12 +2,19 @@
 const seus = (n) => (n === 1 ? 'seu 1' : `seus ${n}`);
 
 export default {
-  headline: 'Quanto você sabe de futebol americano?',
+  headline: 'Escolha seu desafio de futebol americano',
   best: (score) => `Recorde ${score}`,
   play: 'Jogar ▸',
   new: 'NOVO',
   levels: { easy: 'Fácil', medium: 'Médio', hard: 'Difícil' },
   games: { teams: 'Times', cities: 'Cidades', stadiums: 'Estádios', divisions: 'Divisões' },
+  gameTitles: { teams: 'Desafio dos Times', cities: 'Desafio das Cidades', stadiums: 'Desafio dos Estádios', divisions: 'Desafio das Divisões' },
+  gameDescriptions: {
+    teams: 'Acerte o time pela cidade e pelas cores.',
+    cities: 'Acerte de onde é cada time.',
+    stadiums: 'Acerte de quem é cada estádio.',
+    divisions: 'Acerte a divisão de cada time.',
+  },
   ask: { teams: 'Qual é o time?', cities: 'De onde é o time?', stadiums: 'De quem é o estádio?', divisions: 'Qual é a divisão?' },
   intro: 'Um erro e acabou.',
   medals: { bronze: 'bronze', silver: 'prata', gold: 'ouro' },
@@ -26,7 +33,7 @@ export default {
   faster: 'Consegue mais rápido?',
   numberToBeat: 'Placar para superar',
   friendDid: (time) => `Tempo de quem te desafiou: ${time}`,
-  challengeTitle: 'Aceita o desafio?',
+  challengeTitle: 'Topa?',
   start: 'Começar',
   quit: 'Sair',
   copied: 'Texto copiado!',
@@ -40,15 +47,14 @@ export default {
     language: 'English',
   },
   share: {
-    // game: game name; score: "19/32"; medal: " 🥉" or ""; friend: the friend's score; time: "1:48".
-    normal: ({ game, score, medal }) => `Fiz ${score}${medal} em ${game} no Superfan. Consegue me superar?`,
-    zero: ({ game }) => `Errei logo a primeira em ${game} no Superfan 😅 Consegue fazer melhor?`,
-    perfect: ({ game, score, time }) => `Gabaritei ${game} no Superfan: ${score} 🥇 em ${time}. Consegue mais rápido?`,
-    beat: ({ game, friend, score, medal }) => `Superei ${seus(friend)} em ${game} no Superfan: fiz ${score}${medal}. Sua vez!`,
-    beatPerfect: ({ game, friend, score, time }) => `Superei ${seus(friend)} em ${game} no Superfan: gabaritei ${score} 🥇 em ${time}. Sua vez!`,
-    lost: ({ game, friend, score }) => `Fiz ${score} em ${game} no Superfan e não superei ${seus(friend)}. Revanche?`,
-    tieWon: ({ game, friend }) => `Empatei ${seus(friend)} em ${game} no Superfan e ganhei no tempo. Sua vez!`,
-    tieLost: ({ game, friend }) => `Empatei ${seus(friend)} em ${game} no Superfan, mas perdi no tempo. Revanche?`,
+    // title: "Desafio das Divisões"; score: "19/32"; medal: " 🥉" or ""; friend: the friend's score; time: "1:48".
+    normal: ({ title, score, medal }) => `Fiz ${score}${medal} no ${title} do Superfan. Consegue me superar?`,
+    perfect: ({ title, score, time }) => `Gabaritei o ${title} do Superfan: ${score} 🥇 em ${time}. Consegue mais rápido?`,
+    beat: ({ title, friend, score, medal }) => `Superei ${seus(friend)} no ${title} do Superfan: fiz ${score}${medal}. Sua vez!`,
+    beatPerfect: ({ title, friend, score, time }) => `Superei ${seus(friend)} no ${title} do Superfan: gabaritei ${score} 🥇 em ${time}. Sua vez!`,
+    lost: ({ title, friend, score }) => `Fiz ${score} no ${title} do Superfan e não superei ${seus(friend)}. Revanche?`,
+    tieWon: ({ title, friend }) => `Empatei ${seus(friend)} no ${title} do Superfan e ganhei no tempo. Sua vez!`,
+    tieLost: ({ title, friend }) => `Empatei ${seus(friend)} no ${title} do Superfan, mas perdi no tempo. Revanche?`,
   },
   footer: 'Projeto de fã, sem vínculo com ligas ou times',
   by: 'por @andresuman',
