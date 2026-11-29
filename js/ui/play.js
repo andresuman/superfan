@@ -6,7 +6,7 @@ import { load, save } from '../storage.js';
 import { esc } from './dom.js';
 import { icon } from './icons.js';
 import { bestFor } from './records.js';
-import { teamLogo, wireLogos } from './logo.js';
+import { teamLogo, wireLogos, preloadLogo } from './logo.js';
 import { renderEnd } from './end.js';
 
 const NEXT_DELAY = 400;
@@ -56,15 +56,9 @@ export function startRun(ctx, game, challenge = null) {
     const intro = state.showIntro
       ? `<p class="intro">${esc(t().intro)}<br>${marks.map((m) => `${EMOJI[m.id]}${m.at}`).join(' · ')}</p>`
       : '';
-    // Cities shows the team's logo next to its name, Divisions above it. The name always stays —
-    // the logo only adds a visual cue, it never replaces the question.
+    // A question about a team shows its logo above the name. The name stays the question; the logo is a cue.
     const logo = q.prompt.team ? teamLogo(ctx, q.prompt.team, 'prompt-logo') : '';
-    const heading =
-      q.prompt.logo === 'above'
-        ? `<div class="prompt-team above">${logo}<h1 class="big" tabindex="-1">${esc(q.prompt.text)}</h1></div>`
-        : q.prompt.logo === 'side'
-          ? `<div class="prompt-team">${logo}<h1 class="big" tabindex="-1">${esc(q.prompt.text)}</h1></div>`
-          : `<h1 class="big" tabindex="-1">${esc(q.prompt.text)}</h1>`;
+    const heading = `${logo}<h1 class="big" tabindex="-1">${esc(q.prompt.text)}</h1>`;
     return `
       <div class="prompt">
         ${intro}
@@ -88,6 +82,7 @@ export function startRun(ctx, game, challenge = null) {
     ctx.app.querySelectorAll('.answer').forEach((b) => b.addEventListener('click', () => pick(b)));
     ctx.app.querySelector('.quit')?.addEventListener('click', quit);
     wireLogos(ctx.app);
+    preloadLogo(ctx, state.run.questions[state.run.index + 1]?.prompt.team);
     ctx.app.querySelector('.big').focus({ preventScroll: true });
     state.shownAt = performance.now();
     state.locked = false;

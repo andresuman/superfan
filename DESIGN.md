@@ -57,9 +57,8 @@ It should feel like a game hub, not an app menu.
 7. **End screen** (fits a 320×568 screen without scrolling, content centered on taller screens):
    - A short reaction headline based on the score (e.g. "So close to silver!" / "Quase prata!").
    - Result (`19/32`, counting up from 0), medal and time (no time when the score is 0), whether it is a new record and, in a challenge, the difference to the friend (`+4 vs your friend` / `+4 vs rival`; on the same score, the faster time wins, and the same score in the same second does not beat the friend).
-   - The next goal: "2 more for 🥈" / "Faltam 2 para a 🥈".
-   - A card with what was missed: the player's answer, the right answer and the right team's logo, with a context line built from the data: full team name, division, stadium and where it is (e.g. `New England Patriots · AFC East · Gillette Stadium, Foxborough, MA`).
-   - Right below it, **Again** and **Challenge** side by side, same size. **Other games** as a text link.
+   - A card with what was missed: the player's answer (struck through, with ✕) and the right answer (bold, with ✓), with no labels on screen (screen readers hear "Your answer" / "Right answer"), the right team's logo, with a context line built from the data: full team name, division, stadium and where it is (e.g. `New England Patriots · AFC East · Gillette Stadium, Foxborough, MA`).
+   - Right below it, **Again** and **Challenge** side by side, same size. A home icon below them goes back to the games.
    - In a challenge, **Again** is a rematch of the same run against the same friend's score; a **New run** link starts a fresh one.
 8. **Gold screen** (every team right): the gold medal with a confetti burst behind it that then falls away, "You're a Superfan!" / "Você é Superfan!", "Perfect score: 32/32" / "Gabaritou: 32/32", the time large with a "New record!" chip when it is one, "Can you do it faster?", **Challenge friends** / **Desafiar a galera** as the primary button, then **Again** and a link to the next game.
 
@@ -123,7 +122,7 @@ All four are generated from the same league data.
 ### 2. Cities — Easy
 - **Question:** team name.
 - **Options:** 4 locations.
-- The team's logo sits next to its name; the name stays. Some logos hint at the answer (e.g. a city's initials); that is accepted in this easy game, since it also teaches the logos.
+- The team's logo sits above its name; the name stays the question. Some logos hint at the answer (e.g. a city's initials); that is accepted in this easy game, since it also teaches the logos.
 - The answer is the location the team represents (a city, state or region, e.g. `Baltimore`, `Carolina`, `New England`); the context line shows where the stadium actually is (e.g. Patriots play in Foxborough; Giants and Jets play in New Jersey).
 
 ### 3. Stadiums — Medium
@@ -134,7 +133,7 @@ All four are generated from the same league data.
 ### 4. Divisions — Hard
 - **Question:** team name.
 - **Options:** 4 divisions.
-- The team's logo sits above its name, small; the name stays big because the name is the question.
+- The team's logo sits above its name, as in Cities; the name stays the question.
 - The end screen shows the whole division with its 4 teams.
 
 ## Data
@@ -161,7 +160,7 @@ Stadium names and team details change. Review the data against official team and
 
 ## Logos
 
-- Logos appear only inside the games: in answer feedback, to identify the correct team, and in the Cities and Divisions questions, next to or above the team name (the name always stays). Never on the home screen, in the Superfan brand, icon, link previews or promotion.
+- Logos appear only inside the games: in answer feedback, to identify the correct team, and in the Cities and Divisions questions, above the team name (the name always stays). Never on the home screen, in the Superfan brand, icon, link previews or promotion.
 - Logo files live in their own folder (`assets/logos/<league>/`), separate from code and data, so they can be removed on request without affecting anything else.
 - The game must work without logos: if an image is missing, show a circle with the team's colors and abbreviation.
 - A short disclaimer is in the footer of the home and challenge screens (where people arrive from a shared link), linking to the full text.

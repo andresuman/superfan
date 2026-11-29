@@ -193,17 +193,15 @@ test('cities: the question never contains the answer', () => {
   }
 });
 
-test('cities: the question carries the team for its logo, next to the name', () => {
+test('cities: the question carries the team, for its logo', () => {
   for (const q of newRun(findGame('cities'), nfl, 'k9f2').questions) {
     assert.equal(q.prompt.team.id, q.team.id);
-    assert.equal(q.prompt.logo, 'side');
   }
 });
 
-test('divisions: the question carries the team for its logo, above the name', () => {
+test('divisions: the question carries the team, for its logo', () => {
   for (const q of newRun(findGame('divisions'), nfl, 'k9f2').questions) {
     assert.equal(q.prompt.team.id, q.team.id);
-    assert.equal(q.prompt.logo, 'above');
   }
 });
 
