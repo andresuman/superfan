@@ -13,7 +13,6 @@ export default {
     divisions: "Name each team's division.",
   },
   ask: { teams: 'Which team?', cities: 'Where are they from?', stadiums: 'Whose stadium is it?', divisions: 'Which division?' },
-  intro: "One miss and it's over.",
   medals: { bronze: 'bronze', silver: 'silver', gold: 'gold' },
   reactions: {
     beat: 'You beat it!', wonOnTime: 'Won on time!', almost: 'So close!', notThisTime: 'Not this time',

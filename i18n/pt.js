@@ -16,7 +16,6 @@ export default {
     divisions: 'Acerte a divisão de cada time.',
   },
   ask: { teams: 'Qual é o time?', cities: 'De onde é o time?', stadiums: 'De quem é o estádio?', divisions: 'Qual é a divisão?' },
-  intro: 'Um erro e acabou.',
   medals: { bronze: 'bronze', silver: 'prata', gold: 'ouro' },
   reactions: {
     beat: 'Superou!', wonOnTime: 'Ganhou no tempo!', almost: 'Quase!', notThisTime: 'Não foi dessa vez',

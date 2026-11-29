@@ -18,8 +18,10 @@ export function topBar(ctx) {
 }
 
 export function footer() {
-  return `<footer class="footer">${esc(t().footer)}<br><button type="button" class="about-link" aria-haspopup="dialog">${esc(t().by)}</button> ·
-    ${social('icon-link')}</footer>`;
+  return `<footer class="footer">
+      <p>${esc(t().footer)}</p>
+      <p class="footer-credit"><button type="button" class="about-link" aria-haspopup="dialog">${esc(t().by)}</button>${social('icon-link')}</p>
+    </footer>`;
 }
 
 // The maintainer's Instagram and the project's GitHub repository, as bare icons (footer) or icon and name (about panel).

@@ -2,7 +2,6 @@ import { newRun, current, answer } from '../engine/run.js';
 import { newSeed } from '../engine/random.js';
 import { medalThreshold, formatTime } from '../engine/results.js';
 import { t } from '../i18n.js';
-import { load, save } from '../storage.js';
 import { esc, announce, clearToast } from './dom.js';
 import { icon } from './icons.js';
 import { bestFor } from './records.js';
@@ -19,12 +18,10 @@ export function startRun(ctx, game, challenge = null) {
   const total = ctx.league.teams.length;
   const state = {
     run: newRun(game, ctx.league, challenge?.seed ?? newSeed()),
-    showIntro: !load('intro-seen'),
     shownAt: 0,
     locked: false,
     timer: 0,
   };
-  save('intro-seen', true);
 
   const marks = ['bronze', 'silver', 'gold'].map((m) => ({ id: m, at: medalThreshold(m, total) }));
   const target = challenge ? challenge.score : bestFor(ctx.league.id, game.id)?.score;
@@ -68,7 +65,6 @@ export function startRun(ctx, game, challenge = null) {
     ctx.app.innerHTML = `
       <section class="screen play game-${game.id}" data-seed="${state.run.seed}">
         ${bar()}
-        ${state.showIntro ? `<p class="intro">${esc(t().intro)}</p>` : ''}
         <div class="prompt">
           <p class="ask">${esc(t().ask[game.id])}</p>
           <div class="subject"></div>
@@ -96,7 +92,6 @@ export function startRun(ctx, game, challenge = null) {
     answers.innerHTML = q.options.map((o) => `<button type="button" class="answer" data-key="${esc(o.key)}">${esc(o.label)}</button>`).join('');
     enter(subject);
     enter(answers);
-    if (!state.showIntro) ctx.app.querySelector('.intro')?.remove();
     ctx.app.querySelectorAll('.answer').forEach((b) => b.addEventListener('click', () => pick(b)));
     wireLogos(ctx.app);
     preloadLogo(ctx, state.run.questions[state.run.index + 1]?.prompt.team);
@@ -126,7 +121,6 @@ export function startRun(ctx, game, challenge = null) {
     const q = current(state.run);
     const before = state.run.score;
     state.run = answer(state.run, button.dataset.key, performance.now() - state.shownAt);
-    state.showIntro = false;
     const right = ctx.app.querySelector(`.answer[data-key="${CSS.escape(q.answer.key)}"]`);
     right.classList.add('right');
     right.insertAdjacentHTML('beforeend', icon('check'));
