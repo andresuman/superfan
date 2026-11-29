@@ -115,7 +115,7 @@ export function renderEnd(ctx, game, run, challenge) {
       <div class="actions">
         <button type="button" class="btn primary" data-act="share">${icon('share')} ${esc(t().challengeFriends)}</button>
         <div class="pair">
-          <button type="button" class="btn secondary" data-act="again">${icon('again')} ${esc(t().again)}</button>
+          <button type="button" class="btn secondary" data-act="again">${icon('again')} ${esc(challenge ? t().rematch : t().again)}</button>
           <a class="btn secondary" href="${ctx.urlFor(league.id, nextGame.id)}" data-nav="replace">${esc(t().games[nextGame.id])} ▸</a>
         </div>
       </div>
@@ -129,7 +129,7 @@ export function renderEnd(ctx, game, run, challenge) {
       </div>
       ${missedCard(ctx, game, run)}
       <div class="pair">
-        <button type="button" class="btn primary" data-act="again">${icon('again')} ${esc(t().again)}</button>
+        <button type="button" class="btn primary" data-act="again">${icon('again')} ${esc(challenge ? t().rematch : t().again)}</button>
         <button type="button" class="btn secondary" data-act="share">${icon('share')} ${esc(t().challenge)}</button>
       </div>
       <div class="links"><a class="home-link" href="${ctx.urlFor(league.id)}" data-nav="replace" aria-label="${esc(t().home)}">${icon('home')}</a></div>`;

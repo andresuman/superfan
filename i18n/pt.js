@@ -23,6 +23,7 @@ export default {
     close: (medal) => `Quase ${medal}!`, great: 'Mandou bem!', good: 'Boa!', warm: 'Tá esquentando!', start: 'Não desanima!' },
   newRecord: 'Novo recorde!',
   again: 'De novo',
+  rematch: 'Revanche',
   challenge: 'Desafiar',
   challengeFriends: 'Desafiar a galera',
   home: 'Início',

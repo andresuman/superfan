@@ -38,7 +38,7 @@ export function renderHome(ctx) {
   setTitle(t().homeTitle);
   const { league } = ctx;
   const total = league.teams.length;
-  const bests = games.map((g) => bestFor(league.id, g.id));
+  const bests = games.map((g) => bestFor(league.id, g.id, total));
 
   ctx.app.innerHTML = `
     <section class="screen home">

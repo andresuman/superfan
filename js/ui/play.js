@@ -24,7 +24,7 @@ export function startRun(ctx, game, challenge = null) {
   };
 
   const marks = ['bronze', 'silver', 'gold'].map((m) => ({ id: m, at: medalThreshold(m, total) }));
-  const target = challenge ? challenge.score : bestFor(ctx.league.id, game.id)?.score;
+  const target = challenge ? challenge.score : bestFor(ctx.league.id, game.id, total)?.score;
   const pct = (n) => `${(n / total) * 100}%`;
 
   // False once the player has left the run (back button, wordmark), so late timers do nothing.

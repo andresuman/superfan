@@ -3,8 +3,18 @@ import { isBetter } from '../engine/results.js';
 
 const key = (leagueId, gameId) => `best:${leagueId}:${gameId}`;
 
-export function bestFor(leagueId, gameId) {
-  return load(key(leagueId, gameId));
+// A stored best that is not a sensible { score, timeMs } (edited or left by an older version) is ignored,
+// so the home never shows "undefined/32" or "NaN:NaN".
+export function bestFor(leagueId, gameId, total = Infinity) {
+  const best = load(key(leagueId, gameId));
+  const valid =
+    best &&
+    Number.isInteger(best.score) &&
+    best.score > 0 &&
+    best.score <= total &&
+    Number.isFinite(best.timeMs) &&
+    best.timeMs >= 0;
+  return valid ? best : null;
 }
 
 // Saves the result if it beats the best one. Returns true when a new record was really stored, including

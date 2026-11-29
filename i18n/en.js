@@ -17,9 +17,10 @@ export default {
   medals: { bronze: 'bronze', silver: 'silver', gold: 'gold' },
   reactions: {
     beat: 'You beat it!', wonOnTime: 'Won on time!', almost: 'So close!', notThisTime: 'Not this time',
-    close: (medal) => `So close to ${medal}!`, great: 'Great run!', good: 'Nice run!', warm: 'Keep going!', start: 'Rough start!' },
+    close: (medal) => `So close to ${medal}!`, great: 'Great run!', good: 'Nice run!', warm: 'Warming up!', start: "Don't give up!" },
   newRecord: 'New best!',
   again: 'Again',
+  rematch: 'Rematch',
   challenge: 'Challenge',
   challengeFriends: 'Challenge friends',
   home: 'Home',

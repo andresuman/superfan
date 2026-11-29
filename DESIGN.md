@@ -59,7 +59,7 @@ It should feel like a game hub, not an app menu.
    - Result (`19/32`, counting up from 0), medal and time (no time when the score is 0), whether it is a new best ("New best!" / "Novo recorde!") and, in a challenge, the difference to the friend (`+4 vs your friend` / `+4 vs rival`; on the same score, the faster time wins and the chip shows both times, e.g. "Tie · won on time (1:05 vs 1:12)" / "Empate · ganhou no tempo (1:05 × 1:12)"; the same score in the same second does not beat the friend).
    - A card with what was missed: the player's answer (lighter red, with ✕) and the right answer (bold, with ✓), with no labels on screen (screen readers hear "Your answer" / "Right answer"), the right team's logo, with a context line built from the data: full team name, division, stadium and where it is (e.g. `New England Patriots · AFC East · Gillette Stadium, Foxborough, MA`).
    - Right below it, **Again** and **Challenge** side by side, same size. A small round home button below them (light gray circle, dark icon) goes back to the games.
-   - In a challenge, **Again** is a rematch of the same run against the same friend's score; a fresh run starts from the home screen.
+   - In a challenge, the Again button reads **Rematch** / **Revanche**: it replays the same run against the same friend's score; a fresh run starts from the home screen.
 8. **Gold screen** (every team right): the gold medal with a confetti burst behind it that then falls away, "You're a Superfan!" / "Você é Superfan!", "Perfect score: 32/32" / "Gabaritou: 32/32", the time large with a "New best!" / "Novo recorde!" chip when it is one, "Can you do it faster?", **Challenge friends** / **Desafiar a galera** as the primary button, then **Again** and a link to the next game, and the round home button.
 
 Correct/wrong feedback uses color plus an icon, never color alone. With reduced motion there is no pulse, shake, slide or confetti.
@@ -101,7 +101,7 @@ https://andresuman.github.io/superfan/nfl/divisions/#c=19.58.k9f2
 - Shows a challenge screen before the first question, in the app's light look like every other screen: the game's colored card on top (icon, challenge name "Divisions Challenge" / "Desafio das Divisões" and the game's one-line description, as on the home tiles, so it matches the link preview), "Score to beat" / "Placar para superar", the friend's score on one line with its medal (`🥈 21/32`; the time only on a perfect score, `🥇 32/32 in 1:48` / `em 1:48`), "You in?" / "Topa?", a **I'm in** / **Vamos** button in the game's color and a "See all challenges" / "Ver todos os desafios" link to the home.
 - Replays exactly the same run, so the comparison is fair.
 - Shows the friend's score as the tick on the progress bar, which pulses when the player passes it, and the difference on the end screen.
-- An invalid link is ignored and the game starts normally.
+- An invalid link (including a time above 99:59) is ignored and the game starts normally.
 
 **Link previews.** Each game's entry page has its own title, description and preview image (1200×630), so WhatsApp, iMessage and X show which challenge was shared. A preview is fixed (it cannot follow the receiver's language), so it is bilingual with English leading: "Divisions Challenge" large, "Desafio das Divisões" below and "Football quiz · Quiz de futebol americano". Messaging apps cache previews per page for a while.
 
