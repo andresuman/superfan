@@ -203,7 +203,8 @@ Stadium names and team details change. Review the data against official team and
 - Light enough for low-end phones and slow connections: the first load is under 300 KB, logos and preview images excluded. Logos load only inside games: the current question's, and the next question's in advance so it appears without delay.
 - Touch targets of at least 48 px. Answer taps are ignored while feedback is showing.
 - Animations are short, and there are none when the device asks for reduced motion.
-- Text and buttons meet WCAG AA contrast. Screen readers hear right and wrong answers and the progress, and focus moves to each new question.
+- Text and buttons meet WCAG AA contrast. Screen readers hear right and wrong answers and the progress, and focus moves to each new question. Each home tile is read game first, then level and progress (e.g. "Teams, Easy, best 18 of 32, bronze").
+- The browser tab title follows the screen and the language: "Superfan · Pick your challenge" / "Superfan · Escolha seu desafio" on the home, "Divisions Challenge · Superfan" / "Desafio das Divisões · Superfan" inside a game. Link previews keep their fixed bilingual titles.
 - If the league data can't be loaded (a dropped connection), or anything fails before the first render, a short message with a **Try again** button shows instead of a blank page; the address, and any challenge in it, is kept.
 
 ## Disclaimer (README and game "about")

@@ -1,4 +1,5 @@
 export default {
+  homeTitle: 'Superfan · Pick your challenge',
   headline: 'Pick your football challenge',
   best: (score) => `Best ${score}`,
   play: 'Play ▸',
@@ -36,6 +37,8 @@ export default {
   quit: 'Quit',
   copied: 'Text copied!',
   sr: {
+    tile: ({ game, level, score, total, medal, time }) =>
+      [game, level, score == null ? 'new' : `best ${score} of ${total}`, medal, time].filter(Boolean).join(', '),
     yourAnswer: 'Your answer:',
     rightAnswer: 'Right answer:',
     right: (score, total) => `Right! ${score} of ${total}.`,

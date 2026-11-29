@@ -2,6 +2,7 @@
 const seus = (n) => (n === 1 ? 'seu 1' : `seus ${n}`);
 
 export default {
+  homeTitle: 'Superfan · Escolha seu desafio',
   headline: 'Escolha seu desafio de futebol americano',
   best: (score) => `Recorde ${score}`,
   play: 'Jogar ▸',
@@ -39,6 +40,8 @@ export default {
   quit: 'Sair',
   copied: 'Texto copiado!',
   sr: {
+    tile: ({ game, level, score, total, medal, time }) =>
+      [game, level, score == null ? 'novo' : `recorde ${score} de ${total}`, medal, time].filter(Boolean).join(', '),
     yourAnswer: 'Sua resposta:',
     rightAnswer: 'Resposta certa:',
     right: (score, total) => `Certo! ${score} de ${total}.`,

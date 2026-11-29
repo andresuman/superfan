@@ -2,7 +2,7 @@ import { newRun, current, answer } from '../engine/run.js';
 import { newSeed } from '../engine/random.js';
 import { medalThreshold, formatTime } from '../engine/results.js';
 import { t } from '../i18n.js';
-import { esc, announce, clearToast } from './dom.js';
+import { esc, announce, clearToast, setTitle } from './dom.js';
 import { icon } from './icons.js';
 import { bestFor } from './records.js';
 import { teamLogo, wireLogos, preloadLogo } from './logo.js';
@@ -62,6 +62,7 @@ export function startRun(ctx, game, challenge = null) {
   // The shell is rendered once per run: the bar, the question phrase and the answers frame stay
   // put for the whole run; only the subject and the answer buttons change per question.
   function renderShell() {
+    setTitle(`${t().gameTitles[game.id]} · Superfan`);
     ctx.app.innerHTML = `
       <section class="screen play game-${game.id}" data-seed="${state.run.seed}">
         ${bar()}

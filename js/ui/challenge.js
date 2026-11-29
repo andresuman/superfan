@@ -1,10 +1,11 @@
 import { medalFor, formatTime } from '../engine/results.js';
 import { t } from '../i18n.js';
-import { esc } from './dom.js';
+import { esc, setTitle } from './dom.js';
 import { topBar, footer, wireChrome } from './chrome.js';
 import { startRun } from './play.js';
 
 export function renderChallenge(ctx, game, challenge) {
+  setTitle(`${t().gameTitles[game.id]} · Superfan`);
   const total = ctx.league.teams.length;
   const medal = medalFor(challenge.score, total);
   ctx.app.innerHTML = `
