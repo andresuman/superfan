@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { findGame } from '../js/engine/games.js';
 import { newRun, current, answer } from '../js/engine/run.js';
-import { bestFor } from '../js/ui/records.js';
+import { bestFor, saveResult } from '../js/ui/records.js';
 
 // The play screen is tested against a fake DOM: the app root stores its markup as a string, and
 // querySelector/querySelectorAll return stubs. Enough of the real screen runs to click the quit
@@ -33,6 +33,7 @@ Object.defineProperty(globalThis, 'localStorage', {
 });
 
 const { startRun } = await import('../js/ui/play.js');
+const { renderHome } = await import('../js/ui/home.js');
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
 const nfl = { ...read('leagues/nfl/league.json'), teams: read('leagues/nfl/teams.json') };
@@ -145,4 +146,15 @@ test('a medal mid-run pulses the pin and is announced, with no written flash', a
   assert.ok(fake.pins[0].classes.includes('pulse'), 'the bronze pin pulses');
   assert.ok(!fake.html.includes('medal-flash'), 'no central flash');
   assert.ok(!fake.html.includes('Passed!'), 'no written Passed! badge');
+});
+
+test('a 0/32 first play is not saved, so the NEW sticker stays', () => {
+  assert.equal(saveResult('nfl', 'cities', { score: 0, timeMs: 5000 }), false);
+  assert.equal(bestFor('nfl', 'cities'), null, 'nothing was stored');
+  const fake = fakeApp();
+  const { ctx } = ctxFor(fake);
+  renderHome(ctx);
+  assert.match(fake.html, /class="sticker"/, 'the NEW sticker still shows with no saved best');
+  assert.equal(saveResult('nfl', 'cities', { score: 5, timeMs: 5000 }), true);
+  assert.deepEqual(bestFor('nfl', 'cities'), { score: 5, timeMs: 5000 });
 });
