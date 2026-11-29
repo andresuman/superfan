@@ -121,23 +121,17 @@ h1:focus { outline: none; }
 .sticker { position: absolute; top: 0.75rem; right: -0.4rem; background: var(--sticker); color: var(--ink); font-weight: 800; font-size: 0.7rem; letter-spacing: 0.06em; padding: 0.25rem 0.9rem 0.25rem 0.6rem; border-radius: 4px; transform: rotate(8deg); }
 
 /* Question */
-.bar { display: flex; align-items: center; gap: 0.6rem; }
+.bar { display: flex; align-items: center; gap: 0.6rem; padding-bottom: 1rem; }
 .quit { flex: none; width: 3rem; height: 3rem; display: grid; place-items: center; font-size: 1.3rem; color: var(--muted); border-radius: 99px; }
 .quit:active { transform: scale(0.96); }
 .count, .time { font-family: var(--display); font-weight: 700; font-size: 1.4rem; font-variant-numeric: tabular-nums; }
 .time { color: var(--muted); min-width: 2.6em; text-align: right; }
-.track { flex: 1; height: 0.6rem; position: relative; display: flex; gap: 10px; }
-.seg { flex: 1 1 0; position: relative; height: 100%; background: var(--line); border-radius: 99px; overflow: hidden; }
+.track { flex: 1; height: 0.6rem; background: var(--line); border-radius: 99px; position: relative; }
 .fill { position: absolute; inset: 0; background: var(--game); border-radius: 99px; transform-origin: left; transition: transform 200ms; }
-/* The friend's tick is taller than a medal disc, so its tips stay visible when it lands on a boundary. */
-.tick { position: absolute; top: -0.6rem; width: 3px; height: 1.8rem; background: var(--ink); border-radius: 2px; transform: translateX(-50%); }
-/* Medals sit on the track, on the boundary between segments (gold at the finish line): a disc in
-   the page background with the emoji centered. Unreached medals are dimmed and gray. */
-.pin { position: absolute; top: 50%; display: grid; place-items: center; width: 1.25rem; height: 1.25rem; background: var(--bg); border-radius: 50%; font-size: 0.875rem; line-height: 1; transform: translate(-50%, -50%); opacity: 0.35; filter: grayscale(1); }
-.pin.gold { transform: translate(-100%, -50%); }
-.pin.got { opacity: 1; filter: none; }
+.tick { position: absolute; top: -0.5rem; width: 3px; height: 1.1rem; background: var(--ink); border-radius: 2px; transform: translateX(-50%); }
+.pin { position: absolute; top: 0.8rem; transform: translateX(-50%); font-size: 0.75rem; font-weight: 700; color: var(--ink); white-space: nowrap; opacity: 0.8; }
+.pin.got { color: var(--ink); opacity: 1; }
 .pin.pulse { animation: pinpulse 600ms; }
-.pin.gold.pulse { animation: goldpulse 600ms; }
 .tick.pulse { animation: tickpulse 600ms; }
 .prompt { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 0.7rem; padding: 0.5rem 0; }
 /* The subject (logo, name, jersey stripe) keeps a fixed height per game, measured from its tallest
@@ -219,8 +213,7 @@ h1:focus { outline: none; }
 @keyframes pop { from { opacity: 0; transform: scale(0.94); } }
 @keyframes slide { from { opacity: 0; transform: translateX(1.5rem); } }
 @keyframes pulse { 50% { transform: scale(1.03); } }
-@keyframes pinpulse { 50% { transform: translate(-50%, -50%) scale(1.6); } }
-@keyframes goldpulse { 50% { transform: translate(-100%, -50%) scale(1.6); } }
+@keyframes pinpulse { 50% { transform: translateX(-50%) scale(1.6); } }
 @keyframes tickpulse { 50% { transform: translateX(-50%) scale(1.8); } }
 @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 @keyframes drop { from { opacity: 0; transform: translateY(-2rem) scale(1.4); } }
@@ -233,6 +226,7 @@ h1:focus { outline: none; }
   .headline { font-size: 1.35rem; margin: 0.6rem 0 0.5rem; }
   .tile-icon { font-size: 2rem; }
   .tile-name { font-size: 1.6rem; margin: 0.25rem 0 0.5rem; }
+  .bar { padding-bottom: 0.85rem; }
   .prompt { gap: 0.45rem; }
   .subject { gap: 0.45rem; }
   .game-teams .subject {
