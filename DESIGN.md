@@ -123,6 +123,7 @@ All four are generated from the same league data.
 ### 2. Cities — Easy
 - **Question:** team name.
 - **Options:** 4 locations.
+- The team's logo sits next to its name; the name stays, the logo is only a visual cue.
 - The answer is the location the team represents (a city, state or region, e.g. `Baltimore`, `Carolina`, `New England`); the context line shows where the stadium actually is (e.g. Patriots play in Foxborough; Giants and Jets play in New Jersey).
 
 ### 3. Stadiums — Medium
@@ -159,7 +160,7 @@ Stadium names and team details change. Review the data against official team and
 
 ## Logos
 
-- Logos appear only in answer feedback, to identify the correct team. Never in the Superfan brand, icon or promotion.
+- Logos appear in answer feedback, to identify the correct team, and in the Cities question, next to the team name — the name always stays. Never in the Superfan brand, icon or promotion.
 - Logo files live in their own folder (`assets/logos/<league>/`), separate from code and data, so they can be removed on request without affecting anything else.
 - The game must work without logos: if an image is missing, show a circle with the team's colors and abbreviation.
 - A one-line disclaimer is in the footer of the home and challenge screens (where people arrive from a shared link), linking to the full text.

@@ -18,7 +18,7 @@ export const games = [
   {
     id: 'cities',
     level: 'easy',
-    question: (team) => ({ text: team.name }),
+    question: (team) => ({ text: team.name, team, logo: 'side' }),
     answer: (team) => ({ key: team.location, label: team.location }),
     wrongOptions: (team, league) =>
       [...new Set(league.teams.map((t) => t.location))]

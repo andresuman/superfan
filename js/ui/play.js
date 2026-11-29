@@ -58,13 +58,29 @@ export function startRun(ctx, game, challenge = null) {
     const intro = state.showIntro
       ? `<p class="intro">${esc(t().intro)}<br>${marks.map((m) => `${EMOJI[m.id]}${m.at}`).join(' · ')}</p>`
       : '';
+    // Cities shows the team's logo next to its name. The name always stays — the logo only adds
+    // a visual cue, it never replaces the question.
+    const logo = q.prompt.team ? teamLogo(q.prompt.team) : '';
+    const heading =
+      q.prompt.logo === 'side'
+        ? `<div class="prompt-team">${logo}<h1 class="big" tabindex="-1">${esc(q.prompt.text)}</h1></div>`
+        : `<h1 class="big" tabindex="-1">${esc(q.prompt.text)}</h1>`;
     return `
       <div class="prompt">
         ${intro}
         <p class="ask">${esc(t().ask[game.id])}</p>
-        <h1 class="big" tabindex="-1">${esc(q.prompt.text)}</h1>
+        ${heading}
         ${strip}
       </div>`;
+  }
+
+  // The team's logo, or a circle in its colors with its id when the file is missing — the same
+  // fallback as the end screen's missed card.
+  function teamLogo(team) {
+    const fallback = `<span class="logo-fallback prompt-logo" style="background:${team.colors[0]};color:#fff;text-shadow:1px 0 0 #000,-1px 0 0 #000,0 1px 0 #000,0 -1px 0 #000,1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000">${esc(team.id.toUpperCase())}</span>`;
+    if (!team.logo) return fallback;
+    const src = new URL(`assets/logos/${ctx.league.id}/${team.logo}`, ctx.root).href;
+    return `<img class="logo prompt-logo" src="${src}" alt="" data-fallback="${esc(fallback)}">`;
   }
 
   function show(announce = '') {
@@ -80,6 +96,9 @@ export function startRun(ctx, game, challenge = null) {
       </section>`;
     ctx.app.querySelectorAll('.answer').forEach((b) => b.addEventListener('click', () => pick(b)));
     ctx.app.querySelector('.quit')?.addEventListener('click', quit);
+    ctx.app.querySelector('img[data-fallback]')?.addEventListener('error', (e) => {
+      e.target.outerHTML = e.target.dataset.fallback;
+    });
     ctx.app.querySelector('.big').focus({ preventScroll: true });
     state.shownAt = performance.now();
     state.locked = false;
