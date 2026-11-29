@@ -33,10 +33,11 @@ export function startRun(ctx, game, challenge = null) {
   // False once the player has left the run (back button, wordmark), so late timers do nothing.
   const onScreen = () => ctx.app.querySelector('.play')?.dataset.seed === state.run.seed;
 
-  // The bar is one continuous track, filled in the game's color. Each medal threshold is
-  // marked by its emoji alone — no number: the count next to the bar is the exact score,
-  // the bar is the position in the run. Gold stays capped at 94% as before, so its mark
-  // never runs off the end of the track.
+  // The bar is one continuous track, filled in a single blue (#1971c2) in every game:
+  // the fill is progress, not the game's identity. Bronze and silver each get a small
+  // tick inside the track, in the medal's color, centered with the emoji pin below it;
+  // gold has no tick — the end of the bar IS gold, so its emoji sits flush with the end.
+  // The friend's tick is black, centered on the bar, and uncapped.
   function bar() {
     const score = state.run.score;
     return `
@@ -45,9 +46,13 @@ export function startRun(ctx, game, challenge = null) {
         <span class="count">${score}/${total}</span>
         <div class="track" role="progressbar" aria-label="${esc(t().sr.progress)}" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${score}">
           <div class="fill" style="transform:scaleX(${score / total})"></div>
+          ${marks
+            .filter((m) => m.id !== 'gold')
+            .map((m) => `<span class="mtick ${m.id} ${score >= m.at ? 'got' : ''}" style="left:${pct(m.at)}"></span>`)
+            .join('')}
           ${target ? `<span class="tick" style="left:${pct(target)}"></span>` : ''}
           ${marks
-            .map((m) => `<span class="pin ${score >= m.at ? 'got' : ''}" style="left:min(${pct(m.at)}, 94%)">${EMOJI[m.id]}</span>`)
+            .map((m) => `<span class="pin ${m.id} ${score >= m.at ? 'got' : ''}" style="left:${m.id === 'gold' ? '100%' : pct(m.at)}">${EMOJI[m.id]}</span>`)
             .join('')}
         </div>
         <span class="time">${formatTime(state.run.timeMs)}</span>
@@ -154,6 +159,7 @@ export function startRun(ctx, game, challenge = null) {
     const reached = marks.find((m) => m.id !== 'gold' && m.at === score);
     if (reached) {
       ctx.app.querySelectorAll('.pin')[marks.indexOf(reached)].classList.add('got', 'pulse');
+      ctx.app.querySelectorAll('.mtick')[marks.indexOf(reached)]?.classList.add('got');
       return reached;
     }
     if (challenge && before === challenge.score) ctx.app.querySelector('.tick')?.classList.add('pulse');

@@ -127,11 +127,17 @@ h1:focus { outline: none; }
 .count, .time { font-family: var(--display); font-weight: 700; font-size: 1.4rem; font-variant-numeric: tabular-nums; }
 .time { color: var(--muted); min-width: 2.6em; text-align: right; }
 .track { flex: 1; height: 0.6rem; background: var(--line); border-radius: 99px; position: relative; }
-.fill { position: absolute; inset: 0; background: var(--game); border-radius: 99px; transform-origin: left; transition: transform 200ms; }
-.tick { position: absolute; top: -0.5rem; width: 3px; height: 1.1rem; background: var(--ink); border-radius: 2px; transform: translateX(-50%); }
-.pin { position: absolute; top: 0.8rem; transform: translateX(-50%); font-size: 0.75rem; font-weight: 700; color: var(--ink); white-space: nowrap; opacity: 0.8; }
+.fill { position: absolute; inset: 0; background: #1971c2; border-radius: 99px; transform-origin: left; transition: transform 200ms; }
+.tick { position: absolute; top: -0.25rem; width: 3px; height: 1.1rem; background: var(--ink); border-radius: 2px; transform: translateX(-50%); }
+.mtick { position: absolute; top: 0.05rem; width: 3px; height: 0.5rem; border-radius: 2px; transform: translateX(-50%); opacity: 0.55; }
+.mtick.bronze { background: #b87333; }
+.mtick.silver { background: #7a8087; }
+.mtick.got { opacity: 1; }
+.pin { position: absolute; top: 0.8rem; transform: translateX(-50%); font-size: 0.75rem; font-weight: 700; color: var(--ink); white-space: nowrap; opacity: 0.55; }
 .pin.got { color: var(--ink); opacity: 1; }
+.pin.gold { transform: translateX(-100%); }
 .pin.pulse { animation: pinpulse 600ms; }
+.pin.gold.pulse { animation: goldpulse 600ms; }
 .tick.pulse { animation: tickpulse 600ms; }
 .prompt { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 0.7rem; padding: 0.5rem 0; }
 /* The subject (logo, name, jersey stripe) keeps a fixed height per game, measured from its tallest
@@ -216,6 +222,7 @@ h1:focus { outline: none; }
 @keyframes slide { from { opacity: 0; transform: translateX(1.5rem); } }
 @keyframes pulse { 50% { transform: scale(1.03); } }
 @keyframes pinpulse { 50% { transform: translateX(-50%) scale(1.6); } }
+@keyframes goldpulse { 50% { transform: translateX(-100%) scale(1.6); } }
 @keyframes tickpulse { 50% { transform: translateX(-50%) scale(1.8); } }
 @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 @keyframes drop { from { opacity: 0; transform: translateY(-2rem) scale(1.4); } }
