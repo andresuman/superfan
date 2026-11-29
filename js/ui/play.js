@@ -104,8 +104,8 @@ export function startRun(ctx, game, challenge = null) {
     right.insertAdjacentHTML('beforeend', icon('check'));
 
     if (state.run.score > before) {
-      celebrate(before);
-      const said = t().sr.right(state.run.score, total);
+      const reached = celebrate(before);
+      const said = t().sr.right(state.run.score, total) + (reached ? ` ${t().sr.medal(reached.id)}` : '');
       setTimeout(() => onScreen() && (state.run.over ? finish() : show(said)), NEXT_DELAY);
       return;
     }
@@ -124,33 +124,20 @@ export function startRun(ctx, game, challenge = null) {
   }
 
   // The bar grows, and medals and the friend's score are celebrated as soon as they are passed.
+  // Mid-run feedback is animation only: the pin (or the friend's tick) pulses on the bar. Nothing
+  // written appears over the question; the medal is announced to screen readers with the next
+  // question instead. Returns the medal reached, if any.
   function celebrate(before) {
     const score = state.run.score;
     ctx.app.querySelector('.count').textContent = `${score}/${total}`;
     ctx.app.querySelector('.fill').style.transform = `scaleX(${score / total})`;
     const reached = marks.find((m) => m.id !== 'gold' && m.at === score);
     if (reached) {
-      ctx.app.querySelectorAll('.pin')[marks.indexOf(reached)].classList.add('got');
-      flash(`${EMOJI[reached.id]} ${t().medalReached[reached.id]}`, 'medal-flash');
+      ctx.app.querySelectorAll('.pin')[marks.indexOf(reached)].classList.add('got', 'pulse');
+      return reached;
     }
-    if (challenge && before === challenge.score) flash(t().passed, 'passed');
-  }
-
-  function flash(text, className) {
-    const el = Object.assign(document.createElement('div'), { className, textContent: text });
-    el.setAttribute('aria-hidden', 'true');
-    const play = ctx.app.querySelector('.play');
-    play.append(el);
-    if (className === 'passed') {
-      // "Passed!" belongs next to the count it describes. Measure the count at flash time, so the badge
-      // sits right after the score whatever its width is ("9/32" vs "32/32"). Position with left/top,
-      // never transform: the flash animation owns transform.
-      const count = play.querySelector('.count');
-      if (count) {
-        el.style.left = `${count.offsetLeft + count.offsetWidth + 8}px`;
-        el.style.top = `${count.offsetTop}px`;
-      }
-    }
+    if (challenge && before === challenge.score) ctx.app.querySelector('.tick')?.classList.add('pulse');
+    return null;
   }
 
   function finish() {

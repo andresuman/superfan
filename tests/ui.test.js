@@ -126,3 +126,22 @@ test('quitting mid-run saves nothing and goes home', () => {
   assert.deepEqual(navigated, ['/nfl/'], 'quit goes to the league home');
   assert.equal(bestFor('nfl', 'teams'), null, 'no partial record was saved');
 });
+
+test('a medal mid-run pulses the pin and is announced, with no written flash', async () => {
+  const fake = fakeApp();
+  const { ctx } = ctxFor(fake);
+  startRun(ctx, findGame('teams'));
+  // The seed in the markup lets the run be mirrored exactly, so the right answers are known.
+  const seed = /data-seed="([^"]+)"/.exec(fake.html)[1];
+  let mirror = newRun(findGame('teams'), nfl, seed);
+  for (let n = 0; n < 10; n++) {
+    const key = current(mirror).answer.key;
+    mirror = answer(mirror, key, 100);
+    fake.answerButtons.find((b) => b.dataset.key === key).click();
+    await sleep(450);
+  }
+  assert.ok(fake.html.includes('Bronze medal!'), 'the live region announces the medal');
+  assert.ok(fake.pins[0].classes.includes('pulse'), 'the bronze pin pulses');
+  assert.ok(!fake.html.includes('medal-flash'), 'no central flash');
+  assert.ok(!fake.html.includes('Passed!'), 'no written Passed! badge');
+});

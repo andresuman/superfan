@@ -119,6 +119,8 @@ h1:focus { outline: none; }
 .tick { position: absolute; top: -0.5rem; width: 3px; height: 1.1rem; background: var(--ink); border-radius: 2px; transform: translateX(-50%); }
 .pin { position: absolute; top: 0.8rem; transform: translateX(-50%); font-size: 0.75rem; font-weight: 700; color: var(--ink); white-space: nowrap; opacity: 0.8; }
 .pin.got { color: var(--ink); opacity: 1; }
+.pin.pulse { animation: pinpulse 600ms; }
+.tick.pulse { animation: tickpulse 600ms; }
 .prompt { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 0.7rem; padding: 0.5rem 0; animation: slide 200ms both; }
 .intro { font-size: 0.8rem; background: var(--surface); border-radius: 0.75rem; padding: 0.5rem 0.75rem; }
 .ask { font-weight: 700; color: var(--game); }
@@ -136,10 +138,6 @@ h1:focus { outline: none; }
 }
 .answer .icon { font-size: 1.3rem; }
 .answer.right { background: var(--right); border-color: var(--right); color: #fff; box-shadow: none; animation: pulse 250ms; }
-.play { position: relative; }
-.medal-flash, .passed { position: absolute; pointer-events: none; font-weight: 800; border-radius: 99px; animation: flash 900ms both; }
-.medal-flash { left: 0; right: 0; margin: 0 auto; width: max-content; top: 40%; background: var(--surface); box-shadow: 0 4px 16px rgb(0 0 0 / 0.15); padding: 0.6rem 1.2rem; font-family: var(--display); font-size: 2rem; }
-.passed { left: max(1rem, env(safe-area-inset-left)); top: 3.4rem; background: var(--game); color: #fff; padding: 0.3rem 0.8rem; font-size: 0.9rem; }
 .answer.wrong { background: var(--wrong); border-color: var(--wrong); color: #fff; box-shadow: none; animation: shake 250ms; }
 
 /* End */
@@ -191,8 +189,9 @@ h1:focus { outline: none; }
 @keyframes pop { from { opacity: 0; transform: scale(0.94); } }
 @keyframes slide { from { opacity: 0; transform: translateX(1.5rem); } }
 @keyframes pulse { 50% { transform: scale(1.03); } }
+@keyframes pinpulse { 50% { transform: translateX(-50%) scale(1.6); } }
+@keyframes tickpulse { 50% { transform: translateX(-50%) scale(1.8); } }
 @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
-@keyframes flash { from { opacity: 0; transform: scale(0.6); } 20% { opacity: 1; transform: scale(1.1); } 35% { transform: none; } 80% { opacity: 1; } to { opacity: 0; } }
 @keyframes drop { from { opacity: 0; transform: translateY(-2rem) scale(1.4); } }
 @keyframes burst { from { transform: none; } to { transform: translate(var(--x), var(--y)) rotate(var(--r)); } }
 @keyframes fall { from { transform: translate(var(--x), var(--y)) rotate(var(--r)); } to { transform: translate(var(--x), calc(var(--y) + 70vh)) rotate(calc(var(--r) + 300deg)); opacity: 0; } }
