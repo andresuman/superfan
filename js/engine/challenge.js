@@ -12,10 +12,14 @@ export function beatsChallenge(run, challenge) {
 }
 
 // Returns { score, timeMs, seed }, or null for anything that is not a valid challenge for this league.
+const MAX_SECONDS = 99 * 60 + 59;
+
 export function parseChallenge(hash, total) {
   const match = /^#?c=(\d{1,3})\.(\d{1,5})\.([0-9a-z]{1,8})$/.exec(hash ?? '');
   if (!match) return null;
   const score = Number(match[1]);
-  if (score > total) return null;
-  return { score, timeMs: Number(match[2]) * 1000, seed: match[3] };
+  const seconds = Number(match[2]);
+  // Above 99:59 the time is not a real run; such a link is ignored like any other invalid one.
+  if (score > total || seconds > MAX_SECONDS) return null;
+  return { score, timeMs: seconds * 1000, seed: match[3] };
 }

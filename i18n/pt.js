@@ -2,7 +2,7 @@
 const seus = (n) => (n === 1 ? 'seu 1' : `seus ${n}`);
 
 export default {
-  homeTitle: 'Superfan · Escolha seu desafio',
+  homeTitle: 'Superfan · Escolha seu desafio de futebol americano',
   headline: 'Escolha seu desafio de futebol americano',
   best: (score) => `Recorde ${score}`,
   play: 'Jogar ▸',
@@ -23,11 +23,14 @@ export default {
     close: (medal) => `Quase ${medal}!`, great: 'Mandou bem!', good: 'Boa!', warm: 'Tá esquentando!', start: 'Não desanima!' },
   newRecord: 'Novo recorde!',
   again: 'De novo',
+  rematch: 'Revanche',
   challenge: 'Desafiar',
   challengeFriends: 'Desafiar a galera',
   home: 'Início',
   vsFriend: (diff) => `${diff > 0 ? '+' : '−'}${Math.abs(diff)} vs rival`,
-  tie: (won) => (won ? 'Empate no placar · ganhou no tempo' : 'Empate · não superou'),
+  // A tie on score is decided on time, so both times show: yours first, then the friend's.
+  tie: (won, mine, theirs) =>
+    won ? `Empate · ganhou no tempo (${mine} × ${theirs})` : mine === theirs ? `Empate · mesmo tempo (${mine})` : `Empate · perdeu no tempo (${mine} × ${theirs})`,
   superfan: 'Você é Superfan!',
   perfectScore: (score) => `Gabaritou: ${score}`,
   faster: 'Consegue mais rápido?',
@@ -37,7 +40,7 @@ export default {
   loadError: 'Não foi possível carregar o jogo. Confira sua conexão.',
   retry: 'Tentar de novo',
   accept: "Vamos",
-  allGames: 'Ver todos os jogos',
+  allGames: 'Ver todos os desafios',
   quit: 'Sair',
   copied: 'Texto copiado!',
   sr: {

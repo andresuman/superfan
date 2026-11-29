@@ -9,6 +9,9 @@ import { games } from '../js/engine/games.js';
 export const SITE = 'https://andresuman.github.io/superfan/';
 const sitePath = new URL(SITE).pathname; // '/superfan/' — the absolute prefix for the 404 page.
 const DEFAULT_LEAGUE = 'nfl';
+// If any part of the app fails to download (a dropped connection), the module never runs; the script
+// tag's error handler then shows the retry message, in both languages since i18n never loaded.
+const LOAD_FAILED = "document.getElementById('app').innerHTML='<section class=&quot;screen load-error&quot;><p>Couldn’t load the game. Check your connection. · Não foi possível carregar o jogo. Confira sua conexão.</p><button type=&quot;button&quot; class=&quot;btn primary&quot; onclick=&quot;location.reload()&quot;>Try again · Tentar de novo</button></section>'";
 const ANALYTICS_TOKEN = '1c06d0ff92384caaaf9b6f12019e3e96';
 const root = new URL('../', import.meta.url);
 
@@ -64,7 +67,7 @@ function page({ depth, league, previewId, path, teamCount, absolute = false }) {
 <link rel="icon" href="${rel}assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="${rel}fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${rel}css/style.css">
-<script type="module" src="${rel}js/main.js"></script>
+<script type="module" src="${rel}js/main.js" onerror="${LOAD_FAILED}"></script>
 </head>
 <body>
 <main id="app"><p class="loading">Loading… · Carregando…</p></main>

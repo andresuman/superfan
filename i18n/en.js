@@ -1,5 +1,5 @@
 export default {
-  homeTitle: 'Superfan · Pick your challenge',
+  homeTitle: 'Superfan · Pick your football challenge',
   headline: 'Pick your football challenge',
   best: (score) => `Best ${score}`,
   play: 'Play ▸',
@@ -17,14 +17,17 @@ export default {
   medals: { bronze: 'bronze', silver: 'silver', gold: 'gold' },
   reactions: {
     beat: 'You beat it!', wonOnTime: 'Won on time!', almost: 'So close!', notThisTime: 'Not this time',
-    close: (medal) => `So close to ${medal}!`, great: 'Great run!', good: 'Nice run!', warm: 'Keep going!', start: 'Rough start!' },
-  newRecord: 'New record!',
+    close: (medal) => `So close to ${medal}!`, great: 'Great run!', good: 'Nice run!', warm: 'Warming up!', start: "Don't give up!" },
+  newRecord: 'New best!',
   again: 'Again',
+  rematch: 'Rematch',
   challenge: 'Challenge',
   challengeFriends: 'Challenge friends',
   home: 'Home',
   vsFriend: (diff) => `${diff > 0 ? '+' : '−'}${Math.abs(diff)} vs your friend`,
-  tie: (won) => (won ? 'Tie · you won on time' : "Tie · you didn't beat them"),
+  // A tie on score is decided on time, so both times show: yours first, then the friend's.
+  tie: (won, mine, theirs) =>
+    won ? `Tie · won on time (${mine} vs ${theirs})` : mine === theirs ? `Tie · same time (${mine})` : `Tie · lost on time (${mine} vs ${theirs})`,
   superfan: "You're a Superfan!",
   perfectScore: (score) => `Perfect score: ${score}`,
   faster: 'Can you do it faster?',
@@ -34,7 +37,7 @@ export default {
   loadError: "Couldn't load the game. Check your connection.",
   retry: 'Try again',
   accept: "I'm in",
-  allGames: 'See all games',
+  allGames: 'See all challenges',
   quit: 'Quit',
   copied: 'Text copied!',
   sr: {
@@ -68,7 +71,7 @@ export default {
   aboutText: [
     'Superfan is a free, educational fan project. It is not affiliated with, endorsed by or sponsored by the NFL, MLB or any team. Team names and logos are trademarks of their respective owners.',
     'For removal requests, contact andresuman@gmail.com.',
-    'Visits are counted anonymously, without cookies. Your records stay on this device.',
+    'Visits are counted anonymously, without cookies. Your best scores stay on this device.',
     'Icons: Phosphor Icons (MIT). Font: Barlow Condensed (SIL Open Font License).',
   ],
 };

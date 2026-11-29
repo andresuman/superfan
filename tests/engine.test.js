@@ -213,6 +213,32 @@ test('divisions: the question carries the team, for its logo', () => {
   }
 });
 
+test('tie chip: both times, yours first', () => {
+  assert.equal(pt.tie(true, '1:05', '1:12'), 'Empate · ganhou no tempo (1:05 × 1:12)');
+  assert.equal(pt.tie(false, '1:20', '1:12'), 'Empate · perdeu no tempo (1:20 × 1:12)');
+  assert.equal(pt.tie(false, '1:12', '1:12'), 'Empate · mesmo tempo (1:12)');
+  assert.equal(en.tie(true, '1:05', '1:12'), 'Tie · won on time (1:05 vs 1:12)');
+  assert.equal(en.tie(false, '1:12', '1:12'), 'Tie · same time (1:12)');
+});
+
+test('challenge links above 99:59 are ignored', () => {
+  assert.equal(parseChallenge('#c=32.99999.k9f2', 32), null);
+  assert.deepEqual(parseChallenge('#c=32.5999.k9f2', 32), { score: 32, timeMs: 5_999_000, seed: 'k9f2' });
+});
+
+test('a stored best in a bad shape is ignored', (t) => {
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  t.after(() => (original ? Object.defineProperty(globalThis, 'localStorage', original) : delete globalThis.localStorage));
+  const data = new Map();
+  Object.defineProperty(globalThis, 'localStorage', { value: { getItem: (k) => data.get(k) ?? null, setItem: (k, v) => data.set(k, v) }, configurable: true });
+  for (const bad of ['"oops"', '{"score":32}', '{"score":"5","timeMs":1}', '{"score":0,"timeMs":1}', '{"score":40,"timeMs":1}', '{"score":5,"timeMs":-1}']) {
+    data.set('superfan:best:nfl:teams', bad);
+    assert.equal(bestFor('nfl', 'teams', 32), null, bad);
+  }
+  data.set('superfan:best:nfl:teams', '{"score":5,"timeMs":9000}');
+  assert.deepEqual(bestFor('nfl', 'teams', 32), { score: 5, timeMs: 9000 });
+});
+
 test('invalid challenge links are ignored', () => {
   for (const bad of [null, '', '#', '#c=', '#c=23.72', '#c=33.72.k9f2', '#c=a.72.k9f2', '#c=23.72.K9F2', '#c=23.72.k9f2x9z99', '#x=23.72.k9f2']) {
     assert.equal(parseChallenge(bad, 32), null, String(bad));
