@@ -38,7 +38,6 @@ export default {
   retry: 'Tentar de novo',
   accept: "Vamos",
   allGames: 'Ver todos os jogos',
-  start: 'Começar',
   quit: 'Sair',
   copied: 'Texto copiado!',
   sr: {

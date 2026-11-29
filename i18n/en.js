@@ -35,7 +35,6 @@ export default {
   retry: 'Try again',
   accept: "I'm in",
   allGames: 'See all games',
-  start: 'Start',
   quit: 'Quit',
   copied: 'Text copied!',
   sr: {
