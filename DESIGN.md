@@ -40,12 +40,12 @@ It should feel like a game hub, not an app menu.
   - a small "NEW" sticker while the game has never been played.
 - Tiles pop in one after the other when the screen opens and press in when tapped.
 - All games are playable from the start.
-- A small footer: "Fan project, not affiliated with any league or team" and, below it, "by @andresuman" followed by small Instagram and GitHub icons. The name opens the about panel (the full disclaimer, the removal contact and Instagram and GitHub buttons); the icons go straight to the maintainer's Instagram and to the project's GitHub repository. The icons are muted, never in brand colors.
+- A small footer: "Fan project, not affiliated with any league or team" and, below it, "by @andresuman" and small Instagram and GitHub icons, with equal gaps and no separators. The name opens the about panel (the full disclaimer, the removal contact and Instagram and GitHub buttons); the icons go straight to the maintainer's Instagram and to the project's GitHub repository. The icons are muted, never in brand colors.
 - No team logos on the home screen.
 
 ## Run flow (current game format: "Sudden death")
 
-1. Tapping a game starts the run immediately. First time only: one muted line under the progress bar, "One miss and it's over." / "Um erro e acabou." (the medal marks are on the bar). A challenge link shows the challenge card first (see Sharing).
+1. Tapping a game starts the run immediately; there is no instruction text, the game explains itself (the medal marks are on the bar, a miss ends the run). A challenge link shows the challenge card first (see Sharing).
 2. Each team appears once per run, in an order and with options generated from a random seed, so the same seed replays the same run.
 3. **Question screen:**
    - At the top: a ✕ that quits the run at any time (nothing is saved, the player goes home), `14/32`, the running time, and a progress bar filled in a single blue (`#1971C2`) in every game, with the medal marks (🥉, 🥈, 🥇) below it, a small tick inside the track at the bronze and silver thresholds in the medal's color (gold has no tick — the end of the bar is gold, so its emoji sits flush with the end), and a black tick, centered on the bar, at the player's best score (or the friend's score in a challenge).
@@ -103,7 +103,7 @@ https://andresuman.github.io/superfan/nfl/divisions/#c=19.58.k9f2
 - Shows the friend's score as the tick on the progress bar, which pulses when the player passes it, and the difference on the end screen.
 - An invalid link is ignored and the game starts normally.
 
-**Link previews.** Each game's entry page has its own title, description and preview image (1200×630), so WhatsApp, iMessage and X show which challenge was shared. A preview is fixed (it cannot follow the receiver's language), so it is bilingual with English leading: "Divisions Challenge" large, "Desafio das Divisões" below and "Football quiz · Quiz de futebol americano". The "one miss and it's over" rule is told once, when the first run starts, not on the challenge screen or in previews. Messaging apps cache previews per page for a while.
+**Link previews.** Each game's entry page has its own title, description and preview image (1200×630), so WhatsApp, iMessage and X show which challenge was shared. A preview is fixed (it cannot follow the receiver's language), so it is bilingual with English leading: "Divisions Challenge" large, "Desafio das Divisões" below and "Football quiz · Quiz de futebol americano". The game has no rule text; a first miss shows the end screen, which makes the rule clear. Messaging apps cache previews per page for a while.
 
 ## Answer options
 

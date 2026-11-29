@@ -60,7 +60,10 @@ h1:focus { outline: none; }
 .lang b { color: var(--ink); }
 .lang::after { content: ''; position: absolute; inset: -0.25rem 0; } /* 48 px touch target */
 .footer { margin-top: auto; padding: 0.25rem 0 0.5rem; font-size: 0.75rem; color: var(--muted); text-align: center; }
-.about-link { position: relative; text-decoration: underline; text-underline-offset: 2px; padding: 0.15rem 0.25rem; }
+/* The credit row: name and icons with equal visible gaps; the 48 px tap areas are invisible (::after) and
+   never overlap or push the neighbours apart. */
+.footer-credit { display: flex; justify-content: center; align-items: center; gap: 2rem; height: 1.5rem; }
+.about-link { position: relative; text-decoration: underline; text-underline-offset: 2px; }
 .about-link::after { content: ''; position: absolute; inset: -0.85rem -0.5rem; } /* 48 px touch target */
 .btn {
   display: flex; gap: 0.5rem; align-items: center; justify-content: center;
@@ -88,8 +91,8 @@ h1:focus { outline: none; }
 .social { display: flex; gap: 0.5rem; }
 .social-link { flex: 1; display: inline-flex; gap: 0.4rem; align-items: center; justify-content: center; min-height: 3rem; padding: 0 0.6rem; border: 1.5px solid var(--line); border-radius: 99px; font-weight: 700; }
 .social-link .icon { font-size: 1.25rem; }
-/* Footer icons: 16 px glyphs with a 48 px touch area that does not make the line taller. */
-.icon-link { display: inline-flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; margin: -1rem 0; vertical-align: middle; font-size: 1rem; }
+.icon-link { position: relative; display: inline-flex; width: 1.1rem; height: 1.1rem; font-size: 1.1rem; }
+.icon-link::after { content: ''; position: absolute; inset: -0.95rem; } /* 48 px touch target */
 
 /* Load error */
 /* Shown until the first render replaces it. */
@@ -156,7 +159,6 @@ h1:focus { outline: none; }
 .game-cities .subject, .game-divisions .subject { min-height: calc(3.5rem + 0.7rem + clamp(2.2rem, 11vw, 3rem) * 2); }
 .game-stadiums .subject { min-height: calc(clamp(2.2rem, 11vw, 3rem) * 2); }
 .subject.enter, .answers.enter { animation: slide 200ms both; }
-.intro { font-size: 0.85rem; color: var(--muted); text-align: center; }
 .ask { font-weight: 700; color: var(--game); }
 .big { font-family: var(--display); font-weight: 700; font-size: clamp(2.2rem, 11vw, 3rem); line-height: 1; overflow-wrap: anywhere; }
 .logo.prompt-logo, .logo-fallback.prompt-logo { width: 3.5rem; height: 3.5rem; flex: none; }
