@@ -20,10 +20,14 @@ export function load(key, fallback = null) {
   }
 }
 
+// Returns true when the value was stored.
 export function save(key, value) {
   try {
-    store()?.setItem(PREFIX + key, JSON.stringify(value));
+    const target = store();
+    if (!target) return false;
+    target.setItem(PREFIX + key, JSON.stringify(value));
+    return true;
   } catch {
-    // Not saved; the game goes on.
+    return false; // Not saved; the game goes on.
   }
 }

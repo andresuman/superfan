@@ -55,11 +55,11 @@ It should feel like a game hub, not an app menu.
 5. **Medal reached mid-run:** when the score hits the bronze or silver threshold, the mark on the bar lights up and pulses, and the medal is announced to screen readers with the next question. The bar grows with each right answer. In a challenge, passing the friend's score pulses the tick on the bar. Nothing written appears over the question mid-run.
 6. **Wrong:** the chosen button turns red with ✕ and shakes; the right one turns green with ✓. This stays on screen for about 1.2 s, so the player sees the right answer; a tap skips it. Then the end screen.
 7. **End screen** (fits a 320×568 screen without scrolling, content centered on taller screens):
-   - A short reaction headline based on the score (e.g. "So close to silver!" / "Quase prata!").
+   - A short reaction headline. In a challenge it reacts to the friend's score: "You beat it!" / "Superou!", "Won on time!" / "Ganhou no tempo!", "So close!" / "Quase!" (1 or 2 short, or a tie lost on time), "Not this time" / "Não foi dessa vez". Otherwise it reacts to the medal ladder (e.g. "So close to silver!" / "Quase prata!").
    - Result (`19/32`, counting up from 0), medal and time (no time when the score is 0), whether it is a new record and, in a challenge, the difference to the friend (`+4 vs your friend` / `+4 vs rival`; on the same score, the faster time wins, and the same score in the same second does not beat the friend).
    - A card with what was missed: the player's answer (lighter red, with ✕) and the right answer (bold, with ✓), with no labels on screen (screen readers hear "Your answer" / "Right answer"), the right team's logo, with a context line built from the data: full team name, division, stadium and where it is (e.g. `New England Patriots · AFC East · Gillette Stadium, Foxborough, MA`).
    - Right below it, **Again** and **Challenge** side by side, same size. A small round home button below them (light gray circle, dark icon) goes back to the games.
-   - In a challenge, **Again** is a rematch of the same run against the same friend's score; a **New run** link starts a fresh one.
+   - In a challenge, **Again** is a rematch of the same run against the same friend's score; a fresh run starts from the home screen.
 8. **Gold screen** (every team right): the gold medal with a confetti burst behind it that then falls away, "You're a Superfan!" / "Você é Superfan!", "Perfect score: 32/32" / "Gabaritou: 32/32", the time large with a "New record!" chip when it is one, "Can you do it faster?", **Challenge friends** / **Desafiar a galera** as the primary button, then **Again** and a link to the next game.
 
 Correct/wrong feedback uses color plus an icon, never color alone. With reduced motion there is no pulse, shake, slide or confetti.
@@ -200,10 +200,11 @@ Stadium names and team details change. Review the data against official team and
 - iPhone Safari (iOS 15+), Chrome and Samsung Internet on Android (8+), desktop Chrome.
 - Screens from 320 px wide, with no horizontal scroll. At the default font size, the question and all 4 answers fit on screen without scrolling.
 - Long names wrap instead of being cut. The layout works with enlarged system font sizes.
-- Light enough for low-end phones and slow connections: the first load is under 300 KB, logos and preview images excluded. Logos load only when shown.
+- Light enough for low-end phones and slow connections: the first load is under 300 KB, logos and preview images excluded. Logos load only inside games: the current question's, and the next question's in advance so it appears without delay.
 - Touch targets of at least 48 px. Answer taps are ignored while feedback is showing.
 - Animations are short, and there are none when the device asks for reduced motion.
 - Text and buttons meet WCAG AA contrast. Screen readers hear right and wrong answers and the progress, and focus moves to each new question.
+- If the league data can't be loaded (a dropped connection), a short message with a **Try again** button shows instead of a blank page; the address, and any challenge in it, is kept.
 
 ## Disclaimer (README and game "about")
 

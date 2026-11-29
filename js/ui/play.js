@@ -3,7 +3,7 @@ import { newSeed } from '../engine/random.js';
 import { medalThreshold, formatTime } from '../engine/results.js';
 import { t } from '../i18n.js';
 import { load, save } from '../storage.js';
-import { esc } from './dom.js';
+import { esc, announce, clearToast } from './dom.js';
 import { icon } from './icons.js';
 import { bestFor } from './records.js';
 import { teamLogo, wireLogos, preloadLogo } from './logo.js';
@@ -15,6 +15,7 @@ const EMOJI = { bronze: '🥉', silver: '🥈', gold: '🥇' };
 
 // challenge: { score, timeMs, seed } when the run answers a friend's link; a rematch passes the same one again.
 export function startRun(ctx, game, challenge = null) {
+  clearToast();
   const total = ctx.league.teams.length;
   const state = {
     run: newRun(game, ctx.league, challenge?.seed ?? newSeed()),
@@ -64,7 +65,7 @@ export function startRun(ctx, game, challenge = null) {
       </div>`;
   }
 
-  function show(announce = '') {
+  function show(said = '') {
     const q = current(state.run);
     ctx.app.innerHTML = `
       <section class="screen play game-${game.id}" data-seed="${state.run.seed}">
@@ -74,13 +75,13 @@ export function startRun(ctx, game, challenge = null) {
         <div class="answers">
           ${q.options.map((o) => `<button type="button" class="answer" data-key="${esc(o.key)}">${esc(o.label)}</button>`).join('')}
         </div>
-        <p class="sr-only" aria-live="polite">${esc(announce)}</p>
       </section>`;
     ctx.app.querySelectorAll('.answer').forEach((b) => b.addEventListener('click', () => pick(b)));
     ctx.app.querySelector('.quit')?.addEventListener('click', quit);
     wireLogos(ctx.app);
     preloadLogo(ctx, state.run.questions[state.run.index + 1]?.prompt.team);
     ctx.app.querySelector('.big').focus({ preventScroll: true });
+    if (said) announce(said);
     state.shownAt = performance.now();
     state.locked = false;
     clearInterval(state.timer);
@@ -111,7 +112,7 @@ export function startRun(ctx, game, challenge = null) {
     }
     button.classList.add('wrong');
     button.insertAdjacentHTML('beforeend', icon('x'));
-    ctx.app.querySelector('[aria-live]').textContent = t().sr.wrong(q.answer.label);
+    announce(t().sr.wrong(q.answer.label));
     // A tap skips the hold. Listening for the click (not the touch start) keeps that same tap from also
     // pressing a button on the end screen that appears under the finger.
     const skip = () => {

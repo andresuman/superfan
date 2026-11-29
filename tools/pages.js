@@ -68,6 +68,7 @@ function page({ depth, league, previewId, path, teamCount, absolute = false }) {
 </head>
 <body>
 <main id="app"></main>
+<p id="live" class="sr-only" aria-live="polite"></p>
 <noscript>Superfan needs JavaScript. · O Superfan precisa de JavaScript.</noscript>
 <!-- Cloudflare Web Analytics: counts visits anonymously. If it fails or is blocked, the game is unaffected. -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${ANALYTICS_TOKEN}"}'></script>
