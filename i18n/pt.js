@@ -54,6 +54,7 @@ export default {
   by: 'por @andresuman',
   madeBy: 'Desenvolvido por @andresuman',
   profile: (site) => `${site} de @andresuman`,
+  repo: (site) => `Superfan no ${site}`,
   about: 'sobre',
   close: 'Fechar',
   aboutText: [
