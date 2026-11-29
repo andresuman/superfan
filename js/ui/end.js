@@ -11,7 +11,14 @@ import { saveResult } from './records.js';
 import { teamLogo, wireLogos } from './logo.js';
 import { startRun } from './play.js';
 
-function reaction(run, total) {
+// In a challenge the headline reacts to the friend's score first; otherwise to the medal ladder.
+function reaction(run, total, challenge) {
+  if (challenge) {
+    const diff = run.score - challenge.score;
+    if (diff > 0) return t().reactions.beat;
+    if (diff === 0 && beatsChallenge(run, challenge)) return t().reactions.wonOnTime;
+    return diff >= -2 ? t().reactions.almost : t().reactions.notThisTime;
+  }
   const next = nextMedal(run.score, total);
   if (next.missing <= 2 && run.score > 0) return t().reactions.close(t().medals[next.medal.id]);
   const medal = medalFor(run.score, total);
@@ -93,8 +100,7 @@ export function renderEnd(ctx, game, run, challenge) {
   const recordChip = record ? `<span class="chip record">${esc(t().newRecord)}</span>` : '';
   const time = run.score > 0 && run.timeMs >= 1000 ? formatTime(run.timeMs) : '';
   const meta = [medal && `${medal.emoji} <span class="medal-name">${esc(t().medals[medal.id])}</span>`, time].filter(Boolean).join(' · ');
-  // In a challenge, Again is a rematch of the same run; "New run" starts a fresh one.
-  const newRun = challenge ? `<button type="button" class="link" data-act="new">${esc(t().newRun)}</button>` : '';
+  // In a challenge, Again is a rematch of the same run; a fresh run starts from the home screen.
 
   const body = perfect
     ? `
@@ -113,11 +119,10 @@ export function renderEnd(ctx, game, run, challenge) {
           <button type="button" class="btn secondary" data-act="again">${icon('again')} ${esc(t().again)}</button>
           <a class="btn secondary" href="${ctx.urlFor(league.id, nextGame.id)}" data-nav>${esc(t().games[nextGame.id])} ▸</a>
         </div>
-        ${newRun}
       </div>`
     : `
       <div class="result">
-        <h1 class="react">${esc(reaction(run, total))}</h1>
+        <h1 class="react">${esc(reaction(run, total, challenge))}</h1>
         <p class="score"><span class="count-up">${run.score}</span><small>/${total}</small></p>
         ${meta ? `<p class="muted">${meta}</p>` : ''}
         <div class="chips">${recordChip}${vsFriend}</div>
@@ -127,7 +132,7 @@ export function renderEnd(ctx, game, run, challenge) {
         <button type="button" class="btn primary" data-act="again">${icon('again')} ${esc(t().again)}</button>
         <button type="button" class="btn secondary" data-act="share">${icon('share')} ${esc(t().challenge)}</button>
       </div>
-      <div class="links">${newRun}<a class="home-link" href="${ctx.urlFor(league.id)}" data-nav aria-label="${esc(t().home)}">${icon('home')}</a></div>`;
+      <div class="links"><a class="home-link" href="${ctx.urlFor(league.id)}" data-nav aria-label="${esc(t().home)}">${icon('home')}</a></div>`;
 
   ctx.app.innerHTML = `<section class="screen end ${perfect ? 'is-gold' : ''} game-${game.id}">${body}</section>`;
   wireLogos(ctx.app);
@@ -137,8 +142,4 @@ export function renderEnd(ctx, game, run, challenge) {
   ctx.app.querySelector('h1').focus({ preventScroll: true });
   ctx.app.querySelector('[data-act="share"]').addEventListener('click', share);
   ctx.app.querySelector('[data-act="again"]').addEventListener('click', () => startRun(ctx, game, challenge));
-  ctx.app.querySelector('[data-act="new"]')?.addEventListener('click', () => {
-    history.replaceState(null, '', ctx.urlFor(league.id, game.id));
-    startRun(ctx, game);
-  });
 }

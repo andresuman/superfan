@@ -15,10 +15,11 @@ export default {
   ask: { teams: 'Which team?', cities: 'Where are they from?', stadiums: 'Whose stadium is it?', divisions: 'Which division?' },
   intro: "One miss and it's over.",
   medals: { bronze: 'bronze', silver: 'silver', gold: 'gold' },
-  reactions: { close: (medal) => `So close to ${medal}!`, great: 'Great run!', good: 'Nice run!', warm: 'Keep going!', start: 'Rough start!' },
+  reactions: {
+    beat: 'You beat it!', wonOnTime: 'Won on time!', almost: 'So close!', notThisTime: 'Not this time',
+    close: (medal) => `So close to ${medal}!`, great: 'Great run!', good: 'Nice run!', warm: 'Keep going!', start: 'Rough start!' },
   newRecord: 'New record!',
   again: 'Again',
-  newRun: 'New run',
   challenge: 'Challenge',
   challengeFriends: 'Challenge friends',
   home: 'Home',
