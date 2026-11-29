@@ -1,3 +1,5 @@
+import { beatsChallenge } from './challenge.js';
+
 const MEDALS = [
   { id: 'gold', share: 1, emoji: '🥇' },
   { id: 'silver', share: 2 / 3, emoji: '🥈' },
@@ -30,25 +32,15 @@ export function formatTime(ms) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
-// Rows of 8: right answers, then the miss (if any), then the teams not reached.
-export function resultGrid(score, total) {
-  const cells = Array.from({ length: total }, (_, i) => (i < score ? '🟩' : i === score ? '🟥' : '⬜'));
-  const rows = [];
-  for (let i = 0; i < total; i += 8) rows.push(cells.slice(i, i + 8).join(''));
-  return rows.join('\n');
-}
-
-// Words come from the UI language: gameName, level, cta ("Beat me:"), and optional reply and perfect lines.
-export function shareText({ emoji, gameName, level, score, total, timeMs, url, cta, reply, perfect }) {
-  const medal = medalFor(score, total);
-  return [
-    `${emoji} Superfan · ${gameName} (${level})`,
-    reply,
-    `${score}/${total}${medal ? ` ${medal.emoji}` : ''} · ${formatTime(timeMs)}`,
-    score === total ? perfect : null,
-    resultGrid(score, total),
-    `${cta} ${url}`,
-  ]
-    .filter(Boolean)
-    .join('\n');
+// Which share sentence fits the run: a challenge reply (beat, lost or tie decided on time) or, without a
+// challenge, a plain result (zero, normal or perfect). The words live in the UI language files.
+export function shareCase(run, total, challenge) {
+  const perfect = run.score === total;
+  if (challenge) {
+    if (run.score === challenge.score) return beatsChallenge(run, challenge) ? 'tieWon' : 'tieLost';
+    if (run.score > challenge.score) return perfect ? 'beatPerfect' : 'beat';
+    return 'lost';
+  }
+  if (run.score === 0) return 'zero';
+  return perfect ? 'perfect' : 'normal';
 }

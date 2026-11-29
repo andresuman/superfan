@@ -5,7 +5,7 @@ import { icon } from './icons.js';
 // Pieces shared by several screens: the top bar, the footer and the "about" panel.
 
 const INSTAGRAM = 'https://www.instagram.com/andresuman/';
-const GITHUB = 'https://github.com/andresuman';
+const GITHUB = 'https://github.com/andresuman/superfan';
 
 export function topBar(ctx) {
   const other = lang() === 'pt' ? 'en' : 'pt';
@@ -22,14 +22,14 @@ export function footer() {
     ${social('icon-link')}</footer>`;
 }
 
-// Links to the maintainer's profiles, as bare icons (footer) or icon and name (about panel).
+// The maintainer's Instagram and the project's GitHub repository, as bare icons (footer) or icon and name (about panel).
 function social(className, withNames = false) {
   return [
-    ['instagram', INSTAGRAM, 'Instagram'],
-    ['github', GITHUB, 'GitHub'],
+    ['instagram', INSTAGRAM, 'Instagram', t().profile],
+    ['github', GITHUB, 'GitHub', t().repo],
   ]
-    .map(([id, href, name]) => {
-      const label = withNames ? '' : ` aria-label="${esc(t().profile(name))}"`;
+    .map(([id, href, name, describe]) => {
+      const label = withNames ? '' : ` aria-label="${esc(describe(name))}"`;
       return `<a class="${className}" href="${href}" target="_blank" rel="noopener"${label}>${icon(id)}${withNames ? ` ${name}` : ''}</a>`;
     })
     .join('');

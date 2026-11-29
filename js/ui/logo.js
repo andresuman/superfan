@@ -4,8 +4,17 @@ import { esc } from './dom.js';
 export function teamLogo(ctx, team, className = '') {
   const fallback = `<span class="logo-fallback ${className}" style="background:${team.colors[0]}">${esc(team.id.toUpperCase())}</span>`;
   if (!team.logo) return fallback;
-  const src = new URL(`assets/logos/${ctx.league.id}/${team.logo}`, ctx.root).href;
+  const src = logoUrl(ctx, team);
   return `<img class="logo ${className}" src="${src}" alt="" data-fallback="${esc(fallback)}">`;
+}
+
+export function logoUrl(ctx, team) {
+  return new URL(`assets/logos/${ctx.league.id}/${team.logo}`, ctx.root).href;
+}
+
+// Loads a logo ahead of time, so the next question's logo is ready when it appears.
+export function preloadLogo(ctx, team) {
+  if (team?.logo) new Image().src = logoUrl(ctx, team);
 }
 
 // Swaps a logo that fails to load for its fallback circle.

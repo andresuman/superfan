@@ -40,12 +40,12 @@ It should feel like a game hub, not an app menu.
   - a small "NEW" sticker while the game has never been played.
 - Tiles pop in one after the other when the screen opens and press in when tapped.
 - All games are playable from the start.
-- A small footer: "Fan project, not affiliated with any league or team" and, below it, "by @andresuman" followed by small Instagram and GitHub icons. The name opens the about panel (the full disclaimer, the removal contact and Instagram and GitHub buttons); the icons go straight to the profiles. The icons are muted, never in brand colors.
+- A small footer: "Fan project, not affiliated with any league or team" and, below it, "by @andresuman" followed by small Instagram and GitHub icons. The name opens the about panel (the full disclaimer, the removal contact and Instagram and GitHub buttons); the icons go straight to the maintainer's Instagram and to the project's GitHub repository. The icons are muted, never in brand colors.
 - No team logos on the home screen.
 
 ## Run flow (current game format: "Sudden death")
 
-1. Tapping a game starts the run immediately. First time only: a one-line instruction ("Get every team right. One miss and it's over."). A challenge link shows the challenge card first (see Sharing).
+1. Tapping a game starts the run immediately. First time only: one muted line under the progress bar, "One miss and it's over." / "Um erro e acabou." (the medal marks are on the bar). A challenge link shows the challenge card first (see Sharing).
 2. Each team appears once per run, in an order and with options generated from a random seed, so the same seed replays the same run.
 3. **Question screen:**
    - At the top: a ✕ that quits the run at any time (nothing is saved, the player goes home), `14/32`, the running time, and a progress bar in the game's color with the medal marks (🥉10, 🥈21, 🥇32) and a tick at the player's best score (or the friend's score in a challenge).
@@ -57,9 +57,8 @@ It should feel like a game hub, not an app menu.
 7. **End screen** (fits a 320×568 screen without scrolling, content centered on taller screens):
    - A short reaction headline based on the score (e.g. "So close to silver!" / "Quase prata!").
    - Result (`19/32`, counting up from 0), medal and time (no time when the score is 0), whether it is a new record and, in a challenge, the difference to the friend (`+4 vs your friend` / `+4 vs rival`; on the same score, the faster time wins, and the same score in the same second does not beat the friend).
-   - The next goal: "2 more for 🥈" / "Faltam 2 para a 🥈".
-   - A card with what was missed: the player's answer, the right answer and the right team's logo, with a context line built from the data: full team name, division, stadium and where it is (e.g. `New England Patriots · AFC East · Gillette Stadium, Foxborough, MA`).
-   - Right below it, **Again** and **Challenge** side by side, same size. **Other games** as a text link.
+   - A card with what was missed: the player's answer (lighter red, with ✕) and the right answer (bold, with ✓), with no labels on screen (screen readers hear "Your answer" / "Right answer"), the right team's logo, with a context line built from the data: full team name, division, stadium and where it is (e.g. `New England Patriots · AFC East · Gillette Stadium, Foxborough, MA`).
+   - Right below it, **Again** and **Challenge** side by side, same size. A small round home button below them (light gray circle, dark icon) goes back to the games.
    - In a challenge, **Again** is a rematch of the same run against the same friend's score; a **New run** link starts a fresh one.
 8. **Gold screen** (every team right): the gold medal with a confetti burst behind it that then falls away, "You're a Superfan!" / "Você é Superfan!", "Perfect score: 32/32" / "Gabaritou: 32/32", the time large with a "New record!" chip when it is one, "Can you do it faster?", **Challenge friends** / **Desafiar a galera** as the primary button, then **Again** and a link to the next game.
 
@@ -79,21 +78,23 @@ Correct/wrong feedback uses color plus an icon, never color alone. With reduced 
 
 ## Sharing
 
-**Share text.** Plain text with the score, a spoiler-free grid and a challenge link. The grid has rows of 8: 🟩 for each right answer, 🟥 for the miss, ⬜ for the teams not reached. Game and level names are translated. League trademarks never appear (🏈 stands for the league).
+**Share text.** One sentence, like a person talking, then the challenge link alone on the next line (messaging apps build the preview from it, so the visual comes from the game's preview image). It always names the game and Superfan, because messages get forwarded; it never names the league (🏈 stands for it). The time appears only with a perfect score.
 
 ```
-🏈 Superfan · Divisions (Hard)
-23/32 🥈 · 1:12
-🟩🟩🟩🟩🟩🟩🟩🟩
-🟩🟩🟩🟩🟩🟩🟩🟩
-🟩🟩🟩🟩🟩🟩🟩🟥
-⬜⬜⬜⬜⬜⬜⬜⬜
-Beat me: https://andresuman.github.io/superfan/nfl/divisions/#c=23.72.k9f2
+🏈 Fiz 19/32 🥉 em Divisões no Superfan. Consegue me superar?
+https://andresuman.github.io/superfan/nfl/divisions/#c=19.58.k9f2
 ```
 
-- Portuguese: `🏈 Superfan · Divisões (Difícil)` and `Supera meu placar:`.
-- Gold adds a line: "Perfect score! ⚡" / "Gabaritei! ⚡".
-- Answering a challenge, the first line after the title answers the friend: "Beat your 23 with 27 😤" / "Superei seus 23 com 27 😤" (or "Couldn't beat your 23 😅" / "Não superei seus 23 😅").
+| Case | English | Portuguese |
+|---|---|---|
+| Result | I got 19/32 🥉 in Divisions on Superfan. Can you beat me? | Fiz 19/32 🥉 em Divisões no Superfan. Consegue me superar? |
+| 0 | Missed the very first one in Divisions on Superfan 😅 Can you do better? | Errei logo a primeira em Divisões no Superfan 😅 Consegue fazer melhor? |
+| Perfect | Perfect score in Divisions on Superfan: 32/32 🥇 in 1:48. Can you do it faster? | Gabaritei Divisões no Superfan: 32/32 🥇 em 1:48. Consegue mais rápido? |
+| Beat a challenge | Beat your 23 in Divisions on Superfan: I got 27/32 🥈. Your turn! | Superei seus 23 em Divisões no Superfan: fiz 27/32 🥈. Sua vez! |
+| Beat it with a perfect score | Beat your 23 in Divisions on Superfan: perfect 32/32 🥇 in 1:48. Your turn! | Superei seus 23 em Divisões no Superfan: gabaritei 32/32 🥇 em 1:48. Sua vez! |
+| Lost a challenge | I got 21/32 in Divisions on Superfan and couldn't beat your 23. Rematch? | Fiz 21/32 em Divisões no Superfan e não superei seus 23. Revanche? |
+| Tie, won on time | Tied your 23 in Divisions on Superfan and won on time. Your turn! | Empatei seus 23 em Divisões no Superfan e ganhei no tempo. Sua vez! |
+| Tie, lost on time | Tied your 23 in Divisions on Superfan but lost on time. Rematch? | Empatei seus 23 em Divisões no Superfan, mas perdi no tempo. Revanche? |
 
 **How it is shared.** The **Challenge** button opens the device share sheet with the text, link included in the text. Where that is not available, the text is copied and a "Copied!" toast shows. Closing the share sheet does nothing.
 
@@ -123,7 +124,7 @@ All four are generated from the same league data.
 ### 2. Cities — Easy
 - **Question:** team name.
 - **Options:** 4 locations.
-- The team's logo sits next to its name; the name stays. Some logos hint at the answer (e.g. a city's initials); that is accepted in this easy game, since it also teaches the logos.
+- The team's logo sits above its name; the name stays the question. Some logos hint at the answer (e.g. a city's initials); that is accepted in this easy game, since it also teaches the logos.
 - The answer is the location the team represents (a city, state or region, e.g. `Baltimore`, `Carolina`, `New England`); the context line shows where the stadium actually is (e.g. Patriots play in Foxborough; Giants and Jets play in New Jersey).
 
 ### 3. Stadiums — Medium
@@ -134,7 +135,7 @@ All four are generated from the same league data.
 ### 4. Divisions — Hard
 - **Question:** team name.
 - **Options:** 4 divisions.
-- The team's logo sits above its name, small; the name stays big because the name is the question.
+- The team's logo sits above its name, as in Cities; the name stays the question.
 - The end screen shows the whole division with its 4 teams.
 
 ## Data
@@ -161,7 +162,7 @@ Stadium names and team details change. Review the data against official team and
 
 ## Logos
 
-- Logos appear only inside the games: in answer feedback, to identify the correct team, and in the Cities and Divisions questions, next to or above the team name (the name always stays). Never on the home screen, in the Superfan brand, icon, link previews or promotion.
+- Logos appear only inside the games: in answer feedback, to identify the correct team, and in the Cities and Divisions questions, above the team name (the name always stays). Never on the home screen, in the Superfan brand, icon, link previews or promotion.
 - Logo files live in their own folder (`assets/logos/<league>/`), separate from code and data, so they can be removed on request without affecting anything else.
 - The game must work without logos: if an image is missing, show a circle with the team's colors and abbreviation.
 - A short disclaimer is in the footer of the home and challenge screens (where people arrive from a shared link), linking to the full text.

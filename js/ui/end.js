@@ -1,5 +1,5 @@
 import { games } from '../engine/games.js';
-import { medalFor, nextMedal, formatTime, shareText } from '../engine/results.js';
+import { medalFor, nextMedal, formatTime, shareCase } from '../engine/results.js';
 import { challengeHash, beatsChallenge } from '../engine/challenge.js';
 import { contextLine } from '../engine/teams.js';
 import { isPerfect } from '../engine/run.js';
@@ -34,8 +34,8 @@ function missedCard(ctx, game, run) {
   return `
     <div class="missed">
       ${teamLogo(ctx, team)}
-      <p class="no"><span class="tag">${esc(t().you)}</span>${icon('x')} ${esc(picked.label)}</p>
-      <p class="yes"><span class="tag">${esc(t().right)}</span>${icon('check')} ${esc(question.answer.label)}</p>
+      <p class="no"><span class="sr-only">${esc(t().sr.yourAnswer)}</span>${icon('x')} ${esc(picked.label)}</p>
+      <p class="yes"><span class="sr-only">${esc(t().sr.rightAnswer)}</span>${icon('check')} ${esc(question.answer.label)}</p>
       <p class="ctx">${esc(contextLine(team))}</p>
       ${division}
     </div>`;
@@ -72,31 +72,25 @@ export function renderEnd(ctx, game, run, challenge) {
   const record = saveResult(league.id, game.id, run);
   const medal = medalFor(run.score, total);
   const perfect = isPerfect(run);
-  const next = nextMedal(run.score, total);
   const nextGame = games[(games.indexOf(game) + 1) % games.length];
   const won = challenge && beatsChallenge(run, challenge);
 
   const share = async () => {
-    const reply = challenge && (won ? t().share.beat(challenge.score, run.score) : t().share.lost(challenge.score));
-    const text = shareText({
-      emoji: league.emoji,
-      gameName: t().games[game.id],
-      level: t().levels[game.level],
-      score: run.score,
-      total,
-      timeMs: run.timeMs,
-      url: ctx.urlFor(league.id, game.id) + challengeHash(run),
-      cta: t().share.cta,
-      reply,
-      perfect: t().share.perfect,
+    const sentence = t().share[shareCase(run, total, challenge)]({
+      game: t().games[game.id],
+      score: `${run.score}/${total}`,
+      medal: medal ? ` ${medal.emoji}` : '',
+      friend: challenge?.score,
+      time: formatTime(run.timeMs),
     });
+    // The link goes alone on the last line: messaging apps build the preview from it.
+    const text = `${league.emoji} ${sentence}\n${ctx.urlFor(league.id, game.id)}${challengeHash(run)}`;
     if ((await shareOrCopy(text)) === 'copied') toast(t().copied);
   };
 
   const diff = challenge && run.score - challenge.score;
   const vsFriend = challenge ? `<span class="chip">${esc(diff === 0 ? t().tie(won) : t().vsFriend(diff))}</span>` : '';
   const recordChip = record ? `<span class="chip record">${esc(t().newRecord)}</span>` : '';
-  const nextChip = next ? `<span class="chip">${esc(t().moreFor(next.missing, next.medal.id, next.medal.emoji))}</span>` : '';
   const time = run.score > 0 ? formatTime(run.timeMs) : '';
   const meta = [medal && `${medal.emoji} <span class="medal-name">${esc(t().medals[medal.id])}</span>`, time].filter(Boolean).join(' · ');
   // In a challenge, Again is a rematch of the same run; "New run" starts a fresh one.
@@ -126,14 +120,14 @@ export function renderEnd(ctx, game, run, challenge) {
         <h1 class="react">${esc(reaction(run, total))}</h1>
         <p class="score"><span class="count-up">${run.score}</span><small>/${total}</small></p>
         ${meta ? `<p class="muted">${meta}</p>` : ''}
-        <div class="chips">${recordChip}${vsFriend}${nextChip}</div>
+        <div class="chips">${recordChip}${vsFriend}</div>
       </div>
       ${missedCard(ctx, game, run)}
       <div class="pair">
         <button type="button" class="btn primary" data-act="again">${icon('again')} ${esc(t().again)}</button>
         <button type="button" class="btn secondary" data-act="share">${icon('share')} ${esc(t().challenge)}</button>
       </div>
-      <div class="links">${newRun}<a class="link" href="${ctx.urlFor(league.id)}" data-nav>${esc(t().otherGames)}</a></div>`;
+      <div class="links">${newRun}<a class="home-link" href="${ctx.urlFor(league.id)}" data-nav aria-label="${esc(t().home)}">${icon('home')}</a></div>`;
 
   ctx.app.innerHTML = `<section class="screen end ${perfect ? 'is-gold' : ''} game-${game.id}">${body}</section>`;
   wireLogos(ctx.app);
