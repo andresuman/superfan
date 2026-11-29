@@ -29,6 +29,7 @@ export default {
   friendDid: (time) => `Tempo de quem te desafiou: ${time}`,
   beatIt: 'Duvido você bater.',
   start: 'Começar',
+  quit: 'Sair',
   passed: 'Passou!',
   copied: 'Copiado!',
   sr: {

@@ -38,6 +38,7 @@ export function startRun(ctx, game, challenge = null) {
     const score = state.run.score;
     return `
       <div class="bar">
+        <button type="button" class="quit" aria-label="${esc(t().quit)}">✕</button>
         <span class="count">${score}/${total}</span>
         <div class="track" role="progressbar" aria-label="${esc(t().sr.progress)}" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${score}">
           <div class="fill" style="transform:scaleX(${score / total})"></div>
@@ -78,6 +79,7 @@ export function startRun(ctx, game, challenge = null) {
         <p class="sr-only" aria-live="polite">${esc(announce)}</p>
       </section>`;
     ctx.app.querySelectorAll('.answer').forEach((b) => b.addEventListener('click', () => pick(b)));
+    ctx.app.querySelector('.quit')?.addEventListener('click', quit);
     ctx.app.querySelector('.big').focus({ preventScroll: true });
     state.shownAt = performance.now();
     state.locked = false;
@@ -154,6 +156,13 @@ export function startRun(ctx, game, challenge = null) {
   function finish() {
     clearInterval(state.timer);
     renderEnd(ctx, game, state.run, challenge);
+  }
+
+  // Quitting abandons the run: nothing is saved (records are only written on the end screen)
+  // and the player goes back home.
+  function quit() {
+    clearInterval(state.timer);
+    ctx.navigate(ctx.urlFor(ctx.league.id));
   }
 
   show();

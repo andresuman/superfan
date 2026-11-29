@@ -29,6 +29,7 @@ export default {
   friendDid: (time) => `Your friend's time: ${time}`,
   beatIt: 'Beat it.',
   start: 'Start',
+  quit: 'Quit',
   passed: 'Passed!',
   copied: 'Copied!',
   sr: {

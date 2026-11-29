@@ -48,7 +48,7 @@ It should feel like a game hub, not an app menu.
 1. Tapping a game starts the run immediately. First time only: a one-line instruction ("Get every team right. One miss and it's over."). A challenge link shows the challenge card first (see Sharing).
 2. Each team appears once per run, in an order and with options generated from a random seed, so the same seed replays the same run.
 3. **Question screen:**
-   - At the top: `14/32`, the running time, and a progress bar in the game's color with the medal marks (🥉10, 🥈21, 🥇32) and a tick at the player's best score (or the friend's score in a challenge).
+   - At the top: a ✕ that quits the run at any time (nothing is saved, the player goes home), `14/32`, the running time, and a progress bar in the game's color with the medal marks (🥉10, 🥈21, 🥇32) and a tick at the player's best score (or the friend's score in a challenge).
    - In the middle: a short question line ("Which team?"), then the question, large.
    - At the bottom: 4 stacked answer buttons, at least 56 px tall.
 4. **Correct:** the button fills green with ✓ and pulses; the next question slides in about 400 ms after the tap.

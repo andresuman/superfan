@@ -110,6 +110,8 @@ h1:focus { outline: none; }
 
 /* Question */
 .bar { display: flex; align-items: center; gap: 0.6rem; padding-bottom: 1rem; }
+.quit { flex: none; width: 3rem; height: 3rem; display: grid; place-items: center; font-size: 1.3rem; color: var(--muted); border-radius: 99px; }
+.quit:active { transform: scale(0.96); }
 .count, .time { font-family: var(--display); font-weight: 700; font-size: 1.4rem; font-variant-numeric: tabular-nums; }
 .time { color: var(--muted); min-width: 2.6em; text-align: right; }
 .track { flex: 1; height: 0.6rem; background: var(--line); border-radius: 99px; position: relative; }

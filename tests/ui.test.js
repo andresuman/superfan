@@ -1,0 +1,128 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { findGame } from '../js/engine/games.js';
+import { newRun, current, answer } from '../js/engine/run.js';
+import { bestFor } from '../js/ui/records.js';
+
+// The play screen is tested against a fake DOM: the app root stores its markup as a string, and
+// querySelector/querySelectorAll return stubs. Enough of the real screen runs to click the quit
+// button and to answer questions, without a browser.
+
+// navigator is getter-only on globalThis in Node, so it is defined rather than assigned.
+Object.defineProperty(globalThis, 'navigator', { value: { language: 'en-US' }, configurable: true });
+Object.defineProperty(globalThis, 'document', {
+  value: {
+    documentElement: { lang: 'en' },
+    addEventListener() {},
+    querySelector: () => null,
+    createElement: () => elementStub(),
+    body: { append() {} },
+  },
+  configurable: true,
+});
+globalThis.CSS = { escape: (s) => s };
+globalThis.matchMedia = () => ({ matches: false });
+
+const store = new Map();
+Object.defineProperty(globalThis, 'localStorage', {
+  value: { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) },
+  configurable: true,
+});
+
+const { startRun } = await import('../js/ui/play.js');
+
+const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
+const nfl = { ...read('leagues/nfl/league.json'), teams: read('leagues/nfl/teams.json') };
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function elementStub() {
+  const listeners = new Map();
+  const classes = [];
+  return {
+    textContent: '',
+    style: {},
+    dataset: {},
+    classes,
+    classList: { add: (...names) => classes.push(...names), remove: () => {} },
+    isConnected: false,
+    addEventListener: (type, fn) => listeners.set(type, fn),
+    click: () => listeners.get('click')?.(),
+    insertAdjacentHTML: () => {},
+    focus: () => {},
+  };
+}
+
+function fakeApp() {
+  let html = '';
+  const quit = elementStub();
+  const big = elementStub();
+  const time = elementStub();
+  const count = elementStub();
+  const fill = elementStub();
+  const live = elementStub();
+  const tick = elementStub();
+  const pins = [elementStub(), elementStub(), elementStub()];
+  let answerButtons = [];
+  const app = {
+    set innerHTML(v) {
+      html = v;
+      answerButtons = [...v.matchAll(/data-key="([^"]+)"/g)].map((m) => {
+        const b = elementStub();
+        b.dataset.key = m[1];
+        return b;
+      });
+    },
+    get innerHTML() {
+      return html;
+    },
+    querySelector(sel) {
+      if (sel === '.quit') return quit;
+      if (sel === '.big') return big;
+      if (sel === '.time') return time;
+      if (sel === '.count') return count;
+      if (sel === '.fill') return fill;
+      if (sel === '[aria-live]') return live;
+      if (sel === '.tick') return tick;
+      if (sel === '.play') {
+        const el = elementStub();
+        el.dataset.seed = /data-seed="([^"]+)"/.exec(html)?.[1];
+        return el;
+      }
+      const m = /^\.answer\[data-key="([^"]+)"\]$/.exec(sel);
+      if (m) return answerButtons.find((b) => b.dataset.key === m[1]) ?? elementStub();
+      return null;
+    },
+    querySelectorAll(sel) {
+      if (sel === '.answer') return answerButtons;
+      if (sel === '.pin') return pins;
+      return [];
+    },
+  };
+  return { app, quit, pins, tick, get html() { return html; }, get answerButtons() { return answerButtons; } };
+}
+
+function ctxFor(fake) {
+  const navigated = [];
+  return {
+    ctx: {
+      app: fake.app,
+      root: new URL('../', import.meta.url),
+      league: nfl,
+      navigate: (href) => navigated.push(href),
+      urlFor: (leagueId, gameId) => (gameId ? `/${leagueId}/${gameId}/` : `/${leagueId}/`),
+    },
+    navigated,
+  };
+}
+
+test('quitting mid-run saves nothing and goes home', () => {
+  const fake = fakeApp();
+  const { ctx, navigated } = ctxFor(fake);
+  startRun(ctx, findGame('teams'));
+  assert.match(fake.html, /class="quit" aria-label="Quit"/, 'a quit button with a label is in the bar');
+  fake.quit.click();
+  assert.deepEqual(navigated, ['/nfl/'], 'quit goes to the league home');
+  assert.equal(bestFor('nfl', 'teams'), null, 'no partial record was saved');
+});
