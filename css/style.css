@@ -127,7 +127,7 @@ h1:focus { outline: none; }
 .pin.pulse { animation: pinpulse 600ms; }
 .tick.pulse { animation: tickpulse 600ms; }
 .prompt { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 0.7rem; padding: 0.5rem 0; animation: slide 200ms both; }
-.intro { font-size: 0.8rem; background: var(--surface); border-radius: 0.75rem; padding: 0.5rem 0.75rem; }
+.intro { font-size: 0.85rem; color: var(--muted); text-align: center; }
 .ask { font-weight: 700; color: var(--game); }
 .big { font-family: var(--display); font-weight: 700; font-size: clamp(2.2rem, 11vw, 3rem); line-height: 1; overflow-wrap: anywhere; }
 .logo.prompt-logo, .logo-fallback.prompt-logo { width: 3.5rem; height: 3.5rem; flex: none; }

@@ -45,7 +45,7 @@ It should feel like a game hub, not an app menu.
 
 ## Run flow (current game format: "Sudden death")
 
-1. Tapping a game starts the run immediately. First time only: a one-line instruction ("Get every team right. One miss and it's over."). A challenge link shows the challenge card first (see Sharing).
+1. Tapping a game starts the run immediately. First time only: one muted line under the progress bar, "One miss and it's over." / "Um erro e acabou." (the medal marks are on the bar). A challenge link shows the challenge card first (see Sharing).
 2. Each team appears once per run, in an order and with options generated from a random seed, so the same seed replays the same run.
 3. **Question screen:**
    - At the top: a ✕ that quits the run at any time (nothing is saved, the player goes home), `14/32`, the running time, and a progress bar in the game's color with the medal marks (🥉10, 🥈21, 🥇32) and a tick at the player's best score (or the friend's score in a challenge).
@@ -78,21 +78,23 @@ Correct/wrong feedback uses color plus an icon, never color alone. With reduced 
 
 ## Sharing
 
-**Share text.** Plain text with the score, a spoiler-free grid and a challenge link. The grid has rows of 8: 🟩 for each right answer, 🟥 for the miss, ⬜ for the teams not reached. Game and level names are translated. League trademarks never appear (🏈 stands for the league).
+**Share text.** One sentence, like a person talking, then the challenge link alone on the next line (messaging apps build the preview from it, so the visual comes from the game's preview image). It always names the game and Superfan, because messages get forwarded; it never names the league (🏈 stands for it). The time appears only with a perfect score.
 
 ```
-🏈 Superfan · Divisions (Hard)
-23/32 🥈 · 1:12
-🟩🟩🟩🟩🟩🟩🟩🟩
-🟩🟩🟩🟩🟩🟩🟩🟩
-🟩🟩🟩🟩🟩🟩🟩🟥
-⬜⬜⬜⬜⬜⬜⬜⬜
-Beat me: https://andresuman.github.io/superfan/nfl/divisions/#c=23.72.k9f2
+🏈 Fiz 19/32 🥉 em Divisões no Superfan. Consegue me superar?
+https://andresuman.github.io/superfan/nfl/divisions/#c=19.58.k9f2
 ```
 
-- Portuguese: `🏈 Superfan · Divisões (Difícil)` and `Supera meu placar:`.
-- Gold adds a line: "Perfect score! ⚡" / "Gabaritei! ⚡".
-- Answering a challenge, the first line after the title answers the friend: "Beat your 23 with 27 😤" / "Superei seus 23 com 27 😤" (or "Couldn't beat your 23 😅" / "Não superei seus 23 😅").
+| Case | English | Portuguese |
+|---|---|---|
+| Result | I got 19/32 🥉 in Divisions on Superfan. Can you beat me? | Fiz 19/32 🥉 em Divisões no Superfan. Consegue me superar? |
+| 0 | Missed the very first one in Divisions on Superfan 😅 Can you do better? | Errei logo a primeira em Divisões no Superfan 😅 Consegue fazer melhor? |
+| Perfect | Perfect score in Divisions on Superfan: 32/32 🥇 in 1:48. Can you do it faster? | Gabaritei Divisões no Superfan: 32/32 🥇 em 1:48. Consegue mais rápido? |
+| Beat a challenge | Beat your 23 in Divisions on Superfan: I got 27/32 🥈. Your turn! | Superei seus 23 em Divisões no Superfan: fiz 27/32 🥈. Sua vez! |
+| Beat it with a perfect score | Beat your 23 in Divisions on Superfan: perfect 32/32 🥇 in 1:48. Your turn! | Superei seus 23 em Divisões no Superfan: gabaritei 32/32 🥇 em 1:48. Sua vez! |
+| Lost a challenge | I got 21/32 in Divisions on Superfan and couldn't beat your 23. Rematch? | Fiz 21/32 em Divisões no Superfan e não superei seus 23. Revanche? |
+| Tie, won on time | Tied your 23 in Divisions on Superfan and won on time. Your turn! | Empatei seus 23 em Divisões no Superfan e ganhei no tempo. Sua vez! |
+| Tie, lost on time | Tied your 23 in Divisions on Superfan but lost on time. Rematch? | Empatei seus 23 em Divisões no Superfan, mas perdi no tempo. Revanche? |
 
 **How it is shared.** The **Challenge** button opens the device share sheet with the text, link included in the text. Where that is not available, the text is copied and a "Copied!" toast shows. Closing the share sheet does nothing.
 

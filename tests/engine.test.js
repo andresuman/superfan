@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { games, findGame } from '../js/engine/games.js';
 import { newRun, current, answer, isPerfect } from '../js/engine/run.js';
-import { medalFor, medalThreshold, nextMedal, isBetter, formatTime, resultGrid, shareText } from '../js/engine/results.js';
+import { medalFor, medalThreshold, nextMedal, isBetter, formatTime, shareCase } from '../js/engine/results.js';
+import en from '../i18n/en.js';
+import pt from '../i18n/pt.js';
 import { challengeHash, parseChallenge, beatsChallenge } from '../js/engine/challenge.js';
 import { contextLine } from '../js/engine/teams.js';
 import { load, save } from '../js/storage.js';
@@ -150,26 +152,31 @@ test('time format', () => {
   assert.equal(formatTime(108_000), '1:48');
 });
 
-test('result grid: rows of 8, the miss in red, the rest blank', () => {
-  assert.equal(resultGrid(10, 16), '🟩🟩🟩🟩🟩🟩🟩🟩\n🟩🟩🟥⬜⬜⬜⬜⬜');
-  assert.equal(resultGrid(0, 8), '🟥⬜⬜⬜⬜⬜⬜⬜');
-  assert.equal(resultGrid(8, 8), '🟩🟩🟩🟩🟩🟩🟩🟩');
-  assert.equal(resultGrid(29, 30).split('\n').at(-1), '🟩🟩🟩🟩🟩🟥', 'a team count that is not a multiple of 8');
+test('share case: plain results and challenge replies', () => {
+  const friend = { score: 23, timeMs: 72_000 };
+  const cases = [
+    [{ score: 0, timeMs: 1_000 }, null, 'zero'],
+    [{ score: 19, timeMs: 58_000 }, null, 'normal'],
+    [{ score: 32, timeMs: 108_000 }, null, 'perfect'],
+    [{ score: 27, timeMs: 90_000 }, friend, 'beat'],
+    [{ score: 32, timeMs: 108_000 }, friend, 'beatPerfect'],
+    [{ score: 21, timeMs: 50_000 }, friend, 'lost'],
+    [{ score: 23, timeMs: 70_000 }, friend, 'tieWon'],
+    [{ score: 23, timeMs: 72_500 }, friend, 'tieLost'],
+  ];
+  for (const [run, challenge, expected] of cases) assert.equal(shareCase(run, 32, challenge), expected, JSON.stringify(run));
 });
 
-test('share text', () => {
-  const url = 'andresuman.github.io/superfan/nfl/divisions/#c=23.72.k9f2';
-  const base = { emoji: '🏈', gameName: 'Divisions', level: 'Hard', total: 32, url, cta: 'Beat me:', perfect: 'Perfect score! ⚡' };
-  assert.equal(
-    shareText({ ...base, score: 23, timeMs: 72_000 }),
-    ['🏈 Superfan · Divisions (Hard)', '23/32 🥈 · 1:12', resultGrid(23, 32), `Beat me: ${url}`].join('\n'),
-  );
-  assert.equal(
-    shareText({ ...base, score: 32, timeMs: 108_000, reply: 'Beat your 23 with 32 😤' }),
-    ['🏈 Superfan · Divisions (Hard)', 'Beat your 23 with 32 😤', '32/32 🥇 · 1:48', 'Perfect score! ⚡', resultGrid(32, 32), `Beat me: ${url}`].join('\n'),
-  );
-  assert.ok(!shareText({ ...base, score: 3, timeMs: 9_000 }).includes('NFL'), 'no league trademark');
-  assert.ok(shareText({ ...base, score: 3, timeMs: 9_000 }).includes('3/32 · 0:09'), 'no medal below bronze');
+test('share sentences: every case exists in both languages, names the game and Superfan, no league trademark', () => {
+  const args = { game: 'Divisions', score: '19/32', medal: ' 🥉', friend: 23, time: '1:48' };
+  for (const strings of [en, pt]) {
+    for (const kind of ['zero', 'normal', 'perfect', 'beat', 'beatPerfect', 'lost', 'tieWon', 'tieLost']) {
+      const sentence = strings.share[kind](args);
+      assert.ok(sentence.includes('Divisions') && sentence.includes('Superfan'), sentence);
+      assert.ok(!/\bNFL\b|undefined/.test(sentence), sentence);
+    }
+  }
+  assert.equal(pt.share.normal(args), 'Fiz 19/32 🥉 em Divisions no Superfan. Consegue me superar?');
 });
 
 test('challenge link round trip', () => {

@@ -1,5 +1,5 @@
 import { games } from '../engine/games.js';
-import { medalFor, nextMedal, formatTime, shareText } from '../engine/results.js';
+import { medalFor, nextMedal, formatTime, shareCase } from '../engine/results.js';
 import { challengeHash, beatsChallenge } from '../engine/challenge.js';
 import { contextLine } from '../engine/teams.js';
 import { isPerfect } from '../engine/run.js';
@@ -76,19 +76,15 @@ export function renderEnd(ctx, game, run, challenge) {
   const won = challenge && beatsChallenge(run, challenge);
 
   const share = async () => {
-    const reply = challenge && (won ? t().share.beat(challenge.score, run.score) : t().share.lost(challenge.score));
-    const text = shareText({
-      emoji: league.emoji,
-      gameName: t().games[game.id],
-      level: t().levels[game.level],
-      score: run.score,
-      total,
-      timeMs: run.timeMs,
-      url: ctx.urlFor(league.id, game.id) + challengeHash(run),
-      cta: t().share.cta,
-      reply,
-      perfect: t().share.perfect,
+    const sentence = t().share[shareCase(run, total, challenge)]({
+      game: t().games[game.id],
+      score: `${run.score}/${total}`,
+      medal: medal ? ` ${medal.emoji}` : '',
+      friend: challenge?.score,
+      time: formatTime(run.timeMs),
     });
+    // The link goes alone on the last line: messaging apps build the preview from it.
+    const text = `${league.emoji} ${sentence}\n${ctx.urlFor(league.id, game.id)}${challengeHash(run)}`;
     if ((await shareOrCopy(text)) === 'copied') toast(t().copied);
   };
 

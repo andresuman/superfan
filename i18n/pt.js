@@ -1,3 +1,6 @@
+// "seus 23", but "seu 1".
+const seus = (n) => (n === 1 ? 'seu 1' : `seus ${n}`);
+
 export default {
   headline: 'Quanto você sabe de futebol americano?',
   best: (score) => `Recorde ${score}`,
@@ -6,7 +9,7 @@ export default {
   levels: { easy: 'Fácil', medium: 'Médio', hard: 'Difícil' },
   games: { teams: 'Times', cities: 'Cidades', stadiums: 'Estádios', divisions: 'Divisões' },
   ask: { teams: 'Qual é o time?', cities: 'De onde é o time?', stadiums: 'De quem é o estádio?', divisions: 'Qual é a divisão?' },
-  intro: 'Acerte todas. Errou, acabou.',
+  intro: 'Um erro e acabou.',
   medals: { bronze: 'bronze', silver: 'prata', gold: 'ouro' },
   reactions: { close: (medal) => `Quase ${medal}!`, great: 'Mandou bem!', good: 'Boa!', warm: 'Tá esquentando!', start: 'Não desanima!' },
   newRecord: 'Novo recorde!',
@@ -37,10 +40,15 @@ export default {
     language: 'English',
   },
   share: {
-    cta: 'Supera meu placar:',
-    perfect: 'Gabaritei! ⚡',
-    beat: (friend, score) => `Superei seus ${friend} com ${score} 😤`,
-    lost: (friend) => `Não superei seus ${friend} 😅`,
+    // game: game name; score: "19/32"; medal: " 🥉" or ""; friend: the friend's score; time: "1:48".
+    normal: ({ game, score, medal }) => `Fiz ${score}${medal} em ${game} no Superfan. Consegue me superar?`,
+    zero: ({ game }) => `Errei logo a primeira em ${game} no Superfan 😅 Consegue fazer melhor?`,
+    perfect: ({ game, score, time }) => `Gabaritei ${game} no Superfan: ${score} 🥇 em ${time}. Consegue mais rápido?`,
+    beat: ({ game, friend, score, medal }) => `Superei ${seus(friend)} em ${game} no Superfan: fiz ${score}${medal}. Sua vez!`,
+    beatPerfect: ({ game, friend, score, time }) => `Superei ${seus(friend)} em ${game} no Superfan: gabaritei ${score} 🥇 em ${time}. Sua vez!`,
+    lost: ({ game, friend, score }) => `Fiz ${score} em ${game} no Superfan e não superei ${seus(friend)}. Revanche?`,
+    tieWon: ({ game, friend }) => `Empatei ${seus(friend)} em ${game} no Superfan e ganhei no tempo. Sua vez!`,
+    tieLost: ({ game, friend }) => `Empatei ${seus(friend)} em ${game} no Superfan, mas perdi no tempo. Revanche?`,
   },
   footer: 'Projeto de fã, sem vínculo com ligas ou times',
   by: 'por @andresuman',

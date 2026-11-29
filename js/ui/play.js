@@ -53,15 +53,11 @@ export function startRun(ctx, game, challenge = null) {
     const strip = q.prompt.colors
       ? `<div class="jersey" style="--p:${q.prompt.colors[0]};--s:${q.prompt.colors[1]}"></div>`
       : '';
-    const intro = state.showIntro
-      ? `<p class="intro">${esc(t().intro)}<br>${marks.map((m) => `${EMOJI[m.id]}${m.at}`).join(' · ')}</p>`
-      : '';
     // A question about a team shows its logo above the name. The name stays the question; the logo is a cue.
     const logo = q.prompt.team ? teamLogo(ctx, q.prompt.team, 'prompt-logo') : '';
     const heading = `${logo}<h1 class="big" tabindex="-1">${esc(q.prompt.text)}</h1>`;
     return `
       <div class="prompt">
-        ${intro}
         <p class="ask">${esc(t().ask[game.id])}</p>
         ${heading}
         ${strip}
@@ -73,6 +69,7 @@ export function startRun(ctx, game, challenge = null) {
     ctx.app.innerHTML = `
       <section class="screen play game-${game.id}" data-seed="${state.run.seed}">
         ${bar()}
+        ${state.showIntro ? `<p class="intro">${esc(t().intro)}</p>` : ''}
         ${prompt(q)}
         <div class="answers">
           ${q.options.map((o) => `<button type="button" class="answer" data-key="${esc(o.key)}">${esc(o.label)}</button>`).join('')}
