@@ -1,5 +1,6 @@
 import { t, lang, setLang } from '../i18n.js';
 import { esc } from './dom.js';
+import { icon } from './icons.js';
 
 // Pieces shared by several screens: the top bar, the footer and the "about" panel.
 
@@ -17,7 +18,21 @@ export function topBar(ctx) {
 }
 
 export function footer() {
-  return `<footer class="footer">${esc(t().footer)}<br><button type="button" class="about-link">${esc(t().by)}</button></footer>`;
+  return `<footer class="footer">${esc(t().footer)}<br><button type="button" class="about-link">${esc(t().by)}</button> ·
+    ${social('icon-link')}</footer>`;
+}
+
+// Links to the maintainer's profiles, as bare icons (footer) or icon and name (about panel).
+function social(className, withNames = false) {
+  return [
+    ['instagram', INSTAGRAM, 'Instagram'],
+    ['github', GITHUB, 'GitHub'],
+  ]
+    .map(([id, href, name]) => {
+      const label = withNames ? '' : ` aria-label="${esc(t().profile(name))}"`;
+      return `<a class="${className}" href="${href}" target="_blank" rel="noopener"${label}>${icon(id)}${withNames ? ` ${name}` : ''}</a>`;
+    })
+    .join('');
 }
 
 // Wires the language toggle and the about link inside a freshly rendered screen.
@@ -36,7 +51,8 @@ function openAbout(event) {
   panel.innerHTML = `
     <div class="about-card" role="dialog" aria-modal="true" aria-label="${esc(t().about)}">
       ${t().aboutText.map((p) => `<p>${esc(p)}</p>`).join('')}
-      <p>${esc(t().madeBy)} · <a href="${INSTAGRAM}" target="_blank" rel="noopener">Instagram</a> · <a href="${GITHUB}" target="_blank" rel="noopener">GitHub</a></p>
+      <p>${esc(t().madeBy)}</p>
+      <div class="social">${social('social-link', true)}</div>
       <button type="button" class="btn primary">${esc(t().close)}</button>
     </div>`;
   const close = () => {
