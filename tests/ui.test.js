@@ -51,6 +51,7 @@ function elementStub() {
     classes,
     classList: { add: (...names) => classes.push(...names), remove: () => {} },
     isConnected: false,
+    setAttribute: () => {},
     addEventListener: (type, fn) => listeners.set(type, fn),
     click: () => listeners.get('click')?.(),
     insertAdjacentHTML: () => {},
@@ -64,7 +65,7 @@ function fakeApp() {
   const big = elementStub();
   const time = elementStub();
   const count = elementStub();
-  const fill = elementStub();
+  const fills = [elementStub(), elementStub(), elementStub()];
   const tick = elementStub();
   const pins = [elementStub(), elementStub(), elementStub()];
   let answerButtons = [];
@@ -85,8 +86,10 @@ function fakeApp() {
       if (sel === '.big') return big;
       if (sel === '.time') return time;
       if (sel === '.count') return count;
-      if (sel === '.fill') return fill;
+      if (sel === '.fill') return fills[0];
       if (sel === '.tick') return tick;
+      if (sel === 'h1') return elementStub();
+      if (sel === '[data-act="share"]' || sel === '[data-act="again"]') return elementStub();
       if (sel === '.play') {
         const el = elementStub();
         el.dataset.seed = /data-seed="([^"]+)"/.exec(html)?.[1];
@@ -99,10 +102,11 @@ function fakeApp() {
     querySelectorAll(sel) {
       if (sel === '.answer') return answerButtons;
       if (sel === '.pin') return pins;
+      if (sel === '.fill') return fills;
       return [];
     },
   };
-  return { app, quit, pins, tick, get html() { return html; }, get answerButtons() { return answerButtons; } };
+  return { app, quit, pins, tick, fills, get html() { return html; }, get answerButtons() { return answerButtons; } };
 }
 
 function ctxFor(fake) {
@@ -118,6 +122,27 @@ function ctxFor(fake) {
     navigated,
   };
 }
+
+// Drives a run by mirroring it exactly (same seed), so the right answers are known.
+function driver(fake, game) {
+  const seed = /data-seed="([^"]+)"/.exec(fake.html)[1];
+  let mirror = newRun(game, nfl, seed);
+  return {
+    async correct(n) {
+      for (let k = 0; k < n; k++) {
+        const key = current(mirror).answer.key;
+        mirror = answer(mirror, key, 100);
+        fake.answerButtons.find((b) => b.dataset.key === key).click();
+        await sleep(450);
+      }
+    },
+  };
+}
+
+const fillsIn = (html) => [...html.matchAll(/transform:scaleX\(([\d.]+)\)/g)].map((m) => Number(m[1]));
+const pinsIn = (html) =>
+  [...html.matchAll(/class="pin ([^"]*)" style="left:([^"]*)">([^<]*)</g)].map((m) => ({ cls: m[1], left: m[2], emoji: m[3] }));
+const tickIn = (html) => /class="tick" style="left:([^"]*)"/.exec(html)?.[1] ?? null;
 
 test('quitting mid-run saves nothing and goes home', () => {
   const fake = fakeApp();
@@ -147,6 +172,65 @@ test('a medal mid-run pulses the pin and is announced, with no written flash', a
   assert.ok(fake.pins[0].classes.includes('pulse'), 'the bronze pin pulses');
   assert.ok(!fake.html.includes('medal-flash'), 'no central flash');
   assert.ok(!fake.html.includes('Passed!'), 'no written Passed! badge');
+});
+
+test('the bar is three segments with medals on the boundaries and no numbers', () => {
+  const fake = fakeApp();
+  const { ctx } = ctxFor(fake);
+  startRun(ctx, findGame('teams'));
+  assert.deepEqual(
+    [...fake.html.matchAll(/class="seg" style="flex-grow:(\d+)"/g)].map((m) => m[1]),
+    ['10', '11', '11'],
+    'three segments, proportional to the medal stretches',
+  );
+  assert.deepEqual(fillsIn(fake.html), [0, 0, 0], 'no fill yet');
+  const pins = pinsIn(fake.html);
+  assert.deepEqual(
+    pins.map((p) => p.emoji),
+    ['🥉', '🥈', '🥇'],
+    'three medal nodes',
+  );
+  assert.deepEqual(
+    pins.map((p) => p.left),
+    ['calc(31.25% - 6.25px)', 'calc(65.625% - 13.125px + 10px)', '100%'],
+    'medals centered on the boundaries, gold at the finish line',
+  );
+  assert.ok(!fake.html.includes('class="n"'), 'no threshold numbers on the bar');
+  assert.ok(!fake.html.includes('94%'), 'no 94% cap');
+});
+
+test('the bar fills per segment as the score grows', async () => {
+  const fake = fakeApp();
+  const { ctx } = ctxFor(fake);
+  const game = findGame('teams');
+  startRun(ctx, game);
+  const drive = driver(fake, game);
+  await drive.correct(5);
+  assert.deepEqual(fillsIn(fake.html), [0.5, 0, 0], 'score 5 fills half the first segment');
+  await drive.correct(5);
+  assert.deepEqual(fillsIn(fake.html), [1, 0, 0], 'score 10 fills the first segment');
+  assert.ok(fake.pins[0].classes.includes('got'), 'bronze lights at 10');
+  await drive.correct(4);
+  assert.deepEqual(fillsIn(fake.html), [1, 0.3636, 0], 'score 14 fills the second segment partway');
+});
+
+test("the friend's tick sits on the segmented track", () => {
+  const cases = [
+    [10, 'calc(31.25% - 6.25px)'],
+    [14, 'calc(43.75% - 8.75px + 10px)'],
+    [21, 'calc(65.625% - 13.125px + 10px)'],
+    [32, 'calc(100% - 20px + 20px)'],
+  ];
+  for (const [score, left] of cases) {
+    const fake = fakeApp();
+    const { ctx } = ctxFor(fake);
+    startRun(ctx, findGame('teams'), { score, timeMs: 72000, seed: 'k9f2' });
+    assert.equal(tickIn(fake.html), left, `a friend on ${score} sits at ${left}`);
+  }
+  const fresh = fakeApp();
+  const { ctx } = ctxFor(fresh);
+  startRun(ctx, findGame('teams'), { score: 0, timeMs: 0, seed: 'k9f2' });
+  assert.equal(tickIn(fresh.html), null, 'a friend on 0 has no tick');
 });
 
 test('a 0/32 first play is not saved, so the NEW sticker stays', () => {
@@ -179,4 +263,29 @@ test('the load-error screen retries', () => {
   assert.match(app.html, /Try again/, 'the retry button is in the error screen');
   button.click();
   assert.equal(retried, true, 'clicking it calls the retry');
+});
+
+test('a perfect run lights the gold medal, then the gold screen', async () => {
+  const fake = fakeApp();
+  const { ctx } = ctxFor(fake);
+  const game = findGame('teams');
+  startRun(ctx, game);
+  const drive = driver(fake, game);
+  await drive.correct(21);
+  assert.deepEqual(fillsIn(fake.html), [1, 1, 0], 'score 21 fills the first two segments');
+  assert.ok(fake.pins[1].classes.includes('got'), 'silver lights at 21');
+  assert.ok(fake.pins[1].classes.includes('pulse'), 'silver pulses at 21');
+  await drive.correct(10);
+  assert.deepEqual(fillsIn(fake.html), [1, 1, 0.9091], 'score 31 fills the last segment almost all the way');
+  await drive.correct(1);
+  // The run is over, so the markup is the gold screen; the stubs keep what celebrate() set.
+  assert.deepEqual(
+    fake.fills.map((f) => f.style.transform),
+    ['scaleX(1)', 'scaleX(1)', 'scaleX(1)'],
+    'celebrate fills the last segment at 32',
+  );
+  assert.ok(fake.pins[2].classes.includes('got'), 'gold lights at 32');
+  assert.ok(fake.pins[2].classes.includes('pulse'), 'gold pulses at 32');
+  await sleep(150);
+  assert.match(fake.html, /is-gold/, 'the gold screen follows');
 });

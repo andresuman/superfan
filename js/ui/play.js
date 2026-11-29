@@ -28,10 +28,28 @@ export function startRun(ctx, game, challenge = null) {
 
   const marks = ['bronze', 'silver', 'gold'].map((m) => ({ id: m, at: medalThreshold(m, total) }));
   const target = challenge ? challenge.score : bestFor(ctx.league.id, game.id)?.score;
-  const pct = (n) => `${(n / total) * 100}%`;
 
   // False once the player has left the run (back button, wordmark), so late timers do nothing.
   const onScreen = () => ctx.app.querySelector('.play')?.dataset.seed === state.run.seed;
+
+  // The bar is three segments, one per medal stretch, with a medal node sitting on each
+  // boundary (bronze and silver between segments, gold at the finish line). No numbers:
+  // the count next to the bar is the exact score, the bar is the position in the run.
+  const segLen = [marks[0].at, marks[1].at - marks[0].at, total - marks[1].at];
+  const segFill = (i, score) => {
+    const start = i === 0 ? 0 : marks[i - 1].at;
+    const end = i < 2 ? marks[i].at : total;
+    return Math.round(Math.min(1, Math.max(0, (score - start) / (end - start))) * 10000) / 10000;
+  };
+  // x position of score n on the segmented track. The segments take (W - 20px); each
+  // boundary crossed adds one 10px gap.
+  const r3 = (x) => Math.round(x * 1000) / 1000;
+  const pos = (n) => {
+    const gaps = marks.filter((m) => m.at < n).length;
+    const base = r3((n / total) * 100);
+    const inset = r3((n / total) * 20);
+    return gaps ? `calc(${base}% - ${inset}px + ${gaps * 10}px)` : `calc(${base}% - ${inset}px)`;
+  };
 
   function bar() {
     const score = state.run.score;
@@ -40,10 +58,10 @@ export function startRun(ctx, game, challenge = null) {
         <button type="button" class="quit" aria-label="${esc(t().quit)}">✕</button>
         <span class="count">${score}/${total}</span>
         <div class="track" role="progressbar" aria-label="${esc(t().sr.progress)}" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${score}">
-          <div class="fill" style="transform:scaleX(${score / total})"></div>
-          ${target ? `<span class="tick" style="left:${pct(target)}"></span>` : ''}
+          ${segLen.map((g, i) => `<div class="seg" style="flex-grow:${g}"><div class="fill" style="transform:scaleX(${segFill(i, score)})"></div></div>`).join('')}
+          ${target ? `<span class="tick" style="left:${pos(target)}"></span>` : ''}
           ${marks
-            .map((m) => `<span class="pin ${score >= m.at ? 'got' : ''}" style="left:min(${pct(m.at)}, 94%)">${EMOJI[m.id]}<span class="n">${m.at}</span></span>`)
+            .map((m) => `<span class="pin ${m.id}${score >= m.at ? ' got' : ''}" style="left:${m.id === 'gold' ? '100%' : pos(m.at)}">${EMOJI[m.id]}</span>`)
             .join('')}
         </div>
         <span class="time">${formatTime(state.run.timeMs)}</span>
@@ -131,8 +149,10 @@ export function startRun(ctx, game, challenge = null) {
   function celebrate(before) {
     const score = state.run.score;
     ctx.app.querySelector('.count').textContent = `${score}/${total}`;
-    ctx.app.querySelector('.fill').style.transform = `scaleX(${score / total})`;
-    const reached = marks.find((m) => m.id !== 'gold' && m.at === score);
+    ctx.app.querySelectorAll('.fill').forEach((el, i) => {
+      el.style.transform = `scaleX(${segFill(i, score)})`;
+    });
+    const reached = marks.find((m) => m.at === score);
     if (reached) {
       ctx.app.querySelectorAll('.pin')[marks.indexOf(reached)].classList.add('got', 'pulse');
       return reached;

@@ -48,11 +48,11 @@ It should feel like a game hub, not an app menu.
 1. Tapping a game starts the run immediately. First time only: one muted line under the progress bar, "One miss and it's over." / "Um erro e acabou." (the medal marks are on the bar). A challenge link shows the challenge card first (see Sharing).
 2. Each team appears once per run, in an order and with options generated from a random seed, so the same seed replays the same run.
 3. **Question screen:**
-   - At the top: a ✕ that quits the run at any time (nothing is saved, the player goes home), `14/32`, the running time, and a progress bar in the game's color with the medal marks (🥉10, 🥈21, 🥇32) and a tick at the player's best score (or the friend's score in a challenge).
+   - At the top: a ✕ that quits the run at any time (nothing is saved, the player goes home), `14/32`, the running time, and a progress bar in the game's color, split into three segments with a medal sitting on each boundary (🥉, 🥈, and 🥇 at the finish line) and a tick at the player's best score (or the friend's score in a challenge).
    - In the middle: a short question line ("Which team?"), then the question, large.
    - At the bottom: 4 stacked answer buttons, at least 56 px tall.
 4. **Correct:** the button fills green with ✓ and pulses; the next question slides in about 400 ms after the tap.
-5. **Medal reached mid-run:** when the score hits the bronze or silver threshold, the mark on the bar lights up and pulses, and the medal is announced to screen readers with the next question. The bar grows with each right answer. In a challenge, passing the friend's score pulses the tick on the bar. Nothing written appears over the question mid-run.
+5. **Medal reached mid-run:** when the score hits a medal threshold, the mark on the bar lights up and pulses, and the medal is announced to screen readers with the next question. Each segment fills with the answers in its stretch, so the bar grows with each right answer. In a challenge, passing the friend's score pulses the tick on the bar. Nothing written appears over the question mid-run.
 6. **Wrong:** the chosen button turns red with ✕ and shakes; the right one turns green with ✓. This stays on screen for about 1.2 s, so the player sees the right answer; a tap skips it. Then the end screen.
 7. **End screen** (fits a 320×568 screen without scrolling, content centered on taller screens):
    - A short reaction headline. In a challenge it reacts to the friend's score: "You beat it!" / "Superou!", "Won on time!" / "Ganhou no tempo!", "So close!" / "Quase!" (1 or 2 short, or a tie lost on time), "Not this time" / "Não foi dessa vez". Otherwise it reacts to the medal ladder (e.g. "So close to silver!" / "Quase prata!").
