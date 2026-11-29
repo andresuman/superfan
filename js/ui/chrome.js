@@ -55,7 +55,7 @@ function openAbout(event) {
       ${t().aboutText.map((p) => `<p>${esc(p)}</p>`).join('')}
       <p>${esc(t().madeBy)}</p>
       <div class="social">${social('social-link', true)}</div>
-      <button type="button" class="btn primary">${esc(t().close)}</button>
+      <button type="button" class="btn secondary">${esc(t().close)}</button>
     </div>`;
   const close = () => {
     panel.remove();

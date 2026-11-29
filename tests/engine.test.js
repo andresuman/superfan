@@ -213,6 +213,14 @@ test('divisions: the question carries the team, for its logo', () => {
   }
 });
 
+test('tie chip: both times, yours first', () => {
+  assert.equal(pt.tie(true, '1:05', '1:12'), 'Empate · ganhou no tempo (1:05 × 1:12)');
+  assert.equal(pt.tie(false, '1:20', '1:12'), 'Empate · perdeu no tempo (1:20 × 1:12)');
+  assert.equal(pt.tie(false, '1:12', '1:12'), 'Empate · mesmo tempo (1:12)');
+  assert.equal(en.tie(true, '1:05', '1:12'), 'Tie · won on time (1:05 vs 1:12)');
+  assert.equal(en.tie(false, '1:12', '1:12'), 'Tie · same time (1:12)');
+});
+
 test('invalid challenge links are ignored', () => {
   for (const bad of [null, '', '#', '#c=', '#c=23.72', '#c=33.72.k9f2', '#c=a.72.k9f2', '#c=23.72.K9F2', '#c=23.72.k9f2x9z99', '#x=23.72.k9f2']) {
     assert.equal(parseChallenge(bad, 32), null, String(bad));

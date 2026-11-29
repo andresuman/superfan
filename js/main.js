@@ -12,17 +12,12 @@ const app = document.querySelector('#app');
 const leagues = new Map();
 const defaultLeague = document.documentElement.dataset.league;
 
-// A throw before the first render would otherwise leave a blank page: show the load-error screen
-// instead. Errors from other origins (the analytics beacon) and errors after the game has rendered
-// are ignored — they are not the app failing to start.
+// Until the first screen is drawn, a failure shows the load-error screen instead of leaving "Loading…".
+// render() catches its own failures; this catches the rest. Errors from other origins (the analytics
+// beacon) and anything after the first screen are not the app failing to start, so they are ignored.
 let rendered = false;
 addEventListener('error', (event) => {
   if (rendered || !(event instanceof ErrorEvent) || !event.filename) return;
-  renderLoadError(app, render);
-});
-addEventListener('unhandledrejection', (event) => {
-  if (rendered) return;
-  event.preventDefault();
   renderLoadError(app, render);
 });
 
@@ -52,8 +47,10 @@ export function urlFor(leagueId, gameId) {
   return new URL(gameId ? `${leagueId}/${gameId}/` : `${leagueId}/`, root).href;
 }
 
-export function navigate(href) {
-  history.pushState(null, '', href);
+// replace: leaving a run (quit, home, next game) replaces its entry in the history, so the back gesture
+// never lands in a run and silently starts a new one.
+export function navigate(href, { replace = false } = {}) {
+  history[replace ? 'replaceState' : 'pushState'](null, '', href);
   render();
 }
 
@@ -71,15 +68,23 @@ export async function render() {
     }
     return renderLoadError(app, render);
   }
-  rendered = true;
   const game = gameId && findGame(gameId);
   const ctx = { app, root, league, navigate, urlFor, render };
   window.scrollTo(0, 0);
   clearToast();
-  if (!game) return renderHome(ctx);
-  const challenge = parseChallenge(location.hash, league.teams.length);
-  if (challenge) return renderChallenge(ctx, game, challenge);
-  return startRun(ctx, game);
+  document.querySelector('.about')?.remove();
+  try {
+    if (!game) renderHome(ctx);
+    else {
+      const challenge = parseChallenge(location.hash, league.teams.length);
+      if (challenge) renderChallenge(ctx, game, challenge);
+      else startRun(ctx, game);
+    }
+    rendered = true;
+  } catch (error) {
+    if (rendered) throw error;
+    renderLoadError(app, render);
+  }
 }
 
 addEventListener('popstate', render);
@@ -87,7 +92,7 @@ document.addEventListener('click', (event) => {
   const link = event.target.closest('a[data-nav]');
   if (!link || event.metaKey || event.ctrlKey) return;
   event.preventDefault();
-  navigate(link.href);
+  navigate(link.href, { replace: link.dataset.nav === 'replace' });
 });
 
 render();

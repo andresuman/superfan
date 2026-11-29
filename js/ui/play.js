@@ -154,13 +154,13 @@ export function startRun(ctx, game, challenge = null) {
     const score = state.run.score;
     ctx.app.querySelector('.count').textContent = `${score}/${total}`;
     ctx.app.querySelector('.fill').style.transform = `scaleX(${score / total})`;
+    if (challenge && before === challenge.score) ctx.app.querySelector('.tick')?.classList.add('pulse');
     const reached = marks.find((m) => m.id !== 'gold' && m.at === score);
     if (reached) {
       ctx.app.querySelectorAll('.pin')[marks.indexOf(reached)].classList.add('got', 'pulse');
       ctx.app.querySelectorAll('.mtick')[marks.indexOf(reached)]?.classList.add('got');
       return reached;
     }
-    if (challenge && before === challenge.score) ctx.app.querySelector('.tick')?.classList.add('pulse');
     return null;
   }
 
@@ -173,7 +173,7 @@ export function startRun(ctx, game, challenge = null) {
   // and the player goes back home.
   function quit() {
     clearInterval(state.timer);
-    ctx.navigate(ctx.urlFor(ctx.league.id));
+    ctx.navigate(ctx.urlFor(ctx.league.id), { replace: true });
   }
 
   renderShell();

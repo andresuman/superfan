@@ -25,3 +25,9 @@ test('no league trademark in page titles or previews', () => {
     assert.ok(!/\bNFL\b|\bMLB\b|Super Bowl/.test(meta), meta);
   }
 });
+
+test('every page shows a retry message if the app fails to download', () => {
+  for (const [path, html] of Object.entries(pages())) {
+    assert.match(html, /<script type="module" src="[^"]*js\/main\.js" onerror="[^"]*location\.reload\(\)/, path);
+  }
+});

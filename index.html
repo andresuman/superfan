@@ -19,7 +19,7 @@
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
-<script type="module" src="js/main.js"></script>
+<script type="module" src="js/main.js" onerror="document.getElementById('app').innerHTML='<section class=&quot;screen load-error&quot;><p>Couldn’t load the game. Check your connection. · Não foi possível carregar o jogo. Confira sua conexão.</p><button type=&quot;button&quot; class=&quot;btn primary&quot; onclick=&quot;location.reload()&quot;>Try again · Tentar de novo</button></section>'"></script>
 </head>
 <body>
 <main id="app"><p class="loading">Loading… · Carregando…</p></main>

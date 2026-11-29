@@ -96,7 +96,7 @@ export function renderEnd(ctx, game, run, challenge) {
   };
 
   const diff = challenge && run.score - challenge.score;
-  const vsFriend = challenge ? `<span class="chip">${esc(diff === 0 ? t().tie(won) : t().vsFriend(diff))}</span>` : '';
+  const vsFriend = challenge ? `<span class="chip">${esc(diff === 0 ? t().tie(won, formatTime(run.timeMs), formatTime(challenge.timeMs)) : t().vsFriend(diff))}</span>` : '';
   const recordChip = record ? `<span class="chip record">${esc(t().newRecord)}</span>` : '';
   const time = run.score > 0 && run.timeMs >= 1000 ? formatTime(run.timeMs) : '';
   const meta = [medal && `${medal.emoji} <span class="medal-name">${esc(t().medals[medal.id])}</span>`, time].filter(Boolean).join(' · ');
@@ -104,9 +104,8 @@ export function renderEnd(ctx, game, run, challenge) {
 
   const body = perfect
     ? `
-      ${confetti()}
       <div class="gold-screen">
-        <p class="medal-big">🥇</p>
+        <div class="medal-wrap">${confetti()}<p class="medal-big">🥇</p></div>
         <h1 class="gold-title">${esc(t().superfan)}</h1>
         <p class="gold-sub">${esc(t().perfectScore(`${run.score}/${total}`))}</p>
         <p class="gold-time">${formatTime(run.timeMs)}</p>
@@ -117,10 +116,10 @@ export function renderEnd(ctx, game, run, challenge) {
         <button type="button" class="btn primary" data-act="share">${icon('share')} ${esc(t().challengeFriends)}</button>
         <div class="pair">
           <button type="button" class="btn secondary" data-act="again">${icon('again')} ${esc(t().again)}</button>
-          <a class="btn secondary" href="${ctx.urlFor(league.id, nextGame.id)}" data-nav>${esc(t().games[nextGame.id])} ▸</a>
+          <a class="btn secondary" href="${ctx.urlFor(league.id, nextGame.id)}" data-nav="replace">${esc(t().games[nextGame.id])} ▸</a>
         </div>
       </div>
-      <div class="links"><a class="home-link" href="${ctx.urlFor(league.id)}" data-nav aria-label="${esc(t().home)}">${icon('home')}</a></div>`
+      <div class="links"><a class="home-link" href="${ctx.urlFor(league.id)}" data-nav="replace" aria-label="${esc(t().home)}">${icon('home')}</a></div>`
     : `
       <div class="result">
         <h1 class="react">${esc(reaction(run, total, challenge))}</h1>
@@ -133,7 +132,7 @@ export function renderEnd(ctx, game, run, challenge) {
         <button type="button" class="btn primary" data-act="again">${icon('again')} ${esc(t().again)}</button>
         <button type="button" class="btn secondary" data-act="share">${icon('share')} ${esc(t().challenge)}</button>
       </div>
-      <div class="links"><a class="home-link" href="${ctx.urlFor(league.id)}" data-nav aria-label="${esc(t().home)}">${icon('home')}</a></div>`;
+      <div class="links"><a class="home-link" href="${ctx.urlFor(league.id)}" data-nav="replace" aria-label="${esc(t().home)}">${icon('home')}</a></div>`;
 
   ctx.app.innerHTML = `<section class="screen end ${perfect ? 'is-gold' : ''} game-${game.id}">${body}</section>`;
   wireLogos(ctx.app);

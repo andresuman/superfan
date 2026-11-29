@@ -246,7 +246,6 @@ test('the bar marks bronze and silver with small ticks inside the track, and no 
   assert.match(css, /\.pin \{[^}]*opacity: 0\.55/, 'an unreached pin is dimmed to 0.55');
   assert.match(css, /\.mtick \{[^}]*top: 0\.05rem/, 'the tick sits inside the track');
   assert.match(css, /\.pin\.gold \{[^}]*transform: translateX\(-100%\)/, 'gold is right-aligned at the end');
-  assert.match(css, /@keyframes goldpulse \{ 50% \{ transform: translateX\(-100%\) scale\(1\.6\); \} \}/, 'gold pulses on its own keyframe, so it never jumps sideways');
   assert.match(css, /\.tick \{[^}]*top: -0\.25rem/, 'the friend tick is centered on the bar');
   assert.match(css, /\.tick \{[^}]*background: var\(--ink\)/, 'the friend tick stays black');
 });

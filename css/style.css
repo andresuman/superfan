@@ -14,7 +14,6 @@
   --line: #e6e2d9;
   --right: #178045;
   --wrong: #d63b3b;
-  --gold: #c9962b;
   --sticker: #ffd43b;
   --game: var(--ink);
   --text: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -64,7 +63,7 @@ h1:focus { outline: none; }
    never overlap or push the neighbours apart. */
 .footer-credit { display: flex; justify-content: center; align-items: center; gap: 2rem; height: 1.5rem; }
 .about-link { position: relative; text-decoration: underline; text-underline-offset: 2px; }
-.about-link::after { content: ''; position: absolute; inset: -0.85rem -0.5rem; } /* 48 px touch target */
+.about-link::after { content: ''; position: absolute; inset: -1rem -0.5rem; } /* 48 px touch target */
 .btn {
   display: flex; gap: 0.5rem; align-items: center; justify-content: center;
   min-height: 3.5rem; padding: 0 1rem; border-radius: 0.9rem;
@@ -75,8 +74,8 @@ h1:focus { outline: none; }
 .btn:active, .tile:active { transform: scale(0.96); }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
 .link { display: block; text-align: center; padding: 0.75rem; min-height: 3rem; color: var(--muted); font-weight: 600; }
-.links { display: flex; justify-content: center; align-items: center; gap: 0.5rem; }
-.home-link { display: grid; place-items: center; width: 3rem; height: 3rem; margin-top: 0.5rem; border-radius: 50%; background: #eceef2; font-size: 1.4rem; color: var(--ink); }
+.links { display: flex; justify-content: center; align-items: center; gap: 0.5rem; margin-top: 0.6rem; }
+.home-link { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: #eceef2; font-size: 1.4rem; color: var(--ink); }
 .pips { font-size: 0.65em; letter-spacing: 1px; }
 .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; margin-top: 0.5rem; }
 .chip { background: #eceef2; border-radius: 99px; padding: 0.3rem 0.75rem; font-weight: 700; font-size: 0.85rem; }
@@ -111,7 +110,7 @@ h1:focus { outline: none; }
   box-shadow: 0 4px 0 rgb(0 0 0 / 0.18);
   animation: pop 180ms calc(var(--i) * 40ms) both;
 }
-.level { font-size: 0.75rem; font-weight: 700; }
+.level { font-size: 0.8rem; font-weight: 700; }
 .tile-bg { position: absolute; right: -0.6rem; top: 28%; font-size: 5.75rem; opacity: 0.2; transform: rotate(-12deg); }
 .tile-icon { font-size: 2.5rem; margin-top: auto; }
 .tile-name { font-family: var(--display); font-weight: 700; font-size: 1.85rem; line-height: 1; margin: 0.35rem 0 0.6rem; }
@@ -143,7 +142,6 @@ h1:focus { outline: none; }
 .pin.got { color: var(--ink); opacity: 1; }
 .pin.gold { transform: translateX(-100%); }
 .pin.pulse { animation: pinpulse 600ms; }
-.pin.gold.pulse { animation: goldpulse 600ms; }
 .tick.pulse { animation: tickpulse 600ms; }
 .prompt { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 0.7rem; padding: 0.5rem 0; }
 /* The subject (logo, name, jersey stripe) keeps a fixed height per game, measured from its tallest
@@ -197,13 +195,15 @@ h1:focus { outline: none; }
 /* Gold */
 .is-gold { position: relative; overflow: hidden; }
 .gold-screen { flex: 1; display: flex; flex-direction: column; justify-content: center; text-align: center; position: relative; z-index: 1; }
+.medal-wrap { position: relative; margin-bottom: 0.5rem; }
 .medal-big { font-size: clamp(3.5rem, 10vh, 4.5rem); font-size: clamp(3.5rem, 10dvh, 4.5rem); line-height: 1; filter: drop-shadow(0 6px 8px rgb(201 150 43 / 0.35)); animation: drop 500ms both; }
 .gold-title { font-family: var(--display); font-size: 2.3rem; line-height: 1; margin-top: 0.5rem; }
 .gold-sub { color: #8a6414; font-weight: 700; margin-top: 0.3rem; }
 .gold-time { font-family: var(--display); font-weight: 700; font-size: 3rem; line-height: 1; margin-top: 0.75rem; }
 .actions { display: grid; gap: 0.6rem; position: relative; z-index: 1; }
 .is-gold { isolation: isolate; }
-.burst { position: absolute; left: 50%; top: 24%; z-index: -1; }
+/* The burst starts behind the medal and flies up and out, away from the title below. */
+.burst { position: absolute; left: 50%; top: 50%; z-index: -1; }
 .burst i { position: absolute; width: 0.5rem; height: 0.8rem; border-radius: 2px; animation: burst 800ms ease-out both, fall 1800ms calc(800ms + var(--d)) ease-in forwards; }
 
 /* Challenge */
@@ -224,7 +224,6 @@ h1:focus { outline: none; }
 @keyframes slide { from { opacity: 0; transform: translateX(1.5rem); } }
 @keyframes pulse { 50% { transform: scale(1.03); } }
 @keyframes pinpulse { 50% { transform: translateX(-50%) scale(1.6); } }
-@keyframes goldpulse { 50% { transform: translateX(-100%) scale(1.6); } }
 @keyframes tickpulse { 50% { transform: translateX(-50%) scale(1.8); } }
 @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 @keyframes drop { from { opacity: 0; transform: translateY(-2rem) scale(1.4); } }
