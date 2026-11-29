@@ -31,8 +31,8 @@ Superfan (brand)
 It should feel like a game hub, not an app menu.
 
 - Superfan wordmark, with the language toggle (`PT | EN`) at the top right.
-- A headline question: "How well do you know your football?" / "Quanto você sabe de futebol americano?".
-- The league's games as 4 colored tiles in a 2×2 grid, in difficulty order. The tiles grow with the screen up to a limit, so tall screens get compact game cards (centered in the free space) rather than tall posters. Each tile has:
+- A headline question, starting with the league's sport icon (a football, in orange; it comes from `league.json`): "How well do you know your football?" / "Quanto você sabe de futebol americano?". The Superfan wordmark itself stays sport-neutral.
+- The league's games as 4 colored tiles in a 2×2 grid, in difficulty order. The tiles sit right under the headline and grow with the screen up to a limit, so tall screens get compact game cards rather than tall posters; any free space goes above the footer. Each tile has:
   - the level, as a word plus pips: **Easy ●○○**, **Medium ●●○**, **Hard ●●●**;
   - the game's icon, large;
   - the game name;
@@ -140,7 +140,7 @@ All four are generated from the same league data.
 
 ## Data
 
-One file per league: `leagues/<league>/teams.json`, plus `leagues/<league>/league.json` for league-level structure (conferences, divisions, display name, emoji).
+One file per league: `leagues/<league>/teams.json`, plus `leagues/<league>/league.json` for league-level structure (conferences, divisions, display name, emoji, sport icon).
 
 Each team entry:
 
