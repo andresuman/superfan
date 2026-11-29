@@ -28,3 +28,8 @@ export function announce(text) {
   live.textContent = '';
   setTimeout(() => (live.textContent = text), 100);
 }
+
+// The tab title (also used by bookmarks and history) follows the screen and the language.
+export function setTitle(text) {
+  document.title = text;
+}

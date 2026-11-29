@@ -45,7 +45,7 @@ It should feel like a game hub, not an app menu.
 
 ## Run flow (current game format: "Sudden death")
 
-1. Tapping a game starts the run immediately; there is no instruction text, the game explains itself (the medal marks are on the bar, a miss ends the run). A challenge link shows the challenge card first (see Sharing).
+1. Tapping a game starts the run immediately; there is no instruction text, the game explains itself (the medal marks are on the bar, a miss ends the run). A challenge link shows the challenge screen first (see Sharing).
 2. Each team appears once per run, in an order and with options generated from a random seed, so the same seed replays the same run.
 3. **Question screen:**
    - At the top: a ✕ that quits the run at any time (nothing is saved, the player goes home), `14/32`, the running time, and a progress bar filled in a single blue (`#1971C2`) in every game, with the medal marks (🥉, 🥈, 🥇) below it, a small tick inside the track at the bronze and silver thresholds in the medal's color (gold has no tick — the end of the bar is gold, so its emoji sits flush with the end), and a black tick, centered on the bar, at the player's best score (or the friend's score in a challenge).
@@ -60,7 +60,7 @@ It should feel like a game hub, not an app menu.
    - A card with what was missed: the player's answer (lighter red, with ✕) and the right answer (bold, with ✓), with no labels on screen (screen readers hear "Your answer" / "Right answer"), the right team's logo, with a context line built from the data: full team name, division, stadium and where it is (e.g. `New England Patriots · AFC East · Gillette Stadium, Foxborough, MA`).
    - Right below it, **Again** and **Challenge** side by side, same size. A small round home button below them (light gray circle, dark icon) goes back to the games.
    - In a challenge, **Again** is a rematch of the same run against the same friend's score; a fresh run starts from the home screen.
-8. **Gold screen** (every team right): the gold medal with a confetti burst behind it that then falls away, "You're a Superfan!" / "Você é Superfan!", "Perfect score: 32/32" / "Gabaritou: 32/32", the time large with a "New record!" chip when it is one, "Can you do it faster?", **Challenge friends** / **Desafiar a galera** as the primary button, then **Again** and a link to the next game.
+8. **Gold screen** (every team right): the gold medal with a confetti burst behind it that then falls away, "You're a Superfan!" / "Você é Superfan!", "Perfect score: 32/32" / "Gabaritou: 32/32", the time large with a "New record!" chip when it is one, "Can you do it faster?", **Challenge friends** / **Desafiar a galera** as the primary button, then **Again** and a link to the next game, and the round home button.
 
 Correct/wrong feedback uses color plus an icon, never color alone. With reduced motion there is no pulse, shake, slide or confetti.
 
@@ -74,7 +74,7 @@ Correct/wrong feedback uses color plus an icon, never color alone. With reduced 
   - Silver: two thirds
   - Gold: all teams
   - Thresholds are rounded down (NFL: 10, 21 and 32; MLB: 10, 20 and 30).
-- Gold records show time, e.g. `32/32 · 1:48`, so experienced fans compete on speed.
+- Gold records show time, e.g. `🥇 32/32 1:48` on the home tile, so experienced fans compete on speed.
 
 ## Sharing
 
@@ -95,15 +95,15 @@ https://andresuman.github.io/superfan/nfl/divisions/#c=19.58.k9f2
 | Tie, won on time | Tied your 23 in the Divisions Challenge on Superfan and won on time. Your turn! | Empatei seus 23 no Desafio das Divisões do Superfan e ganhei no tempo. Sua vez! |
 | Tie, lost on time | Tied your 23 in the Divisions Challenge on Superfan but lost on time. Rematch? | Empatei seus 23 no Desafio das Divisões do Superfan, mas perdi no tempo. Revanche? |
 
-**How it is shared.** The **Challenge** button opens the device share sheet with the text, link included in the text. Where that is not available, the text is copied and a "Copied!" toast shows. Closing the share sheet does nothing.
+**How it is shared.** The **Challenge** button opens the device share sheet with the text, link included in the text. Where that is not available, the text is copied and a "Text copied!" / "Texto copiado!" toast shows at the bottom, above the buttons. Closing the share sheet does nothing.
 
 **Challenge link.** The link carries the score, the time in seconds and the run's seed: `#c=<score>.<seconds>.<seed>`. Opening it:
-- Shows a challenge screen before the first question, all in the game's color, so someone arriving from a link knows what this is: the challenge name ("Divisions Challenge" / "Desafio das Divisões"), the game's one-line description, "Score to beat" / "Placar para superar", the friend's score large (`23/32`), "🥈 Your friend's time: 1:12" / "🥈 Tempo de quem te desafiou: 1:12" (no time line when the friend scored 0), "You in?" / "Topa?" and a single **Start** button.
+- Shows a challenge screen before the first question, in the app's light look like every other screen: the game's colored card on top (icon, challenge name "Divisions Challenge" / "Desafio das Divisões" and the game's one-line description, as on the home tiles, so it matches the link preview), "Score to beat" / "Placar para superar", the friend's score on one line with its medal (`🥈 21/32`; the time only on a perfect score, `🥇 32/32 in 1:48` / `em 1:48`), "You in?" / "Topa?", a **I'm in** / **Vamos** button in the game's color and a "See all games" / "Ver todos os jogos" link to the home.
 - Replays exactly the same run, so the comparison is fair.
 - Shows the friend's score as the tick on the progress bar, which pulses when the player passes it, and the difference on the end screen.
 - An invalid link is ignored and the game starts normally.
 
-**Link previews.** Each game's entry page has its own title, description and preview image (1200×630), so WhatsApp, iMessage and X show which challenge was shared. A preview is fixed (it cannot follow the receiver's language), so it is bilingual with English leading: "Divisions Challenge" large, "Desafio das Divisões" below and "Football quiz · Quiz de futebol americano". The game has no rule text; a first miss shows the end screen, which makes the rule clear. Messaging apps cache previews per page for a while.
+**Link previews.** Each game's entry page has its own title, description and preview image (1200×630), so WhatsApp, iMessage and X show which challenge was shared. A preview is fixed (it cannot follow the receiver's language), so it is bilingual with English leading: "Divisions Challenge" large, "Desafio das Divisões" below and "Football quiz · Quiz de futebol americano". Messaging apps cache previews per page for a while.
 
 ## Answer options
 
@@ -182,7 +182,7 @@ Stadium names and team details change. Review the data against official team and
 ## Look and feel
 
 - Light theme only. Warm off-white background (`#F7F5F0`) and near-black text (`#15171A`).
-- Each game has its own color, used for its tile, buttons and challenge screen: Teams orange `#C2410C`, Cities teal `#0B7285`, Stadiums blue `#1971C2`, Divisions purple `#5F3DC4`. The progress bar fill is a single blue, `#1971C2`, in every game — the fill is progress, not the game's identity. Game colors never use green or red, which mean right (`#178045`) and wrong (`#D63B3B`).
+- Each game has its own color, used for its tile, buttons and the card on the challenge screen: Teams orange `#C2410C`, Cities teal `#0B7285`, Stadiums blue `#1971C2`, Divisions purple `#5F3DC4`. The progress bar fill is a single blue, `#1971C2`, in every game — the fill is progress, not the game's identity. Game colors never use green or red, which mean right (`#178045`) and wrong (`#D63B3B`).
 - Medals: gold `#C9962B`, silver `#9AA3AE`, bronze `#B0703A`.
 - Icons from Phosphor Icons (fill style, MIT license); only the icons used are copied into the project. Game icons: football helmet (Teams), map pin (Cities), ticket (Stadiums), tree structure (Divisions).
 - The system font for text. Scores, time and headings use a condensed display font (Barlow Condensed Bold, Latin subset with Portuguese accents, self-hosted). Numbers that change use tabular figures, so they don't jump.
@@ -193,7 +193,7 @@ Stadium names and team details change. Review the data against official team and
 - Static site: HTML, CSS and JavaScript (ES modules). No framework, no build step, no backend.
 - Hosted on GitHub Pages.
 - Cloudflare Web Analytics counts visits anonymously, without cookies. If it fails or is blocked, the game is unaffected.
-- `localStorage` for records, medals and language choice; every read and write is wrapped in try/catch, and the game works if storage is unavailable.
+- `localStorage` for the best result per game (score and time; a 0 is never stored) and the language chosen with the toggle; every read and write is wrapped in try/catch, and the game works if storage is unavailable.
 
 ## Supported devices
 
@@ -203,7 +203,8 @@ Stadium names and team details change. Review the data against official team and
 - Light enough for low-end phones and slow connections: the first load is under 300 KB, logos and preview images excluded. Logos load only inside games: the current question's, and the next question's in advance so it appears without delay.
 - Touch targets of at least 48 px. Answer taps are ignored while feedback is showing.
 - Animations are short, and there are none when the device asks for reduced motion.
-- Text and buttons meet WCAG AA contrast. Screen readers hear right and wrong answers and the progress, and focus moves to each new question.
+- Text and buttons meet WCAG AA contrast. Screen readers hear right and wrong answers and the progress, and focus moves to each new question. Each home tile is read game first, then level and progress (e.g. "Teams, Easy, best 18 of 32, bronze").
+- The browser tab title follows the screen and the language: "Superfan · Pick your challenge" / "Superfan · Escolha seu desafio" on the home, "Divisions Challenge · Superfan" / "Desafio das Divisões · Superfan" inside a game. Link previews keep their fixed bilingual titles.
 - If the league data can't be loaded (a dropped connection), or anything fails before the first render, a short message with a **Try again** button shows instead of a blank page; the address, and any challenge in it, is kept.
 
 ## Disclaimer (README and game "about")

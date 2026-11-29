@@ -1,23 +1,32 @@
 import { medalFor, formatTime } from '../engine/results.js';
 import { t } from '../i18n.js';
-import { esc } from './dom.js';
+import { esc, setTitle } from './dom.js';
+import { icon } from './icons.js';
 import { topBar, footer, wireChrome } from './chrome.js';
 import { startRun } from './play.js';
 
+// The landing screen for someone arriving from a challenge link: the app's own light look, with the
+// game's colored card (as on the home tiles) so it still matches the link preview they tapped.
 export function renderChallenge(ctx, game, challenge) {
+  setTitle(`${t().gameTitles[game.id]} · Superfan`);
   const total = ctx.league.teams.length;
   const medal = medalFor(challenge.score, total);
+  // The time only matters when the score can't be beaten: on a perfect score the race is on time.
+  const time = challenge.score === total ? ` <small>${esc(t().inTime(formatTime(challenge.timeMs)))}</small>` : '';
   ctx.app.innerHTML = `
     <section class="screen challenge game-${game.id}">
       ${topBar(ctx)}
       <div class="dare">
-        <h1 class="dare-game">${esc(t().gameTitles[game.id])}</h1>
-        <p class="dare-rule">${esc(t().gameDescriptions[game.id])}</p>
+        <div class="dare-card">
+          ${icon(game.id, 'dare-icon')}
+          <h1 class="dare-game">${esc(t().gameTitles[game.id])}</h1>
+          <p class="dare-rule">${esc(t().gameDescriptions[game.id])}</p>
+        </div>
         <p class="kicker">${esc(t().numberToBeat)}</p>
-        <p class="num">${challenge.score}<small>/${total}</small></p>
-        ${challenge.score > 0 ? `<p>${medal ? `${medal.emoji} ` : ''}${esc(t().friendDid(formatTime(challenge.timeMs)))}</p>` : ''}
+        <p class="num">${medal ? `<span class="num-medal">${medal.emoji}</span> ` : ''}${challenge.score}<span class="of">/${total}</span>${time}</p>
         <p class="dare-title">${esc(t().challengeTitle)}</p>
-        <button type="button" class="btn start">${esc(t().start)}</button>
+        <button type="button" class="btn primary start">${esc(t().accept)}</button>
+        <a class="link" href="${ctx.urlFor(ctx.league.id)}" data-nav>${esc(t().allGames)}</a>
       </div>
       ${footer()}
     </section>`;

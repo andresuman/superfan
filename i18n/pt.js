@@ -2,6 +2,7 @@
 const seus = (n) => (n === 1 ? 'seu 1' : `seus ${n}`);
 
 export default {
+  homeTitle: 'Superfan · Escolha seu desafio',
   headline: 'Escolha seu desafio de futebol americano',
   best: (score) => `Recorde ${score}`,
   play: 'Jogar ▸',
@@ -31,14 +32,17 @@ export default {
   perfectScore: (score) => `Gabaritou: ${score}`,
   faster: 'Consegue mais rápido?',
   numberToBeat: 'Placar para superar',
-  friendDid: (time) => `Tempo de quem te desafiou: ${time}`,
+  inTime: (time) => `em ${time}`,
   challengeTitle: 'Topa?',
   loadError: 'Não foi possível carregar o jogo. Confira sua conexão.',
   retry: 'Tentar de novo',
-  start: 'Começar',
+  accept: "Vamos",
+  allGames: 'Ver todos os jogos',
   quit: 'Sair',
   copied: 'Texto copiado!',
   sr: {
+    tile: ({ game, level, score, total, medal, time }) =>
+      [game, level, score == null ? 'novo' : `recorde ${score} de ${total}`, medal, time].filter(Boolean).join(', '),
     yourAnswer: 'Sua resposta:',
     rightAnswer: 'Resposta certa:',
     right: (score, total) => `Certo! ${score} de ${total}.`,
