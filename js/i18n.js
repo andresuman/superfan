@@ -24,6 +24,15 @@ function applyLang() {
 }
 
 // Only a choice made with the toggle is saved; otherwise the game keeps following the device language.
+// A division as shown in the current language: the direction word is translated when the language has
+// one ("AFC East" → "AFC Leste"); the data keeps the official English name.
+export function divisionName(name) {
+  const directions = strings[current].directions ?? {};
+  const words = name.split(' ');
+  const last = words.at(-1);
+  return directions[last] ? [...words.slice(0, -1), directions[last]].join(' ') : name;
+}
+
 export function setLang(code) {
   current = code;
   save('lang', code);

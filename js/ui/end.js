@@ -3,7 +3,7 @@ import { medalFor, nextMedal, formatTime, shareCase } from '../engine/results.js
 import { challengeHash, beatsChallenge } from '../engine/challenge.js';
 import { contextLine } from '../engine/teams.js';
 import { isPerfect } from '../engine/run.js';
-import { t } from '../i18n.js';
+import { t, divisionName } from '../i18n.js';
 import { shareOrCopy } from '../share.js';
 import { esc, toast, reducedMotion } from './dom.js';
 import { icon } from './icons.js';
@@ -29,11 +29,13 @@ function reaction(run, total, challenge) {
 }
 
 function missedCard(ctx, game, run) {
+  // Divisions answers are division names, shown in the player's language.
+  const shown = (label) => (game.id === 'divisions' ? divisionName(label) : label);
   const { question, picked } = run.missed;
   const team = question.team;
   const division =
     game.id === 'divisions'
-      ? `<p class="ctx">${esc(team.division)}: ${ctx.league.teams
+      ? `<p class="ctx">${esc(divisionName(team.division))}: ${ctx.league.teams
           .filter((o) => o.division === team.division)
           .map((o) => esc(o.name))
           .join(' · ')}</p>`
@@ -41,9 +43,9 @@ function missedCard(ctx, game, run) {
   return `
     <div class="missed">
       ${teamLogo(ctx, team)}
-      <p class="no"><span class="sr-only">${esc(t().sr.yourAnswer)}</span>${icon('x')} ${esc(picked.label)}</p>
-      <p class="yes"><span class="sr-only">${esc(t().sr.rightAnswer)}</span>${icon('check')} ${esc(question.answer.label)}</p>
-      <p class="ctx">${esc(contextLine(team))}</p>
+      <p class="no"><span class="sr-only">${esc(t().sr.yourAnswer)}</span>${icon('x')} ${esc(shown(picked.label))}</p>
+      <p class="yes"><span class="sr-only">${esc(t().sr.rightAnswer)}</span>${icon('check')} ${esc(shown(question.answer.label))}</p>
+      <p class="ctx">${esc(contextLine(team, divisionName(team.division)))}</p>
       ${division}
     </div>`;
 }
