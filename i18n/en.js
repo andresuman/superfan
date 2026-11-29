@@ -26,7 +26,7 @@ export default {
   faster: 'Can you do it faster?',
   numberToBeat: 'Score to beat',
   friendDid: (time) => `Your friend's time: ${time}`,
-  beatIt: 'Beat it.',
+  challengeTitle: 'Accept the challenge?',
   start: 'Start',
   quit: 'Quit',
   copied: 'Copied!',

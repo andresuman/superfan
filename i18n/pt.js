@@ -26,7 +26,7 @@ export default {
   faster: 'Consegue mais rápido?',
   numberToBeat: 'Placar pra bater',
   friendDid: (time) => `Tempo de quem te desafiou: ${time}`,
-  beatIt: 'Duvido você bater.',
+  challengeTitle: 'Aceita o desafio?',
   start: 'Começar',
   quit: 'Sair',
   copied: 'Copiado!',

@@ -98,9 +98,9 @@ Beat me: https://andresuman.github.io/superfan/nfl/divisions/#c=23.72.k9f2
 **How it is shared.** The **Challenge** button opens the device share sheet with the text, link included in the text. Where that is not available, the text is copied and a "Copied!" toast shows. Closing the share sheet does nothing.
 
 **Challenge link.** The link carries the score, the time in seconds and the run's seed: `#c=<score>.<seconds>.<seed>`. Opening it:
-- Shows a challenge screen before the first question, all in the game's color: a target icon, "Score to beat" / "Placar pra bater", the friend's score large (`23/32`), "🥈 Your friend's time: 1:12" / "🥈 Tempo de quem te desafiou: 1:12", the game and level, "Beat it." / "Duvido você bater." and a single **Start** button.
+- Shows a challenge screen before the first question, all in the game's color: a target icon, one line with the score to beat, the game and the level ("Score to beat · Teams, Easy" / "Placar pra bater · Times, Fácil"), the friend's score large (`23/32`), "🥈 Your friend's time: 1:12" / "🥈 Tempo de quem te desafiou: 1:12", "Accept the challenge?" / "Aceita o desafio?" and a single **Start** button.
 - Replays exactly the same run, so the comparison is fair.
-- Shows the friend's score as the tick on the progress bar, "Passed!" when beating it and the difference on the end screen.
+- Shows the friend's score as the tick on the progress bar, which pulses when the player passes it, and the difference on the end screen.
 - An invalid link is ignored and the game starts normally.
 
 **Link previews.** Each game's entry page has its own title, description and preview image (1200×630), so WhatsApp, iMessage and X show which game was shared.
