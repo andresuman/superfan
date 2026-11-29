@@ -186,7 +186,7 @@ Stadium names and team details change. Review the data against official team and
 - Medals: gold `#C9962B`, silver `#9AA3AE`, bronze `#B0703A`.
 - Icons from Phosphor Icons (fill style, MIT license); only the icons used are copied into the project. Game icons: football helmet (Teams), map pin (Cities), ticket (Stadiums), tree structure (Divisions).
 - The system font for text. Scores, time and headings use a condensed display font (Barlow Condensed Bold, Latin subset with Portuguese accents, self-hosted). Numbers that change use tabular figures, so they don't jump.
-- **Teams jersey stripes:** a wide band about 90 px tall with rounded corners: the primary color, with a band of the secondary color across the middle edged by thin white pinstripes, and a faint outline so light colors hold on the background. The location is written above the band, never on it.
+- **Teams jersey stripes:** a wide band about 90 px tall with rounded corners: the primary color, with a band of the secondary color across the middle edged by thin white pinstripes, and a faint outline so light colors hold on the background. The location is written above the band, never on it. The band is always full-width: the subject spans the whole column, so the band never changes width with the name.
 
 ## Tech
 

@@ -136,8 +136,10 @@ h1:focus { outline: none; }
 .prompt { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 0.7rem; padding: 0.5rem 0; }
 /* The subject (logo, name, jersey stripe) keeps a fixed height per game, measured from its tallest
    content, so the answers never move when the question changes. Only the subject and the answers
-   slide in per question; the phrase above them stays put. */
-.subject { display: flex; flex-direction: column; align-items: center; gap: 0.7rem; }
+   slide in per question; the phrase above them stays put. The subject spans the full column width:
+   it is a centered flex item of .prompt, so without this it would shrink-wrap to the name and the
+   jersey stripe (width: 100% of the subject) would change width with it. */
+.subject { display: flex; flex-direction: column; align-items: center; gap: 0.7rem; width: 100%; }
 .game-teams .subject {
   min-height: calc(clamp(2.2rem, 11vw, 3rem) * 2 + 0.7rem + clamp(3.5rem, 13vh, 5.6rem));
   min-height: calc(clamp(2.2rem, 11vw, 3rem) * 2 + 0.7rem + clamp(3.5rem, 13dvh, 5.6rem));
