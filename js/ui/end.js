@@ -34,7 +34,7 @@ function missedCard(ctx, game, run) {
   return `
     <div class="missed">
       ${teamLogo(ctx, team)}
-      <p class="no"><span class="sr-only">${esc(t().sr.yourAnswer)}</span>${icon('x')} <s>${esc(picked.label)}</s></p>
+      <p class="no"><span class="sr-only">${esc(t().sr.yourAnswer)}</span>${icon('x')} ${esc(picked.label)}</p>
       <p class="yes"><span class="sr-only">${esc(t().sr.rightAnswer)}</span>${icon('check')} ${esc(question.answer.label)}</p>
       <p class="ctx">${esc(contextLine(team))}</p>
       ${division}
