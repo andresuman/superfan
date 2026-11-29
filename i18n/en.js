@@ -46,6 +46,7 @@ export default {
   footer: 'Fan project, not affiliated with any league or team',
   by: 'by @andresuman',
   madeBy: 'Made by @andresuman',
+  profile: (site) => `@andresuman on ${site}`,
   about: 'about',
   close: 'Close',
   aboutText: [

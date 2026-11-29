@@ -46,6 +46,7 @@ export default {
   footer: 'Projeto de fã, sem vínculo com ligas ou times',
   by: 'por @andresuman',
   madeBy: 'Desenvolvido por @andresuman',
+  profile: (site) => `${site} de @andresuman`,
   about: 'sobre',
   close: 'Fechar',
   aboutText: [

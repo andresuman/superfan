@@ -40,7 +40,7 @@ It should feel like a game hub, not an app menu.
   - a small "NEW" sticker while the game has never been played.
 - Tiles pop in one after the other when the screen opens and press in when tapped.
 - All games are playable from the start.
-- A small footer: "Fan project, not affiliated with any league or team" and, below it, "by @andresuman", which opens the about panel: the full disclaimer and links to the maintainer's Instagram and GitHub.
+- A small footer: "Fan project, not affiliated with any league or team" and, below it, "by @andresuman" followed by small Instagram and GitHub icons. The name opens the about panel (the full disclaimer, the removal contact and Instagram and GitHub buttons); the icons go straight to the profiles. The icons are muted, never in brand colors.
 - No team logos on the home screen.
 
 ## Run flow (current game format: "Sudden death")

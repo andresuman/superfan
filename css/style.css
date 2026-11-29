@@ -58,7 +58,7 @@ h1:focus { outline: none; }
 .lang { position: relative; min-height: 2.5rem; padding: 0 0.75rem; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); font-size: 0.8rem; color: var(--muted); }
 .lang b { color: var(--ink); }
 .lang::after { content: ''; position: absolute; inset: -0.25rem 0; } /* 48 px touch target */
-.footer { margin-top: auto; padding: 0.25rem 0 0.25rem; font-size: 0.75rem; color: var(--muted); text-align: center; }
+.footer { margin-top: auto; padding: 0.25rem 0 0.5rem; font-size: 0.75rem; color: var(--muted); text-align: center; }
 .about-link { position: relative; text-decoration: underline; text-underline-offset: 2px; padding: 0.15rem 0.25rem; }
 .about-link::after { content: ''; position: absolute; inset: -0.6rem -0.5rem; } /* 48 px touch target */
 .btn {
@@ -83,7 +83,11 @@ h1:focus { outline: none; }
 }
 .about { position: fixed; inset: 0; background: rgb(0 0 0 / 0.45); display: grid; place-items: center; padding: 1rem; z-index: 20; }
 .about-card { background: var(--surface); border-radius: var(--radius); padding: 1.25rem; max-width: 26rem; display: grid; gap: 0.75rem; font-size: 0.9rem; --game: var(--ink); }
-.about-card a { display: inline-block; padding: 0.7rem 0; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.social { display: flex; gap: 0.5rem; }
+.social-link { flex: 1; display: inline-flex; gap: 0.4rem; align-items: center; justify-content: center; min-height: 3rem; padding: 0 0.6rem; border: 1.5px solid var(--line); border-radius: 99px; font-weight: 700; }
+.social-link .icon { font-size: 1.25rem; }
+/* Footer icons: 16 px glyphs with a 44×48 px touch area that does not make the line taller. */
+.icon-link { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 3rem; margin: -1rem 0; vertical-align: middle; font-size: 1rem; }
 
 /* Home */
 .headline { font-family: var(--display); font-size: 1.55rem; line-height: 1.05; margin: 1rem 0 0.9rem; }
