@@ -207,21 +207,18 @@ h1:focus { outline: none; }
 .burst i { position: absolute; width: 0.5rem; height: 0.8rem; border-radius: 2px; animation: burst 800ms ease-out both, fall 1800ms calc(800ms + var(--d)) ease-in forwards; }
 
 /* Challenge */
-.challenge { background: var(--game); color: #fff; max-width: none; }
-.challenge > * { width: 100%; max-width: 28rem; margin-left: auto; margin-right: auto; }
-.challenge .wordmark span { color: var(--sticker); }
-.challenge .lang { background: transparent; border-color: rgb(255 255 255 / 0.5); color: #fff; }
-.challenge .lang b { color: #fff; }
-.challenge .footer { color: #fff; }
-.challenge :focus-visible { outline-color: #fff; }
-.dare { margin: auto; text-align: center; }
-.kicker { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.8rem; }
-.num { font-family: var(--display); font-weight: 700; font-size: 5rem; line-height: 0.95; }
-.num small { font-size: 2.1rem; opacity: 0.7; }
-.dare-game { font-family: var(--display); font-size: 2.2rem; line-height: 1; }
-.dare-rule { margin: 0.5rem auto 1.25rem; max-width: 20rem; }
-.dare-title { font-family: var(--display); font-size: 1.9rem; margin-top: 1rem; }
-.btn.start { background: #fff; color: var(--game); margin-top: 1.25rem; }
+.dare { margin: auto 0; text-align: center; display: flex; flex-direction: column; align-items: center; }
+.dare-card { width: 100%; background: var(--game); color: #fff; border-radius: 1.25rem; padding: 1.1rem 1rem 1.2rem; box-shadow: 0 4px 0 rgb(0 0 0 / 0.18); margin-bottom: 1.4rem; }
+.dare-icon { font-size: 2.2rem; }
+.dare-game { font-family: var(--display); font-size: 2.1rem; line-height: 1; margin-top: 0.3rem; }
+.dare-rule { margin-top: 0.4rem; }
+.kicker { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.8rem; color: var(--muted); }
+.num { font-family: var(--display); font-weight: 700; font-size: 4rem; line-height: 1; margin-top: 0.2rem; white-space: nowrap; }
+.num-medal { font-size: 0.45em; vertical-align: 0.4em; margin-right: -0.1em; }
+.num .of { font-size: 0.45em; color: var(--muted); }
+.num small { font-family: var(--text); font-weight: 600; font-size: 1rem; color: var(--muted); margin-left: 0.3rem; }
+.dare-title { font-family: var(--display); font-size: 1.9rem; margin-top: 0.8rem; }
+.btn.start { margin-top: 0.9rem; }
 
 @keyframes pop { from { opacity: 0; transform: scale(0.94); } }
 @keyframes slide { from { opacity: 0; transform: translateX(1.5rem); } }
@@ -250,6 +247,11 @@ h1:focus { outline: none; }
   .game-cities .subject, .game-divisions .subject { min-height: calc(2.75rem + 0.45rem + clamp(2.2rem, 11vw, 3rem) * 2); }
   .logo.prompt-logo, .logo-fallback.prompt-logo { width: 2.75rem; height: 2.75rem; }
   .answers { gap: 0.5rem; }
+  .dare-card { padding: 0.8rem 0.9rem 0.9rem; margin-bottom: 0.9rem; }
+  .dare-icon { font-size: 1.8rem; }
+  .dare-game { font-size: 1.8rem; }
+  .num { font-size: 3.4rem; }
+  .dare-title { font-size: 1.6rem; margin-top: 0.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

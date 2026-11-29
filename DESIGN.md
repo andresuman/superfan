@@ -98,7 +98,7 @@ https://andresuman.github.io/superfan/nfl/divisions/#c=19.58.k9f2
 **How it is shared.** The **Challenge** button opens the device share sheet with the text, link included in the text. Where that is not available, the text is copied and a "Copied!" toast shows. Closing the share sheet does nothing.
 
 **Challenge link.** The link carries the score, the time in seconds and the run's seed: `#c=<score>.<seconds>.<seed>`. Opening it:
-- Shows a challenge screen before the first question, all in the game's color, so someone arriving from a link knows what this is: the challenge name ("Divisions Challenge" / "Desafio das Divisões"), the game's one-line description, "Score to beat" / "Placar para superar", the friend's score large (`23/32`), "🥈 Your friend's time: 1:12" / "🥈 Tempo de quem te desafiou: 1:12" (no time line when the friend scored 0), "You in?" / "Topa?" and a single **Start** button.
+- Shows a challenge screen before the first question, in the app's light look like every other screen: the game's colored card on top (icon, challenge name "Divisions Challenge" / "Desafio das Divisões" and the game's one-line description, as on the home tiles, so it matches the link preview), "Score to beat" / "Placar para superar", the friend's score on one line with its medal (`🥈 21/32`; the time only on a perfect score, `🥇 32/32 in 1:48` / `em 1:48`), "You in?" / "Topa?", a **I'm in** / **Vamos** button in the game's color and a "See all games" / "Ver todos os jogos" link to the home.
 - Replays exactly the same run, so the comparison is fair.
 - Shows the friend's score as the tick on the progress bar, which pulses when the player passes it, and the difference on the end screen.
 - An invalid link is ignored and the game starts normally.
@@ -182,7 +182,7 @@ Stadium names and team details change. Review the data against official team and
 ## Look and feel
 
 - Light theme only. Warm off-white background (`#F7F5F0`) and near-black text (`#15171A`).
-- Each game has its own color, used for its tile, buttons and challenge screen: Teams orange `#C2410C`, Cities teal `#0B7285`, Stadiums blue `#1971C2`, Divisions purple `#5F3DC4`. The progress bar fill is a single blue, `#1971C2`, in every game — the fill is progress, not the game's identity. Game colors never use green or red, which mean right (`#178045`) and wrong (`#D63B3B`).
+- Each game has its own color, used for its tile, buttons and the card on the challenge screen: Teams orange `#C2410C`, Cities teal `#0B7285`, Stadiums blue `#1971C2`, Divisions purple `#5F3DC4`. The progress bar fill is a single blue, `#1971C2`, in every game — the fill is progress, not the game's identity. Game colors never use green or red, which mean right (`#178045`) and wrong (`#D63B3B`).
 - Medals: gold `#C9962B`, silver `#9AA3AE`, bronze `#B0703A`.
 - Icons from Phosphor Icons (fill style, MIT license); only the icons used are copied into the project. Game icons: football helmet (Teams), map pin (Cities), ticket (Stadiums), tree structure (Divisions).
 - The system font for text. Scores, time and headings use a condensed display font (Barlow Condensed Bold, Latin subset with Portuguese accents, self-hosted). Numbers that change use tabular figures, so they don't jump.
