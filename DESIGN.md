@@ -48,7 +48,7 @@ It should feel like a game hub, not an app menu.
 1. Tapping a game starts the run immediately. First time only: one muted line under the progress bar, "One miss and it's over." / "Um erro e acabou." (the medal marks are on the bar). A challenge link shows the challenge card first (see Sharing).
 2. Each team appears once per run, in an order and with options generated from a random seed, so the same seed replays the same run.
 3. **Question screen:**
-   - At the top: a ✕ that quits the run at any time (nothing is saved, the player goes home), `14/32`, the running time, and a progress bar in the game's color with the medal marks (🥉, 🥈, 🥇) and a tick at the player's best score (or the friend's score in a challenge).
+   - At the top: a ✕ that quits the run at any time (nothing is saved, the player goes home), `14/32`, the running time, and a progress bar filled in a single blue (`#1971C2`) in every game, with the medal marks (🥉, 🥈, 🥇) below it, a small tick inside the track at the bronze and silver thresholds in the medal's color (gold has no tick — the end of the bar is gold, so its emoji sits flush with the end), and a black tick, centered on the bar, at the player's best score (or the friend's score in a challenge).
    - In the middle: a short question line ("Which team?") that stays put for the whole run, then the question, large, in a subject area with a fixed height per game so the answers never move.
    - At the bottom: 4 stacked answer buttons, at least 56 px tall.
 4. **Correct:** the button fills green with ✓ and pulses; about 400 ms after the tap only the subject and the answers slide in — the question line stays where it is.
@@ -182,7 +182,7 @@ Stadium names and team details change. Review the data against official team and
 ## Look and feel
 
 - Light theme only. Warm off-white background (`#F7F5F0`) and near-black text (`#15171A`).
-- Each game has its own color, used for its tile, progress bar, buttons and challenge screen: Teams orange `#C2410C`, Cities teal `#0B7285`, Stadiums blue `#1971C2`, Divisions purple `#5F3DC4`. Game colors never use green or red, which mean right (`#178045`) and wrong (`#D63B3B`).
+- Each game has its own color, used for its tile, buttons and challenge screen: Teams orange `#C2410C`, Cities teal `#0B7285`, Stadiums blue `#1971C2`, Divisions purple `#5F3DC4`. The progress bar fill is a single blue, `#1971C2`, in every game — the fill is progress, not the game's identity. Game colors never use green or red, which mean right (`#178045`) and wrong (`#D63B3B`).
 - Medals: gold `#C9962B`, silver `#9AA3AE`, bronze `#B0703A`.
 - Icons from Phosphor Icons (fill style, MIT license); only the icons used are copied into the project. Game icons: football helmet (Teams), map pin (Cities), ticket (Stadiums), tree structure (Divisions).
 - The system font for text. Scores, time and headings use a condensed display font (Barlow Condensed Bold, Latin subset with Portuguese accents, self-hosted). Numbers that change use tabular figures, so they don't jump.

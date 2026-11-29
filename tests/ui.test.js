@@ -70,6 +70,7 @@ function fakeApp() {
   const fill = elementStub();
   const tick = elementStub();
   const pins = [elementStub(), elementStub(), elementStub()];
+  const mticks = [elementStub(), elementStub()];
   const subject = elementStub();
   const answers = elementStub();
   let answerButtons = [];
@@ -129,10 +130,11 @@ function fakeApp() {
     querySelectorAll(sel) {
       if (sel === '.answer') return answerButtons;
       if (sel === '.pin') return pins;
+      if (sel === '.mtick') return mticks;
       return [];
     },
   };
-  return { app, quit, pins, tick, fill, subject, answers, get html() { return app.innerHTML; }, get answerButtons() { return answerButtons; } };
+  return { app, quit, pins, mticks, tick, fill, subject, answers, get html() { return app.innerHTML; }, get answerButtons() { return answerButtons; } };
 }
 
 function ctxFor(fake) {
@@ -169,6 +171,8 @@ const fillsIn = (html) => [...html.matchAll(/transform:scaleX\(([\d.]+)\)/g)].ma
 const pinsIn = (html) =>
   [...html.matchAll(/class="pin ([^"]*)" style="left:([^"]*)">([^<]*)</g)].map((m) => ({ cls: m[1], left: m[2], emoji: m[3] }));
 const tickIn = (html) => /class="tick" style="left:([^"]*)"/.exec(html)?.[1] ?? null;
+const mticksIn = (html) =>
+  [...html.matchAll(/class="mtick ([^"]*)" style="left:([^"]*)"/g)].map((m) => ({ cls: m[1], left: m[2] }));
 
 test('quitting mid-run saves nothing and goes home', () => {
   const fake = fakeApp();
@@ -214,10 +218,37 @@ test('the bar is one continuous track with emoji pins and no numbers', () => {
   );
   assert.deepEqual(
     pins.map((p) => p.left),
-    ['min(31.25%, 94%)', 'min(65.625%, 94%)', 'min(100%, 94%)'],
-    'pins centered on the thresholds, gold capped at 94% as before',
+    ['31.25%', '65.625%', '100%'],
+    'pins centered on the thresholds, gold flush with the end of the bar',
   );
   assert.ok(!fake.html.includes('class="n"'), 'no threshold numbers on the bar');
+});
+
+test('the bar marks bronze and silver with small ticks inside the track, and no tick for gold', () => {
+  const fake = fakeApp();
+  const { ctx } = ctxFor(fake);
+  startRun(ctx, findGame('teams'));
+  const mticks = mticksIn(fake.html);
+  assert.equal(mticks.length, 2, 'two ticks inside the track');
+  assert.deepEqual(
+    mticks.map((m) => m.left),
+    ['31.25%', '65.625%'],
+    'ticks centered on the bronze and silver thresholds',
+  );
+  assert.ok(mticks[0].cls.includes('bronze'), 'the first tick is bronze');
+  assert.ok(mticks[1].cls.includes('silver'), 'the second tick is silver');
+  assert.ok(!fake.html.includes('mtick gold'), 'gold has no tick — the end of the bar is gold');
+  const css = readFileSync(new URL('../css/style.css', import.meta.url), 'utf8');
+  assert.match(css, /\.fill \{[^}]*background: #1971c2/, 'the fill is one fixed blue, not the game color');
+  assert.match(css, /\.mtick\.bronze \{[^}]*background: #b87333/, 'the bronze tick is bronze');
+  assert.match(css, /\.mtick\.silver \{[^}]*background: #7a8087/, 'the silver tick is dark grey');
+  assert.match(css, /\.mtick \{[^}]*opacity: 0\.55/, 'an unreached tick is dimmed, not invisible');
+  assert.match(css, /\.pin \{[^}]*opacity: 0\.55/, 'an unreached pin is dimmed to 0.55');
+  assert.match(css, /\.mtick \{[^}]*top: 0\.05rem/, 'the tick sits inside the track');
+  assert.match(css, /\.pin\.gold \{[^}]*transform: translateX\(-100%\)/, 'gold is right-aligned at the end');
+  assert.match(css, /@keyframes goldpulse \{ 50% \{ transform: translateX\(-100%\) scale\(1\.6\); \} \}/, 'gold pulses on its own keyframe, so it never jumps sideways');
+  assert.match(css, /\.tick \{[^}]*top: -0\.25rem/, 'the friend tick is centered on the bar');
+  assert.match(css, /\.tick \{[^}]*background: var\(--ink\)/, 'the friend tick stays black');
 });
 
 test('the bar fills continuously as the score grows', async () => {
@@ -231,6 +262,7 @@ test('the bar fills continuously as the score grows', async () => {
   await drive.correct(5);
   assert.deepEqual(fillsIn(fake.html), [0.3125], 'score 10 fills the bar to the bronze mark');
   assert.ok(fake.pins[0].classes.includes('got'), 'bronze lights at 10');
+  assert.ok(fake.mticks[0].classes.includes('got'), 'the bronze tick lights at 10');
   await drive.correct(4);
   assert.deepEqual(fillsIn(fake.html), [0.4375], 'score 14 grows the bar further');
 });
