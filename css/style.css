@@ -91,7 +91,7 @@ h1:focus { outline: none; }
 .icon-link { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 3rem; margin: -1rem 0; vertical-align: middle; font-size: 1rem; }
 
 /* Home */
-.headline { font-family: var(--display); font-size: 1.55rem; line-height: 1.05; margin: 1rem 0 0.9rem; }
+.headline { font-family: var(--display); font-size: 1.45rem; line-height: 1.05; margin: 1rem 0 0.9rem; }
 .sport { font-size: 1.1em; color: #c2410c; vertical-align: -0.15em; margin-right: 0.3rem; }
 /* The grid grows with the screen up to a cap, right under the headline, so tall screens get compact
    game cards rather than tall posters; any free space goes above the footer. */
