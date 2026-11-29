@@ -36,7 +36,7 @@ export const games = [
   {
     id: 'divisions',
     level: 'hard',
-    question: (team) => ({ text: fullName(team) }),
+    question: (team) => ({ text: fullName(team), team, logo: 'above' }),
     answer: (team) => ({ key: team.division, label: team.division }),
     wrongOptions: (team, league) =>
       league.divisions

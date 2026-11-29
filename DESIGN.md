@@ -134,6 +134,7 @@ All four are generated from the same league data.
 ### 4. Divisions — Hard
 - **Question:** team name.
 - **Options:** 4 divisions.
+- The team's logo sits above its name, small; the name stays big because the name is the question. It fits on a 320×568 screen without scrolling (the prompt grows by the logo's 2.75 rem, about 44 px, and the short-screen rules shrink it further).
 - The end screen shows the whole division with its 4 teams.
 
 ## Data
@@ -160,7 +161,7 @@ Stadium names and team details change. Review the data against official team and
 
 ## Logos
 
-- Logos appear in answer feedback, to identify the correct team, and in the Cities question, next to the team name — the name always stays. Never in the Superfan brand, icon or promotion.
+- Logos appear in answer feedback, to identify the correct team, and in the Cities and Divisions questions, next to or above the team name — the name always stays. Never in the Superfan brand, icon or promotion.
 - Logo files live in their own folder (`assets/logos/<league>/`), separate from code and data, so they can be removed on request without affecting anything else.
 - The game must work without logos: if an image is missing, show a circle with the team's colors and abbreviation.
 - A one-line disclaimer is in the footer of the home and challenge screens (where people arrive from a shared link), linking to the full text.

@@ -58,13 +58,15 @@ export function startRun(ctx, game, challenge = null) {
     const intro = state.showIntro
       ? `<p class="intro">${esc(t().intro)}<br>${marks.map((m) => `${EMOJI[m.id]}${m.at}`).join(' · ')}</p>`
       : '';
-    // Cities shows the team's logo next to its name. The name always stays — the logo only adds
-    // a visual cue, it never replaces the question.
+    // Cities shows the team's logo next to its name, Divisions above it. The name always stays —
+    // the logo only adds a visual cue, it never replaces the question.
     const logo = q.prompt.team ? teamLogo(q.prompt.team) : '';
     const heading =
-      q.prompt.logo === 'side'
-        ? `<div class="prompt-team">${logo}<h1 class="big" tabindex="-1">${esc(q.prompt.text)}</h1></div>`
-        : `<h1 class="big" tabindex="-1">${esc(q.prompt.text)}</h1>`;
+      q.prompt.logo === 'above'
+        ? `<div class="prompt-team above">${logo}<h1 class="big" tabindex="-1">${esc(q.prompt.text)}</h1></div>`
+        : q.prompt.logo === 'side'
+          ? `<div class="prompt-team">${logo}<h1 class="big" tabindex="-1">${esc(q.prompt.text)}</h1></div>`
+          : `<h1 class="big" tabindex="-1">${esc(q.prompt.text)}</h1>`;
     return `
       <div class="prompt">
         ${intro}
