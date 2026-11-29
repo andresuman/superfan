@@ -58,7 +58,7 @@ It should feel like a game hub, not an app menu.
    - A short reaction headline based on the score (e.g. "So close to silver!" / "Quase prata!").
    - Result (`19/32`, counting up from 0), medal and time (no time when the score is 0), whether it is a new record and, in a challenge, the difference to the friend (`+4 vs your friend` / `+4 vs rival`; on the same score, the faster time wins, and the same score in the same second does not beat the friend).
    - A card with what was missed: the player's answer (lighter red, with ✕) and the right answer (bold, with ✓), with no labels on screen (screen readers hear "Your answer" / "Right answer"), the right team's logo, with a context line built from the data: full team name, division, stadium and where it is (e.g. `New England Patriots · AFC East · Gillette Stadium, Foxborough, MA`).
-   - Right below it, **Again** and **Challenge** side by side, same size. A home icon below them goes back to the games.
+   - Right below it, **Again** and **Challenge** side by side, same size. A small round home button below them (light gray circle, dark icon) goes back to the games.
    - In a challenge, **Again** is a rematch of the same run against the same friend's score; a **New run** link starts a fresh one.
 8. **Gold screen** (every team right): the gold medal with a confetti burst behind it that then falls away, "You're a Superfan!" / "Você é Superfan!", "Perfect score: 32/32" / "Gabaritou: 32/32", the time large with a "New record!" chip when it is one, "Can you do it faster?", **Challenge friends** / **Desafiar a galera** as the primary button, then **Again** and a link to the next game.
 

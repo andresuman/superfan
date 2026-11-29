@@ -72,7 +72,7 @@ h1:focus { outline: none; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
 .link { display: block; text-align: center; padding: 0.75rem; min-height: 3rem; color: var(--muted); font-weight: 600; }
 .links { display: flex; justify-content: center; align-items: center; gap: 0.5rem; }
-.home-link { display: grid; place-items: center; width: 3rem; height: 3rem; font-size: 1.5rem; color: var(--muted); }
+.home-link { display: grid; place-items: center; width: 3rem; height: 3rem; margin-top: 0.5rem; border-radius: 50%; background: #eceef2; font-size: 1.4rem; color: var(--ink); }
 .pips { font-size: 0.65em; letter-spacing: 1px; }
 .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; margin-top: 0.5rem; }
 .chip { background: #eceef2; border-radius: 99px; padding: 0.3rem 0.75rem; font-weight: 700; font-size: 0.85rem; }
