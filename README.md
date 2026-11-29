@@ -6,6 +6,8 @@ Play: https://andresuman.github.io/superfan/
 
 Product and gameplay decisions live in [DESIGN.md](DESIGN.md).
 
+Made by André Suman: [GitHub](https://github.com/andresuman) · [Instagram](https://www.instagram.com/andresuman/).
+
 ## Disclaimer
 
 Superfan is a free, educational fan project. It is not affiliated with, endorsed by or sponsored by the NFL, MLB or any team. Team names and logos are trademarks of their respective owners. For removal requests, contact andresuman@gmail.com.
@@ -30,7 +32,8 @@ js/                     entry point, routing, storage, i18n, share
 i18n/                   UI strings (en, pt)
 leagues/<league>/       league.json and teams.json
 assets/                 logos, link preview images, icon
-css/, fonts/, tests/
+css/, fonts/
+tests/                  engine, data, entry page and play screen tests (no browser needed)
 ```
 
 Each league and game has a small entry page with its own link preview. After changing `tools/pages.js` or adding a league or game, run `node tools/pages.js` (a test fails while the pages are out of date).

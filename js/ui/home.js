@@ -17,29 +17,19 @@ function pill(best, total) {
   if (!best) return `<span class="pill">${esc(t().play)}</span>`;
   const medal = medalFor(best.score, total);
   const time = medal?.id === 'gold' ? ` <small>${formatTime(best.timeMs)}</small>` : '';
-  return `<span class="pill">${medal ? `${medal.emoji} ` : ''}${best.score}/${total}${time}</span>`;
+  const score = `${best.score}/${total}`;
+  return `<span class="pill">${medal ? `${medal.emoji} ${score}${time}` : esc(t().best(score))}</span>`;
 }
 
 export function renderHome(ctx) {
   const { league } = ctx;
   const total = league.teams.length;
   const bests = games.map((g) => bestFor(league.id, g.id));
-  const medals = bests.map((b) => b && medalFor(b.score, total));
-  const golds = medals.filter((m) => m?.id === 'gold').length;
 
   ctx.app.innerHTML = `
     <section class="screen home">
       ${topBar(ctx)}
       <h1 class="headline">${esc(t().headline)}</h1>
-      <div class="shelf">
-        ${medals
-          .map((m, i) => {
-            const label = esc(t().sr.shelf(t().games[games[i].id], m && t().medals[m.id]));
-            return `<span class="slot${m ? '' : ' empty'}" role="img" aria-label="${label}">${m ? m.emoji : ''}</span>`;
-          })
-          .join('')}
-        <p>${esc(t().golds(golds, games.length))}</p>
-      </div>
       <nav class="tiles">
         ${games
           .map(

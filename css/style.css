@@ -58,8 +58,9 @@ h1:focus { outline: none; }
 .lang { position: relative; min-height: 2.5rem; padding: 0 0.75rem; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); font-size: 0.8rem; color: var(--muted); }
 .lang b { color: var(--ink); }
 .lang::after { content: ''; position: absolute; inset: -0.25rem 0; } /* 48 px touch target */
-.footer { margin-top: auto; padding-top: 0.25rem; font-size: 0.75rem; color: var(--muted); text-align: center; }
-.about-link { text-decoration: underline; text-underline-offset: 2px; min-height: 3rem; padding: 0 0.25rem; }
+.footer { margin-top: auto; padding: 0.25rem 0 0.25rem; font-size: 0.75rem; color: var(--muted); text-align: center; }
+.about-link { position: relative; text-decoration: underline; text-underline-offset: 2px; padding: 0.15rem 0.25rem; }
+.about-link::after { content: ''; position: absolute; inset: -0.6rem -0.5rem; } /* 48 px touch target */
 .btn {
   display: flex; gap: 0.5rem; align-items: center; justify-content: center;
   min-height: 3.5rem; padding: 0 1rem; border-radius: 0.9rem;
@@ -82,14 +83,13 @@ h1:focus { outline: none; }
 }
 .about { position: fixed; inset: 0; background: rgb(0 0 0 / 0.45); display: grid; place-items: center; padding: 1rem; z-index: 20; }
 .about-card { background: var(--surface); border-radius: var(--radius); padding: 1.25rem; max-width: 26rem; display: grid; gap: 0.75rem; font-size: 0.9rem; --game: var(--ink); }
+.about-card a { display: inline-block; padding: 0.7rem 0; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 
 /* Home */
-.headline { font-family: var(--display); font-size: 1.55rem; line-height: 1.05; margin: 0.9rem 0 0.6rem; }
-.shelf { display: flex; align-items: center; gap: 0.6rem; background: var(--surface); border-radius: 0.9rem; padding: 0.5rem 0.75rem; margin-bottom: var(--gap); box-shadow: 0 1px 2px rgb(0 0 0 / 0.06); }
-.slot { width: 2.1rem; height: 2.1rem; border-radius: 50%; display: grid; place-items: center; font-size: 1.35rem; }
-.slot.empty { border: 2px dashed var(--line); }
-.shelf p { margin-left: auto; font-size: 0.8rem; color: var(--muted); }
-.tiles { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(8.5rem, 1fr); gap: var(--gap); }
+.headline { font-family: var(--display); font-size: 1.55rem; line-height: 1.05; margin: 1rem 0 0.9rem; }
+/* The grid grows with the screen up to a cap, centered in the free space, so tall screens get compact
+   game cards rather than tall posters. */
+.tiles { flex: 1; min-height: 17.75rem; max-height: 26.75rem; margin: auto 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: var(--gap); }
 .tile {
   position: relative; overflow: hidden; display: flex; flex-direction: column;
   background: var(--game); color: #fff; border-radius: 1.25rem; padding: 0.85rem;
@@ -105,7 +105,7 @@ h1:focus { outline: none; }
   background: #fff; color: var(--game); border-radius: 99px; padding: 0.35rem 0.65rem;
   font-family: var(--display); font-weight: 700; font-size: 1.05rem; letter-spacing: 0.02em;
 }
-.pill small { font-family: var(--text); font-size: 0.7rem; color: var(--muted); }
+.pill small { font-family: var(--text); font-size: 0.8rem; color: var(--muted); }
 .sticker { position: absolute; top: 0.75rem; right: -0.4rem; background: var(--sticker); color: var(--ink); font-weight: 800; font-size: 0.7rem; letter-spacing: 0.06em; padding: 0.25rem 0.9rem 0.25rem 0.6rem; border-radius: 4px; transform: rotate(8deg); }
 
 /* Question */
@@ -151,7 +151,7 @@ h1:focus { outline: none; }
 .score small { font-size: 1.6rem; color: var(--muted); }
 .missed { display: grid; grid-template-columns: 3.5rem 1fr; gap: 0.35rem 0.75rem; align-items: center; background: var(--surface); border-radius: var(--radius); padding: 0.85rem; margin: 1rem 0 0.75rem; box-shadow: 0 1px 2px rgb(0 0 0 / 0.06); }
 .logo, .logo-fallback { width: 3.5rem; height: 3.5rem; grid-row: span 2; }
-.logo-fallback { border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 0.9rem; }
+.logo-fallback { border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 0.9rem; color: #fff; text-shadow: 0 0 1px #000, 0 0 2px #000, 1px 1px 0 #000, -1px -1px 0 #000; }
 .missed .no, .missed .yes { font-weight: 700; }
 .missed .icon { vertical-align: -0.125em; margin-right: 0.25rem; }
 .tag { display: inline-block; min-width: 3.2rem; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
@@ -202,7 +202,6 @@ h1:focus { outline: none; }
 /* Short screens (e.g. 320×568): tighten spacing so everything still fits without scrolling. */
 @media (max-height: 620px) {
   .headline { font-size: 1.35rem; margin: 0.6rem 0 0.5rem; }
-  .shelf { padding: 0.35rem 0.6rem; }
   .tile-icon { font-size: 2rem; }
   .tile-name { font-size: 1.6rem; margin: 0.25rem 0 0.5rem; }
   .bar { padding-bottom: 0.85rem; }
@@ -211,10 +210,9 @@ h1:focus { outline: none; }
   .answers { gap: 0.5rem; }
 }
 
-/* Wide screens: the column is already centered and capped at 30rem. Stop the tiles from stretching
-   to fill a tall viewport, so the home screen stays compact instead of growing long. */
-@media (min-width: 600px) {
-  .tiles { grid-auto-rows: minmax(8.5rem, 11rem); flex: none; }
+/* Narrow screens: the progress bar is short, so the medal marks show only their emoji. */
+@media (max-width: 340px) {
+  .pin .n { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

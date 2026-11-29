@@ -1,6 +1,6 @@
 export default {
   headline: 'How well do you know your football?',
-  golds: (n, total) => `${n} of ${total} golds`,
+  best: (score) => `Best ${score}`,
   play: 'Play ▸',
   new: 'NEW',
   levels: { easy: 'Easy', medium: 'Medium', hard: 'Hard' },
@@ -35,7 +35,6 @@ export default {
     medal: (medal) => `${medal === 'bronze' ? 'Bronze medal!' : 'Silver medal!'}`,
     wrong: (answer) => `Wrong. The answer was ${answer}.`,
     progress: 'Progress',
-    shelf: (game, medal) => `${game}: ${medal ?? 'no medal yet'}`,
     language: 'Português',
   },
   share: {
@@ -45,6 +44,8 @@ export default {
     lost: (friend) => `Couldn't beat your ${friend} 😅`,
   },
   footer: 'Fan project, not affiliated with any league or team',
+  by: 'by @andresuman',
+  madeBy: 'Made by @andresuman',
   about: 'about',
   close: 'Close',
   aboutText: [

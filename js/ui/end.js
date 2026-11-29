@@ -8,6 +8,7 @@ import { shareOrCopy } from '../share.js';
 import { esc, toast, reducedMotion } from './dom.js';
 import { icon } from './icons.js';
 import { saveResult } from './records.js';
+import { teamLogo, wireLogos } from './logo.js';
 import { startRun } from './play.js';
 
 function reaction(run, total) {
@@ -18,15 +19,6 @@ function reaction(run, total) {
   if (medal?.id === 'bronze') return t().reactions.good;
   if (run.score >= 5) return t().reactions.warm;
   return t().reactions.start;
-}
-
-// The team's logo, or a circle in its colors with its id when the file is missing. The id is always
-// white with a dark halo: the secondary color on the primary fails contrast on most teams.
-function logo(ctx, team) {
-  const fallback = `<span class="logo-fallback" style="background:${team.colors[0]};color:#fff;text-shadow:1px 0 0 #000,-1px 0 0 #000,0 1px 0 #000,0 -1px 0 #000,1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000">${esc(team.id.toUpperCase())}</span>`;
-  if (!team.logo) return fallback;
-  const src = new URL(`assets/logos/${ctx.league.id}/${team.logo}`, ctx.root).href;
-  return `<img class="logo" src="${src}" alt="" data-fallback="${esc(fallback)}">`;
 }
 
 function missedCard(ctx, game, run) {
@@ -41,7 +33,7 @@ function missedCard(ctx, game, run) {
       : '';
   return `
     <div class="missed">
-      ${logo(ctx, team)}
+      ${teamLogo(ctx, team)}
       <p class="no"><span class="tag">${esc(t().you)}</span>${icon('x')} ${esc(picked.label)}</p>
       <p class="yes"><span class="tag">${esc(t().right)}</span>${icon('check')} ${esc(question.answer.label)}</p>
       <p class="ctx">${esc(contextLine(team))}</p>
@@ -77,7 +69,7 @@ function countUp(el, to) {
 export function renderEnd(ctx, game, run, challenge) {
   const { league } = ctx;
   const total = league.teams.length;
-  const record = saveResult(league.id, game.id, run) && run.score > 0;
+  const record = saveResult(league.id, game.id, run);
   const medal = medalFor(run.score, total);
   const perfect = isPerfect(run);
   const next = nextMedal(run.score, total);
@@ -144,9 +136,7 @@ export function renderEnd(ctx, game, run, challenge) {
       <div class="links">${newRun}<a class="link" href="${ctx.urlFor(league.id)}" data-nav>${esc(t().otherGames)}</a></div>`;
 
   ctx.app.innerHTML = `<section class="screen end ${perfect ? 'is-gold' : ''} game-${game.id}">${body}</section>`;
-  ctx.app.querySelector('img[data-fallback]')?.addEventListener('error', (e) => {
-    e.target.outerHTML = e.target.dataset.fallback;
-  });
+  wireLogos(ctx.app);
   const score = ctx.app.querySelector('.count-up');
   if (score) countUp(score, run.score);
   ctx.app.querySelector('h1').setAttribute('tabindex', '-1');

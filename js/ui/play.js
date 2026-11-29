@@ -6,6 +6,7 @@ import { load, save } from '../storage.js';
 import { esc } from './dom.js';
 import { icon } from './icons.js';
 import { bestFor } from './records.js';
+import { teamLogo, wireLogos } from './logo.js';
 import { renderEnd } from './end.js';
 
 const NEXT_DELAY = 400;
@@ -27,9 +28,6 @@ export function startRun(ctx, game, challenge = null) {
   const marks = ['bronze', 'silver', 'gold'].map((m) => ({ id: m, at: medalThreshold(m, total) }));
   const target = challenge ? challenge.score : bestFor(ctx.league.id, game.id)?.score;
   const pct = (n) => `${(n / total) * 100}%`;
-  // Pins are centered on their mark (translateX(-50%) in CSS). The gold pin sits at 100%, so centering
-  // it would push half of it past the end of the track and into the time; it is right-aligned instead.
-  const pinStyle = (m) => (m.id === 'gold' ? 'left:100%;transform:translateX(-100%)' : `left:min(${pct(m.at)}, 94%)`);
 
   // False once the player has left the run (back button, wordmark), so late timers do nothing.
   const onScreen = () => ctx.app.querySelector('.play')?.dataset.seed === state.run.seed;
@@ -44,7 +42,7 @@ export function startRun(ctx, game, challenge = null) {
           <div class="fill" style="transform:scaleX(${score / total})"></div>
           ${target ? `<span class="tick" style="left:${pct(target)}"></span>` : ''}
           ${marks
-            .map((m) => `<span class="pin ${score >= m.at ? 'got' : ''}" style="${pinStyle(m)}">${EMOJI[m.id]}${m.at}</span>`)
+            .map((m) => `<span class="pin ${score >= m.at ? 'got' : ''}" style="left:min(${pct(m.at)}, 94%)">${EMOJI[m.id]}<span class="n">${m.at}</span></span>`)
             .join('')}
         </div>
         <span class="time">${formatTime(state.run.timeMs)}</span>
@@ -60,7 +58,7 @@ export function startRun(ctx, game, challenge = null) {
       : '';
     // Cities shows the team's logo next to its name, Divisions above it. The name always stays —
     // the logo only adds a visual cue, it never replaces the question.
-    const logo = q.prompt.team ? teamLogo(q.prompt.team) : '';
+    const logo = q.prompt.team ? teamLogo(ctx, q.prompt.team, 'prompt-logo') : '';
     const heading =
       q.prompt.logo === 'above'
         ? `<div class="prompt-team above">${logo}<h1 class="big" tabindex="-1">${esc(q.prompt.text)}</h1></div>`
@@ -76,15 +74,6 @@ export function startRun(ctx, game, challenge = null) {
       </div>`;
   }
 
-  // The team's logo, or a circle in its colors with its id when the file is missing — the same
-  // fallback as the end screen's missed card.
-  function teamLogo(team) {
-    const fallback = `<span class="logo-fallback prompt-logo" style="background:${team.colors[0]};color:#fff;text-shadow:1px 0 0 #000,-1px 0 0 #000,0 1px 0 #000,0 -1px 0 #000,1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000">${esc(team.id.toUpperCase())}</span>`;
-    if (!team.logo) return fallback;
-    const src = new URL(`assets/logos/${ctx.league.id}/${team.logo}`, ctx.root).href;
-    return `<img class="logo prompt-logo" src="${src}" alt="" data-fallback="${esc(fallback)}">`;
-  }
-
   function show(announce = '') {
     const q = current(state.run);
     ctx.app.innerHTML = `
@@ -98,9 +87,7 @@ export function startRun(ctx, game, challenge = null) {
       </section>`;
     ctx.app.querySelectorAll('.answer').forEach((b) => b.addEventListener('click', () => pick(b)));
     ctx.app.querySelector('.quit')?.addEventListener('click', quit);
-    ctx.app.querySelector('img[data-fallback]')?.addEventListener('error', (e) => {
-      e.target.outerHTML = e.target.dataset.fallback;
-    });
+    wireLogos(ctx.app);
     ctx.app.querySelector('.big').focus({ preventScroll: true });
     state.shownAt = performance.now();
     state.locked = false;
