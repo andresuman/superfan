@@ -7,6 +7,8 @@ export default {
   best: (score) => `Recorde ${score}`,
   play: 'Jogar ▸',
   new: 'NOVO',
+  // Division names keep the conference and translate the direction: "AFC East" shows as "AFC Leste".
+  directions: { East: 'Leste', West: 'Oeste', North: 'Norte', South: 'Sul', Central: 'Central' },
   levels: { easy: 'Fácil', medium: 'Médio', hard: 'Difícil' },
   games: { teams: 'Times', cities: 'Cidades', stadiums: 'Estádios', divisions: 'Divisões' },
   gameTitles: { teams: 'Desafio dos Times', cities: 'Desafio das Cidades', stadiums: 'Desafio dos Estádios', divisions: 'Desafio das Divisões' },

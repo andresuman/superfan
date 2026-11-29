@@ -178,6 +178,7 @@ Stadium names and team details change. Review the data against official team and
 - All UI strings live in one file per language.
 - Portuguese copy is gender-neutral when it talks about people (e.g. "Quem te desafiou", not "Seu amigo").
 - Team, location and stadium names always use their official English names, in both languages. Only UI text is translated, including game and level names.
+- Division names keep the conference and translate the direction in Portuguese ("AFC East" shows as "AFC Leste"; also Oeste, Norte, Sul), as Brazilian sports media says them, so players don't translate East/West in their head mid-run. The data keeps the official names.
 
 ## Look and feel
 

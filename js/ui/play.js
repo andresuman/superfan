@@ -1,7 +1,7 @@
 import { newRun, current, answer } from '../engine/run.js';
 import { newSeed } from '../engine/random.js';
 import { medalThreshold, formatTime } from '../engine/results.js';
-import { t } from '../i18n.js';
+import { t, divisionName } from '../i18n.js';
 import { esc, announce, clearToast, setTitle } from './dom.js';
 import { icon } from './icons.js';
 import { bestFor } from './records.js';
@@ -25,6 +25,8 @@ export function startRun(ctx, game, challenge = null) {
 
   const marks = ['bronze', 'silver', 'gold'].map((m) => ({ id: m, at: medalThreshold(m, total) }));
   const target = challenge ? challenge.score : bestFor(ctx.league.id, game.id, total)?.score;
+  // Divisions answers are division names, shown in the player's language ("AFC Leste").
+  const shown = (label) => (game.id === 'divisions' ? divisionName(label) : label);
   const pct = (n) => `${(n / total) * 100}%`;
 
   // False once the player has left the run (back button, wordmark), so late timers do nothing.
@@ -90,7 +92,7 @@ export function startRun(ctx, game, challenge = null) {
     const subject = ctx.app.querySelector('.subject');
     subject.innerHTML = subjectHtml(q);
     const answers = ctx.app.querySelector('.answers');
-    answers.innerHTML = q.options.map((o) => `<button type="button" class="answer" data-key="${esc(o.key)}">${esc(o.label)}</button>`).join('');
+    answers.innerHTML = q.options.map((o) => `<button type="button" class="answer" data-key="${esc(o.key)}">${esc(shown(o.label))}</button>`).join('');
     enter(subject);
     enter(answers);
     ctx.app.querySelectorAll('.answer').forEach((b) => b.addEventListener('click', () => pick(b)));
@@ -134,7 +136,7 @@ export function startRun(ctx, game, challenge = null) {
     }
     button.classList.add('wrong');
     button.insertAdjacentHTML('beforeend', icon('x'));
-    announce(t().sr.wrong(q.answer.label));
+    announce(t().sr.wrong(shown(q.answer.label)));
     // A tap skips the hold. Listening for the click (not the touch start) keeps that same tap from also
     // pressing a button on the end screen that appears under the finger.
     const skip = () => {

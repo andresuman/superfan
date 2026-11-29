@@ -239,6 +239,11 @@ test('a stored best in a bad shape is ignored', (t) => {
   assert.deepEqual(bestFor('nfl', 'teams', 32), { score: 5, timeMs: 9000 });
 });
 
+test('every division direction has a Portuguese word', () => {
+  for (const d of nfl.divisions) assert.ok(pt.directions[d.name.split(' ').at(-1)], d.name);
+  assert.equal(en.directions, undefined, 'English keeps the official names');
+});
+
 test('invalid challenge links are ignored', () => {
   for (const bad of [null, '', '#', '#c=', '#c=23.72', '#c=33.72.k9f2', '#c=a.72.k9f2', '#c=23.72.K9F2', '#c=23.72.k9f2x9z99', '#x=23.72.k9f2']) {
     assert.equal(parseChallenge(bad, 32), null, String(bad));
