@@ -200,10 +200,11 @@ Stadium names and team details change. Review the data against official team and
 - iPhone Safari (iOS 15+), Chrome and Samsung Internet on Android (8+), desktop Chrome.
 - Screens from 320 px wide, with no horizontal scroll. At the default font size, the question and all 4 answers fit on screen without scrolling.
 - Long names wrap instead of being cut. The layout works with enlarged system font sizes.
-- Light enough for low-end phones and slow connections: the first load is under 300 KB, logos and preview images excluded. Logos load only when shown.
+- Light enough for low-end phones and slow connections: the first load is under 300 KB, logos and preview images excluded. Logos load only inside games: the current question's, and the next question's in advance so it appears without delay.
 - Touch targets of at least 48 px. Answer taps are ignored while feedback is showing.
 - Animations are short, and there are none when the device asks for reduced motion.
 - Text and buttons meet WCAG AA contrast. Screen readers hear right and wrong answers and the progress, and focus moves to each new question.
+- If the league data can't be loaded (a dropped connection), a short message with a **Try again** button shows instead of a blank page; the address, and any challenge in it, is kept.
 
 ## Disclaimer (README and game "about")
 

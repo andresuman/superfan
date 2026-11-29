@@ -3,6 +3,8 @@ import { parseChallenge } from './engine/challenge.js';
 import { renderHome } from './ui/home.js';
 import { startRun } from './ui/play.js';
 import { renderChallenge } from './ui/challenge.js';
+import { renderLoadError } from './ui/error.js';
+import { clearToast } from './ui/dom.js';
 
 // The site root is one folder above this file, so the app works at / locally and at /superfan/ on GitHub Pages.
 const root = new URL('../', import.meta.url);
@@ -14,7 +16,7 @@ async function loadLeague(id) {
   if (!leagues.has(id)) {
     const get = (file) =>
       fetch(new URL(`leagues/${id}/${file}`, root)).then((r) => {
-        if (!r.ok) throw new Error(`No league ${id}`);
+        if (!r.ok) throw Object.assign(new Error(`No league ${id}`), { missing: r.status === 404 });
         return r.json();
       });
     const [info, teams] = await Promise.all([get('league.json'), get('teams.json')]);
@@ -47,14 +49,18 @@ export async function render() {
   try {
     league = await loadLeague(leagueId);
   } catch (error) {
-    if (leagueId === defaultLeague) throw error;
-    // An unknown address goes to the default league's home.
-    history.replaceState(null, '', urlFor(defaultLeague));
-    return render();
+    // An unknown league goes to the default league's home; anything else (a dropped connection) gets a retry,
+    // keeping the address and any challenge in it.
+    if (error.missing && leagueId !== defaultLeague) {
+      history.replaceState(null, '', urlFor(defaultLeague));
+      return render();
+    }
+    return renderLoadError(app, render);
   }
   const game = gameId && findGame(gameId);
   const ctx = { app, root, league, navigate, urlFor, render };
   window.scrollTo(0, 0);
+  clearToast();
   if (!game) return renderHome(ctx);
   const challenge = parseChallenge(location.hash, league.teams.length);
   if (challenge) return renderChallenge(ctx, game, challenge);

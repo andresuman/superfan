@@ -11,11 +11,13 @@ import { bestFor } from '../js/ui/records.js';
 
 // navigator is getter-only on globalThis in Node, so it is defined rather than assigned.
 Object.defineProperty(globalThis, 'navigator', { value: { language: 'en-US' }, configurable: true });
+// The page's one live region (#live), as in the entry pages.
+const liveRegion = { textContent: '' };
 Object.defineProperty(globalThis, 'document', {
   value: {
     documentElement: { lang: 'en' },
     addEventListener() {},
-    querySelector: () => null,
+    querySelector: (sel) => (sel === '#live' ? liveRegion : null),
     createElement: () => elementStub(),
     body: { append() {} },
   },
@@ -61,7 +63,6 @@ function fakeApp() {
   const time = elementStub();
   const count = elementStub();
   const fill = elementStub();
-  const live = elementStub();
   const tick = elementStub();
   const pins = [elementStub(), elementStub(), elementStub()];
   let answerButtons = [];
@@ -83,7 +84,6 @@ function fakeApp() {
       if (sel === '.time') return time;
       if (sel === '.count') return count;
       if (sel === '.fill') return fill;
-      if (sel === '[aria-live]') return live;
       if (sel === '.tick') return tick;
       if (sel === '.play') {
         const el = elementStub();
@@ -140,7 +140,8 @@ test('a medal mid-run pulses the pin and is announced, with no written flash', a
     fake.answerButtons.find((b) => b.dataset.key === key).click();
     await sleep(450);
   }
-  assert.ok(fake.html.includes('Bronze medal!'), 'the live region announces the medal');
+  await sleep(150);
+  assert.ok(liveRegion.textContent.includes('Bronze medal!'), 'the live region announces the medal');
   assert.ok(fake.pins[0].classes.includes('pulse'), 'the bronze pin pulses');
   assert.ok(!fake.html.includes('medal-flash'), 'no central flash');
   assert.ok(!fake.html.includes('Passed!'), 'no written Passed! badge');

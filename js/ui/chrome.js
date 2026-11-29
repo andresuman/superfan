@@ -18,7 +18,7 @@ export function topBar(ctx) {
 }
 
 export function footer() {
-  return `<footer class="footer">${esc(t().footer)}<br><button type="button" class="about-link">${esc(t().by)}</button> ·
+  return `<footer class="footer">${esc(t().footer)}<br><button type="button" class="about-link" aria-haspopup="dialog">${esc(t().by)}</button> ·
     ${social('icon-link')}</footer>`;
 }
 

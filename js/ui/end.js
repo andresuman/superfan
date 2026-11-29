@@ -91,7 +91,7 @@ export function renderEnd(ctx, game, run, challenge) {
   const diff = challenge && run.score - challenge.score;
   const vsFriend = challenge ? `<span class="chip">${esc(diff === 0 ? t().tie(won) : t().vsFriend(diff))}</span>` : '';
   const recordChip = record ? `<span class="chip record">${esc(t().newRecord)}</span>` : '';
-  const time = run.score > 0 ? formatTime(run.timeMs) : '';
+  const time = run.score > 0 && run.timeMs >= 1000 ? formatTime(run.timeMs) : '';
   const meta = [medal && `${medal.emoji} <span class="medal-name">${esc(t().medals[medal.id])}</span>`, time].filter(Boolean).join(' · ');
   // In a challenge, Again is a rematch of the same run; "New run" starts a fresh one.
   const newRun = challenge ? `<button type="button" class="link" data-act="new">${esc(t().newRun)}</button>` : '';
