@@ -16,23 +16,23 @@ const copy = {
   home: {
     title: 'Superfan · Pick your football challenge',
     description: (n) =>
-      `An American football quiz: teams, cities, stadiums and divisions. Get all ${n} right. · Escolha seu desafio de futebol americano.`,
+      `A football quiz: teams, cities, stadiums and divisions. Get all ${n} right. · Escolha seu desafio de futebol americano.`,
   },
   teams: {
     title: 'Teams Challenge · Desafio dos Times',
-    description: (n) => `American football quiz: name all ${n} teams from their city and colors. One miss and it's over. · Quiz de futebol americano: acerte o time pela cidade e pelas cores.`,
+    description: (n) => `Football quiz: name all ${n} teams from their city and colors. · Quiz de futebol americano: acerte o time pela cidade e pelas cores.`,
   },
   cities: {
     title: 'Cities Challenge · Desafio das Cidades',
-    description: (n) => `American football quiz: name where each of the ${n} teams is from. One miss and it's over. · Quiz de futebol americano: acerte de onde é cada time.`,
+    description: (n) => `Football quiz: name where each of the ${n} teams is from. · Quiz de futebol americano: acerte de onde é cada time.`,
   },
   stadiums: {
     title: 'Stadiums Challenge · Desafio dos Estádios',
-    description: (n) => `American football quiz: name the team of each of the ${n} stadiums. One miss and it's over. · Quiz de futebol americano: acerte de quem é cada estádio.`,
+    description: (n) => `Football quiz: name the team of each of the ${n} stadiums. · Quiz de futebol americano: acerte de quem é cada estádio.`,
   },
   divisions: {
     title: 'Divisions Challenge · Desafio das Divisões',
-    description: (n) => `American football quiz: name the division of each of the ${n} teams. One miss and it's over. · Quiz de futebol americano: acerte a divisão de cada time.`,
+    description: (n) => `Football quiz: name the division of each of the ${n} teams. · Quiz de futebol americano: acerte a divisão de cada time.`,
   },
 };
 

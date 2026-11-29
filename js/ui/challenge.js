@@ -12,7 +12,7 @@ export function renderChallenge(ctx, game, challenge) {
       ${topBar(ctx)}
       <div class="dare">
         <h1 class="dare-game">${esc(t().gameTitles[game.id])}</h1>
-        <p class="dare-rule">${esc(t().gameDescriptions[game.id])}<br>${esc(t().intro)}</p>
+        <p class="dare-rule">${esc(t().gameDescriptions[game.id])}</p>
         <p class="kicker">${esc(t().numberToBeat)}</p>
         <p class="num">${challenge.score}<small>/${total}</small></p>
         ${challenge.score > 0 ? `<p>${medal ? `${medal.emoji} ` : ''}${esc(t().friendDid(formatTime(challenge.timeMs)))}</p>` : ''}

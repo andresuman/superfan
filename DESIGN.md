@@ -98,12 +98,12 @@ https://andresuman.github.io/superfan/nfl/divisions/#c=19.58.k9f2
 **How it is shared.** The **Challenge** button opens the device share sheet with the text, link included in the text. Where that is not available, the text is copied and a "Copied!" toast shows. Closing the share sheet does nothing.
 
 **Challenge link.** The link carries the score, the time in seconds and the run's seed: `#c=<score>.<seconds>.<seed>`. Opening it:
-- Shows a challenge screen before the first question, all in the game's color, so someone arriving from a link knows what this is: the challenge name ("Divisions Challenge" / "Desafio das Divisões"), the game's one-line description and "One miss and it's over." / "Um erro e acabou.", "Score to beat" / "Placar para superar", the friend's score large (`23/32`), "🥈 Your friend's time: 1:12" / "🥈 Tempo de quem te desafiou: 1:12" (no time line when the friend scored 0), "You in?" / "Topa?" and a single **Start** button.
+- Shows a challenge screen before the first question, all in the game's color, so someone arriving from a link knows what this is: the challenge name ("Divisions Challenge" / "Desafio das Divisões"), the game's one-line description, "Score to beat" / "Placar para superar", the friend's score large (`23/32`), "🥈 Your friend's time: 1:12" / "🥈 Tempo de quem te desafiou: 1:12" (no time line when the friend scored 0), "You in?" / "Topa?" and a single **Start** button.
 - Replays exactly the same run, so the comparison is fair.
 - Shows the friend's score as the tick on the progress bar, which pulses when the player passes it, and the difference on the end screen.
 - An invalid link is ignored and the game starts normally.
 
-**Link previews.** Each game's entry page has its own title, description and preview image (1200×630), so WhatsApp, iMessage and X show which challenge was shared. A preview is fixed (it cannot follow the receiver's language), so it is bilingual with English leading: "Divisions Challenge" large, "Desafio das Divisões" below, "American football quiz · Quiz de futebol americano" and "One miss and it's over · Um erro e acabou". Messaging apps cache previews per page for a while.
+**Link previews.** Each game's entry page has its own title, description and preview image (1200×630), so WhatsApp, iMessage and X show which challenge was shared. A preview is fixed (it cannot follow the receiver's language), so it is bilingual with English leading: "Divisions Challenge" large, "Desafio das Divisões" below and "Football quiz · Quiz de futebol americano". The "one miss and it's over" rule is told once, when the first run starts, not on the challenge screen or in previews. Messaging apps cache previews per page for a while.
 
 ## Answer options
 
