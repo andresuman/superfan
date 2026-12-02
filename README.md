@@ -29,7 +29,7 @@ index.html, 404.html,   entry pages (one per league and game, plus the 404 page)
 <league>/               written by tools/pages.js
 js/engine/              game logic: pure functions, no DOM (run.js: question games; board.js: Conferences;
                         outcome.js: what the end and challenge screens say)
-js/ui/                  screens
+js/ui/                  screens (run.js: what both game formats share while a run is on screen)
 js/                     entry point, routing, storage, i18n, share
 i18n/                   UI strings (en, pt)
 leagues/<league>/       league.json and teams.json
@@ -54,6 +54,7 @@ A challenge link replays a run from its seed (`#c=<score>.<seconds>.<seed>`). Th
 - Plain HTML, CSS and JavaScript (ES modules). No framework, no dependencies, no build step.
 - The only external script is Cloudflare Web Analytics. The game must work when it is blocked.
 - `js/engine/` is pure functions covered by tests. No league-specific code: a league is data.
+- No game-specific code in the screens: a game declares how it is shown (`answers`, `labels`, `endCard`, `format` in `js/engine/games.js`), and the screens read those, never a game's id.
 - No UI text in code: strings live in `i18n/` (link preview text in `tools/pages.js`).
 - Mobile-first CSS, light animations (`transform` and `opacity` only) that respect reduced motion, nothing that depends on hover.
 - Use only features available in every supported browser (see DESIGN.md).

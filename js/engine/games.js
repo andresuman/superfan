@@ -5,6 +5,11 @@ import { sample } from './random.js';
 // Question games say what the question shows, what the right answer is, and which wrong options are allowed.
 // wrongOptions must never contain anything that would also be a right answer. pickWrong, when present,
 // replaces the plain random pick of 3 wrong options.
+// How the screens show a game, so they never test a game's id:
+// - answers: 'logos' shows the options as team logos in a 2×2 grid (default: names in stacked buttons);
+// - labels: 'division' shows answer labels as division names in the player's language;
+// - endCard: the line under the missed answer on the end screen: 'context' (default: team, division, stadium),
+//   'division' (team and stadium, then the division's teams) or 'draft' (the player's pick).
 
 const teamOption = (label) => (team) => ({ key: team.id, label: label(team) });
 
@@ -39,6 +44,8 @@ export const games = [
   {
     id: 'divisions',
     level: 'hard',
+    labels: 'division',
+    endCard: 'division',
     question: (team) => ({ text: fullName(team), team }),
     answer: (team) => ({ key: team.division, label: team.division }),
     wrongOptions: (team, league) =>
@@ -60,6 +67,7 @@ export const games = [
     question: (team) => ({ text: team.draft.player, draft: team.draft }),
     answer: (team) => ({ key: team.id, label: team.name, team }),
     answers: 'logos',
+    endCard: 'draft',
     wrongOptions: (team, league) => league.teams.filter((t) => t.id !== team.id).map((t) => ({ key: t.id, label: t.name, team: t })),
   },
 ];
