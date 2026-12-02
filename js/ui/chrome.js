@@ -13,7 +13,7 @@ export function topBar(ctx) {
     <header class="top">
       <a class="wordmark" href="${ctx.urlFor(ctx.league.id)}" data-nav>SUPER<span>FAN</span></a>
       <button class="lang" type="button" data-lang="${other}" lang="${other === 'pt' ? 'pt-BR' : 'en'}" aria-label="${esc(t().sr.language)}">
-        <b>${lang().toUpperCase()}</b> | ${other.toUpperCase()}</button>
+        ${['pt', 'en'].map((l) => (l === lang() ? `<b>${l.toUpperCase()}</b>` : l.toUpperCase())).join(' | ')}</button>
     </header>`;
 }
 

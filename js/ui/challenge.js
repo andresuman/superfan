@@ -22,7 +22,7 @@ export function renderChallenge(ctx, game, challenge) {
           <h1 class="dare-game">${esc(t().gameTitles[game.id])}</h1>
           <p class="dare-rule">${esc(t().gameDescriptions[game.id])}</p>
         </div>
-        <p class="kicker">${esc(t().numberToBeat)}</p>
+        <p class="kicker">${esc(challenge.score === total ? t().timeToBeat : t().numberToBeat)}</p>
         <p class="num">${medal ? `<span class="num-medal">${medal.emoji}</span> ` : ''}${challenge.score}<span class="of">/${total}</span>${time}</p>
         <p class="dare-title">${esc(t().challengeTitle)}</p>
         <button type="button" class="btn primary start">${esc(t().accept)}</button>

@@ -1,5 +1,5 @@
-// "seus 23", but "seu 1".
-const seus = (n) => (n === 1 ? 'seu 1' : `seus ${n}`);
+// "seus 23 acertos", but "seu 1 acerto".
+const seus = (n) => (n === 1 ? 'seu 1 acerto' : `seus ${n} acertos`);
 
 export default {
   homeTitle: 'Superfan · Escolha seu desafio de futebol americano',
@@ -15,12 +15,12 @@ export default {
   gameDescriptions: {
     teams: 'Acerte o time pela cidade e pelas cores.',
     cities: 'Acerte de onde é cada time.',
-    stadiums: 'Acerte de quem é cada estádio.',
+    stadiums: 'Acerte quem joga em cada estádio.',
     divisions: 'Acerte a divisão de cada time.',
-    conferences: 'Acerte os 4 times de cada divisão.',
+    conferences: 'Monte as divisões com os times.',
     draft: 'Acerte quem draftou cada craque.',
   },
-  ask: { teams: 'Qual é o time?', cities: 'De onde é o time?', stadiums: 'De quem é o estádio?', divisions: 'Qual é a divisão?', draft: 'Quem draftou?' },
+  ask: { teams: 'Qual é o time?', cities: 'De onde é o time?', stadiums: 'Quem joga aqui?', divisions: 'Qual é a divisão?', draft: 'Quem draftou?' },
   // Draft: the pick under the player's name, and the end-screen line.
   draftPick: ({ position, year, pick }) => `${position} · ${year} · ${pick}ª escolha`,
   draftContext: (team) => `${team.draft.player} · ${team.draft.position} · ${team.location} ${team.name} · ${team.draft.year}, ${team.draft.pick}ª escolha`,
@@ -38,28 +38,32 @@ export default {
   newRecord: 'Novo recorde!',
   again: 'De novo',
   rematch: 'Revanche',
+  // In a challenge already won, playing the same run again is not a revenge.
+  rematchWon: 'De novo',
   challenge: 'Desafiar',
   challengeFriends: 'Desafiar a galera',
   home: 'Início',
   vsFriend: (diff) => `${diff > 0 ? '+' : '−'}${Math.abs(diff)} vs desafiante`,
   // A tie on score is decided on time, so both times show: yours first, then the friend's.
-  tie: (won, mine, theirs) =>
-    won ? `Empate · ganhou no tempo (${mine} × ${theirs})` : mine === theirs ? `Empate · mesmo tempo (${mine})` : `Empate · perdeu no tempo (${mine} × ${theirs})`,
+  // The headline already says who won.
+  tie: (mine, theirs) => (mine === theirs ? `Empate · ${mine}` : `Empate · ${mine} × ${theirs}`),
   superfan: 'Você é Superfan!',
   perfectScore: (score) => `Gabaritou: ${score}`,
   faster: 'Consegue mais rápido?',
-  numberToBeat: 'Placar para superar',
+  numberToBeat: 'Marca a bater',
+  // A perfect score can only be beaten on time.
+  timeToBeat: 'Tempo a bater',
   inTime: (time) => `em ${time}`,
   challengeTitle: 'Topa?',
   loadError: 'Não foi possível carregar o jogo. Confira sua conexão.',
   retry: 'Tentar de novo',
-  accept: "Vamos",
+  accept: 'Bora!',
   allGames: 'Ver todos os desafios',
   quit: 'Sair',
-  copied: 'Texto copiado!',
+  copied: 'Copiado! Cole na conversa.',
   sr: {
-    tile: ({ game, level, score, total, medal, time }) =>
-      [game, level, score == null ? 'novo' : `recorde ${score} de ${total}`, medal, time].filter(Boolean).join(', '),
+    tile: ({ game, level, score, total, medal, time, fresh }) =>
+      [game, level, score == null ? fresh && 'novo' : `recorde ${score} de ${total}`, medal, time].filter(Boolean).join(', '),
     yourAnswer: 'Sua resposta:',
     rightAnswer: 'Resposta certa:',
     right: (score, total) => `Certo! ${score} de ${total}.`,
@@ -72,22 +76,25 @@ export default {
     // title: "Desafio das Divisões"; score: "19/32"; medal: " 🥉" or ""; friend: the friend's score; time: "1:48".
     normal: ({ title, score, medal }) => `Fiz ${score}${medal} no ${title} do Superfan. Consegue me superar?`,
     perfect: ({ title, score, time }) => `Gabaritei o ${title} do Superfan: ${score} 🥇 em ${time}. Consegue mais rápido?`,
-    beat: ({ title, friend, score, medal }) => `Superei ${seus(friend)} no ${title} do Superfan: fiz ${score}${medal}. Sua vez!`,
-    beatPerfect: ({ title, friend, score, time }) => `Superei ${seus(friend)} no ${title} do Superfan: gabaritei ${score} 🥇 em ${time}. Sua vez!`,
-    lost: ({ title, friend, score }) => `Fiz ${score} no ${title} do Superfan e não superei ${seus(friend)}. Revanche?`,
-    tieWon: ({ title, friend }) => `Empatei ${seus(friend)} no ${title} do Superfan e ganhei no tempo. Sua vez!`,
-    tieLost: ({ title, friend }) => `Empatei ${seus(friend)} no ${title} do Superfan, mas perdi no tempo. Revanche?`,
+    beat: ({ title, friend, score, medal }) => `Bati ${seus(friend)} no ${title} do Superfan: fiz ${score}${medal}. Sua vez!`,
+    beatPerfect: ({ title, friend, score, time }) => `Bati ${seus(friend)} no ${title} do Superfan: gabaritei ${score} 🥇 em ${time}. Sua vez!`,
+    lost: ({ title, friend, score, medal }) => `Fiz ${score}${medal} no ${title} do Superfan e não bati ${seus(friend)}. Revanche?`,
+    tieWon: ({ title, friend }) => `Empatei com ${seus(friend)} no ${title} do Superfan e ganhei no tempo. Sua vez!`,
+    tieLost: ({ title, friend }) => `Empatei com ${seus(friend)} no ${title} do Superfan, mas perdi no tempo. Revanche?`,
+    // Both perfect: the race was on time, so both times show. friendTime: the friend's time.
+    tieWonPerfect: ({ title, score, time, friendTime }) => `Gabaritei o ${title} do Superfan: ${score} 🥇 em ${time}, mais rápido que seus ${friendTime}. Sua vez!`,
+    tieLostPerfect: ({ title, score, time, friendTime }) => `Gabaritei o ${title} do Superfan: ${score} 🥇 em ${time}, mas seus ${friendTime} foram mais rápidos. Revanche?`,
   },
   footer: 'Projeto de fã, sem vínculo com ligas ou times',
   by: 'por @andresuman',
-  madeBy: 'Desenvolvido por @andresuman',
+  madeBy: 'Feito por @andresuman',
   profile: (site) => `${site} de @andresuman`,
   repo: (site) => `Superfan no ${site}`,
   about: 'Sobre',
   aboutTitle: 'Sobre o Superfan',
   close: 'Fechar',
   aboutText: [
-    'Superfan é um projeto de fã, gratuito e educativo. Não tem vínculo, endosso ou patrocínio da NFL, da MLB ou de qualquer time. Nomes e logos dos times são marcas de seus donos.',
+    'O Superfan é um projeto de fã, gratuito e educativo. Não tem vínculo, endosso ou patrocínio da NFL, da MLB ou de qualquer time. Nomes e logos dos times são marcas de seus donos.',
     'Para pedidos de remoção, escreva para andresuman@gmail.com.',
     'As visitas são contadas de forma anônima, sem cookies. Seus recordes ficam só neste aparelho.',
     'Ícones: Phosphor Icons (MIT). Fonte: Barlow Condensed (SIL Open Font License).',

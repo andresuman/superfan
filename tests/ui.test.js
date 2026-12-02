@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { findGame } from '../js/engine/games.js';
 import { newRun, current, answer } from '../js/engine/run.js';
-import { bestFor, saveResult } from '../js/ui/records.js';
+import { bestFor, saveResult, markPlayed } from '../js/ui/records.js';
 
 // The play screen is tested against a fake DOM: the app root stores its markup as a string, and
 // querySelector/querySelectorAll return stubs. Enough of the real screen runs to click the quit
@@ -386,13 +386,17 @@ test('the jersey stripe is the same width whatever the name', async () => {
   assert.equal(striped, names.length, 'every question shows the stripe');
 });
 
-test('a 0/32 first play is not saved, so the NEW sticker stays', () => {
+test('a 0/32 is not saved as a best, but it still counts as played and drops the NEW sticker', () => {
+  const stickers = (html) => (html.match(/class="sticker"/g) ?? []).length;
+  const before = fakeApp();
+  renderHome(ctxFor(before).ctx);
+  const fresh = stickers(before.html);
   assert.equal(saveResult('nfl', 'cities', { score: 0, timeMs: 5000 }), false);
-  assert.equal(bestFor('nfl', 'cities'), null, 'nothing was stored');
-  const fake = fakeApp();
-  const { ctx } = ctxFor(fake);
-  renderHome(ctx);
-  assert.match(fake.html, /class="sticker"/, 'the NEW sticker still shows with no saved best');
+  assert.equal(bestFor('nfl', 'cities'), null, 'nothing was stored as a best');
+  markPlayed('nfl', 'cities');
+  const after = fakeApp();
+  renderHome(ctxFor(after).ctx);
+  assert.equal(stickers(after.html), fresh - 1, 'the played game lost its NEW sticker');
   assert.equal(saveResult('nfl', 'cities', { score: 5, timeMs: 5000 }), true);
   assert.deepEqual(bestFor('nfl', 'cities'), { score: 5, timeMs: 5000 });
 });

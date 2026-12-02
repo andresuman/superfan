@@ -17,6 +17,17 @@ export function bestFor(leagueId, gameId, total = Infinity) {
   return valid ? best : null;
 }
 
+// Any finished run marks the game as played (it drops the NEW sticker), even a 0, which is never saved as a best.
+const playedKey = (leagueId, gameId) => `played:${leagueId}:${gameId}`;
+
+export function markPlayed(leagueId, gameId) {
+  save(playedKey(leagueId, gameId), true);
+}
+
+export function wasPlayed(leagueId, gameId) {
+  return load(playedKey(leagueId, gameId)) === true;
+}
+
 // Saves the result if it beats the best one. Returns true when a new record was really stored, including
 // on a first play. A 0 is never saved: it would show as "Best 0/32" and drop the NEW sticker.
 export function saveResult(leagueId, gameId, result) {

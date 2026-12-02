@@ -3,7 +3,7 @@ import { fullName } from '../engine/teams.js';
 import { newSeed } from '../engine/random.js';
 import { formatTime } from '../engine/results.js';
 import { t, divisionName } from '../i18n.js';
-import { esc, announce, clearToast, setTitle } from './dom.js';
+import { esc, announce, clearToast, setTitle, reducedMotion } from './dom.js';
 import { icon } from './icons.js';
 import { bestFor } from './records.js';
 import { teamLogo, wireLogos, preloadLogo } from './logo.js';
@@ -12,6 +12,9 @@ import { progressBar, growBar } from './bar.js';
 import { startBoard } from './board.js';
 
 const NEXT_DELAY = 400;
+// The answers slide in for 200 ms (see .answers.enter): the clock starts when they are in place, so players with
+// reduced motion (no slide) get no head start in a timed challenge.
+const ENTER = 200;
 const MISS_HOLD = 1200;
 
 // challenge: { score, timeMs, seed } when the run answers a friend's link; a rematch passes the same one again.
@@ -86,13 +89,13 @@ export function startRun(ctx, game, challenge = null) {
     if (logos) next?.options.forEach((o) => preloadLogo(ctx, o.team));
     ctx.app.querySelector('.big').focus({ preventScroll: true });
     if (said) announce(said);
-    state.shownAt = performance.now();
+    state.shownAt = performance.now() + (reducedMotion() ? 0 : ENTER);
     state.locked = false;
     clearInterval(state.timer);
     const time = ctx.app.querySelector('.time');
     state.timer = setInterval(() => {
       if (!time.isConnected) return clearInterval(state.timer);
-      time.textContent = formatTime(state.run.timeMs + performance.now() - state.shownAt);
+      time.textContent = formatTime(state.run.timeMs + Math.max(0, performance.now() - state.shownAt));
     }, 250);
   }
 
@@ -109,7 +112,7 @@ export function startRun(ctx, game, challenge = null) {
     clearInterval(state.timer);
     const q = current(state.run);
     const before = state.run.score;
-    state.run = answer(state.run, button.dataset.key, performance.now() - state.shownAt);
+    state.run = answer(state.run, button.dataset.key, Math.max(0, performance.now() - state.shownAt));
     const right = ctx.app.querySelector(`.answer[data-key="${CSS.escape(q.answer.key)}"]`);
     right.classList.add('right');
     right.insertAdjacentHTML('beforeend', icon('check'));
@@ -117,7 +120,8 @@ export function startRun(ctx, game, challenge = null) {
     if (state.run.score > before) {
       const reached = celebrate(before);
       const said = t().sr.right(state.run.score, total) + (reached ? ` ${t().sr.medal(reached.id)}` : '');
-      setTimeout(() => onScreen() && (state.run.over ? finish() : show(said)), NEXT_DELAY);
+      // The last right answer is announced too, so a screen reader never stops at "31 of 32".
+      setTimeout(() => onScreen() && (state.run.over ? (announce(said), finish()) : show(said)), NEXT_DELAY);
       return;
     }
     button.classList.add('wrong');

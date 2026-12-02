@@ -28,7 +28,8 @@ export function startBoard(ctx, game, challenge = null) {
   const state = {
     run: newBoardRun(game, ctx.league, challenge?.seed ?? newSeed()),
     shownAt: 0,
-    locked: false,
+    // Taps wait for the first grid to be in place (resume() unlocks it).
+    locked: true,
     timer: 0,
   };
   const target = challenge ? challenge.score : bestFor(ctx.league.id, game.id, total)?.score;
@@ -74,8 +75,9 @@ export function startBoard(ctx, game, challenge = null) {
     enter(cells);
     prompt();
     $('.ask').focus({ preventScroll: true });
-    // The clock starts again when the new grid is ready for a tap.
-    if (next) setTimeout(() => onScreen() && resume(), GRID_GUARD);
+    // The clock starts when the grid has risen in and takes taps (on the next board, after the tap guard too).
+    const wait = next ? GRID_GUARD : reducedMotion() ? 0 : GRID_GUARD;
+    if (wait) setTimeout(() => onScreen() && resume(), wait);
     else resume();
   }
 
