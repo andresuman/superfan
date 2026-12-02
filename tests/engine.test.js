@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { games, findGame } from '../js/engine/games.js';
 import { newRun, current, answer, isPerfect } from '../js/engine/run.js';
 import { newBoardRun, currentBoard, remaining, place, nextBoard, boardDone } from '../js/engine/board.js';
+import { headline, againKind, nextGame, challengeKicker } from '../js/engine/outcome.js';
 import { medalFor, medalThreshold, nextMedal, isBetter, formatTime, shareCase } from '../js/engine/results.js';
 import en from '../i18n/en.js';
 import pt from '../i18n/pt.js';
@@ -382,4 +383,69 @@ test('conferences: every division row holds only its own teams', () => {
   let run = newBoardRun(conferences, nfl, seed(6));
   run = place(run, remaining(run)[0].id, 100);
   for (const row of run.rows) for (const t of row.teams) assert.equal(divisionOf(run, t.id), row.division);
+});
+
+// Challenge links replay a run from its seed. The run also depends on the order of teams.json and on each game's
+// option rules, so changing either silently changes old links. This test pins a known run: if it fails, the change
+// breaks every challenge link already shared (see README, "Challenge links").
+test('a known seed still gives the same runs (challenge links already shared keep working)', () => {
+  const first3 = (id) => newRun(findGame(id), nfl, 'k9f2').questions.slice(0, 3).map((q) => [q.team.id, q.options.map((o) => o.key)]);
+  assert.deepEqual(first3('teams'), [['pit', ['pit', 'sf', 'gb', 'jax']], ['phi', ['was', 'gb', 'phi', 'cle']], ['det', ['lar', 'sf', 'det', 'kc']]]);
+  assert.deepEqual(first3('cities'), [
+    ['pit', ['New England', 'Buffalo', 'Pittsburgh', 'Houston']],
+    ['phi', ['Philadelphia', 'Miami', 'New York', 'Minnesota']],
+    ['det', ['Tennessee', 'Detroit', 'Kansas City', 'Houston']],
+  ]);
+  assert.deepEqual(first3('divisions'), [
+    ['pit', ['AFC North', 'AFC East', 'NFC East', 'NFC North']],
+    ['phi', ['NFC West', 'NFC North', 'AFC North', 'NFC East']],
+    ['det', ['AFC South', 'NFC North', 'NFC East', 'AFC North']],
+  ]);
+  for (const id of ['stadiums', 'draft']) assert.deepEqual(first3(id), first3('teams'), id);
+  const boards = newBoardRun(conferences, nfl, 'k9f2').boards.map((b) => b.teams.slice(0, 4).map((t) => t.id));
+  assert.deepEqual(boards, [['nyj', 'bal', 'den', 'kc'], ['phi', 'car', 'det', 'no']]);
+});
+
+// End and challenge screens: what they say, decided without the DOM.
+
+test('end headline: challenge first, then the medal ladder; a new best replaces only the low reactions', () => {
+  const friend = { score: 10, timeMs: 60_000, seed: 'x' };
+  const h = (score, challenge = null, record = false) => headline({ score, timeMs: 50_000 }, 32, challenge, record);
+  assert.deepEqual(h(12, friend), { key: 'beat' });
+  assert.deepEqual(h(10, friend), { key: 'wonOnTime' });
+  assert.deepEqual(h(9, friend), { key: 'almost' });
+  assert.deepEqual(h(3, friend, true), { key: 'notThisTime' }, 'a challenge keeps its reaction even on a new best');
+  assert.deepEqual(h(9), { key: 'close', medal: 'bronze' });
+  assert.deepEqual(h(15), { key: 'good' });
+  assert.deepEqual(h(25), { key: 'great' });
+  assert.deepEqual(h(6), { key: 'warm' });
+  assert.deepEqual(h(2), { key: 'start' });
+  assert.deepEqual(h(6, null, true), { key: 'newRecord' });
+  assert.deepEqual(h(2, null, true), { key: 'newRecord' });
+  assert.deepEqual(h(15, null, true), { key: 'good' }, 'a medal reaction stays; the best shows as a chip');
+});
+
+test('again button: plain run, revenge after a loss, rematch after a win', () => {
+  const friend = { score: 10, timeMs: 60_000, seed: 'x' };
+  assert.equal(againKind({ score: 3, timeMs: 1 }, null), 'again');
+  assert.equal(againKind({ score: 9, timeMs: 1 }, friend), 'rematch');
+  assert.equal(againKind({ score: 10, timeMs: 70_000 }, friend), 'rematch', 'a tie lost on time');
+  assert.equal(againKind({ score: 11, timeMs: 1 }, friend), 'rematchWon');
+  for (const strings of [en, pt]) for (const k of ['again', 'rematch', 'rematchWon']) assert.ok(strings[k], k);
+});
+
+test('next game: the next in order; after a gold, the next one without a gold yet', () => {
+  const ids = (g) => g.id;
+  const gold = new Set(['teams', 'cities']);
+  const hasGold = (id) => gold.has(id);
+  assert.equal(ids(nextGame(games, findGame('stadiums'), false, hasGold)), 'conferences');
+  assert.equal(ids(nextGame(games, findGame('draft'), false, hasGold)), 'teams', 'wraps around');
+  assert.equal(ids(nextGame(games, findGame('draft'), true, hasGold)), 'stadiums', 'skips games already gold');
+  assert.equal(ids(nextGame(games, findGame('draft'), true, () => true)), 'teams', 'all gold: the next in order');
+});
+
+test('challenge screen: a perfect score is a time to beat', () => {
+  assert.equal(challengeKicker(32, 32), 'timeToBeat');
+  assert.equal(challengeKicker(21, 32), 'numberToBeat');
+  for (const strings of [en, pt]) for (const k of ['timeToBeat', 'numberToBeat']) assert.ok(strings[k], k);
 });

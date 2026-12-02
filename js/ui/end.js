@@ -1,5 +1,6 @@
 import { games } from '../engine/games.js';
-import { medalFor, nextMedal, formatTime, shareCase } from '../engine/results.js';
+import { medalFor, formatTime, shareCase } from '../engine/results.js';
+import { headline, againKind, nextGame as pickNextGame } from '../engine/outcome.js';
 import { challengeHash, beatsChallenge } from '../engine/challenge.js';
 import { contextLine, placeLine } from '../engine/teams.js';
 import { isPerfect } from '../engine/run.js';
@@ -10,23 +11,6 @@ import { icon } from './icons.js';
 import { saveResult, bestFor, markPlayed } from './records.js';
 import { teamLogo, wireLogos } from './logo.js';
 import { startRun } from './play.js';
-
-// In a challenge the headline reacts to the friend's score first; otherwise to the medal ladder.
-function reaction(run, total, challenge) {
-  if (challenge) {
-    const diff = run.score - challenge.score;
-    if (diff > 0) return t().reactions.beat;
-    if (diff === 0 && beatsChallenge(run, challenge)) return t().reactions.wonOnTime;
-    return diff >= -2 ? t().reactions.almost : t().reactions.notThisTime;
-  }
-  const next = nextMedal(run.score, total);
-  if (next.missing <= 2 && run.score > 0) return t().reactions.close(t().medals[next.medal.id]);
-  const medal = medalFor(run.score, total);
-  if (medal?.id === 'silver') return t().reactions.great;
-  if (medal?.id === 'bronze') return t().reactions.good;
-  if (run.score >= 5) return t().reactions.warm;
-  return t().reactions.start;
-}
 
 // Conferences: the tapped team with its real division, then the whole division that was open.
 function missedBoardCard(ctx, run) {
@@ -98,17 +82,13 @@ export function renderEnd(ctx, game, run, challenge) {
   markPlayed(league.id, game.id);
   const medal = medalFor(run.score, total);
   const perfect = isPerfect(run);
-  // The next game in order; after a gold, the next one without a gold yet (so a perfect run never sends the player
-  // back to an easier game already mastered).
-  const after = games.slice(games.indexOf(game) + 1).concat(games.slice(0, games.indexOf(game)));
-  const nextGame = (perfect && after.find((g) => bestFor(league.id, g.id, total)?.score !== total)) || after[0];
+  const nextGame = pickNextGame(games, game, perfect, (id) => bestFor(league.id, id, total)?.score === total);
   const won = challenge && beatsChallenge(run, challenge);
-  // A first or better result deserves a cheer, not "Don't give up!".
-  const lowReaction = [t().reactions.start, t().reactions.warm];
-  let headline = perfect ? '' : reaction(run, total, challenge);
-  const recordHeadline = record && !challenge && lowReaction.includes(headline);
-  if (recordHeadline) headline = t().newRecord;
-  const againLabel = challenge ? (won ? t().rematchWon : t().rematch) : t().again;
+  const said = perfect ? null : headline(run, total, challenge, record);
+  // When "New best!" is the headline, it is not repeated as a chip.
+  const recordHeadline = said?.key === 'newRecord';
+  const title = !said ? '' : said.key === 'newRecord' ? t().newRecord : said.key === 'close' ? t().reactions.close(t().medals[said.medal]) : t().reactions[said.key];
+  const againLabel = t()[againKind(run, challenge)];
   const nextLink = (className) =>
     `<a class="${className}" href="${ctx.urlFor(league.id, nextGame.id)}" data-nav="replace">${esc(t().games[nextGame.id])} ${icon('caret')}</a>`;
 
@@ -154,7 +134,7 @@ export function renderEnd(ctx, game, run, challenge) {
     : `
       <div class="end-main">
         <div class="result">
-          <h1 class="react">${esc(headline)}</h1>
+          <h1 class="react">${esc(title)}</h1>
           <p class="score"><span class="count-up">${run.score}</span><small>/${total}</small></p>
           ${meta ? `<p class="meta">${meta}</p>` : ''}
           <div class="chips">${recordChip}${vsFriend}</div>

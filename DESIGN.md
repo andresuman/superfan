@@ -171,7 +171,7 @@ All six are generated from the same league data. Each is a "challenge" with a on
 - **Name:** Draft Challenge / Desafio do Draft. **Description:** "Name the team that drafted each star." / "Acerte quem draftou cada craque."
 - **Question:** "Who drafted him?" / "Quem draftou?", the player's name, and below it the position, year and overall pick: `QB · 2000 · No. 199 overall` / `QB · 2000 · 199ª escolha`. The overall pick only, no round.
 - **Options:** 4 team logos in a 2×2 grid.
-- One player per team (each team once per run, as in the other games), from the `draft` field in the data. The list follows three rules: the team drafted him under its current name and city (so the answer is always the team as the app shows it, with no relocations or renames); he was not traded on draft day; he is well known, mixing legends and current players. No trivia text: only the player, position, year and pick.
+- One player per team (each team once per run, as in the other games), from the `draft` field in the data. The list follows three rules: the team drafted him under its current name and city (so the answer is always the team as the app shows it, with no relocations or renames); the team that picked him kept him (a team that traded up to make the pick counts; a player picked and traded away the same day, like Eli Manning, does not); he is well known, mixing legends and current players. No trivia text: only the player, position, year and pick.
 - The end screen's context line: `Brett Favre · QB · Atlanta Falcons · 1991, No. 33 overall` / `1991, 33ª escolha`.
 
 ## Data
@@ -194,7 +194,7 @@ Each team entry:
 | `colors` | Main colors as hex values, in order (at least 2): the first is the color the team is best known by (e.g. black for the Steelers and Saints) |
 | `logo` | Logo file name (optional) |
 | `logoScale` | How much to enlarge the logo so it looks as big as the others (optional, up to 1.3): a wide logo fills less of its square file than a round one |
-| `draft` | For the Draft game: `player`, `position` (abbreviation, e.g. `QB`), `year` and overall `pick` of one player the team drafted under its current name and city, not traded on draft day |
+| `draft` | For the Draft game: `player`, `position` (abbreviation, e.g. `QB`), `year` and overall `pick` of one player the team drafted under its current name and city, and kept |
 
 Stadium names and team details change. Review the data against official team and league sources at least once per season.
 

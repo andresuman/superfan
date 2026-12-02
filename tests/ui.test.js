@@ -1,4 +1,4 @@
-import { test } from 'node:test';
+import { test, mock } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { findGame } from '../js/engine/games.js';
@@ -39,7 +39,13 @@ const { renderLoadError } = await import('../js/ui/error.js');
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
 const nfl = { ...read('leagues/nfl/league.json'), teams: read('leagues/nfl/teams.json') };
 
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// The screen's timers run on a mocked clock: tests advance it instead of waiting, so the suite runs in moments.
+// (The 400 ms advance, 1.2 s hold and 250 ms clock tick are the real values; only the waiting is simulated.)
+mock.timers.enable({ apis: ['setTimeout', 'setInterval'] });
+const sleep = async (ms) => {
+  mock.timers.tick(ms);
+  await Promise.resolve();
+};
 
 function elementStub() {
   const listeners = new Map();
