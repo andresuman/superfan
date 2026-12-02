@@ -145,9 +145,6 @@ export function startBoard(ctx, game, challenge = null) {
     for (const id of placed) if (!had.has(id)) remember(id);
     renderRows(run.auto);
     for (const [id, { logo, rect }] of from) fly(logo, rect, $(`.slot[data-id="${CSS.escape(id)}"]`));
-    // The green ring shows when the logo lands, not before.
-    const slot = $(`.slot[data-id="${CSS.escape(cell.dataset.id)}"]`);
-    setTimeout(() => slot?.classList.add('hit'), reducedMotion() ? 0 : FLY);
     const reached = growBar(ctx.app, { before: before.score, score: run.score, total, friend: challenge?.score });
     prompt();
     announce(t().sr.right(run.score, total) + (reached ? ` ${t().sr.medal(reached.id)}` : ''));
