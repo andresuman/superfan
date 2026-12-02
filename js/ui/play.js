@@ -1,19 +1,21 @@
 import { newRun, current, answer } from '../engine/run.js';
 import { newSeed } from '../engine/random.js';
-import { medalThreshold, formatTime } from '../engine/results.js';
+import { formatTime } from '../engine/results.js';
 import { t, divisionName } from '../i18n.js';
 import { esc, announce, clearToast, setTitle } from './dom.js';
 import { icon } from './icons.js';
 import { bestFor } from './records.js';
 import { teamLogo, wireLogos, preloadLogo } from './logo.js';
 import { renderEnd } from './end.js';
+import { progressBar, growBar } from './bar.js';
+import { startBoard } from './board.js';
 
 const NEXT_DELAY = 400;
 const MISS_HOLD = 1200;
-const EMOJI = { bronze: '🥉', silver: '🥈', gold: '🥇' };
 
 // challenge: { score, timeMs, seed } when the run answers a friend's link; a rematch passes the same one again.
 export function startRun(ctx, game, challenge = null) {
+  if (game.format === 'board') return startBoard(ctx, game, challenge);
   clearToast();
   const total = ctx.league.teams.length;
   const state = {
@@ -23,43 +25,14 @@ export function startRun(ctx, game, challenge = null) {
     timer: 0,
   };
 
-  const marks = ['bronze', 'silver', 'gold'].map((m) => ({ id: m, at: medalThreshold(m, total) }));
   const target = challenge ? challenge.score : bestFor(ctx.league.id, game.id, total)?.score;
   // Divisions answers are division names, shown in the player's language ("AFC Leste").
   const shown = (label) => (game.id === 'divisions' ? divisionName(label) : label);
-  const pct = (n) => `${(n / total) * 100}%`;
 
   // False once the player has left the run (back button, wordmark), so late timers do nothing.
   const onScreen = () => ctx.app.querySelector('.play')?.dataset.seed === state.run.seed;
 
-  // The bar is one continuous track, filled in a single blue (#1971c2) in every game:
-  // the fill is progress, not the game's identity. Bronze and silver each get a small
-  // tick inside the track, in the medal's color, centered with the emoji pin below it;
-  // gold has no tick — the end of the bar IS gold, so its emoji sits flush with the end.
-  // The friend's tick is black, centered on the bar, and uncapped.
-  // The fill is sized with scaleX, which collapses its own border-radius to ~1px, so the
-  // rounding lives on an untransformed clip wrapper (.fillclip) around it instead; the
-  // ticks and pins stay siblings of the wrapper, outside it, so they are not clipped.
-  function bar() {
-    const score = state.run.score;
-    return `
-      <div class="bar">
-        <button type="button" class="quit" aria-label="${esc(t().quit)}">✕</button>
-        <span class="count">${score}/${total}</span>
-        <div class="track" role="progressbar" aria-label="${esc(t().sr.progress)}" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${score}">
-          <div class="fillclip"><div class="fill" style="transform:scaleX(${score / total})"></div></div>
-          ${marks
-            .filter((m) => m.id !== 'gold')
-            .map((m) => `<span class="mtick ${m.id} ${score >= m.at ? 'got' : ''}" style="left:${pct(m.at)}"></span>`)
-            .join('')}
-          ${target ? `<span class="tick" style="left:${pct(target)}"></span>` : ''}
-          ${marks
-            .map((m) => `<span class="pin ${m.id} ${score >= m.at ? 'got' : ''}" style="left:${m.id === 'gold' ? '100%' : pct(m.at)}">${EMOJI[m.id]}</span>`)
-            .join('')}
-        </div>
-        <span class="time">${formatTime(state.run.timeMs)}</span>
-      </div>`;
-  }
+  const bar = () => progressBar({ score: state.run.score, total, target, timeMs: state.run.timeMs });
 
   // The shell is rendered once per run: the bar, the question phrase and the answers frame stay
   // put for the whole run; only the subject and the answer buttons change per question.
@@ -148,22 +121,8 @@ export function startRun(ctx, game, challenge = null) {
     setTimeout(() => document.addEventListener('click', skip, true), 150);
   }
 
-  // The bar grows, and medals and the friend's score are celebrated as soon as they are passed.
-  // Mid-run feedback is animation only: the pin (or the friend's tick) pulses on the bar. Nothing
-  // written appears over the question; the medal is announced to screen readers with the next
-  // question instead. Returns the medal reached, if any.
   function celebrate(before) {
-    const score = state.run.score;
-    ctx.app.querySelector('.count').textContent = `${score}/${total}`;
-    ctx.app.querySelector('.fill').style.transform = `scaleX(${score / total})`;
-    if (challenge && before === challenge.score) ctx.app.querySelector('.tick')?.classList.add('pulse');
-    const reached = marks.find((m) => m.id !== 'gold' && m.at === score);
-    if (reached) {
-      ctx.app.querySelectorAll('.pin')[marks.indexOf(reached)].classList.add('got', 'pulse');
-      ctx.app.querySelectorAll('.mtick')[marks.indexOf(reached)]?.classList.add('got');
-      return reached;
-    }
-    return null;
+    return growBar(ctx.app, { before, score: state.run.score, total, friend: challenge?.score });
   }
 
   function finish() {

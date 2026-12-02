@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { games, findGame } from '../js/engine/games.js';
 import { newRun, current, answer, isPerfect } from '../js/engine/run.js';
+import { newBoardRun, currentBoard, remaining, place, nextBoard, boardDone } from '../js/engine/board.js';
 import { medalFor, medalThreshold, nextMedal, isBetter, formatTime, shareCase } from '../js/engine/results.js';
 import en from '../i18n/en.js';
 import pt from '../i18n/pt.js';
@@ -15,6 +16,8 @@ const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta
 const nfl = { ...read('leagues/nfl/league.json'), teams: read('leagues/nfl/teams.json') };
 
 const seed = (n) => n.toString(36);
+// Games with questions and 4 options; the board game (Conferences) has its own tests below.
+const questionGames = games.filter((g) => g.format !== 'board');
 
 // An independent check of "this option would also be right", per game.
 const alsoRight = {
@@ -24,7 +27,7 @@ const alsoRight = {
   divisions: (team, o) => o.key === team.division,
 };
 
-for (const game of games) {
+for (const game of questionGames) {
   test(`${game.id}: every team once, 4 distinct options, exactly one right answer (500 runs)`, () => {
     for (let n = 1; n <= 500; n++) {
       const run = newRun(game, nfl, seed(n));
@@ -53,7 +56,7 @@ test('divisions: at least one wrong option is from the same conference', () => {
 });
 
 test('the same seed replays the same run; different seeds differ', () => {
-  for (const game of games) {
+  for (const game of questionGames) {
     const a = newRun(game, nfl, 'k9f2');
     const b = newRun(game, nfl, 'k9f2');
     assert.deepEqual(a.questions, b.questions);
@@ -275,4 +278,106 @@ test('storage works, and falls back when it is missing or throws', (t) => {
 
   define({ getItem: () => '{not json', setItem() {} });
   assert.equal(load('best', 'none'), 'none');
+});
+
+// Conferences (board format)
+
+const conferences = findGame('conferences');
+const divisionOf = (run, id) => currentBoard(run).teams.find((t) => t.id === id).division;
+
+// Plays a board run right to the end: a free tap on the first team left, then the rest of its division.
+function playPerfect(run, ms = 1000) {
+  while (!run.over) {
+    if (boardDone(run)) run = nextBoard(run);
+    const left = remaining(run);
+    const pick = run.open ? left.find((t) => t.division === run.open) : left[0];
+    run = place(run, pick.id, ms);
+  }
+  return run;
+}
+
+test('conferences: one board per conference, in league order, each with all its teams', () => {
+  const run = newBoardRun(conferences, nfl, seed(1));
+  assert.deepEqual(run.boards.map((b) => b.conference), nfl.conferences);
+  for (const board of run.boards) {
+    assert.deepEqual(board.teams.map((t) => t.id).sort(), nfl.teams.filter((t) => t.conference === board.conference).map((t) => t.id).sort());
+  }
+  assert.equal(run.total, 32);
+});
+
+test('conferences: the same seed gives the same boards; different seeds differ', () => {
+  const ids = (s) => newBoardRun(conferences, nfl, s).boards.flatMap((b) => b.teams.map((t) => t.id));
+  assert.deepEqual(ids('k9f2'), ids('k9f2'));
+  assert.notDeepEqual(ids('k9f2'), ids('k9f3'));
+});
+
+test('conferences: a free tap opens its division; only that division is right until it is full', () => {
+  let run = newBoardRun(conferences, nfl, seed(2));
+  const first = currentBoard(run).teams[0];
+  run = place(run, first.id, 1200);
+  assert.equal(run.open, first.division);
+  assert.equal(run.score, 1);
+  assert.equal(run.timeMs, 1200);
+  for (const mate of remaining(run).filter((t) => t.division === first.division)) run = place(run, mate.id, 100);
+  assert.equal(run.open, null, 'a full division frees the next tap');
+  assert.equal(run.score, 4);
+  assert.equal(run.rows.length, 1);
+});
+
+test('conferences: a wrong tap ends the run and says what was missing', () => {
+  let run = newBoardRun(conferences, nfl, seed(3));
+  const first = currentBoard(run).teams[0];
+  run = place(run, first.id, 1000);
+  const wrong = remaining(run).find((t) => t.division !== first.division);
+  run = place(run, wrong.id, 500);
+  assert.equal(run.over, true);
+  assert.equal(run.score, 1);
+  assert.equal(run.timeMs, 1500);
+  assert.equal(run.missed.team, wrong);
+  assert.equal(run.missed.division, first.division);
+  assert.deepEqual(run.missed.missing.map((t) => t.division), [first.division, first.division, first.division]);
+  assert.equal(place(run, run.missed.missing[0].id, 100), run, 'a finished run ignores taps');
+});
+
+test('conferences: tapping a placed team or one from another board does nothing', () => {
+  let run = newBoardRun(conferences, nfl, seed(4));
+  const first = currentBoard(run).teams[0];
+  run = place(run, first.id, 1000);
+  assert.equal(place(run, first.id, 100), run);
+  assert.equal(place(run, run.boards[1].teams[0].id, 100), run);
+});
+
+test('conferences: the last division of a board completes itself', () => {
+  let run = newBoardRun(conferences, nfl, seed(5));
+  for (let built = 0; built < 3; built++) {
+    const first = remaining(run)[0];
+    run = place(run, first.id, 100);
+    for (const mate of remaining(run).filter((t) => t.division === first.division)) run = place(run, mate.id, 100);
+  }
+  assert.ok(boardDone(run));
+  assert.equal(run.rows.length, 4);
+  assert.equal(run.score, 16);
+  assert.ok(run.auto);
+  assert.equal(new Set(run.rows.find((r) => r.division === run.auto).teams.map((t) => t.division)).size, 1);
+  assert.equal(run.over, false, 'the second board is still to play');
+  const next = nextBoard(run);
+  assert.equal(next.board, 1);
+  assert.deepEqual(next.rows, []);
+  assert.equal(next.score, 16);
+});
+
+test('conferences: a full run is perfect, 32/32, with every tap timed', () => {
+  for (let n = 1; n <= 50; n++) {
+    const run = playPerfect(newBoardRun(conferences, nfl, seed(n)));
+    assert.equal(run.score, 32);
+    assert.ok(isPerfect(run));
+    // 3 divisions tapped per board, 4 teams each: 24 taps; the last division of each board is free.
+    assert.equal(run.timeMs, 24 * 1000);
+  }
+});
+
+test('conferences: every division row holds only its own teams', () => {
+  let run = newBoardRun(conferences, nfl, seed(6));
+  run = place(run, remaining(run)[0].id, 100);
+  for (const row of run.rows) for (const t of row.teams) assert.equal(divisionOf(run, t.id), row.division);
 });

@@ -19,7 +19,7 @@ const copy = {
   home: {
     title: 'Superfan · Pick your football challenge',
     description: (n) =>
-      `A football quiz: teams, cities, stadiums and divisions. Get all ${n} right. · Escolha seu desafio de futebol americano.`,
+      `A football quiz: teams, cities, stadiums, divisions and conferences. Get all ${n} right. · Escolha seu desafio de futebol americano.`,
   },
   teams: {
     title: 'Teams Challenge · Desafio dos Times',
@@ -36,6 +36,10 @@ const copy = {
   divisions: {
     title: 'Divisions Challenge · Desafio das Divisões',
     description: (n) => `Football quiz: name the division of each of the ${n} teams. · Quiz de futebol americano: acerte a divisão de cada time.`,
+  },
+  conferences: {
+    title: 'Conferences Challenge · Desafio das Conferências',
+    description: (n) => `Football quiz: sort all ${n} teams into their divisions. · Quiz de futebol americano: acerte os 4 times de cada divisão.`,
   },
 };
 

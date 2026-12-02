@@ -5,15 +5,24 @@ export default {
   play: 'Play ▸',
   new: 'NEW',
   levels: { easy: 'Easy', medium: 'Medium', hard: 'Hard' },
-  games: { teams: 'Teams', cities: 'Cities', stadiums: 'Stadiums', divisions: 'Divisions' },
-  gameTitles: { teams: 'Teams Challenge', cities: 'Cities Challenge', stadiums: 'Stadiums Challenge', divisions: 'Divisions Challenge' },
+  games: { teams: 'Teams', cities: 'Cities', stadiums: 'Stadiums', divisions: 'Divisions', conferences: 'Conferences' },
+  gameTitles: { teams: 'Teams Challenge', cities: 'Cities Challenge', stadiums: 'Stadiums Challenge', divisions: 'Divisions Challenge', conferences: 'Conferences Challenge' },
   gameDescriptions: {
     teams: 'Name the team from its city and colors.',
     cities: 'Name where each team is from.',
     stadiums: "Name each stadium's team.",
     divisions: "Name each team's division.",
+    conferences: 'Name the 4 teams in each division.',
   },
   ask: { teams: 'Which team?', cities: 'Where are they from?', stadiums: 'Whose stadium is it?', divisions: 'Which division?' },
+  // Conferences: one board per conference, the divisions built from its logos.
+  board: {
+    label: (conference, n, of) => `${conference} · ${n} of ${of}`,
+    first: 'Pick any team',
+    next: 'Pick another team',
+    who: (division) => `Who else is in the ${division}?`,
+    done: (conference, next) => `${conference} done! Now the ${next}.`,
+  },
   medals: { bronze: 'bronze', silver: 'silver', gold: 'gold' },
   reactions: {
     beat: 'You beat it!', wonOnTime: 'Won on time!', almost: 'So close!', notThisTime: 'Not this time',
