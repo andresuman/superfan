@@ -5,7 +5,7 @@ export default {
   homeTitle: 'Superfan · Escolha seu desafio de futebol americano',
   headline: 'Escolha seu desafio de futebol americano',
   best: (score) => `Recorde ${score}`,
-  play: 'Jogar ▸',
+  play: 'Jogar',
   new: 'NOVO',
   // Division names keep the conference and translate the direction: "AFC East" shows as "AFC Leste".
   directions: { East: 'Leste', West: 'Oeste', North: 'Norte', South: 'Sul', Central: 'Central' },
@@ -85,6 +85,7 @@ export default {
   profile: (site) => `${site} de @andresuman`,
   repo: (site) => `Superfan no ${site}`,
   about: 'Sobre',
+  aboutTitle: 'Sobre o Superfan',
   close: 'Fechar',
   aboutText: [
     'Superfan é um projeto de fã, gratuito e educativo. Não tem vínculo, endosso ou patrocínio da NFL, da MLB ou de qualquer time. Nomes e logos dos times são marcas de seus donos.',

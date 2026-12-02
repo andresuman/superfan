@@ -35,6 +35,10 @@ for (const league of leagues) {
     assert.equal(new Set(teams.map((t) => t.draft.player)).size, teams.length, 'a player appears twice');
   });
 
+  test(`${league}: a logo scale, when present, is a small enlargement`, () => {
+    for (const t of teams) if ('logoScale' in t) assert.ok(t.logoScale > 1 && t.logoScale <= 1.3, `${t.id}: logoScale`);
+  });
+
   test(`${league}: the league's sport icon exists`, () => {
     if (info.icon) assert.ok(!icon(info.icon).includes('undefined'), `unknown icon ${info.icon}`);
   });

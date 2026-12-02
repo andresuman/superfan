@@ -73,6 +73,8 @@ function page({ depth, league, previewId, path, teamCount, absolute = false }) {
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${rel}assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="${rel}assets/icon-512.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="${rel}assets/apple-touch-icon.png">
 <link rel="preload" href="${rel}fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${rel}css/style.css">
 <script type="module" src="${rel}js/main.js" onerror="${LOAD_FAILED}"></script>

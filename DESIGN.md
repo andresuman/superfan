@@ -30,14 +30,15 @@ Superfan (brand)
 
 It should feel like a game hub, not an app menu.
 
-- Superfan wordmark, with the language toggle (`PT | EN`) at the top right.
+- Superfan wordmark, with the language toggle (`PT | EN`, plain text, the current language in bold) at the top right.
 - A headline starting with the league's sport icon (a football, in orange; it comes from `league.json`): "Pick your football challenge" / "Escolha seu desafio de futebol americano". The sport stays in the words too: the icon is not read by screen readers and "football" alone is ambiguous outside the US. The Superfan wordmark itself stays sport-neutral.
 - The league's games as colored tiles, two per row, in difficulty order: Teams and Cities (Easy), Stadiums and Conferences (Medium), Divisions and Draft (Hard). The tiles sit right under the headline and grow with the screen up to a limit, so tall screens get compact game cards rather than tall posters; any free space goes above the footer. Each tile has:
-  - the level, as a word plus pips: **Easy ●○○**, **Medium ●●○**, **Hard ●●●**;
-  - the game's icon, large (on screens up to iPhone SE height it is left out, so the three rows fit; the large faded icon stays in the background);
+  - the level, in condensed capitals plus three drawn dots: **EASY ●○○**, **MEDIUM ●●○**, **HARD ●●●**;
+  - the game's icon, large and faded in the background (only once: no second small icon);
   - the game name;
-  - a white pill with the best result: medal and score (`🥈 18/32`), plus the time on gold (`🥇 32/32 1:48`), or the best score with no medal (`Best 7/32` / `Recorde 7/32`), or "Play ▸" if never played. Each tile tells its own progress, so there is no separate medal summary;
-  - a small "NEW" sticker while the game has never been played.
+  - a white pill with the best result: medal and score (`🥈 18/32`), plus the time on gold (`🥇 32/32 1:48`), or the best score with no medal (`Best 7/32` / `Recorde 7/32`), or "Play" with a caret icon if never played. Each tile tells its own progress, so there is no separate medal summary;
+  - a small "NEW" sticker at the bottom right, inside the tile, while the game has never been played.
+- Tiles have 12 px corners, a light warm shadow and faint vertical yard lines over the game color: the sport's visual language, with no league mark.
 - Tiles pop in one after the other when the screen opens and press in when tapped.
 - All games are playable from the start.
 - A small footer: "Fan project, not affiliated with any league or team" and, below it, "by @andresuman" and small Instagram and GitHub icons, with equal gaps and no separators. The name opens the about panel (the full disclaimer, the removal contact and Instagram and GitHub buttons); the icons go straight to the maintainer's Instagram and to the project's GitHub repository. The icons are muted, never in brand colors.
@@ -50,8 +51,8 @@ Teams, Cities, Stadiums, Divisions and Draft are question games. Conferences is 
 1. Tapping a game starts the run immediately; there is no instruction text, the game explains itself (the medal marks are on the bar, a miss ends the run). A challenge link shows the challenge screen first (see Sharing).
 2. Each team appears once per run, in an order and with options generated from a random seed, so the same seed replays the same run.
 3. **Question screen:**
-   - At the top: a ✕ that quits the run at any time (nothing is saved, the player goes home; leaving a run replaces it in the browser history, so the back gesture never lands in a run and starts a new one), `14/32`, the running time, and a progress bar filled in the game's color, with the medal marks (🥉, 🥈, 🥇) below it, a small tick inside the track at the bronze and silver thresholds in the medal's color (gold has no tick — the end of the bar is gold, so its emoji sits flush with the end), and a black tick, centered on the bar, at the player's best score (or the friend's score in a challenge).
-   - In the middle: a short question line ("Which team?") that stays put for the whole run, then the question, large, in a subject area with a fixed height per game so the answers never move.
+   - At the top: an ✕ icon that quits the run at any time (nothing is saved, the player goes home; leaving a run replaces it in the browser history, so the back gesture never lands in a run and starts a new one), `14/32`, the running time, and a progress bar filled in the game's color, with the medal marks below it (small drawn discs in the medal colors: an outline until the medal is reached, then filled; not emoji, which look different on every device), a small tick inside the track at the bronze and silver thresholds in the medal's color (gold has no tick — the end of the bar is gold, so its emoji sits flush with the end), and a black tick, centered on the bar, at the player's best score (or the friend's score in a challenge).
+   - Right above the answers: a short question line ("Which team?") that stays put for the whole run, then the question, large, in a subject area with a fixed height per game so the answers never move. Question and answers sit together near the thumb; free space goes above them. A team logo in the question (Cities, Divisions) grows with the screen, from 56 to 96 px.
    - At the bottom: 4 stacked answer buttons, at least 56 px tall. In Draft the answers are team logos in a 2×2 grid, with no names (screen readers hear each team's full name).
 4. **Correct:** the button fills green with ✓ and pulses; about 400 ms after the tap only the subject and the answers slide in — the question line stays where it is.
 5. **Medal reached mid-run:** when the score hits the bronze or silver threshold, the mark on the bar lights up and pulses, and the medal is announced to screen readers with the next question. The bar grows with each right answer. In a challenge, passing the friend's score pulses the tick on the bar. Nothing written appears over the question mid-run.
@@ -59,10 +60,11 @@ Teams, Cities, Stadiums, Divisions and Draft are question games. Conferences is 
 7. **End screen** (fits a 320×568 screen without scrolling, content centered on taller screens):
    - A short reaction headline. In a challenge it reacts to the friend's score: "You beat it!" / "Superou!", "Won on time!" / "Ganhou no tempo!", "So close!" / "Quase!" (1 or 2 short, or a tie lost on time), "Not this time" / "Não foi dessa vez". Otherwise it reacts to the medal ladder (e.g. "So close to silver!" / "Quase prata!").
    - Result (`19/32`, counting up from 0), medal and time (no time when the score is 0), whether it is a new best ("New best!" / "Novo recorde!") and, in a challenge, the difference to the friend (`+4 vs your friend` / `+4 vs desafiante`; on the same score, the faster time wins and the chip shows both times, e.g. "Tie · won on time (1:05 vs 1:12)" / "Empate · ganhou no tempo (1:05 × 1:12)"; the same score in the same second does not beat the friend).
-   - A card with what was missed (Conferences has its own, see Board flow): the player's answer (lighter red, with ✕) and the right answer (bold, with ✓), with no labels on screen (screen readers hear "Your answer" / "Right answer"), the right team's logo, with a context line built from the data: full team name, division, stadium and where it is (e.g. `New England Patriots · AFC East · Gillette Stadium, Foxborough, MA`).
-   - Right below it, **Again** and **Challenge** side by side, same size. A small round home button below them (light gray circle, dark icon) goes back to the games.
+   - A card with what was missed (Conferences has its own, see Board flow): the player's answer (red, semibold, with ✕) and the right answer (bold, with ✓), with no labels on screen (screen readers hear "Your answer" / "Right answer"), the right team's logo, with a context line built from the data: full team name, division, stadium and where it is (e.g. `New England Patriots · AFC East · Gillette Stadium, Foxborough, MA`).
+   - At the bottom, near the thumb (the result and the card are centered in the space above): **Again** and **Challenge** side by side, same size. A small round home button below them (warm light gray circle, dark icon) goes back to the games.
+   - The time and medal line uses the display font, and "New best!" is a gold chip with a trophy icon.
    - In a challenge, the Again button reads **Rematch** / **Revanche**: it replays the same run against the same friend's score; a fresh run starts from the home screen.
-8. **Gold screen** (every team right): the gold medal with a confetti burst behind it that then falls away, "You're a Superfan!" / "Você é Superfan!", "Perfect score: 32/32" / "Gabaritou: 32/32", the time large with a "New best!" / "Novo recorde!" chip when it is one, "Can you do it faster?", **Challenge friends** / **Desafiar a galera** as the primary button, then **Again** and a link to the next game, and the round home button.
+8. **Gold screen** (every team right): a drawn gold medal (ribbon in the game color) on a soft gold glow, with a burst of gold, game-color and white confetti behind it that then falls away, "You're a Superfan!" / "Você é Superfan!", "Perfect score: 32/32" / "Gabaritou: 32/32", the time large with a "New best!" / "Novo recorde!" chip when it is one, "Can you do it faster?", **Challenge friends** / **Desafiar a galera** as the primary button, then **Again** and a link to the next game, and the round home button, all at the bottom as on the end screen.
 
 Correct/wrong feedback uses color plus an icon, never color alone.
 
@@ -70,7 +72,7 @@ Correct/wrong feedback uses color plus an icon, never color alone.
 
 Still tap only and sudden death, but the player builds the league's divisions instead of answering questions.
 
-1. Tapping the game starts the run on the first board: the 16 logos of the first conference (AFC), in a 4-column grid in a seeded order, then the second (NFC). Above the grid: the board label ("AFC · 1 of 2" / "AFC · 1 de 2") and the prompt.
+1. Tapping the game starts the run on the first board: the 16 logos of the first conference (AFC), in a 4-column grid in a seeded order, then the second (NFC). At the top: the board label ("AFC · 1 of 2" / "AFC · 1 de 2", in the display font and the game color) and the prompt. The division rows build up right above the grid, so a logo flies a short way; free space goes to the top.
 2. **Free tap.** With no division open, any team is right: its logo flies up into a new row titled with its division ("AFC East" / "AFC Leste"), with 3 empty slots, and that row is the open one (outlined in the game color). Prompt: "Pick any team" / "Escolha um time" on a new board, "Pick another team" / "Escolha outro time" after a division is done.
 3. **Filling a division.** Prompt: "Who else is in the AFC East?" / "Quem mais é da AFC Leste?". Each right tap flies the logo into the next slot, with a short green ring. When the row is full it turns into a band in the game color, and the next tap is free again.
 4. **Logos never move in the grid.** A placed logo leaves an empty, dashed cell, so a tap always lands where the player aimed.
@@ -114,12 +116,12 @@ https://andresuman.github.io/superfan/nfl/divisions/#c=19.58.k9f2
 **How it is shared.** The **Challenge** button opens the device share sheet with the text, link included in the text. Where that is not available, the text is copied and a "Text copied!" / "Texto copiado!" toast shows at the bottom, above the buttons. Closing the share sheet does nothing.
 
 **Challenge link.** The link carries the score, the time in seconds and the run's seed: `#c=<score>.<seconds>.<seed>`. Opening it:
-- Shows a challenge screen before the first question, in the app's light look like every other screen: the game's colored card on top (icon, challenge name "Divisions Challenge" / "Desafio das Divisões" and the game's one-line description, as on the home tiles, so it matches the link preview), "Score to beat" / "Placar para superar", the friend's score on one line with its medal (`🥈 21/32`; the time only on a perfect score, `🥇 32/32 in 1:48` / `em 1:48`), "You in?" / "Topa?", a **I'm in** / **Vamos** button in the game's color and a "See all challenges" / "Ver todos os desafios" link to the home.
+- Shows a challenge screen before the first question, in the app's light look like every other screen: the game's colored card on top (flat, since it is not tappable) (icon, challenge name "Divisions Challenge" / "Desafio das Divisões" and the game's one-line description, as on the home tiles, so it matches the link preview), "Score to beat" / "Placar para superar", the friend's score on one line with its medal (`🥈 21/32`; the time only on a perfect score, `🥇 32/32 in 1:48` / `em 1:48`), "You in?" / "Topa?", a **I'm in** / **Vamos** button in the game's color and a "See all challenges" / "Ver todos os desafios" link to the home.
 - Replays exactly the same run, so the comparison is fair.
 - Shows the friend's score as the tick on the progress bar, which pulses when the player passes it, and the difference on the end screen.
 - An invalid link (including a time above 99:59) is ignored and the game starts normally.
 
-**Link previews.** Each game's entry page has its own title, description and preview image (1200×630), so WhatsApp, iMessage and X show which challenge was shared. A preview is fixed (it cannot follow the receiver's language), so it is bilingual with English leading: "Divisions Challenge" large, "Desafio das Divisões" below and "Football quiz · Quiz de futebol americano". Messaging apps cache previews per page for a while.
+**Link previews.** Each game's entry page has its own title, description and preview image (1200×630), so WhatsApp, iMessage and X show which challenge was shared. A preview is fixed (it cannot follow the receiver's language), so it is bilingual with English leading: "Divisions Challenge" large, "Desafio das Divisões" below and "Football quiz · Quiz de futebol americano" with the football icon, on the game's color, with the wordmark and a "Free · Grátis" tag at the top. Messaging apps cache previews per page for a while.
 
 ## Answer options
 
@@ -189,6 +191,7 @@ Each team entry:
 | `sharedStadiumWith` | Team `id`, if the stadium is shared |
 | `colors` | Main colors as hex values, in order (at least 2) |
 | `logo` | Logo file name (optional) |
+| `logoScale` | How much to enlarge the logo so it looks as big as the others (optional, up to 1.3): a wide logo fills less of its square file than a round one |
 | `draft` | For the Draft game: `player`, `position` (abbreviation, e.g. `QB`), `year` and overall `pick` of one player the team drafted under its current name and city, not traded on draft day |
 
 Stadium names and team details change. Review the data against official team and league sources at least once per season.
@@ -212,8 +215,8 @@ Stadium names and team details change. Review the data against official team and
 
 ## Look and feel
 
-- Light theme only. Warm off-white background (`#F7F5F0`) and near-black text (`#15171A`).
-- Each game has its own color, used for its tile, buttons and the card on the challenge screen: Teams orange `#C2410C`, Cities purple `#862E9C`, Stadiums blue `#1971C2`, Conferences graphite `#495057`, Divisions teal `#0B7285`, Draft violet `#6741D9`, also used for the progress bar fill. They are one family: five hues of similar lightness and one dark neutral, placed in the grid so that neighbours stay distinct with common color blindness too. The brand orange (the "FAN" in the wordmark and the sport icon) is `#C2410C` and does not follow the games. Game colors never use green or red, which mean right (`#178045`) and wrong (`#D63B3B`).
+- Light theme only. Warm off-white background (`#F7F5F0`) and near-black text (`#15171A`), with warm neutrals for muted text (`#6A665E`), chips and the home button (`#EDE9E1`). Cards and buttons have 12 px corners.
+- Each game has its own color, used for its tile, buttons and the card on the challenge screen: Teams orange `#C2410C`, Cities purple `#9A3BB0`, Stadiums blue `#1971C2`, Conferences navy `#1F3A5F`, Divisions teal `#0B7285`, Draft violet `#6741D9`, also used for the progress bar fill. They are one family: five hues of similar lightness and one deep navy, placed in the grid so that neighbours stay distinct with common color blindness too. The brand does not follow the games: the "FAN" in the wordmark is orange `#C2410C` on light backgrounds and yellow `#FFD43B` on a color (link previews); the sport icon is orange. The app icon is a white "S" in the display font on the brand orange (`assets/icon.svg`, plus 180 px and 512 px PNGs for home-screen shortcuts). Game colors never use green or red, which mean right (`#178045`) and wrong (`#C92A2A`).
 - Medals: gold `#C9962B`, silver `#9AA3AE`, bronze `#B0703A`. The bronze and silver ticks inside the progress bar use darker tones (`#B87333`, `#7A8087`) so they show on the light track.
 - Icons from Phosphor Icons (fill style, MIT license); only the icons used are copied into the project. Game icons: football helmet (Teams), map pin (Cities), ticket (Stadiums), tree structure (Divisions), four squares (Conferences), ID card (Draft).
 - The system font for text. Scores, time and headings use a condensed display font (Barlow Condensed Bold, Latin subset with Portuguese accents, self-hosted). Numbers that change use tabular figures, so they don't jump.

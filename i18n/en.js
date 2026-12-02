@@ -2,7 +2,7 @@ export default {
   homeTitle: 'Superfan · Pick your football challenge',
   headline: 'Pick your football challenge',
   best: (score) => `Best ${score}`,
-  play: 'Play ▸',
+  play: 'Play',
   new: 'NEW',
   levels: { easy: 'Easy', medium: 'Medium', hard: 'Hard' },
   games: { teams: 'Teams', cities: 'Cities', stadiums: 'Stadiums', divisions: 'Divisions', conferences: 'Conferences', draft: 'Draft' },
@@ -80,6 +80,7 @@ export default {
   profile: (site) => `@andresuman on ${site}`,
   repo: (site) => `Superfan on ${site}`,
   about: 'About',
+  aboutTitle: 'About Superfan',
   close: 'Close',
   aboutText: [
     'Superfan is a free, educational fan project. It is not affiliated with, endorsed by or sponsored by the NFL, MLB or any team. Team names and logos are trademarks of their respective owners.',
