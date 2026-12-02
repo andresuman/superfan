@@ -449,3 +449,12 @@ test('challenge screen: a perfect score is a time to beat', () => {
   assert.equal(challengeKicker(21, 32), 'numberToBeat');
   for (const strings of [en, pt]) for (const k of ['timeToBeat', 'numberToBeat']) assert.ok(strings[k], k);
 });
+
+test('every game declares how it is shown with known values only (the screens never test a game id)', () => {
+  const allowed = { format: [undefined, 'board'], answers: [undefined, 'logos'], labels: [undefined, 'division'], endCard: [undefined, 'context', 'division', 'draft'] };
+  for (const game of games) for (const [key, values] of Object.entries(allowed)) assert.ok(values.includes(game[key]), `${game.id}.${key} = ${game[key]}`);
+  for (const file of ['play', 'board', 'end', 'challenge', 'home', 'run']) {
+    const src = readFileSync(new URL(`../js/ui/${file}.js`, import.meta.url), 'utf8');
+    assert.doesNotMatch(src, /game\.id ===/, `js/ui/${file}.js tests a game id`);
+  }
+});

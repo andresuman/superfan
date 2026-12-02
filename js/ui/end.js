@@ -11,6 +11,7 @@ import { icon } from './icons.js';
 import { saveResult, bestFor, markPlayed } from './records.js';
 import { teamLogo, wireLogos } from './logo.js';
 import { startRun } from './play.js';
+import { shownLabel } from './run.js';
 
 // Conferences: the tapped team with its real division, then the whole division that was open.
 function missedBoardCard(ctx, run) {
@@ -26,19 +27,19 @@ function missedBoardCard(ctx, run) {
 
 function missedCard(ctx, game, run) {
   if (game.format === 'board') return missedBoardCard(ctx, run);
-  // Divisions answers are division names, shown in the player's language.
-  const shown = (label) => (game.id === 'divisions' ? divisionName(label) : label);
+  const shown = (label) => shownLabel(game, label);
   const { question, picked } = run.missed;
   const team = question.team;
   // Divisions: the ✓ line already names the division, so the card lists its teams without repeating it.
+  const card = game.endCard ?? 'context';
   const division =
-    game.id === 'divisions'
+    card === 'division'
       ? `<p class="ctx">${ctx.league.teams
           .filter((o) => o.division === team.division)
           .map((o) => esc(o.name))
           .join(' · ')}</p>`
       : '';
-  const line = game.id === 'draft' ? t().draftContext(team) : game.id === 'divisions' ? placeLine(team) : contextLine(team, divisionName(team.division));
+  const line = card === 'draft' ? t().draftContext(team) : card === 'division' ? placeLine(team) : contextLine(team, divisionName(team.division));
   return `
     <div class="missed">
       ${teamLogo(ctx, team)}

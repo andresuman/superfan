@@ -1,16 +1,14 @@
 import { newBoardRun, currentBoard, placedIds, place, nextBoard, boardDone } from '../engine/board.js';
 import { newSeed } from '../engine/random.js';
-import { formatTime } from '../engine/results.js';
 import { fullName } from '../engine/teams.js';
 import { t, divisionName } from '../i18n.js';
 import { esc, announce, clearToast, setTitle, reducedMotion } from './dom.js';
 import { icon } from './icons.js';
 import { bestFor } from './records.js';
 import { teamLogo, wireLogos, preloadLogo } from './logo.js';
-import { renderEnd } from './end.js';
 import { progressBar, growBar } from './bar.js';
+import { runControls, enter } from './run.js';
 
-const MISS_HOLD = 1200;
 const FLY = 250;
 // A finished board goes straight to the next one, with no text: its four bands stay a moment (a short reward,
 // the clock paused), then the next grid rises in and the board label changes with a pulse. The new grid ignores
@@ -27,13 +25,12 @@ export function startBoard(ctx, game, challenge = null) {
   const total = ctx.league.teams.length;
   const state = {
     run: newBoardRun(game, ctx.league, challenge?.seed ?? newSeed()),
-    shownAt: 0,
     // Taps wait for the first grid to be in place (resume() unlocks it).
     locked: true,
-    timer: 0,
   };
+  const controls = runControls(ctx, game, challenge, () => state.run);
+  const { onScreen, finish, quit } = controls;
   const target = challenge ? challenge.score : bestFor(ctx.league.id, game.id, total)?.score;
-  const onScreen = () => ctx.app.querySelector('.play')?.dataset.seed === state.run.seed;
   const $ = (sel) => ctx.app.querySelector(sel);
 
   function renderShell() {
@@ -108,19 +105,13 @@ export function startBoard(ctx, game, challenge = null) {
 
   // The clock runs only while the board is waiting for a tap.
   function resume() {
-    state.shownAt = performance.now();
+    controls.startClock();
     state.locked = false;
-    clearInterval(state.timer);
-    const time = $('.time');
-    state.timer = setInterval(() => {
-      if (!time.isConnected) return clearInterval(state.timer);
-      time.textContent = formatTime(state.run.timeMs + performance.now() - state.shownAt);
-    }, 250);
   }
 
   function pause() {
     state.locked = true;
-    clearInterval(state.timer);
+    controls.stopClock();
   }
 
   function tap(cell) {
@@ -138,7 +129,7 @@ export function startBoard(ctx, game, challenge = null) {
       if (el) el.disabled = true;
       el?.replaceChildren();
     };
-    state.run = place(before, cell.dataset.id, now - state.shownAt);
+    state.run = place(before, cell.dataset.id, controls.elapsed(now));
     const { run } = state;
     if (run === before) return;
 
@@ -153,7 +144,7 @@ export function startBoard(ctx, game, challenge = null) {
     prompt();
     announce(t().sr.right(run.score, total) + (reached ? ` ${t().sr.medal(reached.id)}` : ''));
 
-    state.shownAt = now;
+    controls.mark(now);
     if (!boardDone(run)) return;
     pause();
     // The finished board shows only its divisions. The empty grid keeps its place (so the bands do not jump and the
@@ -181,23 +172,7 @@ export function startBoard(ctx, game, challenge = null) {
       right?.insertAdjacentHTML('beforeend', `<span class="badge">${icon('check')}</span>`);
     }
     announce(t().sr.wrong(`${divisionName(missed.division)}: ${missed.missing.map((tm) => tm.name).join(', ')}`));
-    const skip = () => {
-      clearTimeout(hold);
-      document.removeEventListener('click', skip, true);
-      if (onScreen()) finish();
-    };
-    const hold = setTimeout(skip, MISS_HOLD);
-    setTimeout(() => document.addEventListener('click', skip, true), 150);
-  }
-
-  function finish() {
-    clearInterval(state.timer);
-    renderEnd(ctx, game, state.run, challenge);
-  }
-
-  function quit() {
-    clearInterval(state.timer);
-    ctx.navigate(ctx.urlFor(ctx.league.id), { replace: true });
+    controls.holdThenFinish();
   }
 
   renderShell();
@@ -227,11 +202,4 @@ function fly(logo, from, slot) {
     logo.remove();
     to.style.visibility = '';
   }, FLY);
-}
-
-// Restart an animation (the entrance by default) on an element that stays in the page.
-function enter(el, name = 'enter') {
-  el.classList.remove(name);
-  void el.offsetWidth;
-  el.classList.add(name);
 }
