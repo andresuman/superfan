@@ -38,7 +38,7 @@ It should feel like a game hub, not an app menu.
   - the game name;
   - a white pill with the best result: medal and score (`🥈 18/32`), plus the time on gold (`🥇 32/32 1:48`), or the best score with no medal (`Best 7/32` / `Recorde 7/32`), or "Play" with a caret icon if never played. Each tile tells its own progress, so there is no separate medal summary;
   - a small "NEW" sticker at the bottom right, inside the tile, while the game has never been played.
-- Tiles have 12 px corners, a light warm shadow and faint vertical yard lines over the game color: the sport's visual language, with no league mark.
+- Tiles are a flat game color with 12 px corners and a light warm shadow.
 - Tiles pop in one after the other when the screen opens and press in when tapped.
 - All games are playable from the start.
 - A small footer: "Fan project, not affiliated with any league or team" and, below it, "by @andresuman" and small Instagram and GitHub icons, with equal gaps and no separators. The name opens the about panel (the full disclaimer, the removal contact and Instagram and GitHub buttons); the icons go straight to the maintainer's Instagram and to the project's GitHub repository. The icons are muted, never in brand colors.

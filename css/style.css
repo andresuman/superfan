@@ -121,9 +121,7 @@ h1:focus { outline: none; }
 .tiles { flex: 1; min-height: 21rem; max-height: 34rem; margin-bottom: 0.5rem; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: var(--gap); }
 .tile {
   position: relative; overflow: hidden; display: flex; flex-direction: column;
-  /* Faint yard lines: the sport's visual language, with no league mark. */
-  background: repeating-linear-gradient(90deg, transparent 0 calc(20% - 1px), rgb(255 255 255 / 0.07) calc(20% - 1px) 20%), var(--game);
-  color: #fff; border-radius: var(--radius); padding: 0.85rem;
+  background: var(--game); color: #fff; border-radius: var(--radius); padding: 0.85rem;
   box-shadow: 0 2px 0 rgb(60 40 20 / 0.14);
   animation: pop 180ms calc(var(--i) * 40ms) both;
 }
