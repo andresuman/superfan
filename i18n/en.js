@@ -25,7 +25,6 @@ export default {
     first: 'Pick any team',
     next: 'Pick another team',
     who: (division) => `Who else is in the ${division}?`,
-    done: (conference, next) => `${conference} done! Now the ${next}.`,
   },
   medals: { bronze: 'bronze', silver: 'silver', gold: 'gold' },
   reactions: {
