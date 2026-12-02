@@ -10,23 +10,28 @@
   --bg: #f7f5f0;
   --surface: #fff;
   --ink: #15171a;
-  --muted: #6b6f76;
+  --muted: #6a665e;
   --line: #e6e2d9;
   --right: #178045;
-  --wrong: #d63b3b;
+  --wrong: #c92a2a;
   --sticker: #ffd43b;
   --game: var(--ink);
   --text: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --display: 'Barlow Condensed', 'Arial Narrow', var(--text);
-  --radius: 1rem;
+  --radius: 0.75rem;
+  /* Warm neutrals, to match the warm background. */
+  --chip: #ede9e1;
   --gap: 0.75rem;
 }
 
 .game-teams { --game: #c2410c; }
-.game-cities { --game: #0b7285; }
+/* One family: five hues of similar lightness plus a deep navy (Conferences), placed so that grid neighbours
+   stay distinct with common colour blindness too. */
+.game-cities { --game: #9a3bb0; }
 .game-stadiums { --game: #1971c2; }
-.game-divisions { --game: #5f3dc4; }
-.game-conferences { --game: #9c2c77; }
+.game-conferences { --game: #1f3a5f; }
+.game-divisions { --game: #0b7285; }
+.game-draft { --game: #6741d9; }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-text-size-adjust: 100%; }
@@ -56,8 +61,8 @@ h1:focus { outline: none; }
 .top { display: flex; justify-content: space-between; align-items: center; }
 .wordmark { font-family: var(--display); font-weight: 700; font-size: 1.65rem; letter-spacing: 0.02em; }
 .wordmark span { color: #c2410c; }
-.lang { position: relative; min-height: 2.5rem; padding: 0 0.75rem; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); font-size: 0.8rem; color: var(--muted); }
-.lang b { color: var(--ink); }
+.lang { position: relative; min-height: 2.5rem; padding: 0 0.5rem; border: 0; background: none; font-size: 0.8rem; color: var(--muted); }
+.lang b { color: var(--ink); font-weight: 800; }
 .lang::after { content: ''; position: absolute; inset: -0.25rem 0; } /* 48 px touch target */
 .footer { margin-top: auto; padding: 0.25rem 0 0.5rem; font-size: 0.75rem; color: var(--muted); text-align: center; }
 /* The credit row: name and icons with equal visible gaps; the 48 px tap areas are invisible (::after) and
@@ -67,20 +72,25 @@ h1:focus { outline: none; }
 .about-link::after { content: ''; position: absolute; inset: -1rem -0.5rem; } /* 48 px touch target */
 .btn {
   display: flex; gap: 0.5rem; align-items: center; justify-content: center;
-  min-height: 3.5rem; padding: 0 1rem; border-radius: 0.9rem;
+  min-height: 3.5rem; padding: 0 1rem; border-radius: var(--radius);
   font-weight: 700; font-size: 1.05rem; text-align: center; width: 100%;
 }
 .btn.primary { background: var(--game); color: #fff; }
+.btn.neutral { background: var(--chip); color: var(--ink); }
+.btn .icon { font-size: 1.1em; }
 .btn.secondary { background: var(--surface); color: var(--game); box-shadow: inset 0 0 0 2px var(--game); }
 .btn:active, .tile:active { transform: scale(0.96); }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
 .link { display: block; text-align: center; padding: 0.75rem; min-height: 3rem; color: var(--muted); font-weight: 600; }
 .links { display: flex; justify-content: center; align-items: center; gap: 0.5rem; margin-top: 0.6rem; }
-.home-link { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: #eceef2; font-size: 1.4rem; color: var(--ink); }
-.pips { font-size: 0.65em; letter-spacing: 1px; }
+.home-link { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--chip); font-size: 1.4rem; color: var(--ink); }
+.pips { display: inline-flex; gap: 3px; margin-left: 0.3rem; vertical-align: 0.1em; }
+.pips i { width: 6px; height: 6px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.7); }
+.pips i.on { background: #fff; box-shadow: none; }
 .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; margin-top: 0.5rem; }
-.chip { background: #eceef2; border-radius: 99px; padding: 0.3rem 0.75rem; font-weight: 700; font-size: 0.85rem; }
-.chip.record { background: #fff3c4; }
+.chip { display: inline-flex; align-items: center; gap: 0.3rem; background: var(--chip); border-radius: 99px; padding: 0.3rem 0.75rem; font-weight: 700; font-size: 0.85rem; }
+.chip .icon { font-size: 1rem; }
+.chip.record { background: #fce8b2; color: #6b4e0e; }
 .toast {
   position: fixed; left: 50%; bottom: max(5.5rem, calc(env(safe-area-inset-bottom) + 5.5rem)); transform: translateX(-50%);
   background: var(--ink); color: #fff; padding: 0.6rem 1.1rem; border-radius: 99px; font-weight: 700; z-index: 10;
@@ -88,6 +98,9 @@ h1:focus { outline: none; }
 }
 .about { position: fixed; inset: 0; background: rgb(0 0 0 / 0.45); display: grid; place-items: center; padding: 1rem; z-index: 20; }
 .about-card { max-height: 100%; overflow-y: auto; background: var(--surface); border-radius: var(--radius); padding: 1.25rem; max-width: 26rem; display: grid; gap: 0.75rem; font-size: 0.9rem; --game: var(--ink); }
+.about-title { font-family: var(--display); font-size: 1.5rem; line-height: 1; }
+.about-card a[href^="mailto"] { text-decoration: underline; text-underline-offset: 2px; }
+.about-card .credits { font-size: 0.8rem; color: var(--muted); }
 .social { display: flex; gap: 0.5rem; }
 .social-link { flex: 1; display: inline-flex; gap: 0.4rem; align-items: center; justify-content: center; min-height: 3rem; padding: 0 0.6rem; border: 1.5px solid var(--line); border-radius: 99px; font-weight: 700; }
 .social-link .icon { font-size: 1.25rem; }
@@ -100,33 +113,36 @@ h1:focus { outline: none; }
 .load-error { justify-content: center; gap: 1rem; text-align: center; }
 
 /* Home */
-.headline { font-family: var(--display); font-size: 1.45rem; line-height: 1.05; margin: 1rem 0 0.9rem; }
+.headline { font-family: var(--display); font-size: 1.45rem; line-height: 1.05; margin: 1rem 0 0.9rem; text-wrap: balance; }
 .sport { font-size: 1.1em; color: #c2410c; vertical-align: -0.15em; margin-right: 0.3rem; }
 /* The grid grows with the screen up to a cap, right under the headline, so tall screens get compact
    game cards rather than tall posters; any free space goes above the footer. Two tiles per row, left to
    right; an odd last tile keeps its column, so the next game fills the gap beside it. */
-.tiles { flex: 1; min-height: 21rem; max-height: 30rem; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: var(--gap); }
+.tiles { flex: 1; min-height: 21rem; max-height: 34rem; margin-bottom: 0.5rem; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: var(--gap); }
 .tile {
   position: relative; overflow: hidden; display: flex; flex-direction: column;
-  background: var(--game); color: #fff; border-radius: 1.25rem; padding: 0.85rem;
-  box-shadow: 0 4px 0 rgb(0 0 0 / 0.18);
+  /* Faint yard lines: the sport's visual language, with no league mark. */
+  background: repeating-linear-gradient(90deg, transparent 0 calc(20% - 1px), rgb(255 255 255 / 0.07) calc(20% - 1px) 20%), var(--game);
+  color: #fff; border-radius: var(--radius); padding: 0.85rem;
+  box-shadow: 0 2px 0 rgb(60 40 20 / 0.14);
   animation: pop 180ms calc(var(--i) * 40ms) both;
 }
-.level { font-size: 0.8rem; font-weight: 700; }
+.level { font-family: var(--display); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
 .tile-bg { position: absolute; right: -0.6rem; top: 28%; font-size: 5.75rem; opacity: 0.2; transform: rotate(-12deg); }
-.tile-icon { font-size: 2.5rem; margin-top: auto; }
-.tile-name { font-family: var(--display); font-weight: 700; font-size: 1.85rem; line-height: 1; margin: 0.35rem 0 0.6rem; }
+.tile-name { font-family: var(--display); font-weight: 700; font-size: 1.85rem; line-height: 1; margin: auto 0 0.6rem; }
 .pill {
   align-self: flex-start; white-space: nowrap; display: inline-flex; gap: 0.25rem; align-items: center;
   background: #fff; color: var(--game); border-radius: 99px; padding: 0.35rem 0.65rem;
   font-family: var(--display); font-weight: 700; font-size: 1.05rem; letter-spacing: 0.02em;
 }
+.pill .icon { font-size: 0.85em; }
 .pill small { font-family: var(--text); font-size: 0.8rem; color: var(--muted); }
-.sticker { position: absolute; top: 0.75rem; right: -0.4rem; background: var(--sticker); color: var(--ink); font-weight: 800; font-size: 0.7rem; letter-spacing: 0.06em; padding: 0.25rem 0.9rem 0.25rem 0.6rem; border-radius: 4px; transform: rotate(8deg); }
+/* Bottom right, beside the short "Play" pill (the sticker only shows before the first play), clear of the level. */
+.sticker { position: absolute; bottom: 10px; right: 10px; background: var(--sticker); color: var(--ink); font-weight: 800; font-size: 0.625rem; letter-spacing: 0.06em; padding: 0.2rem 0.45rem; border-radius: 3px; transform: rotate(4deg); }
 
 /* Question */
 .bar { display: flex; align-items: center; gap: 0.6rem; padding-bottom: 1rem; }
-.quit { flex: none; width: 3rem; height: 3rem; display: grid; place-items: center; font-size: 1.3rem; color: var(--muted); border-radius: 99px; }
+.quit { flex: none; width: 3rem; height: 3rem; display: grid; place-items: center; font-size: 1.2rem; color: var(--muted); border-radius: 99px; }
 .quit:active { transform: scale(0.96); }
 .count, .time { font-family: var(--display); font-weight: 700; font-size: 1.4rem; font-variant-numeric: tabular-nums; }
 .time { color: var(--muted); min-width: 2.6em; text-align: right; }
@@ -134,18 +150,22 @@ h1:focus { outline: none; }
 /* The clip wrapper carries the pill shape: the fill's own border-radius does not survive
    its scaleX transform (it renders square), so the untransformed wrapper clips it. */
 .fillclip { position: absolute; inset: 0; border-radius: 99px; overflow: hidden; }
-.fill { position: absolute; inset: 0; background: #1971c2; transform-origin: left; transition: transform 200ms; }
-.tick { position: absolute; top: -0.25rem; width: 3px; height: 1.1rem; background: var(--ink); border-radius: 2px; transform: translateX(-50%); }
+.fill { position: absolute; inset: 0; background: var(--game); transform-origin: left; transition: transform 200ms; }
+.tick { position: absolute; top: -0.25rem; width: 2px; box-shadow: 0 0 0 1px #fff; height: 1.1rem; background: var(--ink); border-radius: 2px; transform: translateX(-50%); }
 .mtick { position: absolute; top: 0.05rem; width: 3px; height: 0.5rem; border-radius: 2px; transform: translateX(-50%); opacity: 0.55; }
 .mtick.bronze { background: #b87333; }
 .mtick.silver { background: #7a8087; }
 .mtick.got { opacity: 1; }
-.pin { position: absolute; top: 0.8rem; transform: translateX(-50%); font-size: 0.75rem; font-weight: 700; color: var(--ink); white-space: nowrap; opacity: 0.55; }
-.pin.got { color: var(--ink); opacity: 1; }
+.pin { position: absolute; top: 0.85rem; width: 12px; height: 12px; border-radius: 50%; transform: translateX(-50%); box-shadow: inset 0 0 0 1.5px var(--ring); }
+.pin.bronze { --medal: #b0703a; --ring: #8a5428; }
+.pin.silver { --medal: #9aa3ae; --ring: #737c87; }
+.pin.gold { --medal: #c9962b; --ring: #a57a1e; }
+.pin.got { background: var(--medal); }
 .pin.gold { transform: translateX(-100%); }
 .pin.pulse { animation: pinpulse 600ms; }
 .tick.pulse { animation: tickpulse 600ms; }
-.prompt { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 0.7rem; padding: 0.5rem 0; }
+/* The question sits right above the answers, so both read as one block near the thumb. */
+.prompt { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center; gap: 0.7rem; padding: 0.5rem 0 1.75rem; }
 /* The subject (logo, name, jersey stripe) keeps a fixed height per game, measured from its tallest
    content, so the answers never move when the question changes. Only the subject and the answers
    slide in per question; the phrase above them stays put. The subject spans the full column width:
@@ -156,100 +176,123 @@ h1:focus { outline: none; }
   min-height: calc(clamp(2.2rem, 11vw, 3rem) * 2 + 0.7rem + clamp(3.5rem, 13vh, 5.6rem));
   min-height: calc(clamp(2.2rem, 11vw, 3rem) * 2 + 0.7rem + clamp(3.5rem, 13dvh, 5.6rem));
 }
-.game-cities .subject, .game-divisions .subject { min-height: calc(3.5rem + 0.7rem + clamp(2.2rem, 11vw, 3rem) * 2); }
+.game-cities .subject, .game-divisions .subject {
+  min-height: calc(clamp(3.5rem, 11vh, 6rem) + 0.7rem + clamp(2.2rem, 11vw, 3rem) * 2);
+  min-height: calc(clamp(3.5rem, 11dvh, 6rem) + 0.7rem + clamp(2.2rem, 11vw, 3rem) * 2);
+}
 .game-stadiums .subject { min-height: calc(clamp(2.2rem, 11vw, 3rem) * 2); }
+.game-draft .subject { min-height: calc(clamp(2.2rem, 11vw, 3rem) * 2 + 0.7rem + 1.35rem); }
 .subject.enter, .answers.enter { animation: slide 200ms both; }
 .ask { font-weight: 700; color: var(--game); }
 .big { font-family: var(--display); font-weight: 700; font-size: clamp(2.2rem, 11vw, 3rem); line-height: 1; overflow-wrap: anywhere; }
-.logo.prompt-logo, .logo-fallback.prompt-logo { width: 3.5rem; height: 3.5rem; flex: none; }
+.logo.prompt-logo, .logo-fallback.prompt-logo { width: clamp(3.5rem, 11vh, 6rem); height: clamp(3.5rem, 11vh, 6rem); width: clamp(3.5rem, 11dvh, 6rem); height: clamp(3.5rem, 11dvh, 6rem); flex: none; }
 .jersey {
   width: 100%; height: clamp(3.5rem, 13vh, 5.6rem); height: clamp(3.5rem, 13dvh, 5.6rem); border-radius: var(--radius); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1);
-  background: linear-gradient(to bottom, var(--p) 0 34%, #fff 34% 37%, var(--s) 37% 63%, #fff 63% 66%, var(--p) 66%);
+  background: linear-gradient(to bottom, var(--p) 0 34%, #fff 34% 37%, rgb(0 0 0 / 0.2) 37% calc(37% + 1px), var(--s) calc(37% + 1px) calc(63% - 1px), rgb(0 0 0 / 0.2) calc(63% - 1px) 63%, #fff 63% 66%, var(--p) 66%);
 }
 .answers { display: grid; gap: 0.6rem; }
 .answer {
   display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; text-align: left;
-  min-height: 3.5rem; padding: 0.5rem 1.1rem; border-radius: 0.9rem;
+  min-height: 3.5rem; padding: 0.5rem 1.1rem; border-radius: var(--radius);
   background: var(--surface); border: 1.5px solid var(--line); box-shadow: 0 2px 0 var(--line);
   font-weight: 700; font-size: 1.1rem;
 }
 .answer .icon { font-size: 1.3rem; }
 .answer.right { background: var(--right); border-color: var(--right); color: #fff; box-shadow: none; animation: pulse 250ms; }
 .answer.wrong { background: var(--wrong); border-color: var(--wrong); color: #fff; box-shadow: none; animation: shake 250ms; }
+/* Logo answers (Draft): a 2×2 grid of logos, no names. Feedback tints the card and adds a round ✓ or ✕ badge,
+   so the logo itself stays visible. */
+.answers.logos { grid-template-columns: 1fr 1fr; }
+.answer.logo-answer { position: relative; justify-content: center; height: clamp(6.5rem, 18vh, 9rem); height: clamp(6.5rem, 18dvh, 9rem); padding: 0; }
+.logo-answer .logo, .logo-answer .logo-fallback { width: auto; height: 66%; aspect-ratio: 1; grid-row: auto; object-fit: contain; }
+.logo-answer .logo-fallback { width: 3.5rem; height: 3.5rem; }
+.answer.logo-answer .icon { position: absolute; top: 0.4rem; right: 0.4rem; width: 1.6rem; height: 1.6rem; padding: 0.3rem; border-radius: 50%; color: #fff; font-size: 1rem; }
+/* The colored border is an inset shadow, so the card keeps its size and the logo does not jump. */
+.answer.logo-answer.right { background: #e7f5ec; border-color: transparent; box-shadow: inset 0 0 0 2.5px var(--right); color: var(--ink); }
+.answer.logo-answer.right .icon { background: var(--right); }
+.answer.logo-answer.wrong { background: #fdecec; border-color: transparent; box-shadow: inset 0 0 0 2.5px var(--wrong); color: var(--ink); }
+.answer.logo-answer.wrong .icon { background: var(--wrong); }
+.pick { color: var(--muted); font-weight: 700; }
 
 /* Board (Conferences) */
-.board-play .board-label { text-align: center; font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+.board-play .board-label { text-align: center; font-family: var(--display); font-weight: 700; font-size: 1.1rem; letter-spacing: 0.04em; color: var(--game); }
 .board-play .ask { text-align: center; font-size: 1.05rem; margin: 0.15rem 0 0.6rem; }
-.rows { display: grid; gap: 0.375rem; }
+/* The rows sit right above the grid, so the eye (and a flying logo) travel a short way; free space goes to the top. */
+.rows { display: grid; gap: 0.375rem; margin-top: auto; }
 .row { display: flex; align-items: center; gap: 0.375rem; height: 3.25rem; padding: 0 0.5rem; background: var(--surface); border-radius: 0.75rem; box-shadow: inset 0 0 0 2px var(--game); }
 .row.done { height: 2.75rem; background: var(--game); color: #fff; box-shadow: none; }
 .row.auto { animation: pop 200ms both; }
 .row-name { flex: none; width: 4.75rem; font-family: var(--display); font-weight: 700; font-size: 1.05rem; line-height: 1; }
-.slots { display: flex; gap: 0.375rem; }
-.slot { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 0.6rem; background: var(--surface); }
-.row.done .slot { width: 2.25rem; height: 2.25rem; }
+.slots { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.375rem; justify-items: center; }
+.slot { display: grid; place-items: center; width: 100%; max-width: 2.75rem; height: 2.5rem; border-radius: 0.5rem; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.row.done .slot { height: 2.25rem; box-shadow: none; }
 .slot.empty { box-shadow: inset 0 0 0 2px var(--line); background: none; }
 .slot.hit { animation: ring 150ms; }
-.slot .logo, .slot .logo-fallback { width: 1.9rem; height: 1.9rem; grid-row: auto; object-fit: contain; }
-.row.done .slot .logo, .row.done .slot .logo-fallback { width: 1.75rem; height: 1.75rem; }
-.slot .logo-fallback { font-size: 0.55rem; }
+.slot .logo, .slot .logo-fallback { width: 80%; height: 80%; grid-row: auto; object-fit: contain; }
+.slot .logo-fallback { width: 1.6rem; height: 1.6rem; font-size: 0.55rem; }
 .ghost { position: fixed; z-index: 5; margin: 0; pointer-events: none; transform-origin: top left; transition: transform 250ms ease-out; }
 /* Logos keep their place: a placed logo leaves an empty cell, so nothing moves under the finger. */
-.cells { margin-top: auto; padding-top: 0.75rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; justify-items: center; }
+.cells { padding-top: 0.75rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; justify-items: center; }
 .cells[hidden] { display: none; }
-.cell { position: relative; display: grid; place-items: center; width: 100%; max-width: 4.5rem; aspect-ratio: 1; background: var(--surface); border: 1.5px solid var(--line); border-radius: 0.9rem; box-shadow: 0 2px 0 var(--line); }
+.cell { position: relative; display: grid; place-items: center; width: 100%; max-width: 4.5rem; aspect-ratio: 1; background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius); box-shadow: 0 2px 0 var(--line); }
 .cell .logo, .cell .logo-fallback { width: 62%; height: 62%; grid-row: auto; object-fit: contain; }
 .cell .logo-fallback { font-size: 0.75rem; }
 .cell:active { transform: scale(0.94); }
 .cell.gone { background: none; border-style: dashed; box-shadow: none; pointer-events: none; }
-.cell.wrong { border: 2.5px solid var(--wrong); background: #fdecec; box-shadow: none; animation: shake 250ms; }
-.cell.hint { border: 2.5px solid var(--right); box-shadow: none; }
+.cell.wrong { border-color: transparent; background: #fdecec; box-shadow: inset 0 0 0 2.5px var(--wrong); animation: shake 250ms; }
+.cell.hint { border-color: transparent; box-shadow: inset 0 0 0 2.5px var(--right); }
 .badge { position: absolute; top: -0.4rem; right: -0.4rem; display: grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 50%; color: #fff; font-size: 0.75rem; }
 .wrong .badge { background: var(--wrong); }
 .hint .badge { background: var(--right); }
-.board-msg { margin: auto 0; text-align: center; font-family: var(--display); font-weight: 700; font-size: 1.8rem; line-height: 1.1; color: var(--game); animation: pop 200ms both; }
+.board-msg { margin: 1.5rem 0 auto; text-align: center; font-family: var(--display); font-weight: 700; font-size: 1.8rem; line-height: 1.1; color: var(--game); animation: pop 200ms both; }
 .rows.enter, .cells.enter { animation: slide 200ms both; }
 
 /* End */
-.end { justify-content: center; }
+/* The result is centered in the free space; the actions sit at the bottom, near the thumb (as on the gold screen). */
+.end-main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.end .actions { margin-top: 0.75rem; }
+.meta { font-family: var(--display); font-weight: 700; font-size: 1.4rem; font-variant-numeric: tabular-nums; color: var(--muted); margin-top: 0.2rem; }
+.meta .medal-name { color: var(--ink); }
 .result { text-align: center; }
 .react { font-family: var(--display); font-size: 2.3rem; line-height: 1; }
 .score { font-family: var(--display); font-weight: 700; font-size: 4rem; line-height: 1; margin-top: 0.3rem; }
 .score small { font-size: 1.6rem; color: var(--muted); }
-.missed { display: grid; grid-template-columns: 3.5rem 1fr; gap: 0.35rem 0.75rem; align-items: center; background: var(--surface); border-radius: var(--radius); padding: 0.85rem; margin: 1rem 0 0.75rem; box-shadow: 0 1px 2px rgb(0 0 0 / 0.06); }
+.missed { display: grid; grid-template-columns: 3.5rem 1fr; gap: 0.35rem 0.75rem; align-items: center; background: var(--surface); border-radius: var(--radius); padding: 0.85rem; margin: 1rem 0 0; box-shadow: 0 1px 2px rgb(0 0 0 / 0.06); }
 .logo, .logo-fallback { width: 3.5rem; height: 3.5rem; grid-row: span 2; }
 .logo-fallback { border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 0.9rem; color: #fff; text-shadow: 0 0 1px #000, 0 0 2px #000, 1px 1px 0 #000, -1px -1px 0 #000; }
 .missed .yes { font-weight: 700; }
 .missed .icon { vertical-align: -0.125em; margin-right: 0.25rem; }
-.missed .no { color: #c0504d; }
+.missed .no { color: #b93a3a; font-weight: 600; }
 .missed .yes { color: var(--right); }
-.missed .ctx { grid-column: 1 / -1; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 0.5rem; }
+.missed .ctx { text-wrap: pretty; grid-column: 1 / -1; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 0.5rem; }
 .missed .ctx + .ctx { border: 0; padding-top: 0; }
-.end > .pair { margin-top: 0; }
 
 /* Gold */
 .is-gold { position: relative; overflow: hidden; }
 .gold-screen { flex: 1; display: flex; flex-direction: column; justify-content: center; text-align: center; position: relative; z-index: 1; }
 .medal-wrap { position: relative; margin-bottom: 0.5rem; }
-.medal-big { font-size: clamp(3.5rem, 10vh, 4.5rem); font-size: clamp(3.5rem, 10dvh, 4.5rem); line-height: 1; filter: drop-shadow(0 6px 8px rgb(201 150 43 / 0.35)); animation: drop 500ms both; }
+/* A soft gold glow behind the medal. */
+.medal-wrap::before { content: ''; position: absolute; left: 50%; top: 55%; width: 15rem; height: 15rem; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, rgb(201 150 43 / 0.18), transparent); z-index: -1; }
+.medal-big { display: block; margin: 0 auto; height: clamp(5rem, 15vh, 7rem); height: clamp(5rem, 15dvh, 7rem); width: auto; filter: drop-shadow(0 6px 8px rgb(201 150 43 / 0.35)); animation: drop 500ms both; }
 .gold-title { font-family: var(--display); font-size: 2.3rem; line-height: 1; margin-top: 0.5rem; }
 .gold-sub { color: #8a6414; font-weight: 700; margin-top: 0.3rem; }
 .gold-time { font-family: var(--display); font-weight: 700; font-size: 3rem; line-height: 1; margin-top: 0.75rem; }
 .actions { display: grid; gap: 0.6rem; position: relative; z-index: 1; }
 .is-gold { isolation: isolate; }
 /* The burst starts behind the medal and flies up and out, away from the title below. */
-.burst { position: absolute; left: 50%; top: 50%; z-index: -1; }
+.burst { position: absolute; left: 50%; top: calc(50% + 1.5rem); z-index: -1; }
 .burst i { position: absolute; width: 0.5rem; height: 0.8rem; border-radius: 2px; animation: burst 800ms ease-out both, fall 1800ms calc(800ms + var(--d)) ease-in forwards; }
 
 /* Challenge */
 .dare { margin: auto 0; text-align: center; display: flex; flex-direction: column; align-items: center; }
-.dare-card { width: 100%; background: var(--game); color: #fff; border-radius: 1.25rem; padding: 1.1rem 1rem 1.2rem; box-shadow: 0 4px 0 rgb(0 0 0 / 0.18); margin-bottom: 1.4rem; }
-.dare-icon { font-size: 2.2rem; }
+/* Flat: it is not tappable, unlike the home tiles. */
+.dare-card { width: 100%; background: var(--game); color: #fff; border-radius: var(--radius); padding: 1.1rem 1rem 1.2rem; margin-bottom: 1.4rem; }
+.dare-icon { font-size: 2.5rem; }
 .dare-game { font-family: var(--display); font-size: 2.1rem; line-height: 1; margin-top: 0.3rem; }
 .dare-rule { margin-top: 0.4rem; }
 .kicker { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.8rem; color: var(--muted); }
-.num { font-family: var(--display); font-weight: 700; font-size: 4rem; line-height: 1; margin-top: 0.2rem; white-space: nowrap; }
-.num-medal { font-size: 0.45em; vertical-align: 0.4em; margin-right: -0.1em; }
+.num { display: flex; align-items: baseline; justify-content: center; font-family: var(--display); font-weight: 700; font-size: 4rem; line-height: 1; margin-top: 0.2rem; white-space: nowrap; }
+.num-medal { font-size: 0.45em; margin-right: 0.1em; }
 .num .of { font-size: 0.45em; color: var(--muted); }
 .num small { font-family: var(--text); font-weight: 600; font-size: 1rem; color: var(--muted); margin-left: 0.3rem; }
 .dare-title { font-family: var(--display); font-size: 1.9rem; margin-top: 0.8rem; }
@@ -267,13 +310,6 @@ h1:focus { outline: none; }
 @keyframes fall { from { transform: translate(var(--x), var(--y)) rotate(var(--r)); } to { transform: translate(var(--x), calc(var(--y) + 70vh)) rotate(calc(var(--r) + 300deg)); opacity: 0; } }
 @keyframes toast { from, to { opacity: 0; } 10%, 85% { opacity: 1; } }
 
-/* Three rows of tiles on phones up to iPhone SE height: the small icon goes (the large one stays in the
-   background), so the home fits without scrolling. */
-@media (max-height: 720px) {
-  .tile-icon { display: none; }
-  .tile-name { margin: auto 0 0.5rem; }
-}
-
 /* Short screens (e.g. 320×568): tighten spacing so everything still fits without scrolling. */
 @media (max-height: 620px) {
   .headline { font-size: 1.35rem; margin: 0.6rem 0 0.5rem; }
@@ -285,8 +321,6 @@ h1:focus { outline: none; }
     min-height: calc(clamp(2.2rem, 11vw, 3rem) * 2 + 0.45rem + clamp(3.5rem, 13vh, 5.6rem));
     min-height: calc(clamp(2.2rem, 11vw, 3rem) * 2 + 0.45rem + clamp(3.5rem, 13dvh, 5.6rem));
   }
-  .game-cities .subject, .game-divisions .subject { min-height: calc(2.75rem + 0.45rem + clamp(2.2rem, 11vw, 3rem) * 2); }
-  .logo.prompt-logo, .logo-fallback.prompt-logo { width: 2.75rem; height: 2.75rem; }
   .answers { gap: 0.5rem; }
   .dare-card { padding: 0.8rem 0.9rem 0.9rem; margin-bottom: 0.9rem; }
   .dare-icon { font-size: 1.8rem; }
@@ -297,8 +331,8 @@ h1:focus { outline: none; }
   .board-play .ask { margin-bottom: 0.45rem; }
   .row { height: 2.9rem; }
   .row.done { height: 2.5rem; }
-  .slot { width: 2.25rem; height: 2.25rem; }
-  .row.done .slot { width: 2rem; height: 2rem; }
+  .slot { height: 2.25rem; }
+  .row.done .slot { height: 2rem; }
   .cells { padding-top: 0.5rem; gap: 0.4rem; }
   .cell { max-width: 3.75rem; }
 }

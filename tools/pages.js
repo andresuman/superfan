@@ -19,7 +19,7 @@ const copy = {
   home: {
     title: 'Superfan · Pick your football challenge',
     description: (n) =>
-      `A football quiz: teams, cities, stadiums, divisions and conferences. Get all ${n} right. · Escolha seu desafio de futebol americano.`,
+      `A football quiz: teams, cities, stadiums, conferences, divisions and the draft. Get all ${n} right. · Escolha seu desafio de futebol americano.`,
   },
   teams: {
     title: 'Teams Challenge · Desafio dos Times',
@@ -36,6 +36,10 @@ const copy = {
   divisions: {
     title: 'Divisions Challenge · Desafio das Divisões',
     description: (n) => `Football quiz: name the division of each of the ${n} teams. · Quiz de futebol americano: acerte a divisão de cada time.`,
+  },
+  draft: {
+    title: 'Draft Challenge · Desafio do Draft',
+    description: (n) => `Football quiz: name the team that drafted each of ${n} famous players. · Quiz de futebol americano: acerte quem draftou cada craque.`,
   },
   conferences: {
     title: 'Conferences Challenge · Desafio das Conferências',
@@ -69,6 +73,8 @@ function page({ depth, league, previewId, path, teamCount, absolute = false }) {
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${rel}assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="${rel}assets/icon-512.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="${rel}assets/apple-touch-icon.png">
 <link rel="preload" href="${rel}fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${rel}css/style.css">
 <script type="module" src="${rel}js/main.js" onerror="${LOAD_FAILED}"></script>

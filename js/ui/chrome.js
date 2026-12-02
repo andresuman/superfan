@@ -46,16 +46,20 @@ export function wireChrome(ctx, rerender) {
   ctx.app.querySelector('.about-link')?.addEventListener('click', openAbout);
 }
 
+const MAIL = 'andresuman@gmail.com';
+const withMail = (html) => html.replace(MAIL, `<a href="mailto:${MAIL}">${MAIL}</a>`);
+
 function openAbout(event) {
   const opener = event.currentTarget;
   const panel = document.createElement('div');
   panel.className = 'about';
   panel.innerHTML = `
     <div class="about-card" role="dialog" aria-modal="true" aria-label="${esc(t().about)}">
-      ${t().aboutText.map((p) => `<p>${esc(p)}</p>`).join('')}
+      <h2 class="about-title">${esc(t().aboutTitle)}</h2>
+      ${t().aboutText.map((p, i, all) => `<p${i === all.length - 1 ? ' class="credits"' : ''}>${withMail(esc(p))}</p>`).join('')}
       <p>${esc(t().madeBy)}</p>
       <div class="social">${social('social-link', true)}</div>
-      <button type="button" class="btn secondary">${esc(t().close)}</button>
+      <button type="button" class="btn neutral">${esc(t().close)}</button>
     </div>`;
   const close = () => {
     panel.remove();

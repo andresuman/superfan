@@ -1,18 +1,17 @@
 import { medalThreshold, formatTime } from '../engine/results.js';
 import { t } from '../i18n.js';
 import { esc } from './dom.js';
-
-const EMOJI = { bronze: '🥉', silver: '🥈', gold: '🥇' };
+import { icon } from './icons.js';
 
 export function medalMarks(total) {
   return ['bronze', 'silver', 'gold'].map((m) => ({ id: m, at: medalThreshold(m, total) }));
 }
 
 // The top bar of a run: quit, score, progress and time. Shared by every game format.
-// The bar is one continuous track, filled in a single blue (#1971c2) in every game:
-// the fill is progress, not the game's identity. Bronze and silver each get a small
-// tick inside the track, in the medal's color, centered with the emoji pin below it;
-// gold has no tick — the end of the bar IS gold, so its emoji sits flush with the end.
+// The bar is one continuous track, filled in the game's color. Bronze and silver each get a small
+// tick inside the track, in the medal's color, centered with its medal pin below it (a drawn disc: an
+// outline until reached, then filled, so it looks the same on every device, unlike an emoji);
+// gold has no tick — the end of the bar IS gold, so its pin sits flush with the end.
 // The friend's tick (target) is black, centered on the bar, and uncapped.
 // The fill is sized with scaleX, which collapses its own border-radius to ~1px, so the
 // rounding lives on an untransformed clip wrapper (.fillclip) around it instead; the
@@ -22,7 +21,7 @@ export function progressBar({ score, total, target, timeMs }) {
   const pct = (n) => `${(n / total) * 100}%`;
   return `
       <div class="bar">
-        <button type="button" class="quit" aria-label="${esc(t().quit)}">✕</button>
+        <button type="button" class="quit" aria-label="${esc(t().quit)}">${icon('x')}</button>
         <span class="count">${score}/${total}</span>
         <div class="track" role="progressbar" aria-label="${esc(t().sr.progress)}" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${score}">
           <div class="fillclip"><div class="fill" style="transform:scaleX(${score / total})"></div></div>
@@ -32,7 +31,7 @@ export function progressBar({ score, total, target, timeMs }) {
             .join('')}
           ${target ? `<span class="tick" style="left:${pct(target)}"></span>` : ''}
           ${marks
-            .map((m) => `<span class="pin ${m.id} ${score >= m.at ? 'got' : ''}" style="left:${m.id === 'gold' ? '100%' : pct(m.at)}">${EMOJI[m.id]}</span>`)
+            .map((m) => `<span class="pin ${m.id} ${score >= m.at ? 'got' : ''}" style="left:${m.id === 'gold' ? '100%' : pct(m.at)}"></span>`)
             .join('')}
         </div>
         <span class="time">${formatTime(timeMs)}</span>

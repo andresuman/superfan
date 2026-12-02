@@ -1,4 +1,5 @@
 import { newRun, current, answer } from '../engine/run.js';
+import { fullName } from '../engine/teams.js';
 import { newSeed } from '../engine/random.js';
 import { formatTime } from '../engine/results.js';
 import { t, divisionName } from '../i18n.js';
@@ -28,6 +29,7 @@ export function startRun(ctx, game, challenge = null) {
   const target = challenge ? challenge.score : bestFor(ctx.league.id, game.id, total)?.score;
   // Divisions answers are division names, shown in the player's language ("AFC Leste").
   const shown = (label) => (game.id === 'divisions' ? divisionName(label) : label);
+  const logos = game.answers === 'logos';
 
   // False once the player has left the run (back button, wordmark), so late timers do nothing.
   const onScreen = () => ctx.app.querySelector('.play')?.dataset.seed === state.run.seed;
@@ -45,7 +47,7 @@ export function startRun(ctx, game, challenge = null) {
           <p class="ask">${esc(t().ask[game.id])}</p>
           <div class="subject"></div>
         </div>
-        <div class="answers"></div>
+        <div class="answers ${logos ? 'logos' : ''}"></div>
       </section>`;
     ctx.app.querySelector('.quit')?.addEventListener('click', quit);
   }
@@ -56,7 +58,15 @@ export function startRun(ctx, game, challenge = null) {
       : '';
     // A question about a team shows its logo above the name. The name stays the question; the logo is a cue.
     const logo = q.prompt.team ? teamLogo(ctx, q.prompt.team, 'prompt-logo') : '';
-    return `${logo}<h1 class="big" tabindex="-1">${esc(q.prompt.text)}</h1>${strip}`;
+    // Draft: the player's pick under the name ("QB · 2000 · 199ª escolha").
+    const pick = q.prompt.draft ? `<p class="pick">${esc(t().draftPick(q.prompt.draft))}</p>` : '';
+    return `${logo}<h1 class="big" tabindex="-1">${esc(q.prompt.text)}</h1>${pick}${strip}`;
+  }
+
+  // Logo answers show only the logo; screen readers hear the team's full name.
+  function answerHtml(o) {
+    if (!logos) return `<button type="button" class="answer" data-key="${esc(o.key)}">${esc(shown(o.label))}</button>`;
+    return `<button type="button" class="answer logo-answer" data-key="${esc(o.key)}" aria-label="${esc(fullName(o.team))}">${teamLogo(ctx, o.team)}</button>`;
   }
 
   function show(said = '') {
@@ -65,12 +75,15 @@ export function startRun(ctx, game, challenge = null) {
     const subject = ctx.app.querySelector('.subject');
     subject.innerHTML = subjectHtml(q);
     const answers = ctx.app.querySelector('.answers');
-    answers.innerHTML = q.options.map((o) => `<button type="button" class="answer" data-key="${esc(o.key)}">${esc(shown(o.label))}</button>`).join('');
+    answers.innerHTML = q.options.map(answerHtml).join('');
     enter(subject);
     enter(answers);
     ctx.app.querySelectorAll('.answer').forEach((b) => b.addEventListener('click', () => pick(b)));
     wireLogos(ctx.app);
-    preloadLogo(ctx, state.run.questions[state.run.index + 1]?.prompt.team);
+    // The next question's logos load now, so they show at once: with logo answers, the logos are the answers.
+    const next = state.run.questions[state.run.index + 1];
+    preloadLogo(ctx, next?.prompt.team);
+    if (logos) next?.options.forEach((o) => preloadLogo(ctx, o.team));
     ctx.app.querySelector('.big').focus({ preventScroll: true });
     if (said) announce(said);
     state.shownAt = performance.now();

@@ -5,7 +5,9 @@ export function teamLogo(ctx, team, className = '') {
   const fallback = `<span class="logo-fallback ${className}" style="background:${team.colors[0]}">${esc(team.id.toUpperCase())}</span>`;
   if (!team.logo) return fallback;
   const src = logoUrl(ctx, team);
-  return `<img class="logo ${className}" src="${src}" alt="" data-fallback="${esc(fallback)}">`;
+  // logoScale evens out how big logos look: a wide logo (Jets, Seahawks) fills less of its square than a round one.
+  const scale = team.logoScale ? ` style="scale:${team.logoScale}"` : '';
+  return `<img class="logo ${className}" src="${src}" alt=""${scale} data-fallback="${esc(fallback)}">`;
 }
 
 export function logoUrl(ctx, team) {

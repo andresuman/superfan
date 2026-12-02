@@ -34,6 +34,8 @@ export const games = [
     // Excluding every team that plays there keeps the other sharing team out of the options.
     wrongOptions: (team, league) => league.teams.filter((t) => t.stadium !== team.stadium).map(teamOption(fullName)),
   },
+  // A board game, not a question game: see board.js.
+  { id: 'conferences', level: 'medium', format: 'board' },
   {
     id: 'divisions',
     level: 'hard',
@@ -51,8 +53,15 @@ export const games = [
       return [...first, ...rest].map(({ key, label }) => ({ key, label }));
     },
   },
-  // A board game, not a question game: see board.js.
-  { id: 'conferences', level: 'medium', format: 'board' },
+  {
+    id: 'draft',
+    level: 'hard',
+    // The player a team drafted; the answers are team logos (answers: 'logos'), so options carry the team.
+    question: (team) => ({ text: team.draft.player, draft: team.draft }),
+    answer: (team) => ({ key: team.id, label: team.name, team }),
+    answers: 'logos',
+    wrongOptions: (team, league) => league.teams.filter((t) => t.id !== team.id).map((t) => ({ key: t.id, label: t.name, team: t })),
+  },
 ];
 
 export function findGame(id) {

@@ -5,21 +5,25 @@ export default {
   homeTitle: 'Superfan · Escolha seu desafio de futebol americano',
   headline: 'Escolha seu desafio de futebol americano',
   best: (score) => `Recorde ${score}`,
-  play: 'Jogar ▸',
+  play: 'Jogar',
   new: 'NOVO',
   // Division names keep the conference and translate the direction: "AFC East" shows as "AFC Leste".
   directions: { East: 'Leste', West: 'Oeste', North: 'Norte', South: 'Sul', Central: 'Central' },
   levels: { easy: 'Fácil', medium: 'Médio', hard: 'Difícil' },
-  games: { teams: 'Times', cities: 'Cidades', stadiums: 'Estádios', divisions: 'Divisões', conferences: 'Conferências' },
-  gameTitles: { teams: 'Desafio dos Times', cities: 'Desafio das Cidades', stadiums: 'Desafio dos Estádios', divisions: 'Desafio das Divisões', conferences: 'Desafio das Conferências' },
+  games: { teams: 'Times', cities: 'Cidades', stadiums: 'Estádios', divisions: 'Divisões', conferences: 'Conferências', draft: 'Draft' },
+  gameTitles: { teams: 'Desafio dos Times', cities: 'Desafio das Cidades', stadiums: 'Desafio dos Estádios', divisions: 'Desafio das Divisões', conferences: 'Desafio das Conferências', draft: 'Desafio do Draft' },
   gameDescriptions: {
     teams: 'Acerte o time pela cidade e pelas cores.',
     cities: 'Acerte de onde é cada time.',
     stadiums: 'Acerte de quem é cada estádio.',
     divisions: 'Acerte a divisão de cada time.',
     conferences: 'Acerte os 4 times de cada divisão.',
+    draft: 'Acerte quem draftou cada craque.',
   },
-  ask: { teams: 'Qual é o time?', cities: 'De onde é o time?', stadiums: 'De quem é o estádio?', divisions: 'Qual é a divisão?' },
+  ask: { teams: 'Qual é o time?', cities: 'De onde é o time?', stadiums: 'De quem é o estádio?', divisions: 'Qual é a divisão?', draft: 'Quem draftou?' },
+  // Draft: the pick under the player's name, and the end-screen line.
+  draftPick: ({ position, year, pick }) => `${position} · ${year} · ${pick}ª escolha`,
+  draftContext: (team) => `${team.draft.player} · ${team.draft.position} · ${team.location} ${team.name} · ${team.draft.year}, ${team.draft.pick}ª escolha`,
   // Conferences: one board per conference, the divisions built from its logos.
   board: {
     label: (conference, n, of) => `${conference} · ${n} de ${of}`,
@@ -81,6 +85,7 @@ export default {
   profile: (site) => `${site} de @andresuman`,
   repo: (site) => `Superfan no ${site}`,
   about: 'Sobre',
+  aboutTitle: 'Sobre o Superfan',
   close: 'Fechar',
   aboutText: [
     'Superfan é um projeto de fã, gratuito e educativo. Não tem vínculo, endosso ou patrocínio da NFL, da MLB ou de qualquer time. Nomes e logos dos times são marcas de seus donos.',

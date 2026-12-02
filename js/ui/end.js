@@ -58,21 +58,35 @@ function missedCard(ctx, game, run) {
       ${teamLogo(ctx, team)}
       <p class="no"><span class="sr-only">${esc(t().sr.yourAnswer)}</span>${icon('x')} ${esc(shown(picked.label))}</p>
       <p class="yes"><span class="sr-only">${esc(t().sr.rightAnswer)}</span>${icon('check')} ${esc(shown(question.answer.label))}</p>
-      <p class="ctx">${esc(contextLine(team, divisionName(team.division)))}</p>
+      <p class="ctx">${esc(game.id === 'draft' ? t().draftContext(team) : contextLine(team, divisionName(team.division)))}</p>
       ${division}
     </div>`;
 }
 
 function confetti() {
   if (reducedMotion()) return '';
-  const colors = ['#C9962B', '#C2410C', '#1971C2', '#5F3DC4', '#0B7285', '#FFD43B'];
+  // Gold, the game's color and white: the moment is about the gold medal.
+  const colors = ['#C9962B', '#E9C46A', '#FFD43B', 'var(--game)', '#fff'];
   return `<div class="burst" aria-hidden="true">${Array.from({ length: 28 }, (_, i) => {
     const angle = Math.PI + (i / 27) * Math.PI;
     const r = 70 + ((i * 37) % 60);
     const x = Math.round(Math.cos(angle) * r * 1.4);
-    const y = Math.round(Math.sin(angle) * r * 0.9);
-    return `<i style="--x:${x}px;--y:${y}px;--r:${i * 41}deg;--d:${(i % 7) * 90}ms;background:${colors[i % 6]}"></i>`;
+    const y = Math.round(Math.sin(angle) * r * 0.75);
+    return `<i style="--x:${x}px;--y:${y}px;--r:${i * 41}deg;--d:${(i % 7) * 90}ms;background:${colors[i % colors.length]}"></i>`;
   }).join('')}</div>`;
+}
+
+// The gold medal, drawn rather than an emoji, so it looks the same on every device. The ribbon takes the game's color.
+function goldMedal() {
+  return `<svg class="medal-big" viewBox="0 0 120 150" aria-hidden="true">
+    <path d="M30 0h24l16 58H46z" fill="var(--game)"/>
+    <path d="M90 0H66L50 58h24z" fill="var(--game)"/><path d="M90 0H66L50 58h24z" fill="#000" opacity=".18"/>
+    <circle cx="60" cy="96" r="46" fill="#A57A1E"/>
+    <circle cx="60" cy="96" r="40" fill="#C9962B"/>
+    <circle cx="60" cy="96" r="31" fill="none" stroke="#E9C46A" stroke-width="2.5"/>
+    <path d="M60 76l6.2 12.6 13.9 2-10 9.8 2.4 13.8L60 107.7l-12.5 6.5 2.4-13.8-10-9.8 13.9-2z" fill="#E9C46A"/>
+    <path d="M32 84a30 30 0 0 1 18-18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".45"/>
+  </svg>`;
 }
 
 // The score counts up from 0, so even a short run feels earned.
@@ -112,7 +126,7 @@ export function renderEnd(ctx, game, run, challenge) {
 
   const diff = challenge && run.score - challenge.score;
   const vsFriend = challenge ? `<span class="chip">${esc(diff === 0 ? t().tie(won, formatTime(run.timeMs), formatTime(challenge.timeMs)) : t().vsFriend(diff))}</span>` : '';
-  const recordChip = record ? `<span class="chip record">${esc(t().newRecord)}</span>` : '';
+  const recordChip = record ? `<span class="chip record">${icon('trophy')} ${esc(t().newRecord)}</span>` : '';
   const time = run.score > 0 && run.timeMs >= 1000 ? formatTime(run.timeMs) : '';
   const meta = [medal && `${medal.emoji} <span class="medal-name">${esc(t().medals[medal.id])}</span>`, time].filter(Boolean).join(' · ');
   // In a challenge, Again is a rematch of the same run; a fresh run starts from the home screen.
@@ -120,7 +134,7 @@ export function renderEnd(ctx, game, run, challenge) {
   const body = perfect
     ? `
       <div class="gold-screen">
-        <div class="medal-wrap">${confetti()}<p class="medal-big">🥇</p></div>
+        <div class="medal-wrap">${confetti()}${goldMedal()}</div>
         <h1 class="gold-title">${esc(t().superfan)}</h1>
         <p class="gold-sub">${esc(t().perfectScore(`${run.score}/${total}`))}</p>
         <p class="gold-time">${formatTime(run.timeMs)}</p>
@@ -131,23 +145,27 @@ export function renderEnd(ctx, game, run, challenge) {
         <button type="button" class="btn primary" data-act="share">${icon('share')} ${esc(t().challengeFriends)}</button>
         <div class="pair">
           <button type="button" class="btn secondary" data-act="again">${icon('again')} ${esc(challenge ? t().rematch : t().again)}</button>
-          <a class="btn secondary" href="${ctx.urlFor(league.id, nextGame.id)}" data-nav="replace">${esc(t().games[nextGame.id])} ▸</a>
+          <a class="btn secondary" href="${ctx.urlFor(league.id, nextGame.id)}" data-nav="replace">${esc(t().games[nextGame.id])} ${icon('caret')}</a>
         </div>
-      </div>
-      <div class="links"><a class="home-link" href="${ctx.urlFor(league.id)}" data-nav="replace" aria-label="${esc(t().home)}">${icon('home')}</a></div>`
+        <div class="links"><a class="home-link" href="${ctx.urlFor(league.id)}" data-nav="replace" aria-label="${esc(t().home)}">${icon('home')}</a></div>
+      </div>`
     : `
-      <div class="result">
-        <h1 class="react">${esc(reaction(run, total, challenge))}</h1>
-        <p class="score"><span class="count-up">${run.score}</span><small>/${total}</small></p>
-        ${meta ? `<p class="muted">${meta}</p>` : ''}
-        <div class="chips">${recordChip}${vsFriend}</div>
+      <div class="end-main">
+        <div class="result">
+          <h1 class="react">${esc(reaction(run, total, challenge))}</h1>
+          <p class="score"><span class="count-up">${run.score}</span><small>/${total}</small></p>
+          ${meta ? `<p class="meta">${meta}</p>` : ''}
+          <div class="chips">${recordChip}${vsFriend}</div>
+        </div>
+        ${missedCard(ctx, game, run)}
       </div>
-      ${missedCard(ctx, game, run)}
-      <div class="pair">
-        <button type="button" class="btn primary" data-act="again">${icon('again')} ${esc(challenge ? t().rematch : t().again)}</button>
-        <button type="button" class="btn secondary" data-act="share">${icon('share')} ${esc(t().challenge)}</button>
-      </div>
-      <div class="links"><a class="home-link" href="${ctx.urlFor(league.id)}" data-nav="replace" aria-label="${esc(t().home)}">${icon('home')}</a></div>`;
+      <div class="actions">
+        <div class="pair">
+          <button type="button" class="btn primary" data-act="again">${icon('again')} ${esc(challenge ? t().rematch : t().again)}</button>
+          <button type="button" class="btn secondary" data-act="share">${icon('share')} ${esc(t().challenge)}</button>
+        </div>
+        <div class="links"><a class="home-link" href="${ctx.urlFor(league.id)}" data-nav="replace" aria-label="${esc(t().home)}">${icon('home')}</a></div>
+      </div>`;
 
   ctx.app.innerHTML = `<section class="screen end ${perfect ? 'is-gold' : ''} game-${game.id}">${body}</section>`;
   wireLogos(ctx.app);

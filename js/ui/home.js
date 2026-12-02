@@ -10,11 +10,11 @@ const PIPS = { easy: 1, medium: 2, hard: 3 };
 
 export function pips(level) {
   const n = PIPS[level];
-  return `<span class="pips" aria-hidden="true">${'●'.repeat(n)}${'○'.repeat(3 - n)}</span>`;
+  return `<span class="pips" aria-hidden="true">${'<i class="on"></i>'.repeat(n)}${'<i></i>'.repeat(3 - n)}</span>`;
 }
 
 function pill(best, total) {
-  if (!best) return `<span class="pill">${esc(t().play)}</span>`;
+  if (!best) return `<span class="pill">${esc(t().play)} ${icon('caret')}</span>`;
   const medal = medalFor(best.score, total);
   const time = medal?.id === 'gold' ? ` <small>${formatTime(best.timeMs)}</small>` : '';
   const score = `${best.score}/${total}`;
@@ -52,7 +52,6 @@ export function renderHome(ctx) {
             ${bests[i] ? '' : `<span class="sticker">${esc(t().new)}</span>`}
             <span class="level">${esc(t().levels[g.level])} ${pips(g.level)}</span>
             ${icon(g.id, 'tile-bg')}
-            ${icon(g.id, 'tile-icon')}
             <span class="tile-name">${esc(t().games[g.id])}</span>
             ${pill(bests[i], total)}
           </a>`,

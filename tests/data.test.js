@@ -22,6 +22,23 @@ for (const league of leagues) {
     }
   });
 
+  // The Draft game needs every team's pick: a player drafted by the team under its current name and city.
+  test(`${league}: every team has a draft pick in a sensible shape`, () => {
+    for (const t of teams) {
+      const d = t.draft;
+      assert.ok(d, `${t.id} has no draft pick`);
+      assert.ok(typeof d.player === 'string' && d.player.trim() === d.player && d.player, `${t.id}: player`);
+      assert.match(d.position, /^[A-Z]{1,3}$/, `${t.id}: position`);
+      assert.ok(Number.isInteger(d.year) && d.year >= 1936 && d.year <= new Date().getFullYear(), `${t.id}: year`);
+      assert.ok(Number.isInteger(d.pick) && d.pick > 0 && d.pick < 500, `${t.id}: pick`);
+    }
+    assert.equal(new Set(teams.map((t) => t.draft.player)).size, teams.length, 'a player appears twice');
+  });
+
+  test(`${league}: a logo scale, when present, is a small enlargement`, () => {
+    for (const t of teams) if ('logoScale' in t) assert.ok(t.logoScale > 1 && t.logoScale <= 1.3, `${t.id}: logoScale`);
+  });
+
   test(`${league}: the league's sport icon exists`, () => {
     if (info.icon) assert.ok(!icon(info.icon).includes('undefined'), `unknown icon ${info.icon}`);
   });
