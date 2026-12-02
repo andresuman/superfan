@@ -12,9 +12,12 @@ import { progressBar, growBar } from './bar.js';
 
 const MISS_HOLD = 1200;
 const FLY = 250;
-// A finished board stays on screen for a moment, then a short card announces the next one.
-const BOARD_HOLD = 500;
-const BOARD_CARD = 900;
+// A finished board goes straight to the next one, with no text: its four bands stay a moment (a short reward,
+// the clock paused), then the next grid rises in and the board label changes with a pulse. The new grid ignores
+// taps briefly, so a finger still tapping fast cannot hit it by accident (a wrong tap ends the run).
+const BOARD_HOLD = 1050;
+const LAST_HOLD = 500;
+const GRID_GUARD = 300;
 
 // The board format (Conferences): the conference's logos in a 4-column grid, the divisions built above it.
 // Logos never move in the grid: a placed logo leaves an empty cell, so the next tap always lands where the
@@ -49,24 +52,31 @@ export function startBoard(ctx, game, challenge = null) {
     });
   }
 
-  // The board: its label, the prompt, no rows yet and every logo in the grid.
-  function showBoard() {
+  // The board: its label, the prompt, no rows yet and every logo in the grid. next: a board after the first.
+  function showBoard(next = false) {
     const { run } = state;
     const board = currentBoard(run);
-    $('.board-label').textContent = t().board.label(board.conference, run.board + 1, run.boards.length);
+    const label = $('.board-label');
+    label.textContent = t().board.label(board.conference, run.board + 1, run.boards.length);
+    if (next) {
+      enter(label, 'pulse');
+      announce(label.textContent);
+    }
     $('.rows').innerHTML = '';
     const cells = $('.cells');
-    cells.hidden = false;
+    cells.classList.remove('cleared');
     cells.innerHTML = board.teams
       .map((team) => `<button type="button" class="cell" data-id="${esc(team.id)}" aria-label="${esc(fullName(team))}">${teamLogo(ctx, team)}</button>`)
       .join('');
     wireLogos(cells);
     // The next board's logos load while this one is played.
     run.boards[run.board + 1]?.teams.forEach((team) => preloadLogo(ctx, team));
-    for (const el of [$('.rows'), cells]) enter(el);
+    enter(cells);
     prompt();
     $('.ask').focus({ preventScroll: true });
-    resume();
+    // The clock starts again when the new grid is ready for a tap.
+    if (next) setTimeout(() => onScreen() && resume(), GRID_GUARD);
+    else resume();
   }
 
   function prompt() {
@@ -135,7 +145,9 @@ export function startBoard(ctx, game, challenge = null) {
     for (const id of placed) if (!had.has(id)) remember(id);
     renderRows(run.auto);
     for (const [id, { logo, rect }] of from) fly(logo, rect, $(`.slot[data-id="${CSS.escape(id)}"]`));
-    $(`.slot[data-id="${CSS.escape(cell.dataset.id)}"]`)?.classList.add('hit');
+    // The green ring shows when the logo lands, not before.
+    const slot = $(`.slot[data-id="${CSS.escape(cell.dataset.id)}"]`);
+    setTimeout(() => slot?.classList.add('hit'), reducedMotion() ? 0 : FLY);
     const reached = growBar(ctx.app, { before: before.score, score: run.score, total, friend: challenge?.score });
     prompt();
     announce(t().sr.right(run.score, total) + (reached ? ` ${t().sr.medal(reached.id)}` : ''));
@@ -143,22 +155,17 @@ export function startBoard(ctx, game, challenge = null) {
     state.shownAt = now;
     if (!boardDone(run)) return;
     pause();
-    // The finished board shows only its divisions: the empty grid would push them off short screens.
-    $('.cells').hidden = true;
+    // The finished board shows only its divisions. The empty grid keeps its place (so the bands do not jump and the
+    // last logos land where they fly), but is invisible; the prompt would be wrong now.
+    $('.cells').classList.add('cleared');
+    $('.ask').textContent = '';
+    setTimeout(() => onScreen() && enter($('.rows'), 'pulse'), FLY);
     setTimeout(() => {
       if (!onScreen()) return;
       if (run.over) return finish();
-      $('.cells').insertAdjacentHTML(
-        'afterend',
-        `<p class="board-msg">${esc(t().board.done(currentBoard(run).conference, run.boards[run.board + 1].conference))}</p>`,
-      );
-      setTimeout(() => {
-        if (!onScreen()) return;
-        $('.board-msg')?.remove();
-        state.run = nextBoard(state.run);
-        showBoard();
-      }, BOARD_CARD);
-    }, BOARD_HOLD);
+      state.run = nextBoard(state.run);
+      showBoard(true);
+    }, run.over ? LAST_HOLD : BOARD_HOLD);
   }
 
   // A wrong tap: the tapped logo turns red with ✕, the teams that were still missing get ✓. A tap skips the hold.
@@ -208,20 +215,22 @@ function fly(logo, from, slot) {
     width: `${from.width}px`,
     height: `${from.height}px`,
   });
+  // The rectangles are already scaled (logoScale), so the flying copy must not scale again.
+  logo.style.scale = 'none';
   document.body.append(logo);
   to.style.visibility = 'hidden';
-  requestAnimationFrame(() => {
-    logo.style.transform = `translate(${end.left - from.left}px, ${end.top - from.top}px) scale(${end.width / from.width})`;
-  });
+  // Start the transition from the cell's place: the reflow commits the start position first.
+  void logo.offsetWidth;
+  logo.style.transform = `translate(${end.left - from.left}px, ${end.top - from.top}px) scale(${end.width / from.width})`;
   setTimeout(() => {
     logo.remove();
     to.style.visibility = '';
   }, FLY);
 }
 
-// Restart the entrance animation on an element that stays in the page.
-function enter(el) {
-  el.classList.remove('enter');
+// Restart an animation (the entrance by default) on an element that stays in the page.
+function enter(el, name = 'enter') {
+  el.classList.remove(name);
   void el.offsetWidth;
-  el.classList.add('enter');
+  el.classList.add(name);
 }

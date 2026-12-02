@@ -76,19 +76,6 @@ function confetti() {
   }).join('')}</div>`;
 }
 
-// The gold medal, drawn rather than an emoji, so it looks the same on every device. The ribbon takes the game's color.
-function goldMedal() {
-  return `<svg class="medal-big" viewBox="0 0 120 150" aria-hidden="true">
-    <path d="M30 0h24l16 58H46z" fill="var(--game)"/>
-    <path d="M90 0H66L50 58h24z" fill="var(--game)"/><path d="M90 0H66L50 58h24z" fill="#000" opacity=".18"/>
-    <circle cx="60" cy="96" r="46" fill="#A57A1E"/>
-    <circle cx="60" cy="96" r="40" fill="#C9962B"/>
-    <circle cx="60" cy="96" r="31" fill="none" stroke="#E9C46A" stroke-width="2.5"/>
-    <path d="M60 76l6.2 12.6 13.9 2-10 9.8 2.4 13.8L60 107.7l-12.5 6.5 2.4-13.8-10-9.8 13.9-2z" fill="#E9C46A"/>
-    <path d="M32 84a30 30 0 0 1 18-18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".45"/>
-  </svg>`;
-}
-
 // The score counts up from 0, so even a short run feels earned.
 function countUp(el, to) {
   if (reducedMotion() || to === 0) return;
@@ -134,7 +121,7 @@ export function renderEnd(ctx, game, run, challenge) {
   const body = perfect
     ? `
       <div class="gold-screen">
-        <div class="medal-wrap">${confetti()}${goldMedal()}</div>
+        <div class="medal-wrap">${confetti()}<p class="medal-big">🥇</p></div>
         <h1 class="gold-title">${esc(t().superfan)}</h1>
         <p class="gold-sub">${esc(t().perfectScore(`${run.score}/${total}`))}</p>
         <p class="gold-time">${formatTime(run.timeMs)}</p>

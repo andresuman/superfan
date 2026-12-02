@@ -30,7 +30,6 @@ export default {
     first: 'Escolha um time',
     next: 'Escolha outro time',
     who: (division) => `Quem mais é da ${division}?`,
-    done: (conference, next) => `${conference} completa! Agora a ${next}.`,
   },
   medals: { bronze: 'bronze', silver: 'prata', gold: 'ouro' },
   reactions: {
