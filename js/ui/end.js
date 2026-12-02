@@ -65,7 +65,7 @@ function missedCard(ctx, game, run) {
 
 function confetti() {
   if (reducedMotion()) return '';
-  const colors = ['#C9962B', '#C2410C', '#1971C2', '#5F3DC4', '#0B7285', '#FFD43B'];
+  const colors = ['#C9962B', '#C2410C', '#1971C2', '#6741D9', '#862E9C', '#FFD43B'];
   return `<div class="burst" aria-hidden="true">${Array.from({ length: 28 }, (_, i) => {
     const angle = Math.PI + (i / 27) * Math.PI;
     const r = 70 + ((i * 37) % 60);

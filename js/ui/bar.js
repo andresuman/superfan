@@ -9,8 +9,7 @@ export function medalMarks(total) {
 }
 
 // The top bar of a run: quit, score, progress and time. Shared by every game format.
-// The bar is one continuous track, filled in a single blue (#1971c2) in every game:
-// the fill is progress, not the game's identity. Bronze and silver each get a small
+// The bar is one continuous track, filled in the game's color. Bronze and silver each get a small
 // tick inside the track, in the medal's color, centered with the emoji pin below it;
 // gold has no tick — the end of the bar IS gold, so its emoji sits flush with the end.
 // The friend's tick (target) is black, centered on the bar, and uncapped.

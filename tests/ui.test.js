@@ -239,7 +239,7 @@ test('the bar marks bronze and silver with small ticks inside the track, and no 
   assert.ok(mticks[1].cls.includes('silver'), 'the second tick is silver');
   assert.ok(!fake.html.includes('mtick gold'), 'gold has no tick — the end of the bar is gold');
   const css = readFileSync(new URL('../css/style.css', import.meta.url), 'utf8');
-  assert.match(css, /\.fill \{[^}]*background: #1971c2/, 'the fill is one fixed blue, not the game color');
+  assert.match(css, /\.fill \{[^}]*background: var\(--game\)/, 'the fill is in the game color');
   assert.match(css, /\.mtick\.bronze \{[^}]*background: #b87333/, 'the bronze tick is bronze');
   assert.match(css, /\.mtick\.silver \{[^}]*background: #7a8087/, 'the silver tick is dark grey');
   assert.match(css, /\.mtick \{[^}]*opacity: 0\.55/, 'an unreached tick is dimmed, not invisible');

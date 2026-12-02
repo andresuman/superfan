@@ -23,11 +23,13 @@
 }
 
 .game-teams { --game: #c2410c; }
-.game-cities { --game: #0b7285; }
+/* One family: five hues of similar lightness plus one dark neutral (Conferences), placed so that grid neighbours
+   stay distinct with common colour blindness too. */
+.game-cities { --game: #862e9c; }
 .game-stadiums { --game: #1971c2; }
-.game-divisions { --game: #5f3dc4; }
-.game-conferences { --game: #9c2c77; }
-.game-draft { --game: #7a4c00; }
+.game-conferences { --game: #495057; }
+.game-divisions { --game: #0b7285; }
+.game-draft { --game: #6741d9; }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-text-size-adjust: 100%; }
@@ -135,7 +137,7 @@ h1:focus { outline: none; }
 /* The clip wrapper carries the pill shape: the fill's own border-radius does not survive
    its scaleX transform (it renders square), so the untransformed wrapper clips it. */
 .fillclip { position: absolute; inset: 0; border-radius: 99px; overflow: hidden; }
-.fill { position: absolute; inset: 0; background: #1971c2; transform-origin: left; transition: transform 200ms; }
+.fill { position: absolute; inset: 0; background: var(--game); transform-origin: left; transition: transform 200ms; }
 .tick { position: absolute; top: -0.25rem; width: 3px; height: 1.1rem; background: var(--ink); border-radius: 2px; transform: translateX(-50%); }
 .mtick { position: absolute; top: 0.05rem; width: 3px; height: 0.5rem; border-radius: 2px; transform: translateX(-50%); opacity: 0.55; }
 .mtick.bronze { background: #b87333; }
