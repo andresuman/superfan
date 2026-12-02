@@ -11,7 +11,7 @@ export function newRun(game, league, seed) {
     const wrong = pick(game.wrongOptions(team, league), team, OPTIONS - 1, rng);
     return { team, prompt: game.question(team), answer, options: shuffle([answer, ...wrong], rng) };
   });
-  return { gameId: game.id, seed, questions, index: 0, score: 0, timeMs: 0, missed: null, over: false };
+  return { gameId: game.id, seed, questions, total: questions.length, index: 0, score: 0, timeMs: 0, missed: null, over: false };
 }
 
 export function current(run) {
@@ -32,5 +32,5 @@ export function answer(run, key, elapsedMs) {
 }
 
 export function isPerfect(run) {
-  return run.over && run.score === run.questions.length;
+  return run.over && run.score === run.total;
 }

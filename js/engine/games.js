@@ -1,7 +1,8 @@
 import { fullName } from './teams.js';
 import { sample } from './random.js';
 
-// Each game says what the question shows, what the right answer is, and which wrong options are allowed.
+// The order here is the order of the home tiles.
+// Question games say what the question shows, what the right answer is, and which wrong options are allowed.
 // wrongOptions must never contain anything that would also be a right answer. pickWrong, when present,
 // replaces the plain random pick of 3 wrong options.
 
@@ -50,6 +51,8 @@ export const games = [
       return [...first, ...rest].map(({ key, label }) => ({ key, label }));
     },
   },
+  // A board game, not a question game: see board.js.
+  { id: 'conferences', level: 'medium', format: 'board' },
 ];
 
 export function findGame(id) {

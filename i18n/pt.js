@@ -10,15 +10,24 @@ export default {
   // Division names keep the conference and translate the direction: "AFC East" shows as "AFC Leste".
   directions: { East: 'Leste', West: 'Oeste', North: 'Norte', South: 'Sul', Central: 'Central' },
   levels: { easy: 'Fácil', medium: 'Médio', hard: 'Difícil' },
-  games: { teams: 'Times', cities: 'Cidades', stadiums: 'Estádios', divisions: 'Divisões' },
-  gameTitles: { teams: 'Desafio dos Times', cities: 'Desafio das Cidades', stadiums: 'Desafio dos Estádios', divisions: 'Desafio das Divisões' },
+  games: { teams: 'Times', cities: 'Cidades', stadiums: 'Estádios', divisions: 'Divisões', conferences: 'Conferências' },
+  gameTitles: { teams: 'Desafio dos Times', cities: 'Desafio das Cidades', stadiums: 'Desafio dos Estádios', divisions: 'Desafio das Divisões', conferences: 'Desafio das Conferências' },
   gameDescriptions: {
     teams: 'Acerte o time pela cidade e pelas cores.',
     cities: 'Acerte de onde é cada time.',
     stadiums: 'Acerte de quem é cada estádio.',
     divisions: 'Acerte a divisão de cada time.',
+    conferences: 'Acerte os 4 times de cada divisão.',
   },
   ask: { teams: 'Qual é o time?', cities: 'De onde é o time?', stadiums: 'De quem é o estádio?', divisions: 'Qual é a divisão?' },
+  // Conferences: one board per conference, the divisions built from its logos.
+  board: {
+    label: (conference, n, of) => `${conference} · ${n} de ${of}`,
+    first: 'Escolha um time',
+    next: 'Escolha outro time',
+    who: (division) => `Quem mais é da ${division}?`,
+    done: (conference, next) => `${conference} completa! Agora a ${next}.`,
+  },
   medals: { bronze: 'bronze', silver: 'prata', gold: 'ouro' },
   reactions: {
     beat: 'Superou!', wonOnTime: 'Ganhou no tempo!', almost: 'Quase!', notThisTime: 'Não foi dessa vez',
@@ -29,7 +38,7 @@ export default {
   challenge: 'Desafiar',
   challengeFriends: 'Desafiar a galera',
   home: 'Início',
-  vsFriend: (diff) => `${diff > 0 ? '+' : '−'}${Math.abs(diff)} vs rival`,
+  vsFriend: (diff) => `${diff > 0 ? '+' : '−'}${Math.abs(diff)} vs desafiante`,
   // A tie on score is decided on time, so both times show: yours first, then the friend's.
   tie: (won, mine, theirs) =>
     won ? `Empate · ganhou no tempo (${mine} × ${theirs})` : mine === theirs ? `Empate · mesmo tempo (${mine})` : `Empate · perdeu no tempo (${mine} × ${theirs})`,

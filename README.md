@@ -27,7 +27,7 @@ Open http://localhost:8000. Tests (Node 22+, no install needed): `node --test`.
 ```
 index.html, 404.html,   entry pages (one per league and game, plus the 404 page),
 <league>/               written by tools/pages.js
-js/engine/              game logic: pure functions, no DOM
+js/engine/              game logic: pure functions, no DOM (run.js: question games; board.js: Conferences)
 js/ui/                  screens
 js/                     entry point, routing, storage, i18n, share
 i18n/                   UI strings (en, pt)

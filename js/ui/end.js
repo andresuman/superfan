@@ -28,7 +28,20 @@ function reaction(run, total, challenge) {
   return t().reactions.start;
 }
 
+// Conferences: the tapped team with its real division, then the whole division that was open.
+function missedBoardCard(ctx, run) {
+  const { team, division } = run.missed;
+  const members = ctx.league.teams.filter((o) => o.division === division).map((o) => esc(o.name));
+  return `
+    <div class="missed">
+      ${teamLogo(ctx, team)}
+      <p class="no"><span class="sr-only">${esc(t().sr.yourAnswer)}</span>${icon('x')} ${esc(team.name)} · ${esc(divisionName(team.division))}</p>
+      <p class="yes"><span class="sr-only">${esc(t().sr.rightAnswer)}</span>${icon('check')} ${esc(divisionName(division))}: ${members.join(' · ')}</p>
+    </div>`;
+}
+
 function missedCard(ctx, game, run) {
+  if (game.format === 'board') return missedBoardCard(ctx, run);
   // Divisions answers are division names, shown in the player's language.
   const shown = (label) => (game.id === 'divisions' ? divisionName(label) : label);
   const { question, picked } = run.missed;
