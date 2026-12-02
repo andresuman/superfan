@@ -82,6 +82,7 @@ h1:focus { outline: none; }
 .btn:active, .tile:active { transform: scale(0.96); }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
 .link { display: block; text-align: center; padding: 0.75rem; min-height: 3rem; color: var(--muted); font-weight: 600; }
+.next-link { display: inline-flex; align-items: center; gap: 0.2rem; min-height: 3rem; padding: 0 0.75rem; font-weight: 700; color: var(--game); }
 .links { display: flex; justify-content: center; align-items: center; gap: 0.5rem; margin-top: 0.6rem; }
 .home-link { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--chip); font-size: 1.4rem; color: var(--ink); }
 .pips { display: inline-flex; gap: 3px; margin-left: 0.3rem; vertical-align: 0.1em; }
@@ -91,8 +92,9 @@ h1:focus { outline: none; }
 .chip { display: inline-flex; align-items: center; gap: 0.3rem; background: var(--chip); border-radius: 99px; padding: 0.3rem 0.75rem; font-weight: 700; font-size: 0.85rem; }
 .chip .icon { font-size: 1rem; }
 .chip.record { background: #fce8b2; color: #6b4e0e; }
+/* Above the end screen's buttons and home button, which sit at the bottom. */
 .toast {
-  position: fixed; left: 50%; bottom: max(5.5rem, calc(env(safe-area-inset-bottom) + 5.5rem)); transform: translateX(-50%);
+  position: fixed; left: 50%; bottom: max(9.5rem, calc(env(safe-area-inset-bottom) + 9.5rem)); transform: translateX(-50%);
   background: var(--ink); color: #fff; padding: 0.6rem 1.1rem; border-radius: 99px; font-weight: 700; z-index: 10;
   animation: toast 1.8s both;
 }
@@ -136,10 +138,12 @@ h1:focus { outline: none; }
 .pill .icon { font-size: 0.85em; }
 .pill small { font-family: var(--text); font-size: 0.8rem; color: var(--muted); }
 /* Bottom right, beside the short "Play" pill (the sticker only shows before the first play), clear of the level. */
-.sticker { position: absolute; bottom: 10px; right: 10px; background: var(--sticker); color: var(--ink); font-weight: 800; font-size: 0.625rem; letter-spacing: 0.06em; padding: 0.2rem 0.45rem; border-radius: 3px; transform: rotate(4deg); }
+/* The NEW sticker is a small tag in the tile's top right corner: clear of the level (which is short) and of the
+   "Play" pill, so it never covers anything tappable. */
+.sticker { position: absolute; top: 0; right: 0; background: var(--sticker); color: var(--ink); font-weight: 800; font-size: 0.625rem; letter-spacing: 0.06em; padding: 0.25rem 0.5rem; border-radius: 0 0 0 0.5rem; }
 
 /* Question */
-.bar { display: flex; align-items: center; gap: 0.6rem; padding-bottom: 1rem; }
+.bar { display: flex; align-items: center; gap: 0.6rem; padding-bottom: 1.25rem; }
 .quit { flex: none; width: 3rem; height: 3rem; display: grid; place-items: center; font-size: 1.2rem; color: var(--muted); border-radius: 99px; }
 .quit:active { transform: scale(0.96); }
 .count, .time { font-family: var(--display); font-weight: 700; font-size: 1.4rem; font-variant-numeric: tabular-nums; }
@@ -154,10 +158,12 @@ h1:focus { outline: none; }
 .mtick.bronze { background: #b87333; }
 .mtick.silver { background: #7a8087; }
 .mtick.got { opacity: 1; }
-.pin { position: absolute; top: 0.8rem; transform: translateX(-50%); font-size: 0.75rem; font-weight: 700; color: var(--ink); white-space: nowrap; opacity: 0.55; }
+.pin { position: absolute; top: 0.75rem; transform: translateX(-50%); font-size: 1rem; line-height: 1; font-weight: 700; color: var(--ink); white-space: nowrap; opacity: 0.55; }
 .pin.got { color: var(--ink); opacity: 1; }
 .pin.gold { transform: translateX(-100%); }
-.pin.pulse { animation: pinpulse 600ms; }
+.pin.pulse { animation: pinpulse 800ms; }
+.count.flash-bronze { animation: flash 800ms; --flash: #b0703a; }
+.count.flash-silver { animation: flash 800ms; --flash: #7a8087; }
 .tick.pulse { animation: tickpulse 600ms; }
 /* The question sits right above the answers, so both read as one block near the thumb. */
 .prompt { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center; gap: 0.7rem; padding: 0.5rem 0 1.75rem; }
@@ -175,7 +181,9 @@ h1:focus { outline: none; }
   min-height: calc(clamp(3.5rem, 11vh, 6rem) + 0.7rem + clamp(2.2rem, 11vw, 3rem) * 2);
   min-height: calc(clamp(3.5rem, 11dvh, 6rem) + 0.7rem + clamp(2.2rem, 11vw, 3rem) * 2);
 }
-.game-stadiums .subject { min-height: calc(clamp(2.2rem, 11vw, 3rem) * 2); }
+/* Stadium names are long; a slightly smaller size keeps them to two lines, even with a larger system font. */
+.game-stadiums .big { font-size: clamp(2rem, 9.5vw, 2.7rem); }
+.game-stadiums .subject { min-height: calc(clamp(2rem, 9.5vw, 2.7rem) * 2); }
 .game-draft .subject { min-height: calc(clamp(2.2rem, 11vw, 3rem) * 2 + 0.7rem + 1.35rem); }
 .subject.enter, .answers.enter { animation: slide 200ms both; }
 .ask { font-weight: 700; color: var(--game); }
@@ -298,7 +306,8 @@ h1:focus { outline: none; }
 @keyframes pop { from { opacity: 0; transform: scale(0.94); } }
 @keyframes slide { from { opacity: 0; transform: translateX(1.5rem); } }
 @keyframes pulse { 50% { transform: scale(1.03); } }
-@keyframes pinpulse { 50% { transform: translateX(-50%) scale(1.6); } }
+@keyframes pinpulse { 50% { transform: translateX(-50%) scale(2); } }
+@keyframes flash { 20%, 70% { color: var(--flash); } }
 @keyframes tickpulse { 50% { transform: translateX(-50%) scale(1.8); } }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
 @keyframes labelpulse { 50% { transform: scale(1.2); } }
@@ -312,7 +321,7 @@ h1:focus { outline: none; }
 @media (max-height: 620px) {
   .headline { font-size: 1.35rem; margin: 0.6rem 0 0.5rem; }
   .tile-name { font-size: 1.45rem; }
-  .bar { padding-bottom: 0.85rem; }
+  .bar { padding-bottom: 1.1rem; }
   .prompt { gap: 0.45rem; }
   .subject { gap: 0.45rem; }
   .game-teams .subject {

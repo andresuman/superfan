@@ -167,14 +167,16 @@ test('share case: plain results and challenge replies', () => {
     [{ score: 21, timeMs: 50_000 }, friend, 'lost'],
     [{ score: 23, timeMs: 70_000 }, friend, 'tieWon'],
     [{ score: 23, timeMs: 72_500 }, friend, 'tieLost'],
+    [{ score: 32, timeMs: 50_000 }, { score: 32, timeMs: 95_000, seed: 'x' }, 'tieWonPerfect'],
+    [{ score: 32, timeMs: 99_000 }, { score: 32, timeMs: 95_000, seed: 'x' }, 'tieLostPerfect'],
   ];
   for (const [run, challenge, expected] of cases) assert.equal(shareCase(run, 32, challenge), expected, JSON.stringify(run));
 });
 
 test('share sentences: every case exists in both languages, names the game and Superfan, no league trademark', () => {
-  const args = { title: 'Divisions', score: '19/32', medal: ' 🥉', friend: 23, time: '1:48' };
+  const args = { title: 'Divisions', score: '19/32', medal: ' 🥉', friend: 23, time: '1:48', friendTime: '1:35' };
   for (const strings of [en, pt]) {
-    for (const kind of ['normal', 'perfect', 'beat', 'beatPerfect', 'lost', 'tieWon', 'tieLost']) {
+    for (const kind of ['normal', 'perfect', 'beat', 'beatPerfect', 'lost', 'tieWon', 'tieLost', 'tieWonPerfect', 'tieLostPerfect']) {
       const sentence = strings.share[kind](args);
       assert.ok(sentence.includes('Divisions') && sentence.includes('Superfan'), sentence);
       assert.ok(!/\bNFL\b|undefined/.test(sentence), sentence);
@@ -218,11 +220,10 @@ test('divisions: the question carries the team, for its logo', () => {
 });
 
 test('tie chip: both times, yours first', () => {
-  assert.equal(pt.tie(true, '1:05', '1:12'), 'Empate · ganhou no tempo (1:05 × 1:12)');
-  assert.equal(pt.tie(false, '1:20', '1:12'), 'Empate · perdeu no tempo (1:20 × 1:12)');
-  assert.equal(pt.tie(false, '1:12', '1:12'), 'Empate · mesmo tempo (1:12)');
-  assert.equal(en.tie(true, '1:05', '1:12'), 'Tie · won on time (1:05 vs 1:12)');
-  assert.equal(en.tie(false, '1:12', '1:12'), 'Tie · same time (1:12)');
+  assert.equal(pt.tie('1:05', '1:12'), 'Empate · 1:05 × 1:12');
+  assert.equal(pt.tie('1:12', '1:12'), 'Empate · 1:12');
+  assert.equal(en.tie('1:05', '1:12'), 'Tie · 1:05 vs 1:12');
+  assert.equal(en.tie('1:12', '1:12'), 'Tie · 1:12');
 });
 
 test('challenge links above 99:59 are ignored', () => {

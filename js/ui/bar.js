@@ -52,5 +52,7 @@ export function growBar(app, { before, score, total, friend }) {
   if (!reached) return null;
   app.querySelectorAll('.pin')[marks.indexOf(reached)].classList.add('got', 'pulse');
   app.querySelectorAll('.mtick')[marks.indexOf(reached)]?.classList.add('got');
+  // The score flashes in the medal's color too, so the moment is hard to miss (still nothing written).
+  app.querySelector('.count').classList.add(`flash-${reached.id}`);
   return reached;
 }

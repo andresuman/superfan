@@ -30,14 +30,14 @@ Superfan (brand)
 
 It should feel like a game hub, not an app menu.
 
-- Superfan wordmark, with the language toggle (`PT | EN`, plain text, the current language in bold) at the top right.
+- Superfan wordmark, with the language toggle (`PT | EN` in that fixed order, plain text, the current language in bold) at the top right.
 - A headline starting with the league's sport icon (a football, in orange; it comes from `league.json`): "Pick your football challenge" / "Escolha seu desafio de futebol americano". The sport stays in the words too: the icon is not read by screen readers and "football" alone is ambiguous outside the US. The Superfan wordmark itself stays sport-neutral.
 - The league's games as colored tiles, two per row, in difficulty order: Teams and Cities (Easy), Stadiums and Conferences (Medium), Divisions and Draft (Hard). The tiles sit right under the headline and grow with the screen up to a limit, so tall screens get compact game cards rather than tall posters; any free space goes above the footer. Each tile has:
   - the level, in condensed capitals plus three drawn dots: **EASY ●○○**, **MEDIUM ●●○**, **HARD ●●●**;
   - the game's icon, large and faded in the background (only once: no second small icon);
   - the game name;
   - a white pill with the best result: medal and score (`🥈 18/32`), plus the time on gold (`🥇 32/32 1:48`), or the best score with no medal (`Best 7/32` / `Recorde 7/32`), or "Play" with a caret icon if never played. Each tile tells its own progress, so there is no separate medal summary;
-  - a small "NEW" sticker at the bottom right, inside the tile, while the game has never been played.
+  - a small "NEW" tag in the top right corner (clear of the level and the pill), until the game's first finished run (even a 0, which is never saved as a best).
 - Tiles are a flat game color with 12 px corners and a light warm shadow.
 - Tiles pop in one after the other when the screen opens and press in when tapped.
 - All games are playable from the start.
@@ -51,20 +51,20 @@ Teams, Cities, Stadiums, Divisions and Draft are question games. Conferences is 
 1. Tapping a game starts the run immediately; there is no instruction text, the game explains itself (the medal marks are on the bar, a miss ends the run). A challenge link shows the challenge screen first (see Sharing).
 2. Each team appears once per run, in an order and with options generated from a random seed, so the same seed replays the same run.
 3. **Question screen:**
-   - At the top: an ✕ icon that quits the run at any time (nothing is saved, the player goes home; leaving a run replaces it in the browser history, so the back gesture never lands in a run and starts a new one), `14/32`, the running time, and a progress bar filled in the game's color, with the medal marks (🥉, 🥈, 🥇) below it, dimmed until reached, a small tick inside the track at the bronze and silver thresholds in the medal's color (gold has no tick — the end of the bar is gold, so its emoji sits flush with the end), and a black tick, centered on the bar, at the player's best score (or the friend's score in a challenge).
+   - At the top: an ✕ icon that quits the run at any time (nothing is saved, the player goes home; leaving a run replaces it in the browser history, so the back gesture never lands in a run and starts a new one), `14/32`, the running time, and a progress bar filled in the game's color, with the medal marks (🥉, 🥈, 🥇, 16 px) below it, dimmed until reached, a small tick inside the track at the bronze and silver thresholds in the medal's color (gold has no tick — the end of the bar is gold, so its emoji sits flush with the end), and a black tick, centered on the bar, at the player's best score (or the friend's score in a challenge).
    - Right above the answers: a short question line ("Which team?") that stays put for the whole run, then the question, large, in a subject area with a fixed height per game so the answers never move. Question and answers sit together near the thumb; free space goes above them. A team logo in the question (Cities, Divisions) grows with the screen, from 56 to 96 px.
    - At the bottom: 4 stacked answer buttons, at least 56 px tall. In Draft the answers are team logos in a 2×2 grid, with no names (screen readers hear each team's full name).
 4. **Correct:** the button fills green with ✓ and pulses; about 400 ms after the tap only the subject and the answers slide in — the question line stays where it is.
-5. **Medal reached mid-run:** when the score hits the bronze or silver threshold, the mark on the bar lights up and pulses, and the medal is announced to screen readers with the next question. The bar grows with each right answer. In a challenge, passing the friend's score pulses the tick on the bar. Nothing written appears over the question mid-run.
+5. **Medal reached mid-run:** when the score hits the bronze or silver threshold, the mark on the bar lights up and pulses (doubling in size), the score flashes in the medal's color, and the medal is announced to screen readers with the next question. The bar grows with each right answer. In a challenge, passing the friend's score pulses the tick on the bar. Nothing written appears over the question mid-run.
 6. **Wrong:** the chosen button turns red with ✕ and shakes; the right one turns green with ✓. A logo answer keeps its logo visible: the card gets a light green or red tint, a colored border and a round ✓ or ✕ badge. This stays on screen for about 1.2 s, so the player sees the right answer; a tap skips it. Then the end screen.
 7. **End screen** (fits a 320×568 screen without scrolling, content centered on taller screens):
    - A short reaction headline. In a challenge it reacts to the friend's score: "You beat it!" / "Superou!", "Won on time!" / "Ganhou no tempo!", "So close!" / "Quase!" (1 or 2 short, or a tie lost on time), "Not this time" / "Não foi dessa vez". Otherwise it reacts to the medal ladder (e.g. "So close to silver!" / "Quase prata!").
-   - Result (`19/32`, counting up from 0), medal and time (no time when the score is 0), whether it is a new best ("New best!" / "Novo recorde!") and, in a challenge, the difference to the friend (`+4 vs your friend` / `+4 vs desafiante`; on the same score, the faster time wins and the chip shows both times, e.g. "Tie · won on time (1:05 vs 1:12)" / "Empate · ganhou no tempo (1:05 × 1:12)"; the same score in the same second does not beat the friend).
+   - Result (`19/32`, counting up from 0), medal and time (no time when the score is 0), whether it is a new best ("New best!" / "Novo recorde!"; when the medal-ladder headline would be "Warming up!" or "Don't give up!", a new best becomes the headline instead) and, in a challenge, the difference to the friend (`+4 vs your friend` / `+4 vs desafiante`; on the same score, the faster time wins and the chip shows both times, e.g. "Tie · 1:05 vs 1:12" / "Empate · 1:05 × 1:12", the headline saying who won; the same score in the same second does not beat the friend).
    - A card with what was missed (Conferences has its own, see Board flow): the player's answer (red, semibold, with ✕) and the right answer (bold, with ✓), with no labels on screen (screen readers hear "Your answer" / "Right answer"), the right team's logo, with a context line built from the data: full team name, division, stadium and where it is (e.g. `New England Patriots · AFC East · Gillette Stadium, Foxborough, MA`).
-   - At the bottom, near the thumb (the result and the card are centered in the space above): **Again** and **Challenge** side by side, same size. A small round home button below them (warm light gray circle, dark icon) goes back to the games.
+   - At the bottom, near the thumb (the result and the card are centered in the space above): **Again** and **Challenge** side by side, same size. Below them, a small round home button (warm light gray circle, dark icon) goes back to the games, and beside it a small text link to the next game ("Cities ›").
    - The time and medal line uses the display font, and "New best!" is a gold chip with a trophy icon.
-   - In a challenge, the Again button reads **Rematch** / **Revanche**: it replays the same run against the same friend's score; a fresh run starts from the home screen.
-8. **Gold screen** (every team right): the 🥇 medal on a soft gold glow, with a burst of gold, game-color and white confetti behind it that then falls away, "You're a Superfan!" / "Você é Superfan!", "Perfect score: 32/32" / "Gabaritou: 32/32", the time large with a "New best!" / "Novo recorde!" chip when it is one, "Can you do it faster?", **Challenge friends** / **Desafiar a galera** as the primary button, then **Again** and a link to the next game, and the round home button, all at the bottom as on the end screen.
+   - In a challenge, the Again button replays the same run against the same friend's score (a fresh run starts from the home screen). It reads **Rematch** / **Revanche** after a loss, and **Rematch** / **De novo** after a win (in Portuguese, a revenge is for the one who lost).
+8. **Gold screen** (every team right): the 🥇 medal on a soft gold glow, with a burst of gold, game-color and white confetti behind it that then falls away, "You're a Superfan!" / "Você é Superfan!", "Perfect score: 32/32" / "Gabaritou: 32/32", the time large with a "New best!" / "Novo recorde!" chip when it is one, "Can you do it faster?", **Challenge friends** / **Desafiar a galera** as the primary button, then **Again** and a link to the next game (the next one in order without a gold yet, so a perfect run never sends the player back to a game already mastered), and the round home button, all at the bottom as on the end screen.
 
 Correct/wrong feedback uses color plus an icon, never color alone.
 
@@ -85,7 +85,7 @@ Still tap only and sudden death, but the player builds the league's divisions in
 ## Scoring, records and medals
 
 - **Score** = number of correct answers in the run (in Conferences, teams placed, including a division that completes itself).
-- **Time** = total run time. The clock runs only while a question (or a board) waits for the player; feedback, transitions and the end screen are not counted.
+- **Time** = total run time. The clock runs only while a question (or a board) waits for the player: it starts once the answers have slid in, so a player with reduced motion (no slide) gets no head start; feedback, transitions and the end screen are not counted.
 - **Best result** per game: highest score; ties are broken by lower time.
 - **Medals** per game, based on the share of the league's teams answered correctly in one run:
   - Bronze: one third
@@ -107,16 +107,18 @@ https://andresuman.github.io/superfan/nfl/divisions/#c=19.58.k9f2
 |---|---|---|
 | Result | I got 19/32 🥉 in the Divisions Challenge on Superfan. Can you beat me? | Fiz 19/32 🥉 no Desafio das Divisões do Superfan. Consegue me superar? |
 | Perfect | Perfect score in the Divisions Challenge on Superfan: 32/32 🥇 in 1:48. Can you do it faster? | Gabaritei o Desafio das Divisões do Superfan: 32/32 🥇 em 1:48. Consegue mais rápido? |
-| Beat a challenge | Beat your 23 in the Divisions Challenge on Superfan: I got 27/32 🥈. Your turn! | Superei seus 23 no Desafio das Divisões do Superfan: fiz 27/32 🥈. Sua vez! |
-| Beat it with a perfect score | Beat your 23 in the Divisions Challenge on Superfan: perfect 32/32 🥇 in 1:48. Your turn! | Superei seus 23 no Desafio das Divisões do Superfan: gabaritei 32/32 🥇 em 1:48. Sua vez! |
-| Lost a challenge | I got 21/32 in the Divisions Challenge on Superfan and couldn't beat your 23. Rematch? | Fiz 21/32 no Desafio das Divisões do Superfan e não superei seus 23. Revanche? |
-| Tie, won on time | Tied your 23 in the Divisions Challenge on Superfan and won on time. Your turn! | Empatei seus 23 no Desafio das Divisões do Superfan e ganhei no tempo. Sua vez! |
-| Tie, lost on time | Tied your 23 in the Divisions Challenge on Superfan but lost on time. Rematch? | Empatei seus 23 no Desafio das Divisões do Superfan, mas perdi no tempo. Revanche? |
+| Beat a challenge | I beat your 23 in the Divisions Challenge on Superfan: I got 27/32 🥈. Your turn! | Bati seus 23 acertos no Desafio das Divisões do Superfan: fiz 27/32 🥈. Sua vez! |
+| Beat it with a perfect score | I beat your 23 in the Divisions Challenge on Superfan: perfect 32/32 🥇 in 1:48. Your turn! | Bati seus 23 acertos no Desafio das Divisões do Superfan: gabaritei 32/32 🥇 em 1:48. Sua vez! |
+| Lost a challenge | I got 21/32 🥈 in the Divisions Challenge on Superfan and couldn't beat your 23. Rematch? | Fiz 21/32 🥈 no Desafio das Divisões do Superfan e não bati seus 23 acertos. Revanche? |
+| Tie, won on time | Tied your 23 in the Divisions Challenge on Superfan and won on time. Your turn! | Empatei com seus 23 acertos no Desafio das Divisões do Superfan e ganhei no tempo. Sua vez! |
+| Tie, lost on time | Tied your 23 in the Divisions Challenge on Superfan but lost on time. Rematch? | Empatei com seus 23 acertos no Desafio das Divisões do Superfan, mas perdi no tempo. Revanche? |
+| Both perfect, won on time | Perfect 32/32 🥇 in the Divisions Challenge on Superfan in 0:56, faster than your 1:35. Your turn! | Gabaritei o Desafio das Divisões do Superfan: 32/32 🥇 em 0:56, mais rápido que seus 1:35. Sua vez! |
+| Both perfect, lost on time | Perfect 32/32 🥇 in the Divisions Challenge on Superfan in 1:40, but your 1:35 was faster. Rematch? | Gabaritei o Desafio das Divisões do Superfan: 32/32 🥇 em 1:40, mas seus 1:35 foram mais rápidos. Revanche? |
 
-**How it is shared.** The **Challenge** button opens the device share sheet with the text, link included in the text. Where that is not available, the text is copied and a "Text copied!" / "Texto copiado!" toast shows at the bottom, above the buttons. Closing the share sheet does nothing.
+**How it is shared.** The **Challenge** button opens the device share sheet with the text, link included in the text. Where that is not available, the text is copied and a "Copied! Paste it in a chat." / "Copiado! Cole na conversa." toast shows above the buttons. Closing the share sheet does nothing.
 
 **Challenge link.** The link carries the score, the time in seconds and the run's seed: `#c=<score>.<seconds>.<seed>`. Opening it:
-- Shows a challenge screen before the first question, in the app's light look like every other screen: the game's colored card on top (flat, since it is not tappable) (icon, challenge name "Divisions Challenge" / "Desafio das Divisões" and the game's one-line description, as on the home tiles, so it matches the link preview), "Score to beat" / "Placar para superar", the friend's score on one line with its medal (`🥈 21/32`; the time only on a perfect score, `🥇 32/32 in 1:48` / `em 1:48`), "You in?" / "Topa?", a **I'm in** / **Vamos** button in the game's color and a "See all challenges" / "Ver todos os desafios" link to the home.
+- Shows a challenge screen before the first question, in the app's light look like every other screen: the game's colored card on top (flat, since it is not tappable) (icon, challenge name "Divisions Challenge" / "Desafio das Divisões" and the game's one-line description, as on the home tiles, so it matches the link preview), "Score to beat" / "Marca a bater" ("Time to beat" / "Tempo a bater" when the friend's score is perfect, since it can only be beaten on time), the friend's score on one line with its medal (`🥈 21/32`; the time only on a perfect score, `🥇 32/32 in 1:48` / `em 1:48`), "You in?" / "Topa?", a **I'm in** / **Bora!** button in the game's color and a "See all challenges" / "Ver todos os desafios" link to the home.
 - Replays exactly the same run, so the comparison is fair.
 - Shows the friend's score as the tick on the progress bar, which pulses when the player passes it, and the difference on the end screen.
 - An invalid link (including a time above 99:59) is ignored and the game starts normally.
@@ -148,8 +150,8 @@ All six are generated from the same league data. Each is a "challenge" with a on
 - The answer is the location the team represents (a city, state or region, e.g. `Baltimore`, `Carolina`, `New England`); the context line shows where the stadium actually is (e.g. Patriots play in Foxborough; Giants and Jets play in New Jersey).
 
 ### 3. Stadiums — Medium
-- **Name:** Stadiums Challenge / Desafio dos Estádios. **Description:** "Name each stadium's team." / "Acerte de quem é cada estádio."
-- **Question:** stadium name.
+- **Name:** Stadiums Challenge / Desafio dos Estádios. **Description:** "Name the team that plays in each stadium." / "Acerte quem joga em cada estádio."
+- **Question:** "Who plays here?" / "Quem joga aqui?" and the stadium name.
 - **Options:** 4 teams.
 - For shared stadiums, only one of the sharing teams can appear among the options, so there is never more than one correct answer.
 
@@ -158,19 +160,19 @@ All six are generated from the same league data. Each is a "challenge" with a on
 - **Question:** team name.
 - **Options:** 4 divisions.
 - The team's logo sits above its name, as in Cities; the name stays the question.
-- The end screen shows the whole division with its 4 teams.
+- The end screen lists the division's 4 teams (the ✓ line already names the division, so the context line leaves it out).
 
 ### 5. Conferences — Medium
-- **Name:** Conferences Challenge / Desafio das Conferências. **Description:** "Name the 4 teams in each division." / "Acerte os 4 times de cada divisão."
+- **Name:** Conferences Challenge / Desafio das Conferências. **Description:** "Sort the teams into their divisions." / "Monte as divisões com os times."
 - A board game: one board per conference, the player builds its divisions from the logos (see Board flow).
 - The divisions come from the data, so a league with another number of conferences or divisions works the same.
 
 ### 6. Draft — Hard
 - **Name:** Draft Challenge / Desafio do Draft. **Description:** "Name the team that drafted each star." / "Acerte quem draftou cada craque."
-- **Question:** "Who drafted him?" / "Quem draftou?", the player's name, and below it the position, year and overall pick: `QB · 2000 · Pick 199` / `QB · 2000 · 199ª escolha`. The overall pick only, no round.
+- **Question:** "Who drafted him?" / "Quem draftou?", the player's name, and below it the position, year and overall pick: `QB · 2000 · No. 199 overall` / `QB · 2000 · 199ª escolha`. The overall pick only, no round.
 - **Options:** 4 team logos in a 2×2 grid.
 - One player per team (each team once per run, as in the other games), from the `draft` field in the data. The list follows three rules: the team drafted him under its current name and city (so the answer is always the team as the app shows it, with no relocations or renames); he was not traded on draft day; he is well known, mixing legends and current players. No trivia text: only the player, position, year and pick.
-- The end screen's context line: `Brett Favre · QB · Atlanta Falcons · 1991, Pick 33` / `1991, 33ª escolha`.
+- The end screen's context line: `Brett Favre · QB · Atlanta Falcons · 1991, No. 33 overall` / `1991, 33ª escolha`.
 
 ## Data
 
@@ -189,7 +191,7 @@ Each team entry:
 | `stadiumCity` | City where the stadium is |
 | `stadiumState` | State or province where the stadium is, abbreviated (e.g. `MA`) |
 | `sharedStadiumWith` | Team `id`, if the stadium is shared |
-| `colors` | Main colors as hex values, in order (at least 2) |
+| `colors` | Main colors as hex values, in order (at least 2): the first is the color the team is best known by (e.g. black for the Steelers and Saints) |
 | `logo` | Logo file name (optional) |
 | `logoScale` | How much to enlarge the logo so it looks as big as the others (optional, up to 1.3): a wide logo fills less of its square file than a round one |
 | `draft` | For the Draft game: `player`, `position` (abbreviation, e.g. `QB`), `year` and overall `pick` of one player the team drafted under its current name and city, not traded on draft day |
@@ -238,7 +240,7 @@ Stadium names and team details change. Review the data against official team and
 - Touch targets of at least 48 px. Answer taps are ignored while feedback is showing.
 - Animations are short, and there are none when the device asks for reduced motion.
 - Text and buttons meet WCAG AA contrast. Screen readers hear right and wrong answers and the progress, and focus moves to each new question. Each home tile is read game first, then level and progress (e.g. "Teams, Easy, best 18 of 32, bronze").
-- The browser tab title follows the screen and the language: "Superfan · Pick your football challenge" / "Superfan · Escolha seu desafio de futebol americano" on the home (the same as the entry page), "Divisions Challenge · Superfan" / "Desafio das Divisões · Superfan" inside a game. Link previews keep their fixed bilingual titles.
+- The browser tab title follows the screen and the language: "Superfan · Pick your football challenge" / "Superfan · Escolha seu desafio de futebol americano" on the home (the entry page's own title is the bilingual "Superfan · Football quiz · Quiz de futebol americano", for link previews), "Divisions Challenge · Superfan" / "Desafio das Divisões · Superfan" inside a game. Link previews keep their fixed bilingual titles.
 - If the game can't be loaded (a dropped connection while downloading the app or the league data), or anything fails before the first screen, a short message with a **Try again** button shows instead of a blank page; the address, and any challenge in it, is kept.
 
 ## Disclaimer (README and game "about")

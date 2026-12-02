@@ -10,15 +10,15 @@ export default {
   gameDescriptions: {
     teams: 'Name the team from its city and colors.',
     cities: 'Name where each team is from.',
-    stadiums: "Name each stadium's team.",
+    stadiums: 'Name the team that plays in each stadium.',
     divisions: "Name each team's division.",
-    conferences: 'Name the 4 teams in each division.',
+    conferences: 'Sort the teams into their divisions.',
     draft: 'Name the team that drafted each star.',
   },
-  ask: { teams: 'Which team?', cities: 'Where are they from?', stadiums: 'Whose stadium is it?', divisions: 'Which division?', draft: 'Who drafted him?' },
+  ask: { teams: 'Which team?', cities: 'Where are they from?', stadiums: 'Who plays here?', divisions: 'Which division?', draft: 'Who drafted him?' },
   // Draft: the pick under the player's name, and the end-screen line.
-  draftPick: ({ position, year, pick }) => `${position} · ${year} · Pick ${pick}`,
-  draftContext: (team) => `${team.draft.player} · ${team.draft.position} · ${team.location} ${team.name} · ${team.draft.year}, Pick ${team.draft.pick}`,
+  draftPick: ({ position, year, pick }) => `${position} · ${year} · No. ${pick} overall`,
+  draftContext: (team) => `${team.draft.player} · ${team.draft.position} · ${team.location} ${team.name} · ${team.draft.year}, No. ${team.draft.pick} overall`,
   // Conferences: one board per conference, the divisions built from its logos.
   board: {
     label: (conference, n, of) => `${conference} · ${n} of ${of}`,
@@ -33,17 +33,21 @@ export default {
   newRecord: 'New best!',
   again: 'Again',
   rematch: 'Rematch',
+  // In a challenge already won, playing the same run again.
+  rematchWon: 'Rematch',
   challenge: 'Challenge',
   challengeFriends: 'Challenge friends',
   home: 'Home',
   vsFriend: (diff) => `${diff > 0 ? '+' : '−'}${Math.abs(diff)} vs your friend`,
   // A tie on score is decided on time, so both times show: yours first, then the friend's.
-  tie: (won, mine, theirs) =>
-    won ? `Tie · won on time (${mine} vs ${theirs})` : mine === theirs ? `Tie · same time (${mine})` : `Tie · lost on time (${mine} vs ${theirs})`,
+  // The headline already says who won.
+  tie: (mine, theirs) => (mine === theirs ? `Tie · ${mine}` : `Tie · ${mine} vs ${theirs}`),
   superfan: "You're a Superfan!",
   perfectScore: (score) => `Perfect score: ${score}`,
   faster: 'Can you do it faster?',
   numberToBeat: 'Score to beat',
+  // A perfect score can only be beaten on time.
+  timeToBeat: 'Time to beat',
   inTime: (time) => `in ${time}`,
   challengeTitle: 'You in?',
   loadError: "Couldn't load the game. Check your connection.",
@@ -51,10 +55,10 @@ export default {
   accept: "I'm in",
   allGames: 'See all challenges',
   quit: 'Quit',
-  copied: 'Text copied!',
+  copied: 'Copied! Paste it in a chat.',
   sr: {
-    tile: ({ game, level, score, total, medal, time }) =>
-      [game, level, score == null ? 'new' : `best ${score} of ${total}`, medal, time].filter(Boolean).join(', '),
+    tile: ({ game, level, score, total, medal, time, fresh }) =>
+      [game, level, score == null ? fresh && 'new' : `best ${score} of ${total}`, medal, time].filter(Boolean).join(', '),
     yourAnswer: 'Your answer:',
     rightAnswer: 'Right answer:',
     right: (score, total) => `Right! ${score} of ${total}.`,
@@ -67,11 +71,14 @@ export default {
     // title: "Divisions Challenge"; score: "19/32"; medal: " 🥉" or ""; friend: the friend's score; time: "1:48".
     normal: ({ title, score, medal }) => `I got ${score}${medal} in the ${title} on Superfan. Can you beat me?`,
     perfect: ({ title, score, time }) => `Perfect score in the ${title} on Superfan: ${score} 🥇 in ${time}. Can you do it faster?`,
-    beat: ({ title, friend, score, medal }) => `Beat your ${friend} in the ${title} on Superfan: I got ${score}${medal}. Your turn!`,
-    beatPerfect: ({ title, friend, score, time }) => `Beat your ${friend} in the ${title} on Superfan: perfect ${score} 🥇 in ${time}. Your turn!`,
-    lost: ({ title, friend, score }) => `I got ${score} in the ${title} on Superfan and couldn't beat your ${friend}. Rematch?`,
+    beat: ({ title, friend, score, medal }) => `I beat your ${friend} in the ${title} on Superfan: I got ${score}${medal}. Your turn!`,
+    beatPerfect: ({ title, friend, score, time }) => `I beat your ${friend} in the ${title} on Superfan: perfect ${score} 🥇 in ${time}. Your turn!`,
+    lost: ({ title, friend, score, medal }) => `I got ${score}${medal} in the ${title} on Superfan and couldn't beat your ${friend}. Rematch?`,
     tieWon: ({ title, friend }) => `Tied your ${friend} in the ${title} on Superfan and won on time. Your turn!`,
     tieLost: ({ title, friend }) => `Tied your ${friend} in the ${title} on Superfan but lost on time. Rematch?`,
+    // Both perfect: the race was on time, so both times show. friendTime: the friend's time.
+    tieWonPerfect: ({ title, score, time, friendTime }) => `Perfect ${score} 🥇 in the ${title} on Superfan in ${time}, faster than your ${friendTime}. Your turn!`,
+    tieLostPerfect: ({ title, score, time, friendTime }) => `Perfect ${score} 🥇 in the ${title} on Superfan in ${time}, but your ${friendTime} was faster. Rematch?`,
   },
   footer: 'Fan project, not affiliated with any league or team',
   by: 'by @andresuman',

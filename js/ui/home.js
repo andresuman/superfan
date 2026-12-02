@@ -4,7 +4,7 @@ import { t } from '../i18n.js';
 import { esc, setTitle } from './dom.js';
 import { icon } from './icons.js';
 import { topBar, footer, wireChrome } from './chrome.js';
-import { bestFor } from './records.js';
+import { bestFor, wasPlayed } from './records.js';
 
 const PIPS = { easy: 1, medium: 2, hard: 3 };
 
@@ -22,12 +22,13 @@ function pill(best, total) {
 }
 
 // What a screen reader hears for a tile: the game first, then its level and progress.
-function tileLabel(game, best, total) {
+function tileLabel(game, best, total, fresh) {
   const medal = best && medalFor(best.score, total);
   return t().sr.tile({
     game: t().games[game.id],
     level: t().levels[game.level],
     score: best?.score,
+    fresh,
     total,
     medal: medal && t().medals[medal.id],
     time: medal?.id === 'gold' ? formatTime(best.timeMs) : null,
@@ -39,6 +40,8 @@ export function renderHome(ctx) {
   const { league } = ctx;
   const total = league.teams.length;
   const bests = games.map((g) => bestFor(league.id, g.id, total));
+  // NEW until the first finished run, even one that scored 0.
+  const fresh = games.map((g, i) => !bests[i] && !wasPlayed(league.id, g.id));
 
   ctx.app.innerHTML = `
     <section class="screen home">
@@ -48,8 +51,8 @@ export function renderHome(ctx) {
         ${games
           .map(
             (g, i) => `
-          <a class="tile game-${g.id}" href="${ctx.urlFor(league.id, g.id)}" data-nav style="--i:${i}" aria-label="${esc(tileLabel(g, bests[i], total))}">
-            ${bests[i] ? '' : `<span class="sticker">${esc(t().new)}</span>`}
+          <a class="tile game-${g.id}" href="${ctx.urlFor(league.id, g.id)}" data-nav style="--i:${i}" aria-label="${esc(tileLabel(g, bests[i], total, fresh[i]))}">
+            ${fresh[i] ? `<span class="sticker">${esc(t().new)}</span>` : ''}
             <span class="level">${esc(t().levels[g.level])} ${pips(g.level)}</span>
             ${icon(g.id, 'tile-bg')}
             <span class="tile-name">${esc(t().games[g.id])}</span>

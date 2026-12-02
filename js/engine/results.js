@@ -37,7 +37,12 @@ export function formatTime(ms) {
 export function shareCase(run, total, challenge) {
   const perfect = run.score === total;
   if (challenge) {
-    if (run.score === challenge.score) return beatsChallenge(run, challenge) ? 'tieWon' : 'tieLost';
+    if (run.score === challenge.score) {
+      const won = beatsChallenge(run, challenge);
+      // Both perfect: the sentence names the two times instead of the scores.
+      if (perfect) return won ? 'tieWonPerfect' : 'tieLostPerfect';
+      return won ? 'tieWon' : 'tieLost';
+    }
     if (run.score > challenge.score) return perfect ? 'beatPerfect' : 'beat';
     return 'lost';
   }
