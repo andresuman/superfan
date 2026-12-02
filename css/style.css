@@ -27,6 +27,7 @@
 .game-stadiums { --game: #1971c2; }
 .game-divisions { --game: #5f3dc4; }
 .game-conferences { --game: #9c2c77; }
+.game-draft { --game: #7a4c00; }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-text-size-adjust: 100%; }
@@ -158,6 +159,7 @@ h1:focus { outline: none; }
 }
 .game-cities .subject, .game-divisions .subject { min-height: calc(3.5rem + 0.7rem + clamp(2.2rem, 11vw, 3rem) * 2); }
 .game-stadiums .subject { min-height: calc(clamp(2.2rem, 11vw, 3rem) * 2); }
+.game-draft .subject { min-height: calc(clamp(2.2rem, 11vw, 3rem) * 2 + 0.7rem + 1.35rem); }
 .subject.enter, .answers.enter { animation: slide 200ms both; }
 .ask { font-weight: 700; color: var(--game); }
 .big { font-family: var(--display); font-weight: 700; font-size: clamp(2.2rem, 11vw, 3rem); line-height: 1; overflow-wrap: anywhere; }
@@ -176,6 +178,18 @@ h1:focus { outline: none; }
 .answer .icon { font-size: 1.3rem; }
 .answer.right { background: var(--right); border-color: var(--right); color: #fff; box-shadow: none; animation: pulse 250ms; }
 .answer.wrong { background: var(--wrong); border-color: var(--wrong); color: #fff; box-shadow: none; animation: shake 250ms; }
+/* Logo answers (Draft): a 2×2 grid of logos, no names. Feedback tints the card and adds a round ✓ or ✕ badge,
+   so the logo itself stays visible. */
+.answers.logos { grid-template-columns: 1fr 1fr; }
+.answer.logo-answer { position: relative; justify-content: center; height: clamp(6rem, 17vh, 8.5rem); height: clamp(6rem, 17dvh, 8.5rem); padding: 0; }
+.logo-answer .logo, .logo-answer .logo-fallback { width: auto; height: 62%; aspect-ratio: 1; grid-row: auto; object-fit: contain; }
+.logo-answer .logo-fallback { width: 3.5rem; height: 3.5rem; }
+.answer.logo-answer .icon { position: absolute; top: 0.4rem; right: 0.4rem; width: 1.6rem; height: 1.6rem; padding: 0.3rem; border-radius: 50%; color: #fff; font-size: 1rem; }
+.answer.logo-answer.right { background: #e7f5ec; border: 2.5px solid var(--right); color: var(--ink); }
+.answer.logo-answer.right .icon { background: var(--right); }
+.answer.logo-answer.wrong { background: #fdecec; border: 2.5px solid var(--wrong); color: var(--ink); }
+.answer.logo-answer.wrong .icon { background: var(--wrong); }
+.pick { color: var(--muted); font-weight: 700; }
 
 /* Board (Conferences) */
 .board-play .board-label { text-align: center; font-size: 0.8rem; font-weight: 600; color: var(--muted); }

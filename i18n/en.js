@@ -5,16 +5,20 @@ export default {
   play: 'Play ▸',
   new: 'NEW',
   levels: { easy: 'Easy', medium: 'Medium', hard: 'Hard' },
-  games: { teams: 'Teams', cities: 'Cities', stadiums: 'Stadiums', divisions: 'Divisions', conferences: 'Conferences' },
-  gameTitles: { teams: 'Teams Challenge', cities: 'Cities Challenge', stadiums: 'Stadiums Challenge', divisions: 'Divisions Challenge', conferences: 'Conferences Challenge' },
+  games: { teams: 'Teams', cities: 'Cities', stadiums: 'Stadiums', divisions: 'Divisions', conferences: 'Conferences', draft: 'Draft' },
+  gameTitles: { teams: 'Teams Challenge', cities: 'Cities Challenge', stadiums: 'Stadiums Challenge', divisions: 'Divisions Challenge', conferences: 'Conferences Challenge', draft: 'Draft Challenge' },
   gameDescriptions: {
     teams: 'Name the team from its city and colors.',
     cities: 'Name where each team is from.',
     stadiums: "Name each stadium's team.",
     divisions: "Name each team's division.",
     conferences: 'Name the 4 teams in each division.',
+    draft: 'Name the team that drafted each star.',
   },
-  ask: { teams: 'Which team?', cities: 'Where are they from?', stadiums: 'Whose stadium is it?', divisions: 'Which division?' },
+  ask: { teams: 'Which team?', cities: 'Where are they from?', stadiums: 'Whose stadium is it?', divisions: 'Which division?', draft: 'Who drafted him?' },
+  // Draft: the pick under the player's name, and the end-screen line.
+  draftPick: ({ position, year, pick }) => `${position} · ${year} · Pick ${pick}`,
+  draftContext: (team) => `${team.draft.player} · ${team.draft.position} · ${team.location} ${team.name} · ${team.draft.year}, Pick ${team.draft.pick}`,
   // Conferences: one board per conference, the divisions built from its logos.
   board: {
     label: (conference, n, of) => `${conference} · ${n} of ${of}`,

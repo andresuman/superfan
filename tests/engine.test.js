@@ -25,6 +25,7 @@ const alsoRight = {
   cities: (team, o) => o.key === team.location,
   stadiums: (team, o) => nfl.teams.find((t) => t.id === o.key).stadium === team.stadium,
   divisions: (team, o) => o.key === team.division,
+  draft: (team, o) => o.key === team.id,
 };
 
 for (const game of questionGames) {

@@ -58,7 +58,7 @@ function missedCard(ctx, game, run) {
       ${teamLogo(ctx, team)}
       <p class="no"><span class="sr-only">${esc(t().sr.yourAnswer)}</span>${icon('x')} ${esc(shown(picked.label))}</p>
       <p class="yes"><span class="sr-only">${esc(t().sr.rightAnswer)}</span>${icon('check')} ${esc(shown(question.answer.label))}</p>
-      <p class="ctx">${esc(contextLine(team, divisionName(team.division)))}</p>
+      <p class="ctx">${esc(game.id === 'draft' ? t().draftContext(team) : contextLine(team, divisionName(team.division)))}</p>
       ${division}
     </div>`;
 }
