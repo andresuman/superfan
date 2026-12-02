@@ -29,7 +29,7 @@ export function wasPlayed(leagueId, gameId) {
 }
 
 // Saves the result if it beats the best one. Returns true when a new record was really stored, including
-// on a first play. A 0 is never saved: it would show as "Best 0/32" and drop the NEW sticker.
+// on a first play. A 0 is never saved: it would show as "Best 0/32" on the home tile.
 export function saveResult(leagueId, gameId, result) {
   if (result.score === 0) return false;
   const best = bestFor(leagueId, gameId);

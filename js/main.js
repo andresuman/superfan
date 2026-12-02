@@ -54,7 +54,10 @@ export function navigate(href, { replace = false } = {}) {
   render();
 }
 
+let renderedHref = '';
+
 export async function render() {
+  renderedHref = location.href;
   const { leagueId, gameId } = route();
   let league;
   try {
@@ -69,6 +72,8 @@ export async function render() {
     return renderLoadError(app, render);
   }
   const game = gameId && findGame(gameId);
+  // An unknown game shows the league home, with the home's address.
+  if (gameId && !game) history.replaceState(null, '', urlFor(league.id));
   const ctx = { app, root, league, navigate, urlFor, render };
   window.scrollTo(0, 0);
   clearToast();
@@ -88,6 +93,9 @@ export async function render() {
 }
 
 addEventListener('popstate', render);
+// A challenge link opened on the page it points to changes only the hash, which loads nothing: render it. Browsers
+// that also fire popstate for it have rendered already (same address), so it is not rendered twice.
+addEventListener('hashchange', () => location.href !== renderedHref && render());
 document.addEventListener('click', (event) => {
   const link = event.target.closest('a[data-nav]');
   if (!link || event.metaKey || event.ctrlKey) return;

@@ -27,17 +27,27 @@ Open http://localhost:8000. Tests (Node 22+, no install needed): `node --test`.
 ```
 index.html, 404.html,   entry pages (one per league and game, plus the 404 page),
 <league>/               written by tools/pages.js
-js/engine/              game logic: pure functions, no DOM (run.js: question games; board.js: Conferences)
+js/engine/              game logic: pure functions, no DOM (run.js: question games; board.js: Conferences;
+                        outcome.js: what the end and challenge screens say)
 js/ui/                  screens
 js/                     entry point, routing, storage, i18n, share
 i18n/                   UI strings (en, pt)
 leagues/<league>/       league.json and teams.json
 assets/                 logos, link preview images, icon
 css/, fonts/
-tests/                  engine, data, entry page and play screen tests (no browser needed)
+tools/                  pages.js (entry pages), images.mjs (preview images, app icon PNGs),
+                        logo-scale.mjs (logoScale in teams.json)
+tests/                  engine, data, entry page and play screen tests (no browser needed; the play screen's
+                        timers run on a mocked clock)
 ```
 
 Each league and game has a small entry page with its own link preview. After changing `tools/pages.js` or adding a league or game, run `node tools/pages.js` (a test fails while the pages are out of date).
+
+Generated images. After adding a game or changing a game's name or color, run `node tools/images.mjs`: it redraws the link previews and the app icon PNGs from i18n, `css/style.css`, the icons and `assets/icon.svg`. After adding or replacing a logo, run `node tools/logo-scale.mjs --write`. Both need Playwright with Chromium; it is a development tool only, the site itself has no dependencies.
+
+## Challenge links
+
+A challenge link replays a run from its seed (`#c=<score>.<seconds>.<seed>`). The run also depends on the order of the teams in `teams.json` and on each game's rules for picking options and boards. Changing either makes every link already shared open a different run, so a challenge is no longer fair. Do it only on purpose; a test pins a known run and fails when that happens.
 
 ## Code guidelines
 

@@ -61,9 +61,8 @@ export function place(run, teamId, elapsedMs) {
   const timeMs = run.timeMs + elapsedMs;
 
   if (run.open && team.division !== run.open) {
-    const row = run.rows.find((r) => r.division === run.open);
     const missing = remaining(run).filter((t) => t.division === run.open);
-    return { ...run, timeMs, missed: { team, division: run.open, placed: row.teams, missing }, over: true };
+    return { ...run, timeMs, missed: { team, division: run.open, missing }, over: true };
   }
 
   let rows = run.open

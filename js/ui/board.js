@@ -133,7 +133,9 @@ export function startBoard(ctx, game, challenge = null) {
       const logo = el?.firstElementChild;
       if (logo) from.set(id, { logo, rect: logo.getBoundingClientRect() });
       el?.classList.add('gone');
+      // A placed logo's empty cell is out of the game: hidden from screen readers and out of the tab order.
       el?.setAttribute('aria-hidden', 'true');
+      if (el) el.disabled = true;
       el?.replaceChildren();
     };
     state.run = place(before, cell.dataset.id, now - state.shownAt);

@@ -1,0 +1,75 @@
+// Draws the generated images: the link previews (assets/og/*.png, 1200×630) and the app icon PNGs
+// (assets/apple-touch-icon.png, assets/icon-512.png, from assets/icon.svg). Run after adding a game or changing a
+// game's name or color: node tools/images.mjs
+// Game names come from i18n, colors from css/style.css (.game-<id> { --game }), icons from js/ui/icons.js, so the
+// previews follow the app. Needs Playwright with Chromium (a development tool only; the site has no dependencies).
+
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { games } from '../js/engine/games.js';
+import { icon } from '../js/ui/icons.js';
+import en from '../i18n/en.js';
+import pt from '../i18n/pt.js';
+
+const { chromium } = createRequire(import.meta.url)('playwright');
+const root = new URL('../', import.meta.url);
+const file = (path) => new URL(path, root);
+
+const css = readFileSync(file('css/style.css'), 'utf8');
+const colorOf = (id) => {
+  const match = new RegExp(`\\.game-${id} \\{ --game: (#[0-9a-f]{6}); \\}`, 'i').exec(css);
+  if (!match) throw new Error(`No color for ${id} in css/style.css`);
+  return match[1];
+};
+const font = readFileSync(file('fonts/barlow-condensed-700.woff2')).toString('base64');
+const base = `@font-face{font-family:D;src:url(data:font/woff2;base64,${font})}*{margin:0;box-sizing:border-box}
+body{width:1200px;height:630px;font-family:-apple-system,Roboto,'Segoe UI',sans-serif;overflow:hidden}.d{font-family:D}.icon{width:1em;height:1em}`;
+
+// A game's preview: its color, the wordmark (FAN in yellow on a color), the challenge name in English (large) and
+// Portuguese, and the game's icon faded behind.
+const gamePage = (g) => {
+  const title = en.gameTitles[g.id];
+  return `<style>${base}</style>
+<div style="height:100%;background:${colorOf(g.id)};color:#fff;position:relative;padding:60px 72px;display:flex;flex-direction:column">
+  <div style="display:flex;justify-content:space-between;align-items:center"><div class="d" style="font-size:52px;letter-spacing:2px">SUPER<span style="color:#FFD43B">FAN</span></div>
+    <div style="background:rgba(255,255,255,.16);border-radius:99px;padding:10px 24px;font-size:26px;font-weight:700;letter-spacing:.04em">Free · Grátis</div></div>
+  <div style="position:absolute;right:-50px;top:70px;font-size:500px;opacity:.16;transform:rotate(-12deg)">${icon(g.id)}</div>
+  <div style="margin-top:auto;font-size:30px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85;display:flex;align-items:center;gap:14px"><span style="font-size:34px;display:inline-flex">${icon('football')}</span> Football quiz · Quiz de futebol americano</div>
+  <div class="d" style="font-size:${title.length > 18 ? 116 : 132}px;line-height:.95;margin-top:14px;white-space:nowrap">${title}</div>
+  <div class="d" style="font-size:56px;line-height:1;margin-top:8px;opacity:.85">${pt.gameTitles[g.id]}</div>
+</div>`;
+};
+
+// The home preview: the headline in both languages and the game tiles in home order, with no logos.
+const homePage = `<style>${base}</style>
+<div style="height:100%;background:#f7f5f0;color:#15171a;padding:60px 72px;display:grid;grid-template-columns:1fr 480px;gap:56px;align-items:center">
+  <div><div class="d" style="font-size:60px;letter-spacing:2px">SUPER<span style="color:#c2410c">FAN</span></div>
+    <div class="d" style="font-size:84px;line-height:1;margin-top:28px"><span style="color:#c2410c;font-size:.9em;vertical-align:-.08em">${icon('football')}</span> ${en.headline}</div>
+    <div class="d" style="font-size:44px;line-height:1.05;color:#4b4f56;margin-top:18px">${pt.headline}</div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">${games
+    .map(
+      (g) => `
+    <div style="background:${colorOf(g.id)};color:#fff;border-radius:28px;height:150px;padding:18px;display:flex;flex-direction:column;box-shadow:0 6px 0 rgba(0,0,0,.18)">
+      <div style="font-size:46px;margin-top:auto">${icon(g.id)}</div><div class="d" style="font-size:44px;line-height:1">${en.games[g.id]}</div></div>`,
+    )
+    .join('')}</div>
+</div>`;
+
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+for (const [name, html] of [['home', homePage], ...games.map((g) => [g.id, gamePage(g)])]) {
+  await page.setContent(html);
+  await page.evaluate(() => document.fonts.ready);
+  await page.screenshot({ path: file(`assets/og/${name}.png`).pathname });
+  console.log(`wrote assets/og/${name}.png`);
+}
+
+// iOS rounds the touch icon's corners itself, so that one is square; the 512 px icon keeps the SVG's corners.
+const svg = readFileSync(file('assets/icon.svg'), 'utf8');
+for (const [name, size, square] of [['apple-touch-icon.png', 180, true], ['icon-512.png', 512, false]]) {
+  const p = await browser.newPage({ viewport: { width: size, height: size } });
+  await p.setContent(`<style>*{margin:0}svg{display:block;width:${size}px;height:${size}px}</style>${square ? svg.replace(/rx="[^"]*"/, 'rx="0"') : svg}`);
+  await p.screenshot({ path: file(`assets/${name}`).pathname, omitBackground: true });
+  console.log(`wrote assets/${name}`);
+}
+await browser.close();
