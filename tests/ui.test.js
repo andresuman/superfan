@@ -204,7 +204,7 @@ test('a medal mid-run pulses the pin and is announced, with no written flash', a
   assert.ok(!fake.html.includes('Passed!'), 'no written Passed! badge');
 });
 
-test('the bar is one continuous track with drawn medal pins and no numbers', () => {
+test('the bar is one continuous track with emoji pins and no numbers', () => {
   const fake = fakeApp();
   const { ctx } = ctxFor(fake);
   startRun(ctx, findGame('teams'));
@@ -212,9 +212,9 @@ test('the bar is one continuous track with drawn medal pins and no numbers', () 
   assert.deepEqual(fillsIn(fake.html), [0], 'no fill yet');
   const pins = pinsIn(fake.html);
   assert.deepEqual(
-    pins.map((p) => [p.cls, p.content]),
-    [['bronze', ''], ['silver', ''], ['gold', '']],
-    'three drawn medal pins, no emoji (it looks different on every device)',
+    pins.map((p) => p.content),
+    ['🥉', '🥈', '🥇'],
+    'three emoji pins',
   );
   assert.deepEqual(
     pins.map((p) => p.left),
@@ -243,8 +243,7 @@ test('the bar marks bronze and silver with small ticks inside the track, and no 
   assert.match(css, /\.mtick\.bronze \{[^}]*background: #b87333/, 'the bronze tick is bronze');
   assert.match(css, /\.mtick\.silver \{[^}]*background: #7a8087/, 'the silver tick is dark grey');
   assert.match(css, /\.mtick \{[^}]*opacity: 0\.55/, 'an unreached tick is dimmed, not invisible');
-  assert.match(css, /\.pin \{[^}]*box-shadow: inset 0 0 0 1\.5px var\(--ring\)/, 'an unreached pin is an outline');
-  assert.match(css, /\.pin\.got \{[^}]*background: var\(--medal\)/, 'a reached pin is filled');
+  assert.match(css, /\.pin \{[^}]*opacity: 0\.55/, 'an unreached pin is dimmed to 0.55');
   assert.match(css, /\.mtick \{[^}]*top: 0\.05rem/, 'the tick sits inside the track');
   assert.match(css, /\.pin\.gold \{[^}]*transform: translateX\(-100%\)/, 'gold is right-aligned at the end');
   assert.match(css, /\.tick \{[^}]*top: -0\.25rem/, 'the friend tick is centered on the bar');
