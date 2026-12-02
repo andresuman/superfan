@@ -222,7 +222,6 @@ h1:focus { outline: none; }
 .slot { display: grid; place-items: center; width: 100%; max-width: 2.75rem; height: 2.5rem; border-radius: 0.5rem; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
 .row.done .slot { height: 2.25rem; box-shadow: none; }
 .slot.empty { box-shadow: inset 0 0 0 2px var(--line); background: none; }
-.slot.hit { animation: ring 150ms; }
 .slot .logo, .slot .logo-fallback { width: 80%; height: 80%; grid-row: auto; object-fit: contain; }
 .slot .logo-fallback { width: 1.6rem; height: 1.6rem; font-size: 0.55rem; }
 .ghost { position: fixed; z-index: 5; margin: 0; pointer-events: none; transform-origin: top left; transition: transform 250ms ease-out; }
@@ -303,7 +302,6 @@ h1:focus { outline: none; }
 @keyframes tickpulse { 50% { transform: translateX(-50%) scale(1.8); } }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
 @keyframes labelpulse { 50% { transform: scale(1.2); } }
-@keyframes ring { 50% { box-shadow: 0 0 0 3px var(--right); } }
 @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 @keyframes drop { from { opacity: 0; transform: translateY(-2rem) scale(1.4); } }
 @keyframes burst { from { transform: none; } to { transform: translate(var(--x), var(--y)) rotate(var(--r)); } }
