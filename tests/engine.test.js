@@ -9,7 +9,7 @@ import { medalFor, medalThreshold, nextMedal, isBetter, formatTime, shareCase } 
 import en from '../i18n/en.js';
 import pt from '../i18n/pt.js';
 import { challengeHash, parseChallenge, beatsChallenge } from '../js/engine/challenge.js';
-import { contextLine } from '../js/engine/teams.js';
+import { contextLine, fullName } from '../js/engine/teams.js';
 import { load, save } from '../js/storage.js';
 import { saveResult, bestFor } from '../js/ui/records.js';
 
@@ -228,6 +228,8 @@ test('divisions: the question carries the team, for its logo', () => {
 test('tie chip: both times, yours first', () => {
   assert.equal(pt.tie('1:05', '1:12'), 'Empate · 1:05 × 1:12');
   assert.equal(pt.tie('1:12', '1:12'), 'Empate · 1:12');
+  assert.equal(pt.tie('0:04', '1:15', true), 'Ganhou no tempo · 0:04 × 1:15', 'the gold screen has no headline: the chip says who won');
+  assert.equal(en.tie('1:20', '1:15', false), 'Lost on time · 1:20 vs 1:15');
   assert.equal(en.tie('1:05', '1:12'), 'Tie · 1:05 vs 1:12');
   assert.equal(en.tie('1:12', '1:12'), 'Tie · 1:12');
 });
@@ -484,4 +486,23 @@ test('every league: its sport has words in both languages, and any game name it 
       }
     }
   }
+});
+
+test('cities: a state that contains the answer city is never a wrong option (Astros: no "Texas")', () => {
+  const mlb = leagueOf('mlb');
+  const cities = findGame('cities');
+  for (let n = 1; n <= 200; n++) {
+    const q = newRun(cities, mlb, seed(n)).questions.find((x) => x.team.id === 'hou');
+    assert.ok(!q.options.some((o) => o.key === 'Texas'), `seed ${n}`);
+  }
+});
+
+test('a team can have its own full name, and a Draft line names the team that made the pick', () => {
+  const mlb = leagueOf('mlb');
+  const ath = mlb.teams.find((t) => t.id === 'ath');
+  const mia = mlb.teams.find((t) => t.id === 'mia');
+  assert.equal(fullName(ath), 'Athletics');
+  assert.equal(ath.location, 'Sacramento', 'Cities still answers Sacramento');
+  assert.match(en.draftContext(mia, fullName(mia)), /Florida Marlins · 2010/);
+  assert.match(pt.draftContext(ath, fullName(ath)), /Oakland Athletics · 2024, 4ª escolha geral/);
 });

@@ -117,7 +117,7 @@ h1:focus { outline: none; }
 
 /* Home */
 .headline { font-family: var(--display); font-size: 1.45rem; line-height: 1.05; margin: 1rem 0 0.9rem; text-wrap: balance; }
-.sport { font-size: 1.1em; color: #c2410c; vertical-align: -0.15em; margin-right: 0.3rem; }
+.sport { font-size: 1.1em; color: var(--ink); vertical-align: -0.15em; margin-right: 0.3rem; }
 /* The grid grows with the screen up to a cap, right under the headline, so tall screens get compact
    game cards rather than tall posters; any free space goes above the footer. Two tiles per row, left to
    right; an odd last tile keeps its column, so the next game fills the gap beside it. */
@@ -151,7 +151,8 @@ h1:focus { outline: none; }
   animation: pop 180ms calc(var(--i) * 40ms) both;
 }
 .sport-card:active { transform: scale(0.98); }
-.sport-icon { font-size: 3.25rem; color: #c2410c; }
+.sport-icon { font-size: 3.25rem; color: var(--ink); }
+.sport-go { margin-left: auto; font-size: 1.25rem; color: var(--muted); }
 .sport-name { font-family: var(--display); font-weight: 700; font-size: 2rem; line-height: 1; }
 /* Small on screen, with a 48 px tap area (::after), so the home still fits a 320×568 screen. */
 .change-sport { position: relative; align-self: center; display: inline-flex; align-items: center; gap: 0.35rem; min-height: 1.75rem; padding: 0 0.75rem; font-weight: 700; font-size: 0.85rem; color: var(--muted); }

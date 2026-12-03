@@ -1,7 +1,7 @@
 import { newBoardRun, currentBoard, placedIds, place, nextBoard, boardDone } from '../engine/board.js';
 import { newSeed } from '../engine/random.js';
 import { fullName } from '../engine/teams.js';
-import { t, divisionName, gameTitle } from '../i18n.js';
+import { t, divisionName, gameTitle, conferenceName } from '../i18n.js';
 import { esc, announce, clearToast, setTitle, reducedMotion } from './dom.js';
 import { icon } from './icons.js';
 import { bestFor } from './records.js';
@@ -55,7 +55,7 @@ export function startBoard(ctx, game, challenge = null) {
     const { run } = state;
     const board = currentBoard(run);
     const label = $('.board-label');
-    label.textContent = t().board.label(board.conference, run.board + 1, run.boards.length);
+    label.textContent = t().board.label(conferenceName(ctx.league, board.conference), run.board + 1, run.boards.length);
     if (next) {
       enter(label, 'pulse');
       announce(label.textContent);

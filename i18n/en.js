@@ -8,7 +8,13 @@ export default {
   picker: { homeTitle: 'Superfan · Pick your sport', headline: 'Pick your sport', change: 'Change sport' },
   // A league's own names for a game: in the MLB, the two conferences are the leagues (AL and NL).
   leagues: {
-    mlb: { games: { conferences: 'Leagues' }, gameTitles: { conferences: 'Leagues Challenge' } },
+    // Baseball says "ballpark".
+    mlb: {
+      games: { conferences: 'Leagues', stadiums: 'Ballparks' },
+      gameTitles: { conferences: 'Leagues Challenge', stadiums: 'Ballparks Challenge' },
+      gameDescriptions: { stadiums: 'Name the team that plays in each ballpark.' },
+      conferences: { AL: 'American League', NL: 'National League' },
+    },
   },
   best: (score) => `Best ${score}`,
   play: 'Play',
@@ -26,8 +32,10 @@ export default {
   },
   ask: { teams: 'Which team?', cities: 'Where are they from?', stadiums: 'Who plays here?', divisions: 'Which division?', draft: 'Who drafted him?' },
   // Draft: the pick under the player's name, and the end-screen line.
-  draftPick: ({ position, year, pick }) => `${position} · ${year} · No. ${pick} overall`,
-  draftContext: (team) => `${team.draft.player} · ${team.draft.position} · ${team.location} ${team.name} · ${team.draft.year}, No. ${team.draft.pick} overall`,
+  // The pick stays on one line (no-break spaces); the end line names the team that made the pick (`draft.team`, when
+  // it was called differently then: "Florida Marlins").
+  draftPick: ({ position, year, pick }) => `${position} · ${year} · No.\u00a0${pick}\u00a0overall`,
+  draftContext: (team, teamName) => `${team.draft.player} · ${team.draft.position} · ${team.draft.team ?? teamName} · ${team.draft.year}, No.\u00a0${team.draft.pick}\u00a0overall`,
   // Conferences: one board per conference, the divisions built from its logos.
   board: {
     label: (conference, n, of) => `${conference} · ${n} of ${of}`,
@@ -50,7 +58,9 @@ export default {
   vsFriend: (diff) => `${diff > 0 ? '+' : '−'}${Math.abs(diff)} vs your friend`,
   // A tie on score is decided on time, so both times show: yours first, then the friend's.
   // The headline already says who won.
-  tie: (mine, theirs) => (mine === theirs ? `Tie · ${mine}` : `Tie · ${mine} vs ${theirs}`),
+  // On the gold screen there is no headline, so the chip says who won (won: true or false).
+  tie: (mine, theirs, won) =>
+    won === undefined ? (mine === theirs ? `Tie · ${mine}` : `Tie · ${mine} vs ${theirs}`) : `${won ? 'Won' : 'Lost'} on time · ${mine} vs ${theirs}`,
   superfan: "You're a Superfan!",
   perfectScore: (score) => `Perfect score: ${score}`,
   faster: 'Can you do it faster?',

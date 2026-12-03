@@ -29,7 +29,7 @@ Superfan (brand)
 
 ## Start page
 
-- The Superfan wordmark with the language toggle, then "Pick your sport" / "Escolha seu esporte" and one white card per sport, with the sport's icon (in the brand orange) and name: "Football" / "Futebol americano" and "Baseball" / "Beisebol". Sport names only: never a league's name or logo.
+- The Superfan wordmark with the language toggle, then "Pick your sport" / "Escolha seu esporte" and one white card per sport, with the sport's icon (in ink, so neither sport takes the brand's color) and name, and a small caret: "Football" / "Futebol americano" and "Baseball" / "Beisebol". Sport names only: never a league's name or logo.
 - Each card opens its league's home. The footer and about panel are the same as on the home.
 - Its link preview is bilingual too: "Pick your sport · Escolha seu esporte", with a card per sport.
 - An unknown address (a league that does not exist) lands here.
@@ -39,7 +39,7 @@ Superfan (brand)
 It should feel like a game hub, not an app menu.
 
 - Superfan wordmark, with the language toggle (`PT | EN` in that fixed order, plain text, the current language in bold) at the top right.
-- A headline starting with the league's sport icon (a football, in orange; it comes from `league.json`): "Pick your football challenge" / "Escolha seu desafio de futebol americano". The sport stays in the words too: the icon is not read by screen readers and "football" alone is ambiguous outside the US. The Superfan wordmark itself stays sport-neutral.
+- A headline starting with the league's sport icon (in ink; it comes from `league.json`): "Pick your football challenge" / "Escolha seu desafio de futebol americano". The sport stays in the words too: the icon is not read by screen readers and "football" alone is ambiguous outside the US. The Superfan wordmark itself stays sport-neutral.
 - The league's games as colored tiles, two per row, in difficulty order: Teams and Cities (Easy), Stadiums and Conferences (Medium), Divisions and Draft (Hard). The tiles sit right under the headline and grow with the screen up to a limit, so tall screens get compact game cards rather than tall posters; any free space goes above the footer. Each tile has:
   - the level, in condensed capitals plus three drawn dots: **EASY ●○○**, **MEDIUM ●●○**, **HARD ●●●**;
   - the game's icon, large and faded in the background (only once: no second small icon);
@@ -68,7 +68,7 @@ Teams, Cities, Stadiums, Divisions and Draft are question games. Conferences is 
 6. **Wrong:** the chosen button turns red with ✕ and shakes; the right one turns green with ✓. A logo answer keeps its logo visible: the card gets a light green or red tint, a colored border and a round ✓ or ✕ badge. This stays on screen for about 1.2 s, so the player sees the right answer; a tap skips it. Then the end screen.
 7. **End screen** (fits a 320×568 screen without scrolling, content centered on taller screens):
    - A short reaction headline. In a challenge it reacts to the friend's score: "You beat it!" / "Superou!", "Won on time!" / "Ganhou no tempo!", "So close!" / "Quase!" (1 or 2 short, or a tie lost on time), "Not this time" / "Não foi dessa vez". Otherwise it reacts to the medal ladder (e.g. "So close to silver!" / "Quase prata!").
-   - Result (`19/32`, counting up from 0), medal and time (no time when the score is 0), whether it is a new best ("New best!" / "Novo recorde!"; when the medal-ladder headline would be "Warming up!" or "Don't give up!", a new best becomes the headline instead) and, in a challenge, the difference to the friend (`+4 vs your friend` / `+4 vs desafiante`; on the same score, the faster time wins and the chip shows both times, e.g. "Tie · 1:05 vs 1:12" / "Empate · 1:05 × 1:12", the headline saying who won; the same score in the same second does not beat the friend).
+   - Result (`19/32`, counting up from 0), medal and time (no time when the score is 0), whether it is a new best ("New best!" / "Novo recorde!"; when the medal-ladder headline would be "Warming up!" or "Don't give up!", a new best becomes the headline instead) and, in a challenge, the difference to the friend (`+4 vs your friend` / `+4 vs desafiante`; on the same score, the faster time wins and the chip shows both times, e.g. "Tie · 1:05 vs 1:12" / "Empate · 1:05 × 1:12", the headline saying who won; on the gold screen, which has no headline, the chip says it: "Won on time · 0:56 vs 1:35" / "Ganhou no tempo · 0:56 × 1:35"; the same score in the same second does not beat the friend).
    - A card with what was missed (Conferences has its own, see Board flow): the player's answer (red, semibold, with ✕) and the right answer (bold, with ✓), with no labels on screen (screen readers hear "Your answer" / "Right answer"), the right team's logo, with a context line built from the data: full team name, division, stadium and where it is (e.g. `New England Patriots · AFC East · Gillette Stadium, Foxborough, MA`).
    - At the bottom, near the thumb (the result and the card are centered in the space above): **Again** and **Challenge** side by side, same size. Below them, a small round home button (white circle with a thin border, dark icon) goes back to the games, and beside it a small text link to the next game ("Cities ›").
    - The time and medal line uses the display font, and "New best!" is a gold chip with a trophy icon.
@@ -137,6 +137,7 @@ https://andresuman.github.io/superfan/nfl/divisions/#c=19.58.k9f2
 ## Answer options
 
 - Each question shows the correct answer plus 3 wrong options (distractors) drawn at random from the rest of the league, in random order.
+- Cities: a whole state is never a wrong option for a team that plays in it (`region` in the data).
 - Divisions: at least one wrong option is from the team's own conference, so knowing only the conference is not enough.
 - Draft: the wrong options are any other teams, so the team a player became famous with elsewhere can appear as a wrong option (e.g. Packers for Brett Favre).
 - There is never more than one correct answer among the options, and no option appears twice.
@@ -160,7 +161,7 @@ All six are generated from the same league data. Each is a "challenge" with a on
 - The Athletics' official name has no place since they left Oakland; their answer is "Sacramento", where they play until their move to Las Vegas.
 
 ### 3. Stadiums — Medium
-- **Name:** Stadiums Challenge / Desafio dos Estádios. **Description:** "Name the team that plays in each stadium." / "Acerte quem joga em cada estádio."
+- **Name:** Stadiums Challenge / Desafio dos Estádios (in the MLB, in English: **Ballparks**, Ballparks Challenge, "Name the team that plays in each ballpark."). **Description:** "Name the team that plays in each stadium." / "Acerte quem joga em cada estádio."
 - **Question:** "Who plays here?" / "Quem joga aqui?" and the stadium name.
 - **Options:** 4 teams.
 - For shared stadiums, only one of the sharing teams can appear among the options, so there is never more than one correct answer.
@@ -170,24 +171,24 @@ All six are generated from the same league data. Each is a "challenge" with a on
 - **Question:** team name.
 - **Options:** 4 divisions.
 - The team's logo sits above its name, as in Cities; the name stays the question.
-- The end screen lists the division's 4 teams (the ✓ line already names the division, so the context line leaves it out).
+- The end screen lists the division's teams in alphabetical order (the ✓ line already names the division, so the context line leaves it out).
 
 ### 5. Conferences — Medium
-- **Name:** Conferences Challenge / Desafio das Conferências. In the MLB, where the two conferences are the leagues (AL and NL): **Leagues** / **Ligas**, Leagues Challenge / Desafio das Ligas. **Description:** "Sort the teams into their divisions." / "Monte as divisões com os times."
+- **Name:** Conferences Challenge / Desafio das Conferências. In the MLB, where the two conferences are the leagues (AL and NL): **Leagues** / **Ligas**, Leagues Challenge / Desafio das Ligas; the board label names the league in full ("American League · 1 of 2" / "Liga Americana · 1 de 2"), while the rows keep the short division names ("AL East" / "AL Leste"). **Description:** "Sort the teams into their divisions." / "Monte as divisões com os times."
 - A board game: one board per conference, the player builds its divisions from the logos (see Board flow).
 - The divisions come from the data, so a league with another number of conferences or divisions works the same: the MLB has two boards of 15 logos, each with three divisions of 5.
 
 ### 6. Draft — Hard
 - **Name:** Draft Challenge / Desafio do Draft. **Description:** "Name the team that drafted each star." / "Acerte quem draftou cada craque."
-- **Question:** "Who drafted him?" / "Quem draftou?", the player's name, and below it the position, year and overall pick: `QB · 2000 · No. 199 overall` / `QB · 2000 · 199ª escolha`. The overall pick only, no round.
+- **Question:** "Who drafted him?" / "Quem draftou?", the player's name, and below it the position, year and overall pick: `QB · 2000 · No. 199 overall` / `QB · 2000 · 199ª escolha geral`, kept on one line. The overall pick only, no round. The position is the one the player is known for (his career position, not always the one he was drafted at), with pitchers as `P`.
 - **Options:** 4 team logos in a 2×2 grid.
 - One player per team (each team once per run, as in the other games), from the `draft` field in the data. The list follows three rules: the team drafted him under its current name and city (so the answer is always the team as the app shows it, with no relocations or renames); the team that picked him kept him (a team that traded up to make the pick counts; a player picked and traded away the same day, like Eli Manning, does not); he is well known, mixing legends and current players. No trivia text: only the player, position, year and pick.
-- In the MLB, three teams have no well-known player drafted under today's name and city, so the rule is the team's nickname instead: Athletics (Nick Kurtz, drafted as the Oakland Athletics), Marlins (Christian Yelich, as the Florida Marlins); the Guardians' player (Travis Bazzana) was drafted under that name. Many baseball stars were never drafted (international signings), so the MLB list mixes legends and current players among those who were.
-- The end screen's context line: `Brett Favre · QB · Atlanta Falcons · 1991, No. 33 overall` / `1991, 33ª escolha`.
+- In the MLB, two teams have no well-known player drafted under today's name and city, so the rule is the team's nickname instead: Athletics (Nick Kurtz, drafted as the Oakland Athletics), Marlins (Christian Yelich, as the Florida Marlins). The answer is today's team; the end line names the team that made the pick (`draft.team`). Many baseball stars were never drafted (international signings), so the MLB list mixes legends and current players among those who were.
+- The end screen's context line: `Brett Favre · QB · Atlanta Falcons · 1991, No. 33 overall` / `1991, 33ª escolha geral`.
 
 ## Data
 
-`leagues/index.json` lists the leagues on the start page, in order, with their sport and icon. One file per league: `leagues/<league>/teams.json`, plus `leagues/<league>/league.json` for league-level structure (conferences, divisions, display name, emoji, sport and sport icon). The sport sets the words that name it (the home headline, link previews); a league can also give a game its own name in the UI language files (`leagues.<league>.games` / `.gameTitles`), when the league calls the thing differently.
+`leagues/index.json` lists the leagues on the start page, in order, with their sport and icon. One file per league: `leagues/<league>/teams.json`, plus `leagues/<league>/league.json` for league-level structure (conferences, divisions, display name, emoji, sport and sport icon, and `gameIcons` when a game's icon differs in that sport: the MLB's Teams tile is a batting helmet). The sport sets the words that name it (the home headline, link previews); a league can also give a game its own name in the UI language files (`leagues.<league>.games` / `.gameTitles`), when the league calls the thing differently.
 
 Each team entry:
 
@@ -203,6 +204,8 @@ Each team entry:
 | `stadiumState` | State or province where the stadium is, abbreviated (e.g. `MA`) |
 | `sharedStadiumWith` | Team `id`, if the stadium is shared |
 | `colors` | Main colors as hex values, in order (at least 2): the first is the color the team is best known by (e.g. black for the Steelers and Saints) |
+| `fullName` | The full name when it is not place and name (optional; the Athletics, whose official name has no place) |
+| `region` | The state's abbreviation when `location` is a whole state (optional; e.g. Texas: `TX`). Cities never offers that state as a wrong option for a team that plays in it (no "Texas" for the Astros) |
 | `logo` | Logo file name (optional) |
 | `logoScale` | How much to enlarge the logo so it looks as big as the others (optional, up to 1.3): a wide logo fills less of its square file than a round one |
 | `draft` | For the Draft game: `player`, `position` (abbreviation, e.g. `QB`), `year` and overall `pick` of one player the team drafted under its current name and city, and kept |
@@ -213,6 +216,7 @@ Stadium names and team details change. Review the data against official team and
 
 - Logos appear only inside the games: in answer feedback, to identify the correct team, and in the Cities and Divisions questions, above the team name (the name always stays), on the Conferences board and as the Draft answers, where the logos are the game (each is read by its full team name to screen readers). Never on the home screen, in the Superfan brand, icon, link previews or promotion.
 - Logo files live in their own folder (`assets/logos/<league>/`), separate from code and data, so they can be removed on request without affecting anything else.
+- A logo is the mark fans know at a glance: the NFL's helmet logos, and in the MLB mostly the cap marks ("NY", "TB"), which MLB itself uses on scoreboards and standings.
 - The game must work without logos: if an image is missing, show a circle with the team's colors and abbreviation.
 - A short disclaimer is in the footer of the home and challenge screens (where people arrive from a shared link), linking to the full text.
 - The project is free and non-commercial. Adding ads, sponsorship or paid features requires revisiting the use of logos first.
