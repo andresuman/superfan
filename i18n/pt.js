@@ -78,7 +78,7 @@ export default {
   allGames: 'Ver todos os desafios',
   quit: 'Sair',
   copied: 'Copiado! Cole na conversa.',
-  shareFailed: 'Não deu para compartilhar.',
+  shareFailed: 'Ops, não deu. Tente de novo.',
   sr: {
     tile: ({ game, level, score, total, medal, time, fresh }) =>
       [game, level, score == null ? fresh && 'novo' : `recorde ${score} de ${total}`, medal, time].filter(Boolean).join(', '),

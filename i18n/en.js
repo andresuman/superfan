@@ -75,7 +75,7 @@ export default {
   allGames: 'See all challenges',
   quit: 'Quit',
   copied: 'Copied! Paste it in a chat.',
-  shareFailed: "Couldn't share.",
+  shareFailed: "Couldn't share. Try again.",
   sr: {
     tile: ({ game, level, score, total, medal, time, fresh }) =>
       [game, level, score == null ? fresh && 'new' : `best ${score} of ${total}`, medal, time].filter(Boolean).join(', '),
