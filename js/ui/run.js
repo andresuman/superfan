@@ -49,12 +49,13 @@ export function runControls(ctx, game, challenge, getRun) {
 
   // After a miss the right answer stays on screen for a moment; a tap skips it. Listening for the click (not the
   // touch start) keeps that same tap from also pressing a button on the end screen that appears under the finger.
+  // A tap on quit only quits: showing the end screen first would flash it before the home.
   function holdThenFinish() {
     stopClock();
-    const skip = () => {
+    const skip = (event) => {
       clearTimeout(hold);
       document.removeEventListener('click', skip, true);
-      if (onScreen()) finish();
+      if (onScreen() && !event?.target.closest?.('.quit')) finish();
     };
     const hold = setTimeout(skip, MISS_HOLD);
     setTimeout(() => document.addEventListener('click', skip, true), 150);
