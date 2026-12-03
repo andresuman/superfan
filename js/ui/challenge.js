@@ -1,8 +1,8 @@
 import { medalFor, formatTime } from '../engine/results.js';
 import { challengeKicker } from '../engine/outcome.js';
-import { t, gameTitle } from '../i18n.js';
+import { t, gameTitle, gameDescription } from '../i18n.js';
 import { esc, setTitle } from './dom.js';
-import { icon } from './icons.js';
+import { icon, gameIcon } from './icons.js';
 import { topBar, footer, wireChrome } from './chrome.js';
 import { startRun } from './play.js';
 
@@ -19,9 +19,9 @@ export function renderChallenge(ctx, game, challenge) {
       ${topBar(ctx)}
       <div class="dare">
         <div class="dare-card">
-          ${icon(game.id, 'dare-icon')}
+          ${gameIcon(ctx.league, game.id, 'dare-icon')}
           <h1 class="dare-game">${esc(gameTitle(ctx.league, game.id))}</h1>
-          <p class="dare-rule">${esc(t().gameDescriptions[game.id])}</p>
+          <p class="dare-rule">${esc(gameDescription(ctx.league, game.id))}</p>
         </div>
         <p class="kicker">${esc(t()[challengeKicker(challenge.score, total)])}</p>
         <p class="num">${medal ? `<span class="num-medal">${medal.emoji}</span> ` : ''}${challenge.score}<span class="of">/${total}</span>${time}</p>

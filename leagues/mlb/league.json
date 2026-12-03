@@ -4,6 +4,9 @@
   "emoji": "⚾",
   "sport": "baseball",
   "icon": "baseball",
+  "gameIcons": {
+    "teams": "baseballHelmet"
+  },
   "conferences": [
     "AL",
     "NL"

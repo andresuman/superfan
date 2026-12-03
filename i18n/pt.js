@@ -11,7 +11,11 @@ export default {
   picker: { homeTitle: 'Superfan · Escolha seu esporte', headline: 'Escolha seu esporte', change: 'Trocar esporte' },
   // A league's own names for a game: in the MLB, the two conferences are the leagues (AL and NL).
   leagues: {
-    mlb: { games: { conferences: 'Ligas' }, gameTitles: { conferences: 'Desafio das Ligas' } },
+    mlb: {
+      games: { conferences: 'Ligas' },
+      gameTitles: { conferences: 'Desafio das Ligas' },
+      conferences: { AL: 'Liga Americana', NL: 'Liga Nacional' },
+    },
   },
   best: (score) => `Recorde ${score}`,
   play: 'Jogar',
@@ -31,8 +35,10 @@ export default {
   },
   ask: { teams: 'Qual é o time?', cities: 'De onde é o time?', stadiums: 'Quem joga aqui?', divisions: 'Qual é a divisão?', draft: 'Quem draftou?' },
   // Draft: the pick under the player's name, and the end-screen line.
-  draftPick: ({ position, year, pick }) => `${position} · ${year} · ${pick}ª escolha`,
-  draftContext: (team) => `${team.draft.player} · ${team.draft.position} · ${team.location} ${team.name} · ${team.draft.year}, ${team.draft.pick}ª escolha`,
+  // The pick stays on one line (no-break spaces); the end line names the team that made the pick (`draft.team`, when
+  // it was called differently then: "Florida Marlins").
+  draftPick: ({ position, year, pick }) => `${position} · ${year} · ${pick}ª\u00a0escolha\u00a0geral`,
+  draftContext: (team, teamName) => `${team.draft.player} · ${team.draft.position} · ${team.draft.team ?? teamName} · ${team.draft.year}, ${team.draft.pick}ª\u00a0escolha\u00a0geral`,
   // Conferences: one board per conference, the divisions built from its logos.
   board: {
     label: (conference, n, of) => `${conference} · ${n} de ${of}`,
@@ -55,7 +61,9 @@ export default {
   vsFriend: (diff) => `${diff > 0 ? '+' : '−'}${Math.abs(diff)} vs desafiante`,
   // A tie on score is decided on time, so both times show: yours first, then the friend's.
   // The headline already says who won.
-  tie: (mine, theirs) => (mine === theirs ? `Empate · ${mine}` : `Empate · ${mine} × ${theirs}`),
+  // On the gold screen there is no headline, so the chip says who won (won: true or false).
+  tie: (mine, theirs, won) =>
+    won === undefined ? (mine === theirs ? `Empate · ${mine}` : `Empate · ${mine} × ${theirs}`) : `${won ? 'Ganhou' : 'Perdeu'} no tempo · ${mine} × ${theirs}`,
   superfan: 'Você é Superfan!',
   perfectScore: (score) => `Gabaritou: ${score}`,
   faster: 'Consegue mais rápido?',

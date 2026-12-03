@@ -2,7 +2,7 @@ import { games } from '../engine/games.js';
 import { medalFor, formatTime } from '../engine/results.js';
 import { t, sportText, gameName } from '../i18n.js';
 import { esc, setTitle } from './dom.js';
-import { icon } from './icons.js';
+import { icon, gameIcon } from './icons.js';
 import { topBar, footer, wireChrome } from './chrome.js';
 import { bestFor, wasPlayed } from './records.js';
 
@@ -54,7 +54,7 @@ export function renderHome(ctx) {
           <a class="tile game-${g.id}" href="${ctx.urlFor(league.id, g.id)}" data-nav style="--i:${i}" aria-label="${esc(tileLabel(league, g, bests[i], total, fresh[i]))}">
             ${fresh[i] ? `<span class="sticker">${esc(t().new)}</span>` : ''}
             <span class="level">${esc(t().levels[g.level])} ${pips(g.level)}</span>
-            ${icon(g.id, 'tile-bg')}
+            ${gameIcon(league, g.id, 'tile-bg')}
             <span class="tile-name">${esc(gameName(league, g.id))}</span>
             ${pill(bests[i], total)}
           </a>`,

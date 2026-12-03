@@ -40,6 +40,11 @@ const ASKS = {
   draft: { en: (n) => `name the team that drafted each of ${n} famous players`, pt: 'acerte quem draftou cada craque' },
 };
 
+// A league's own wording for what a game asks (baseball says "ballpark").
+const LEAGUE_ASKS = {
+  mlb: { stadiums: { en: () => 'name the team that plays in each ballpark' } },
+};
+
 const named = (strings, league, key, id) => strings.leagues?.[league]?.[key]?.[id] ?? strings[key][id];
 const list = (items, and) => `${items.slice(0, -1).join(', ')} ${and} ${items.at(-1)}`;
 
@@ -56,7 +61,7 @@ function copyFor(league, sport, previewId, n) {
   }
   return {
     title: `${named(enStrings, league, 'gameTitles', previewId)} · ${named(ptStrings, league, 'gameTitles', previewId)}`,
-    description: `${words.en}: ${ASKS[previewId].en(n)}. · ${words.ptLong ?? words.pt}: ${ASKS[previewId].pt}.`,
+    description: `${words.en}: ${(LEAGUE_ASKS[league]?.[previewId] ?? ASKS[previewId]).en(n)}. · ${words.ptLong ?? words.pt}: ${ASKS[previewId].pt}.`,
   };
 }
 

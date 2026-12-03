@@ -47,6 +47,15 @@ export function gameTitle(league, gameId) {
   return strings[current].leagues?.[league.id]?.gameTitles?.[gameId] ?? strings[current].gameTitles[gameId];
 }
 
+export function gameDescription(league, gameId) {
+  return strings[current].leagues?.[league.id]?.gameDescriptions?.[gameId] ?? strings[current].gameDescriptions[gameId];
+}
+
+// A conference as shown on a board's label: its name in the league's own words ("Liga Americana"), or its code.
+export function conferenceName(league, code) {
+  return strings[current].leagues?.[league.id]?.conferences?.[code] ?? code;
+}
+
 // Only a choice made with the toggle is saved; otherwise the game keeps following the device language.
 export function setLang(code) {
   current = code;

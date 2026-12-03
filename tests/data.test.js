@@ -41,6 +41,7 @@ for (const league of leagues) {
 
   test(`${league}: the league's sport icon exists`, () => {
     if (info.icon) assert.ok(!icon(info.icon).includes('undefined'), `unknown icon ${info.icon}`);
+    for (const [game, name] of Object.entries(info.gameIcons ?? {})) assert.ok(!icon(name).includes('undefined'), `unknown icon ${name} for ${game}`);
   });
 
   test(`${league}: ids and full names are unique`, () => {

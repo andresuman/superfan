@@ -18,6 +18,7 @@ export function renderPicker(ctx) {
           <a class="sport-card" href="${ctx.urlFor(l.id)}" data-nav style="--i:${i}">
             ${icon(l.icon, 'sport-icon')}
             <span class="sport-name">${esc(t().sports[l.sport].name)}</span>
+            ${icon('caret', 'sport-go')}
           </a>`,
           )
           .join('')}

@@ -2,7 +2,7 @@ import { games } from '../engine/games.js';
 import { medalFor, formatTime, shareCase } from '../engine/results.js';
 import { headline, againKind, nextGame as pickNextGame } from '../engine/outcome.js';
 import { challengeHash, beatsChallenge } from '../engine/challenge.js';
-import { contextLine, placeLine } from '../engine/teams.js';
+import { contextLine, placeLine, fullName } from '../engine/teams.js';
 import { isPerfect } from '../engine/run.js';
 import { t, divisionName, gameName, gameTitle } from '../i18n.js';
 import { shareOrCopy } from '../share.js';
@@ -16,7 +16,7 @@ import { shownLabel } from './run.js';
 // Conferences: the tapped team with its real division, then the whole division that was open.
 function missedBoardCard(ctx, run) {
   const { team, division } = run.missed;
-  const members = ctx.league.teams.filter((o) => o.division === division).map((o) => esc(o.name));
+  const members = ctx.league.teams.filter((o) => o.division === division).map((o) => o.name).sort().map(esc);
   return `
     <div class="missed">
       ${teamLogo(ctx, team)}
@@ -36,10 +36,12 @@ function missedCard(ctx, game, run) {
     card === 'division'
       ? `<p class="ctx">${ctx.league.teams
           .filter((o) => o.division === team.division)
-          .map((o) => esc(o.name))
+          .map((o) => o.name)
+          .sort()
+          .map(esc)
           .join(' · ')}</p>`
       : '';
-  const line = card === 'draft' ? t().draftContext(team) : card === 'division' ? placeLine(team) : contextLine(team, divisionName(team.division));
+  const line = card === 'draft' ? t().draftContext(team, fullName(team)) : card === 'division' ? placeLine(team) : contextLine(team, divisionName(team.division));
   return `
     <div class="missed">
       ${teamLogo(ctx, team)}
@@ -108,7 +110,7 @@ export function renderEnd(ctx, game, run, challenge) {
   };
 
   const diff = challenge && run.score - challenge.score;
-  const vsFriend = challenge ? `<span class="chip">${esc(diff === 0 ? t().tie(formatTime(run.timeMs), formatTime(challenge.timeMs)) : t().vsFriend(diff))}</span>` : '';
+  const vsFriend = challenge ? `<span class="chip">${esc(diff === 0 ? t().tie(formatTime(run.timeMs), formatTime(challenge.timeMs), perfect ? won : undefined) : t().vsFriend(diff))}</span>` : '';
   const recordChip = record && !recordHeadline ? `<span class="chip record">${icon('trophy')} ${esc(t().newRecord)}</span>` : '';
   const time = run.score > 0 && run.timeMs >= 1000 ? formatTime(run.timeMs) : '';
   const meta = [medal && `${medal.emoji} <span class="medal-name">${esc(t().medals[medal.id])}</span>`, time].filter(Boolean).join(' · ');

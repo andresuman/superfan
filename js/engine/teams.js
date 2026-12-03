@@ -1,5 +1,7 @@
+// A team's full name: place and name ("Boston Red Sox"), unless the data gives one (the Athletics, whose official name
+// has no place).
 export function fullName(team) {
-  return `${team.location} ${team.name}`;
+  return team.fullName ?? `${team.location} ${team.name}`;
 }
 
 // The team and where it plays, without the division (when the division is already on screen).
