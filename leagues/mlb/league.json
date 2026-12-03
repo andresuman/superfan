@@ -5,7 +5,7 @@
   "sport": "baseball",
   "icon": "baseball",
   "gameIcons": {
-    "teams": "baseballHelmet"
+    "teams": "baseballCap"
   },
   "conferences": [
     "AL",

@@ -188,7 +188,7 @@ All six are generated from the same league data. Each is a "challenge" with a on
 
 ## Data
 
-`leagues/index.json` lists the leagues on the start page, in order, with their sport and icon. One file per league: `leagues/<league>/teams.json`, plus `leagues/<league>/league.json` for league-level structure (conferences, divisions, display name, emoji, sport and sport icon, and `gameIcons` when a game's icon differs in that sport: the MLB's Teams tile is a batting helmet). The sport sets the words that name it (the home headline, link previews); a league can also give a game its own name in the UI language files (`leagues.<league>.games` / `.gameTitles`), when the league calls the thing differently.
+`leagues/index.json` lists the leagues on the start page, in order, with their sport and icon. One file per league: `leagues/<league>/teams.json`, plus `leagues/<league>/league.json` for league-level structure (conferences, divisions, display name, emoji, sport and sport icon, and `gameIcons` when a game's icon differs in that sport: the MLB's Teams tile is a baseball cap). The sport sets the words that name it (the home headline, link previews); a league can also give a game its own name in the UI language files (`leagues.<league>.games` / `.gameTitles`), when the league calls the thing differently.
 
 Each team entry:
 
