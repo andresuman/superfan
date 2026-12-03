@@ -32,6 +32,7 @@ js/engine/              game logic: pure functions, no DOM (run.js: question gam
 js/ui/                  screens (run.js: what both game formats share while a run is on screen)
 js/                     entry point, routing, storage, i18n, share
 i18n/                   UI strings (en, pt)
+leagues/                index.json (the leagues on the start page)
 leagues/<league>/       league.json and teams.json
 assets/                 logos, link preview images, icon
 css/, fonts/

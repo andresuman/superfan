@@ -13,7 +13,7 @@ import pt from '../i18n/pt.js';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 // The quiz's name per sport (league.json "sport"), in both languages: previews are bilingual.
-const QUIZ = { football: 'Football quiz · Quiz de futebol americano' };
+const QUIZ = { football: 'Football quiz · Quiz de futebol americano', baseball: 'Baseball quiz · Quiz de beisebol' };
 const root = new URL('../', import.meta.url);
 const file = (path) => new URL(path, root);
 
@@ -59,8 +59,32 @@ const homePage = (league) => `<style>${base}</style>
     .join('')}</div>
 </div>`;
 
+// The start page's preview: the wordmark, "pick your sport" in both languages and one card per sport, by sport name
+// and icon only (no league names or logos).
+const sportsList = JSON.parse(readFileSync(file('leagues/index.json'), 'utf8'));
+const pickerPage = `<style>${base}</style>
+<div style="height:100%;background:#f7f5f0;color:#15171a;padding:60px 72px;display:grid;grid-template-columns:1fr 440px;gap:56px;align-items:center">
+  <div><div class="d" style="font-size:60px;letter-spacing:2px">SUPER<span style="color:#c2410c">FAN</span></div>
+    <div class="d" style="font-size:96px;line-height:1;margin-top:28px">${en.picker.headline}</div>
+    <div class="d" style="font-size:52px;line-height:1.05;color:#4b4f56;margin-top:18px">${pt.picker.headline}</div>
+    <div style="display:inline-block;margin-top:34px;background:#15171a;color:#fff;border-radius:99px;padding:10px 24px;font-size:26px;font-weight:700;letter-spacing:.04em">Free · Grátis</div></div>
+  <div style="display:grid;gap:22px">${sportsList
+    .map(
+      (l) => `
+    <div style="background:#fff;border-radius:28px;height:170px;padding:0 36px;display:flex;align-items:center;gap:28px;box-shadow:inset 0 0 0 3px #e6e2d9,0 6px 0 rgba(60,40,20,.14)">
+      <div style="font-size:92px;color:#c2410c;display:flex">${icon(l.icon)}</div>
+      <div><div class="d" style="font-size:60px;line-height:1">${en.sports[l.sport].name}</div><div class="d" style="font-size:38px;line-height:1;color:#6a665e;margin-top:6px">${pt.sports[l.sport].name}</div></div></div>`,
+    )
+    .join('')}</div>
+</div>`;
+
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+await page.setContent(pickerPage);
+await page.evaluate(() => document.fonts.ready);
+await page.screenshot({ path: file('assets/og/home.png').pathname });
+console.log('wrote assets/og/home.png');
+
 const leagueIds = readdirSync(file('leagues/'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
 for (const id of leagueIds) {
   const league = JSON.parse(readFileSync(file(`leagues/${id}/league.json`), 'utf8'));

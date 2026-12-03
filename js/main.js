@@ -4,13 +4,14 @@ import { renderHome } from './ui/home.js';
 import { startRun } from './ui/play.js';
 import { renderChallenge } from './ui/challenge.js';
 import { renderLoadError } from './ui/error.js';
+import { renderPicker } from './ui/picker.js';
 import { clearToast } from './ui/dom.js';
 
 // The site root is one folder above this file, so the app works at / locally and at /superfan/ on GitHub Pages.
 const root = new URL('../', import.meta.url);
 const app = document.querySelector('#app');
 const leagues = new Map();
-const defaultLeague = document.documentElement.dataset.league;
+let leagueList = null;
 
 // Until the first screen is drawn, a failure shows the load-error screen instead of leaving "Loading…".
 // render() catches its own failures; this catches the rest. Errors from other origins (the analytics
@@ -34,16 +35,28 @@ async function loadLeague(id) {
   return leagues.get(id);
 }
 
-// Paths: '' (default league home), '<league>/' (home) and '<league>/<game>/' (a run).
+// The leagues on the start page, in order (leagues/index.json).
+async function loadLeagueList() {
+  if (!leagueList) {
+    const r = await fetch(new URL('leagues/index.json', root));
+    if (!r.ok) throw new Error('No league list');
+    leagueList = await r.json();
+  }
+  return leagueList;
+}
+
+// Paths: '' (the start page: pick a sport), '<league>/' (home) and '<league>/<game>/' (a run).
 function route() {
   const parts = location.pathname
     .slice(new URL(root).pathname.length)
     .split('/')
     .filter((part) => part && part !== 'index.html');
-  return { leagueId: parts[0] ?? defaultLeague, gameId: parts[1] ?? null };
+  return { leagueId: parts[0] ?? null, gameId: parts[1] ?? null };
 }
 
+// No league: the start page.
 export function urlFor(leagueId, gameId) {
+  if (!leagueId) return root.href;
   return new URL(gameId ? `${leagueId}/${gameId}/` : `${leagueId}/`, root).href;
 }
 
@@ -59,14 +72,15 @@ let renderedHref = '';
 export async function render() {
   renderedHref = location.href;
   const { leagueId, gameId } = route();
+  if (!leagueId) return renderStart();
   let league;
   try {
     league = await loadLeague(leagueId);
   } catch (error) {
-    // An unknown league goes to the default league's home; anything else (a dropped connection) gets a retry,
-    // keeping the address and any challenge in it.
-    if (error.missing && leagueId !== defaultLeague) {
-      history.replaceState(null, '', urlFor(defaultLeague));
+    // An unknown league goes to the start page; anything else (a dropped connection) gets a retry, keeping the
+    // address and any challenge in it.
+    if (error.missing) {
+      history.replaceState(null, '', urlFor(null));
       return render();
     }
     return renderLoadError(app, render);
@@ -85,6 +99,26 @@ export async function render() {
       if (challenge) renderChallenge(ctx, game, challenge);
       else startRun(ctx, game);
     }
+    rendered = true;
+  } catch (error) {
+    if (rendered) throw error;
+    renderLoadError(app, render);
+  }
+}
+
+// The start page, where the player picks a sport.
+async function renderStart() {
+  let list;
+  try {
+    list = await loadLeagueList();
+  } catch {
+    return renderLoadError(app, render);
+  }
+  window.scrollTo(0, 0);
+  clearToast();
+  document.querySelector('.about')?.remove();
+  try {
+    renderPicker({ app, root, league: null, leagues: list, navigate, urlFor, render });
     rendered = true;
   } catch (error) {
     if (rendered) throw error;

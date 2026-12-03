@@ -1,0 +1,37 @@
+{
+  "id": "mlb",
+  "name": "MLB",
+  "emoji": "⚾",
+  "sport": "baseball",
+  "icon": "baseball",
+  "conferences": [
+    "AL",
+    "NL"
+  ],
+  "divisions": [
+    {
+      "name": "AL East",
+      "conference": "AL"
+    },
+    {
+      "name": "AL Central",
+      "conference": "AL"
+    },
+    {
+      "name": "AL West",
+      "conference": "AL"
+    },
+    {
+      "name": "NL East",
+      "conference": "NL"
+    },
+    {
+      "name": "NL Central",
+      "conference": "NL"
+    },
+    {
+      "name": "NL West",
+      "conference": "NL"
+    }
+  ]
+}

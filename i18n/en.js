@@ -1,7 +1,14 @@
 export default {
   // What depends on the league's sport (league.json "sport").
   sports: {
-    football: { homeTitle: 'Superfan · Pick your football challenge', headline: 'Pick your football challenge' },
+    football: { name: 'Football', homeTitle: 'Superfan · Pick your football challenge', headline: 'Pick your football challenge' },
+    baseball: { name: 'Baseball', homeTitle: 'Superfan · Pick your baseball challenge', headline: 'Pick your baseball challenge' },
+  },
+  // The start page, where the player picks a sport.
+  picker: { homeTitle: 'Superfan · Pick your sport', headline: 'Pick your sport', change: 'Change sport' },
+  // A league's own names for a game: in the MLB, the two conferences are the leagues (AL and NL).
+  leagues: {
+    mlb: { games: { conferences: 'Leagues' }, gameTitles: { conferences: 'Leagues Challenge' } },
   },
   best: (score) => `Best ${score}`,
   play: 'Play',

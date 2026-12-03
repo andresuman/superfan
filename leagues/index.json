@@ -1,0 +1,12 @@
+[
+  {
+    "id": "nfl",
+    "sport": "football",
+    "icon": "football"
+  },
+  {
+    "id": "mlb",
+    "sport": "baseball",
+    "icon": "baseball"
+  }
+]

@@ -143,6 +143,20 @@ h1:focus { outline: none; }
    "Play" pill, so it never covers anything tappable. */
 .sticker { position: absolute; top: 0; right: 0; background: var(--sticker); color: var(--ink); font-weight: 800; font-size: 0.625rem; letter-spacing: 0.06em; padding: 0.25rem 0.5rem; border-radius: 0 0 0 0.5rem; }
 
+/* Start page: one card per sport */
+.sports { display: grid; gap: var(--gap); margin-bottom: auto; }
+.sport-card {
+  display: flex; align-items: center; gap: 1rem; min-height: 6.5rem; padding: 1rem 1.25rem;
+  background: var(--surface); border-radius: var(--radius); box-shadow: inset 0 0 0 1.5px var(--line), 0 2px 0 rgb(60 40 20 / 0.14);
+  animation: pop 180ms calc(var(--i) * 40ms) both;
+}
+.sport-card:active { transform: scale(0.98); }
+.sport-icon { font-size: 3.25rem; color: #c2410c; }
+.sport-name { font-family: var(--display); font-weight: 700; font-size: 2rem; line-height: 1; }
+/* Small on screen, with a 48 px tap area (::after), so the home still fits a 320×568 screen. */
+.change-sport { position: relative; align-self: center; display: inline-flex; align-items: center; gap: 0.35rem; min-height: 1.75rem; padding: 0 0.75rem; font-weight: 700; font-size: 0.85rem; color: var(--muted); }
+.change-sport::after { content: ''; position: absolute; inset: -0.6rem 0; }
+
 /* Question */
 .bar { display: flex; align-items: center; gap: 0.6rem; padding-bottom: 1.25rem; }
 .quit { flex: none; width: 3rem; height: 3rem; display: grid; place-items: center; font-size: 1.2rem; color: var(--muted); border-radius: 99px; }
@@ -321,6 +335,8 @@ h1:focus { outline: none; }
 /* Short screens (e.g. 320×568): tighten spacing so everything still fits without scrolling. */
 @media (max-height: 620px) {
   .headline { font-size: 1.35rem; margin: 0.6rem 0 0.5rem; }
+  .tiles { min-height: 20rem; }
+  .tile { padding: 0.7rem 0.85rem; }
   .tile-name { font-size: 1.45rem; }
   .bar { padding-bottom: 1.1rem; }
   .prompt { gap: 0.45rem; }
