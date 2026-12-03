@@ -59,8 +59,9 @@ h1:focus { outline: none; }
 
 /* Shared pieces */
 .top { display: flex; justify-content: space-between; align-items: center; }
-.wordmark { font-family: var(--display); font-weight: 700; font-size: 1.65rem; letter-spacing: 0.02em; }
-.wordmark span { color: #c2410c; }
+.wordmark { display: inline-flex; align-items: center; font-family: var(--display); font-weight: 700; font-size: 1.65rem; letter-spacing: 0.02em; }
+/* The brand: "FAN" on a yellow tag, tilted like a sticker stuck on by hand. It is no sport's color and no game's. */
+.wordmark .tag { display: inline-block; margin-left: 0.1em; padding: 0.02em 0.14em 0; border-radius: 0.1em; background: var(--sticker); color: var(--ink); line-height: 1; transform: rotate(-4deg); }
 .lang { position: relative; min-height: 2.5rem; padding: 0 0.5rem; border: 0; background: none; font-size: 0.8rem; color: var(--muted); }
 .lang b { color: var(--ink); font-weight: 800; }
 .lang::after { content: ''; position: absolute; inset: -0.25rem 0; } /* 48 px touch target */
