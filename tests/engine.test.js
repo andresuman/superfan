@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { games, findGame } from '../js/engine/games.js';
 import { newRun, current, answer, isPerfect } from '../js/engine/run.js';
 import { newBoardRun, currentBoard, remaining, place, nextBoard, boardDone } from '../js/engine/board.js';
@@ -14,7 +14,12 @@ import { load, save } from '../js/storage.js';
 import { saveResult, bestFor } from '../js/ui/records.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
-const nfl = { ...read('leagues/nfl/league.json'), teams: read('leagues/nfl/teams.json') };
+const leagueOf = (id) => ({ ...read(`leagues/${id}/league.json`), teams: read(`leagues/${id}/teams.json`) });
+const nfl = leagueOf('nfl');
+// Every league folder: the rules that hold for any league run on all of them.
+const leagues = readdirSync(new URL('../leagues/', import.meta.url), { withFileTypes: true })
+  .filter((d) => d.isDirectory())
+  .map((d) => leagueOf(d.name));
 
 const seed = (n) => n.toString(36);
 // Games with questions and 4 options; the board game (Conferences) has its own tests below.
@@ -24,21 +29,21 @@ const questionGames = games.filter((g) => g.format !== 'board');
 const alsoRight = {
   teams: (team, o) => o.key === team.id,
   cities: (team, o) => o.key === team.location,
-  stadiums: (team, o) => nfl.teams.find((t) => t.id === o.key).stadium === team.stadium,
+  stadiums: (team, o, league) => league.teams.find((t) => t.id === o.key).stadium === team.stadium,
   divisions: (team, o) => o.key === team.division,
   draft: (team, o) => o.key === team.id,
 };
 
-for (const game of questionGames) {
-  test(`${game.id}: every team once, 4 distinct options, exactly one right answer (500 runs)`, () => {
+for (const league of leagues) for (const game of questionGames) {
+  test(`${league.id} ${game.id}: every team once, 4 distinct options, exactly one right answer (500 runs)`, () => {
     for (let n = 1; n <= 500; n++) {
-      const run = newRun(game, nfl, seed(n));
-      assert.deepEqual(run.questions.map((q) => q.team.id).sort(), nfl.teams.map((t) => t.id).sort());
+      const run = newRun(game, league, seed(n));
+      assert.deepEqual(run.questions.map((q) => q.team.id).sort(), league.teams.map((t) => t.id).sort());
       for (const q of run.questions) {
         assert.equal(q.options.length, 4);
         assert.equal(new Set(q.options.map((o) => o.key)).size, 4, `seed ${n}: repeated option`);
         assert.equal(new Set(q.options.map((o) => o.label)).size, 4, `seed ${n}: repeated label`);
-        const right = q.options.filter((o) => alsoRight[game.id](q.team, o));
+        const right = q.options.filter((o) => alsoRight[game.id](q.team, o, league));
         assert.equal(right.length, 1, `seed ${n}: ${q.team.id} has ${right.length} right answers`);
         assert.equal(right[0].key, q.answer.key);
       }
@@ -456,5 +461,27 @@ test('every game declares how it is shown with known values only (the screens ne
   for (const file of ['play', 'board', 'end', 'challenge', 'home', 'run']) {
     const src = readFileSync(new URL(`../js/ui/${file}.js`, import.meta.url), 'utf8');
     assert.doesNotMatch(src, /game\.id ===/, `js/ui/${file}.js tests a game id`);
+  }
+});
+
+test('every league: a perfect Conferences run places every team', () => {
+  for (const league of leagues) {
+    for (let n = 1; n <= 20; n++) {
+      const run = playPerfect(newBoardRun(conferences, league, seed(n)));
+      assert.equal(run.score, league.teams.length, `${league.id} seed ${n}`);
+      assert.ok(isPerfect(run));
+    }
+  }
+});
+
+test('every league: its sport has words in both languages, and any game name it overrides exists', () => {
+  for (const league of leagues) {
+    for (const strings of [en, pt]) {
+      const sport = strings.sports[league.sport];
+      assert.ok(sport?.headline && sport?.homeTitle, `${league.id}: no sport text for ${league.sport}`);
+      for (const key of ['games', 'gameTitles']) {
+        for (const id of Object.keys(strings.leagues?.[league.id]?.[key] ?? {})) assert.ok(findGame(id), `${league.id}: unknown game ${id}`);
+      }
+    }
   }
 });

@@ -32,6 +32,21 @@ export function divisionName(name) {
   return directions[last] ? [...words.slice(0, -1), directions[last]].join(' ') : name;
 }
 
+// The words that depend on the league's sport ("futebol americano").
+export function sportText(league) {
+  return strings[current].sports[league.sport];
+}
+
+// A game's short name and challenge title. A league may name a game its own way (in the MLB, Conferences are
+// "Leagues"): `leagues.<league id>.games` / `.gameTitles` in the language file override the defaults.
+export function gameName(league, gameId) {
+  return strings[current].leagues?.[league.id]?.games?.[gameId] ?? strings[current].games[gameId];
+}
+
+export function gameTitle(league, gameId) {
+  return strings[current].leagues?.[league.id]?.gameTitles?.[gameId] ?? strings[current].gameTitles[gameId];
+}
+
 // Only a choice made with the toggle is saved; otherwise the game keeps following the device language.
 export function setLang(code) {
   current = code;

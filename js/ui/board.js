@@ -1,7 +1,7 @@
 import { newBoardRun, currentBoard, placedIds, place, nextBoard, boardDone } from '../engine/board.js';
 import { newSeed } from '../engine/random.js';
 import { fullName } from '../engine/teams.js';
-import { t, divisionName } from '../i18n.js';
+import { t, divisionName, gameTitle } from '../i18n.js';
 import { esc, announce, clearToast, setTitle, reducedMotion } from './dom.js';
 import { icon } from './icons.js';
 import { bestFor } from './records.js';
@@ -34,7 +34,7 @@ export function startBoard(ctx, game, challenge = null) {
   const $ = (sel) => ctx.app.querySelector(sel);
 
   function renderShell() {
-    setTitle(`${t().gameTitles[game.id]} · Superfan`);
+    setTitle(`${gameTitle(ctx.league, game.id)} · Superfan`);
     ctx.app.innerHTML = `
       <section class="screen play board-play game-${game.id}" data-seed="${state.run.seed}">
         ${progressBar({ score: state.run.score, total, target, timeMs: state.run.timeMs })}
@@ -94,7 +94,7 @@ export function startBoard(ctx, game, challenge = null) {
       const team = row.teams[i];
       return team ? `<span class="slot" data-id="${esc(team.id)}">${teamLogo(ctx, team)}</span>` : '<span class="slot empty"></span>';
     }).join('');
-    return `<div class="row ${full ? 'done' : 'open'}" data-division="${esc(row.division)}"><span class="row-name">${esc(divisionName(row.division))}</span><span class="slots">${slots}</span></div>`;
+    return `<div class="row ${full ? 'done' : 'open'}" data-division="${esc(row.division)}"><span class="row-name">${esc(divisionName(row.division))}</span><span class="slots" style="--slots:${size}">${slots}</span></div>`;
   }
 
   function renderRows(fresh = null) {

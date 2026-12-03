@@ -2,8 +2,10 @@
 const seus = (n) => (n === 1 ? 'seu 1 acerto' : `seus ${n} acertos`);
 
 export default {
-  homeTitle: 'Superfan · Escolha seu desafio de futebol americano',
-  headline: 'Escolha seu desafio de futebol americano',
+  // What depends on the league's sport (league.json "sport").
+  sports: {
+    football: { homeTitle: 'Superfan · Escolha seu desafio de futebol americano', headline: 'Escolha seu desafio de futebol americano' },
+  },
   best: (score) => `Recorde ${score}`,
   play: 'Jogar',
   new: 'NOVO',
