@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { games, findGame } from '../js/engine/games.js';
 import { newRun, current, answer, isPerfect } from '../js/engine/run.js';
 import { newBoardRun, currentBoard, remaining, place, nextBoard, boardDone } from '../js/engine/board.js';
-import { headline, againKind, nextGame, challengeKicker } from '../js/engine/outcome.js';
+import { headline, againKind, challengeKicker } from '../js/engine/outcome.js';
 import { medalFor, medalThreshold, nextMedal, isBetter, formatTime, shareCase } from '../js/engine/results.js';
 import en from '../i18n/en.js';
 import pt from '../i18n/pt.js';
@@ -432,23 +432,13 @@ test('end headline: challenge first, then the medal ladder; a new best replaces 
   assert.deepEqual(h(15, null, true), { key: 'good' }, 'a medal reaction stays; the best shows as a chip');
 });
 
-test('again button: plain run, revenge after a loss, rematch after a win', () => {
+test('again button: plain run, revenge after a loss, again after a win', () => {
   const friend = { score: 10, timeMs: 60_000, seed: 'x' };
   assert.equal(againKind({ score: 3, timeMs: 1 }, null), 'again');
   assert.equal(againKind({ score: 9, timeMs: 1 }, friend), 'rematch');
   assert.equal(againKind({ score: 10, timeMs: 70_000 }, friend), 'rematch', 'a tie lost on time');
-  assert.equal(againKind({ score: 11, timeMs: 1 }, friend), 'rematchWon');
-  for (const strings of [en, pt]) for (const k of ['again', 'rematch', 'rematchWon']) assert.ok(strings[k], k);
-});
-
-test('next game: the next in order; after a gold, the next one without a gold yet', () => {
-  const ids = (g) => g.id;
-  const gold = new Set(['teams', 'cities']);
-  const hasGold = (id) => gold.has(id);
-  assert.equal(ids(nextGame(games, findGame('stadiums'), false, hasGold)), 'conferences');
-  assert.equal(ids(nextGame(games, findGame('draft'), false, hasGold)), 'teams', 'wraps around');
-  assert.equal(ids(nextGame(games, findGame('draft'), true, hasGold)), 'stadiums', 'skips games already gold');
-  assert.equal(ids(nextGame(games, findGame('draft'), true, () => true)), 'teams', 'all gold: the next in order');
+  assert.equal(againKind({ score: 11, timeMs: 1 }, friend), 'again');
+  for (const strings of [en, pt]) for (const k of ['again', 'rematch']) assert.ok(strings[k], k);
 });
 
 test('challenge screen: a perfect score is a time to beat', () => {

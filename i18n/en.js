@@ -50,10 +50,7 @@ export default {
   newRecord: 'New best!',
   again: 'Again',
   rematch: 'Rematch',
-  // In a challenge already won, playing the same run again.
-  rematchWon: 'Rematch',
   challenge: 'Challenge',
-  challengeFriends: 'Challenge friends',
   home: 'Home',
   vsFriend: (diff) => `${diff > 0 ? '+' : '−'}${Math.abs(diff)} vs your friend`,
   // A tie on score is decided on time, so both times show: yours first, then the friend's.

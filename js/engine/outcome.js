@@ -23,18 +23,9 @@ export function headline(run, total, challenge, record) {
   return { key: run.score >= 5 ? 'warm' : 'start' };
 }
 
-// The Again button: a plain new run, or, in a challenge, the same run again (a revenge only after a loss).
+// The Again button: a plain new run, or, in a challenge, the same run again. It reads as a revenge only after a loss.
 export function againKind(run, challenge) {
-  if (!challenge) return 'again';
-  return beatsChallenge(run, challenge) ? 'rematchWon' : 'rematch';
-}
-
-// The next game to offer: the next one in order; after a gold (perfect), the next one without a gold yet, so a
-// perfect run never sends the player back to a game already mastered. hasGold(gameId) reads the records.
-export function nextGame(games, game, perfect, hasGold) {
-  const at = games.indexOf(game);
-  const after = [...games.slice(at + 1), ...games.slice(0, at)];
-  return (perfect && after.find((g) => !hasGold(g.id))) || after[0];
+  return challenge && !beatsChallenge(run, challenge) ? 'rematch' : 'again';
 }
 
 // A perfect score can only be beaten on time.
