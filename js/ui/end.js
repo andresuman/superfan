@@ -106,7 +106,9 @@ export function renderEnd(ctx, game, run, challenge) {
     });
     // The link goes alone on the last line: messaging apps build the preview from it.
     const text = `${league.emoji} ${sentence}\n${ctx.urlFor(league.id, game.id)}${challengeHash(run)}`;
-    if ((await shareOrCopy(text)) === 'copied') toast(t().copied);
+    const result = await shareOrCopy(text);
+    if (result === 'copied') toast(t().copied);
+    if (result === 'failed') toast(t().shareFailed);
   };
 
   const diff = challenge && run.score - challenge.score;

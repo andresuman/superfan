@@ -97,6 +97,8 @@ h1:focus { outline: none; }
 /* Above the end screen's buttons and home button, which sit at the bottom. */
 .toast {
   position: fixed; left: 50%; bottom: max(9.5rem, calc(env(safe-area-inset-bottom) + 9.5rem)); transform: translateX(-50%);
+  /* Centered with left: 50%, a box may only take half the screen: max-content keeps a short message on one line. */
+  width: max-content; max-width: calc(100vw - 2rem); text-align: center;
   background: var(--ink); color: #fff; padding: 0.6rem 1.1rem; border-radius: 99px; font-weight: 700; z-index: 10;
   animation: toast 1.8s both;
 }
