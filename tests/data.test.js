@@ -28,7 +28,7 @@ for (const league of leagues) {
       const d = t.draft;
       assert.ok(d, `${t.id} has no draft pick`);
       assert.ok(typeof d.player === 'string' && d.player.trim() === d.player && d.player, `${t.id}: player`);
-      assert.match(d.position, /^[A-Z]{1,3}$/, `${t.id}: position`);
+      assert.match(d.position, /^[A-Z0-9]{1,3}$/, `${t.id}: position`);
       assert.ok(Number.isInteger(d.year) && d.year >= 1936 && d.year <= new Date().getFullYear(), `${t.id}: year`);
       assert.ok(Number.isInteger(d.pick) && d.pick > 0 && d.pick < 500, `${t.id}: pick`);
     }
@@ -79,3 +79,13 @@ for (const league of leagues) {
     }
   });
 }
+
+test('the start page lists every league folder once, with its sport and icon', () => {
+  const list = read('leagues/index.json');
+  assert.deepEqual(list.map((l) => l.id).sort(), [...leagues].sort());
+  for (const l of list) {
+    const info = read(`leagues/${l.id}/league.json`);
+    assert.equal(l.sport, info.sport, `${l.id}: sport`);
+    assert.equal(l.icon, info.icon, `${l.id}: icon`);
+  }
+});

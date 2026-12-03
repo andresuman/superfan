@@ -10,7 +10,6 @@ import ptStrings from '../i18n/pt.js';
 
 export const SITE = 'https://andresuman.github.io/superfan/';
 const sitePath = new URL(SITE).pathname; // '/superfan/' — the absolute prefix for the 404 page.
-const DEFAULT_LEAGUE = 'nfl';
 // If any part of the app fails to download (a dropped connection), the module never runs; the script
 // tag's error handler then shows the retry message, in both languages since i18n never loaded.
 const LOAD_FAILED = "document.getElementById('app').innerHTML='<section class=&quot;screen load-error&quot;><p>Couldn’t load the game. Check your connection. · Não foi possível carregar o jogo. Confira sua conexão.</p><button type=&quot;button&quot; class=&quot;btn primary&quot; onclick=&quot;location.reload()&quot;>Try again · Tentar de novo</button></section>'";
@@ -21,6 +20,14 @@ const root = new URL('../', import.meta.url);
 // challenge titles come from i18n, with a league's own names (MLB "Leagues"); the sport sets the quiz's name.
 const SPORTS = {
   football: { en: 'Football quiz', enA: 'A football quiz', pt: 'Quiz de futebol americano' },
+  // "baseball" once in the Portuguese description too: Brazilians type both words when they search.
+  baseball: { en: 'Baseball quiz', enA: 'A baseball quiz', pt: 'Quiz de beisebol', ptLong: 'Quiz de beisebol (baseball)' },
+};
+
+// The start page (pick a sport): it names the sports, never a league.
+const PICKER = {
+  title: 'Superfan · Pick your sport · Escolha seu esporte',
+  description: 'Free quiz games about football and baseball: teams, cities, stadiums, divisions and the draft. · Quiz grátis de futebol americano e beisebol: times, cidades, estádios, divisões e draft.',
 };
 
 // What each game asks, after "<Sport> quiz:". n: the league's team count.
@@ -37,18 +44,19 @@ const named = (strings, league, key, id) => strings.leagues?.[league]?.[key]?.[i
 const list = (items, and) => `${items.slice(0, -1).join(', ')} ${and} ${items.at(-1)}`;
 
 function copyFor(league, sport, previewId, n) {
+  if (previewId === 'picker') return PICKER;
   const words = SPORTS[sport];
   if (previewId === 'home') {
     const en = games.map((g) => (g.id === 'draft' ? 'the draft' : named(enStrings, league, 'games', g.id).toLowerCase()));
     const pt = games.map((g) => named(ptStrings, league, 'games', g.id).toLowerCase());
     return {
       title: `Superfan · ${words.en} · ${words.pt}`,
-      description: `${words.enA}: ${list(en, 'and')}. Get all ${n} right. · ${words.pt}: ${list(pt, 'e')}. Acerte os ${n}.`,
+      description: `${words.enA}: ${list(en, 'and')}. Get all ${n} right. · ${words.ptLong ?? words.pt}: ${list(pt, 'e')}. Acerte os ${n}.`,
     };
   }
   return {
     title: `${named(enStrings, league, 'gameTitles', previewId)} · ${named(ptStrings, league, 'gameTitles', previewId)}`,
-    description: `${words.en}: ${ASKS[previewId].en(n)}. · ${words.pt}: ${ASKS[previewId].pt}.`,
+    description: `${words.en}: ${ASKS[previewId].en(n)}. · ${words.ptLong ?? words.pt}: ${ASKS[previewId].pt}.`,
   };
 }
 
@@ -58,9 +66,9 @@ function page({ depth, league, sport, previewId, path, teamCount, absolute = fal
   // break. It uses absolute paths from the site root instead.
   const rel = absolute ? sitePath : '../'.repeat(depth);
   const { title, description } = copyFor(league, sport, previewId, teamCount);
-  const fullTitle = previewId === 'home' ? title : `${title} · Superfan`;
+  const fullTitle = previewId === 'home' || previewId === 'picker' ? title : `${title} · Superfan`;
   return `<!doctype html>
-<html lang="en" data-league="${league}">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -73,7 +81,7 @@ function page({ depth, league, sport, previewId, path, teamCount, absolute = fal
 <meta property="og:title" content="${fullTitle}">
 <meta property="og:description" content="${description}">
 <meta property="og:url" content="${SITE}${path}">
-<meta property="og:image" content="${SITE}assets/og/${league}/${previewId}.png">
+<meta property="og:image" content="${SITE}assets/og/${league ? `${league}/${previewId}` : 'home'}.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -99,8 +107,6 @@ function page({ depth, league, sport, previewId, path, teamCount, absolute = fal
 export function pages() {
   const out = {};
   const leagues = readdirSync(new URL('leagues/', root), { withFileTypes: true }).filter((d) => d.isDirectory());
-  let defaultTeamCount;
-  let defaultSport;
   for (const { name: league } of leagues) {
     const teamCount = JSON.parse(readFileSync(new URL(`leagues/${league}/teams.json`, root), 'utf8')).length;
     const { sport } = JSON.parse(readFileSync(new URL(`leagues/${league}/league.json`, root), 'utf8'));
@@ -108,16 +114,12 @@ export function pages() {
     for (const game of games) {
       out[`${league}/${game.id}/index.html`] = page({ depth: 2, league, sport, previewId: game.id, path: `${league}/${game.id}/`, teamCount });
     }
-    if (league === DEFAULT_LEAGUE) {
-      out['index.html'] = page({ depth: 0, league, sport, previewId: 'home', path: '', teamCount });
-      defaultTeamCount = teamCount;
-      defaultSport = sport;
-    }
   }
-  // The 404 page is the home page with absolute asset paths, so the app boots under any bad URL and the
-  // router sends the player home. It is generated once, outside the per-league loop. GitHub Pages still
-  // answers 404 for the URL itself, which is the correct status.
-  out['404.html'] = page({ depth: 0, league: DEFAULT_LEAGUE, sport: defaultSport, previewId: 'home', path: '', teamCount: defaultTeamCount, absolute: true });
+  // The site's root is the start page, where the player picks a sport.
+  out['index.html'] = page({ depth: 0, league: '', previewId: 'picker', path: '' });
+  // The 404 page is the start page with absolute asset paths, so the app boots under any bad URL and the router
+  // sends the player there. GitHub Pages still answers 404 for the URL itself, which is the correct status.
+  out['404.html'] = page({ depth: 0, league: '', previewId: 'picker', path: '', absolute: true });
   return out;
 }
 

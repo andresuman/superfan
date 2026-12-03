@@ -1,6 +1,6 @@
 # Superfan — Design
 
-Superfan is a set of quick, free, browser-based games that help sports fans learn their league and test what they know. No login, no backend, mobile-first. NFL first; other leagues (MLB next) are added as data, not new code.
+Superfan is a set of quick, free, browser-based games that help sports fans learn their league and test what they know. No login, no backend, mobile-first. Two sports today, football (NFL) and baseball (MLB), with the same six games; a league is added as data, not new code.
 
 This document is the source of truth for product and gameplay decisions. Keep it current: describe how things are, not how they got here.
 
@@ -17,14 +17,22 @@ This document is the source of truth for product and gameplay decisions. Keep it
 
 ```
 Superfan (brand)
-└── League (NFL, later MLB, …)
+└── League (NFL, MLB, …)
     └── Game (Teams, Cities, Stadiums, Conferences, Divisions, Draft)
 ```
 
 - One game engine shared by all leagues. A league is a data folder.
 - Nothing assumes a team count. The NFL has 32 teams, MLB 30; the goal is always "all teams".
-- With a single league, that league's home is the entry point; there is no league picker.
+- The site's root is a start page where the player picks a sport (see Start page); each sport leads to its league's home.
+- The sport sets the words: "futebol americano" / "football" and "beisebol" / "baseball" (the Portuguese spelling, as Brazilian media writes it; game terms like pitcher stay in English).
 - Every league and game has its own URL, e.g. `/nfl/` and `/nfl/divisions/`. Each is a small static entry page with its own link preview (see Sharing) that boots the same app.
+
+## Start page
+
+- The Superfan wordmark with the language toggle, then "Pick your sport" / "Escolha seu esporte" and one white card per sport, with the sport's icon (in the brand orange) and name: "Football" / "Futebol americano" and "Baseball" / "Beisebol". Sport names only: never a league's name or logo.
+- Each card opens its league's home. The footer and about panel are the same as on the home.
+- Its link preview is bilingual too: "Pick your sport · Escolha seu esporte", with a card per sport.
+- An unknown address (a league that does not exist) lands here.
 
 ## Home screen
 
@@ -41,6 +49,7 @@ It should feel like a game hub, not an app menu.
 - Tiles are a flat game color with 12 px corners and a light warm shadow.
 - Tiles pop in one after the other when the screen opens and press in when tapped.
 - All games are playable from the start.
+- Below the tiles, a small "⇄ Change sport" / "Trocar esporte" link back to the start page (the wordmark goes to the league's home).
 - A small footer: "Fan project, not affiliated with any league or team" and, below it, "by @andresuman" and small Instagram and GitHub icons, with equal gaps and no separators. The name opens the about panel (the full disclaimer, the removal contact and Instagram and GitHub buttons); the icons go straight to the maintainer's Instagram and to the project's GitHub repository. The icons are muted, never in brand colors.
 - No team logos on the home screen.
 
@@ -148,6 +157,7 @@ All six are generated from the same league data. Each is a "challenge" with a on
 - **Options:** 4 locations.
 - The team's logo sits above its name; the name stays the question. Some logos hint at the answer (e.g. a city's initials); that is accepted in this easy game, since it also teaches the logos.
 - The answer is the location the team represents (a city, state or region, e.g. `Baltimore`, `Carolina`, `New England`); the context line shows where the stadium actually is (e.g. Patriots play in Foxborough; Giants and Jets play in New Jersey).
+- The Athletics' official name has no place since they left Oakland; their answer is "Sacramento", where they play until their move to Las Vegas.
 
 ### 3. Stadiums — Medium
 - **Name:** Stadiums Challenge / Desafio dos Estádios. **Description:** "Name the team that plays in each stadium." / "Acerte quem joga em cada estádio."
@@ -163,20 +173,21 @@ All six are generated from the same league data. Each is a "challenge" with a on
 - The end screen lists the division's 4 teams (the ✓ line already names the division, so the context line leaves it out).
 
 ### 5. Conferences — Medium
-- **Name:** Conferences Challenge / Desafio das Conferências. **Description:** "Sort the teams into their divisions." / "Monte as divisões com os times."
+- **Name:** Conferences Challenge / Desafio das Conferências. In the MLB, where the two conferences are the leagues (AL and NL): **Leagues** / **Ligas**, Leagues Challenge / Desafio das Ligas. **Description:** "Sort the teams into their divisions." / "Monte as divisões com os times."
 - A board game: one board per conference, the player builds its divisions from the logos (see Board flow).
-- The divisions come from the data, so a league with another number of conferences or divisions works the same.
+- The divisions come from the data, so a league with another number of conferences or divisions works the same: the MLB has two boards of 15 logos, each with three divisions of 5.
 
 ### 6. Draft — Hard
 - **Name:** Draft Challenge / Desafio do Draft. **Description:** "Name the team that drafted each star." / "Acerte quem draftou cada craque."
 - **Question:** "Who drafted him?" / "Quem draftou?", the player's name, and below it the position, year and overall pick: `QB · 2000 · No. 199 overall` / `QB · 2000 · 199ª escolha`. The overall pick only, no round.
 - **Options:** 4 team logos in a 2×2 grid.
 - One player per team (each team once per run, as in the other games), from the `draft` field in the data. The list follows three rules: the team drafted him under its current name and city (so the answer is always the team as the app shows it, with no relocations or renames); the team that picked him kept him (a team that traded up to make the pick counts; a player picked and traded away the same day, like Eli Manning, does not); he is well known, mixing legends and current players. No trivia text: only the player, position, year and pick.
+- In the MLB, three teams have no well-known player drafted under today's name and city, so the rule is the team's nickname instead: Athletics (Nick Kurtz, drafted as the Oakland Athletics), Marlins (Christian Yelich, as the Florida Marlins); the Guardians' player (Travis Bazzana) was drafted under that name. Many baseball stars were never drafted (international signings), so the MLB list mixes legends and current players among those who were.
 - The end screen's context line: `Brett Favre · QB · Atlanta Falcons · 1991, No. 33 overall` / `1991, 33ª escolha`.
 
 ## Data
 
-One file per league: `leagues/<league>/teams.json`, plus `leagues/<league>/league.json` for league-level structure (conferences, divisions, display name, emoji, sport and sport icon). The sport sets the words that name it (the home headline, link previews); a league can also give a game its own name in the UI language files (`leagues.<league>.games` / `.gameTitles`), when the league calls the thing differently.
+`leagues/index.json` lists the leagues on the start page, in order, with their sport and icon. One file per league: `leagues/<league>/teams.json`, plus `leagues/<league>/league.json` for league-level structure (conferences, divisions, display name, emoji, sport and sport icon). The sport sets the words that name it (the home headline, link previews); a league can also give a game its own name in the UI language files (`leagues.<league>.games` / `.gameTitles`), when the league calls the thing differently.
 
 Each team entry:
 
@@ -213,7 +224,7 @@ Stadium names and team details change. Review the data against official team and
 - All UI strings live in one file per language.
 - Portuguese copy is gender-neutral when it talks about people (e.g. "Quem te desafiou", not "Seu amigo").
 - Team, location and stadium names always use their official English names, in both languages. Only UI text is translated, including game and level names.
-- Division names keep the conference and translate the direction in Portuguese ("AFC East" shows as "AFC Leste"; also Oeste, Norte, Sul), as Brazilian sports media says them, so players don't translate East/West in their head mid-run. The data keeps the official names.
+- Division names keep the conference and translate the direction in Portuguese ("AFC East" shows as "AFC Leste"; also Oeste, Norte, Sul, Central; "AL Central" stays), as Brazilian sports media says them, so players don't translate East/West in their head mid-run. The data keeps the official names.
 
 ## Look and feel
 

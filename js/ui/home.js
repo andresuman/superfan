@@ -61,6 +61,7 @@ export function renderHome(ctx) {
           )
           .join('')}
       </nav>
+      <a class="change-sport" href="${ctx.urlFor(null)}" data-nav>${icon('swap')} ${esc(t().picker.change)}</a>
       ${footer()}
     </section>`;
   wireChrome(ctx, () => renderHome(ctx));
