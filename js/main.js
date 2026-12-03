@@ -60,7 +60,7 @@ export function urlFor(leagueId, gameId) {
   return new URL(gameId ? `${leagueId}/${gameId}/` : `${leagueId}/`, root).href;
 }
 
-// replace: leaving a run (quit, home, next game) replaces its entry in the history, so the back gesture
+// replace: leaving a run (quit, or Home on the end screen) replaces its entry in the history, so the back gesture
 // never lands in a run and silently starts a new one.
 export function navigate(href, { replace = false } = {}) {
   history[replace ? 'replaceState' : 'pushState'](null, '', href);

@@ -91,7 +91,7 @@ h1:focus { outline: none; }
 .chip { display: inline-flex; align-items: center; gap: 0.3rem; background: var(--chip); border-radius: 99px; padding: 0.3rem 0.75rem; font-weight: 700; font-size: 0.85rem; }
 .chip .icon { font-size: 1rem; }
 .chip.record { background: #fce8b2; color: #6b4e0e; }
-/* Above the end screen's buttons and home button, which sit at the bottom. */
+/* Above the end screen's actions, which sit at the bottom. */
 .toast {
   position: fixed; left: 50%; bottom: max(9.5rem, calc(env(safe-area-inset-bottom) + 9.5rem)); transform: translateX(-50%);
   /* Centered with left: 50%, a box may only take half the screen: max-content keeps a short message on one line. */
@@ -138,7 +138,6 @@ h1:focus { outline: none; }
 }
 .pill .icon { font-size: 0.85em; }
 .pill small { font-family: var(--text); font-size: 0.8rem; color: var(--muted); }
-/* Bottom right, beside the short "Play" pill (the sticker only shows before the first play), clear of the level. */
 /* The NEW sticker is a small tag in the tile's top right corner: clear of the level (which is short) and of the
    "Play" pill, so it never covers anything tappable. */
 .sticker { position: absolute; top: 0; right: 0; background: var(--sticker); color: var(--ink); font-weight: 800; font-size: 0.625rem; letter-spacing: 0.06em; padding: 0.25rem 0.5rem; border-radius: 0 0 0 0.5rem; }

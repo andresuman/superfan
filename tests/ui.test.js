@@ -13,10 +13,14 @@ import { bestFor, saveResult, markPlayed } from '../js/ui/records.js';
 Object.defineProperty(globalThis, 'navigator', { value: { language: 'en-US' }, configurable: true });
 // The page's one live region (#live), as in the entry pages.
 const liveRegion = { textContent: '' };
+// Document click listeners are kept, so a test can tap anywhere on the page (the hold after a miss listens there).
+const documentClicks = new Set();
+const tapPage = (target) => [...documentClicks].forEach((fn) => fn({ target }));
 Object.defineProperty(globalThis, 'document', {
   value: {
     documentElement: { lang: 'en' },
-    addEventListener() {},
+    addEventListener: (type, fn) => type === 'click' && documentClicks.add(fn),
+    removeEventListener: (type, fn) => documentClicks.delete(fn),
     querySelector: (sel) => (sel === '#live' ? liveRegion : null),
     createElement: () => elementStub(),
     body: { append() {} },
@@ -188,6 +192,38 @@ test('quitting mid-run saves nothing and goes home', () => {
   fake.quit.click();
   assert.deepEqual(navigated, ['/nfl/'], 'quit goes to the league home');
   assert.equal(bestFor('nfl', 'teams'), null, 'no partial record was saved');
+});
+
+// A miss on the first question: a wrong option is tapped, and the right answer stays on screen for a moment.
+function missFirst(fake) {
+  const seed = /data-seed="([^"]+)"/.exec(fake.html)[1];
+  const q = current(newRun(findGame('teams'), nfl, seed));
+  fake.answerButtons.find((b) => b.dataset.key !== q.answer.key).click();
+}
+
+test('a tap during the hold after a miss shows the end screen at once', async () => {
+  const fake = fakeApp();
+  const { ctx } = ctxFor(fake);
+  startRun(ctx, findGame('teams'));
+  missFirst(fake);
+  await sleep(200);
+  tapPage({ closest: () => null });
+  assert.match(fake.html, /class="screen end/, 'the end screen shows');
+});
+
+test('quitting during the hold after a miss goes home without showing the end screen', async () => {
+  const fake = fakeApp();
+  const { ctx, navigated } = ctxFor(fake);
+  startRun(ctx, findGame('teams'));
+  missFirst(fake);
+  await sleep(200);
+  // The tap reaches the page's listener first (capture), then the quit button.
+  tapPage({ closest: (sel) => (sel === '.quit' ? fake.quit : null) });
+  fake.quit.click();
+  assert.doesNotMatch(fake.html, /class="screen end/, 'no end screen flashes before the home');
+  assert.deepEqual(navigated, ['/nfl/'], 'quit goes to the league home');
+  await sleep(1500);
+  assert.doesNotMatch(fake.html, /class="screen end/, 'the hold does not show it later either');
 });
 
 test('a medal mid-run pulses the pin and is announced, with no written flash', async () => {
