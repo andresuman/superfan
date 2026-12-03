@@ -4,7 +4,7 @@ import { headline, againKind, nextGame as pickNextGame } from '../engine/outcome
 import { challengeHash, beatsChallenge } from '../engine/challenge.js';
 import { contextLine, placeLine } from '../engine/teams.js';
 import { isPerfect } from '../engine/run.js';
-import { t, divisionName } from '../i18n.js';
+import { t, divisionName, gameName, gameTitle } from '../i18n.js';
 import { shareOrCopy } from '../share.js';
 import { esc, toast, reducedMotion } from './dom.js';
 import { icon } from './icons.js';
@@ -91,11 +91,11 @@ export function renderEnd(ctx, game, run, challenge) {
   const title = !said ? '' : said.key === 'newRecord' ? t().newRecord : said.key === 'close' ? t().reactions.close(t().medals[said.medal]) : t().reactions[said.key];
   const againLabel = t()[againKind(run, challenge)];
   const nextLink = (className) =>
-    `<a class="${className}" href="${ctx.urlFor(league.id, nextGame.id)}" data-nav="replace">${esc(t().games[nextGame.id])} ${icon('caret')}</a>`;
+    `<a class="${className}" href="${ctx.urlFor(league.id, nextGame.id)}" data-nav="replace">${esc(gameName(league, nextGame.id))} ${icon('caret')}</a>`;
 
   const share = async () => {
     const sentence = t().share[shareCase(run, total, challenge)]({
-      title: t().gameTitles[game.id],
+      title: gameTitle(league, game.id),
       score: `${run.score}/${total}`,
       medal: medal ? ` ${medal.emoji}` : '',
       friend: challenge?.score,

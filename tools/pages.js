@@ -5,6 +5,8 @@
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { games } from '../js/engine/games.js';
+import enStrings from '../i18n/en.js';
+import ptStrings from '../i18n/pt.js';
 
 export const SITE = 'https://andresuman.github.io/superfan/';
 const sitePath = new URL(SITE).pathname; // '/superfan/' — the absolute prefix for the 404 page.
@@ -15,44 +17,47 @@ const LOAD_FAILED = "document.getElementById('app').innerHTML='<section class=&q
 const ANALYTICS_TOKEN = '1c06d0ff92384caaaf9b6f12019e3e96';
 const root = new URL('../', import.meta.url);
 
-const copy = {
-  home: {
-    title: 'Superfan · Football quiz · Quiz de futebol americano',
-    description: (n) =>
-      `A football quiz: teams, cities, stadiums, conferences, divisions and the draft. Get all ${n} right. · Quiz de futebol americano: times, cidades, estádios, conferências, divisões e draft. Acerte os ${n}.`,
-  },
-  teams: {
-    title: 'Teams Challenge · Desafio dos Times',
-    description: (n) => `Football quiz: name all ${n} teams from their city and colors. · Quiz de futebol americano: acerte o time pela cidade e pelas cores.`,
-  },
-  cities: {
-    title: 'Cities Challenge · Desafio das Cidades',
-    description: (n) => `Football quiz: name where each of the ${n} teams is from. · Quiz de futebol americano: acerte de onde é cada time.`,
-  },
-  stadiums: {
-    title: 'Stadiums Challenge · Desafio dos Estádios',
-    description: () => 'Football quiz: name the team that plays in each stadium. · Quiz de futebol americano: acerte quem joga em cada estádio.',
-  },
-  divisions: {
-    title: 'Divisions Challenge · Desafio das Divisões',
-    description: (n) => `Football quiz: name the division of each of the ${n} teams. · Quiz de futebol americano: acerte a divisão de cada time.`,
-  },
-  draft: {
-    title: 'Draft Challenge · Desafio do Draft',
-    description: (n) => `Football quiz: name the team that drafted each of ${n} famous players. · Quiz de futebol americano: acerte quem draftou cada craque.`,
-  },
-  conferences: {
-    title: 'Conferences Challenge · Desafio das Conferências',
-    description: () => 'Football quiz: sort the teams into their divisions. · Quiz de futebol americano: monte as divisões com os times.',
-  },
+// Preview text is bilingual with English leading (a preview cannot follow the receiver's language). Game names and
+// challenge titles come from i18n, with a league's own names (MLB "Leagues"); the sport sets the quiz's name.
+const SPORTS = {
+  football: { en: 'Football quiz', enA: 'A football quiz', pt: 'Quiz de futebol americano' },
 };
 
-function page({ depth, league, previewId, path, teamCount, absolute = false }) {
+// What each game asks, after "<Sport> quiz:". n: the league's team count.
+const ASKS = {
+  teams: { en: (n) => `name all ${n} teams from their city and colors`, pt: 'acerte o time pela cidade e pelas cores' },
+  cities: { en: (n) => `name where each of the ${n} teams is from`, pt: 'acerte de onde é cada time' },
+  stadiums: { en: () => 'name the team that plays in each stadium', pt: 'acerte quem joga em cada estádio' },
+  conferences: { en: () => 'sort the teams into their divisions', pt: 'monte as divisões com os times' },
+  divisions: { en: (n) => `name the division of each of the ${n} teams`, pt: 'acerte a divisão de cada time' },
+  draft: { en: (n) => `name the team that drafted each of ${n} famous players`, pt: 'acerte quem draftou cada craque' },
+};
+
+const named = (strings, league, key, id) => strings.leagues?.[league]?.[key]?.[id] ?? strings[key][id];
+const list = (items, and) => `${items.slice(0, -1).join(', ')} ${and} ${items.at(-1)}`;
+
+function copyFor(league, sport, previewId, n) {
+  const words = SPORTS[sport];
+  if (previewId === 'home') {
+    const en = games.map((g) => (g.id === 'draft' ? 'the draft' : named(enStrings, league, 'games', g.id).toLowerCase()));
+    const pt = games.map((g) => named(ptStrings, league, 'games', g.id).toLowerCase());
+    return {
+      title: `Superfan · ${words.en} · ${words.pt}`,
+      description: `${words.enA}: ${list(en, 'and')}. Get all ${n} right. · ${words.pt}: ${list(pt, 'e')}. Acerte os ${n}.`,
+    };
+  }
+  return {
+    title: `${named(enStrings, league, 'gameTitles', previewId)} · ${named(ptStrings, league, 'gameTitles', previewId)}`,
+    description: `${words.en}: ${ASKS[previewId].en(n)}. · ${words.pt}: ${ASKS[previewId].pt}.`,
+  };
+}
+
+function page({ depth, league, sport, previewId, path, teamCount, absolute = false }) {
   // Entry pages use relative asset paths from their own folder. The 404 page is different: GitHub Pages
   // serves it under whatever bad URL was asked for, so relative paths would resolve under that URL and
   // break. It uses absolute paths from the site root instead.
   const rel = absolute ? sitePath : '../'.repeat(depth);
-  const { title, description } = copy[previewId];
+  const { title, description } = copyFor(league, sport, previewId, teamCount);
   const fullTitle = previewId === 'home' ? title : `${title} · Superfan`;
   return `<!doctype html>
 <html lang="en" data-league="${league}">
@@ -62,13 +67,13 @@ function page({ depth, league, previewId, path, teamCount, absolute = false }) {
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f7f5f0">
 <title>${fullTitle}</title>
-<meta name="description" content="${description(teamCount)}">
+<meta name="description" content="${description}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Superfan">
 <meta property="og:title" content="${fullTitle}">
-<meta property="og:description" content="${description(teamCount)}">
+<meta property="og:description" content="${description}">
 <meta property="og:url" content="${SITE}${path}">
-<meta property="og:image" content="${SITE}assets/og/${previewId}.png">
+<meta property="og:image" content="${SITE}assets/og/${league}/${previewId}.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -95,21 +100,24 @@ export function pages() {
   const out = {};
   const leagues = readdirSync(new URL('leagues/', root), { withFileTypes: true }).filter((d) => d.isDirectory());
   let defaultTeamCount;
+  let defaultSport;
   for (const { name: league } of leagues) {
     const teamCount = JSON.parse(readFileSync(new URL(`leagues/${league}/teams.json`, root), 'utf8')).length;
-    out[`${league}/index.html`] = page({ depth: 1, league, previewId: 'home', path: `${league}/`, teamCount });
+    const { sport } = JSON.parse(readFileSync(new URL(`leagues/${league}/league.json`, root), 'utf8'));
+    out[`${league}/index.html`] = page({ depth: 1, league, sport, previewId: 'home', path: `${league}/`, teamCount });
     for (const game of games) {
-      out[`${league}/${game.id}/index.html`] = page({ depth: 2, league, previewId: game.id, path: `${league}/${game.id}/`, teamCount });
+      out[`${league}/${game.id}/index.html`] = page({ depth: 2, league, sport, previewId: game.id, path: `${league}/${game.id}/`, teamCount });
     }
     if (league === DEFAULT_LEAGUE) {
-      out['index.html'] = page({ depth: 0, league, previewId: 'home', path: '', teamCount });
+      out['index.html'] = page({ depth: 0, league, sport, previewId: 'home', path: '', teamCount });
       defaultTeamCount = teamCount;
+      defaultSport = sport;
     }
   }
   // The 404 page is the home page with absolute asset paths, so the app boots under any bad URL and the
   // router sends the player home. It is generated once, outside the per-league loop. GitHub Pages still
   // answers 404 for the URL itself, which is the correct status.
-  out['404.html'] = page({ depth: 0, league: DEFAULT_LEAGUE, previewId: 'home', path: '', teamCount: defaultTeamCount, absolute: true });
+  out['404.html'] = page({ depth: 0, league: DEFAULT_LEAGUE, sport: defaultSport, previewId: 'home', path: '', teamCount: defaultTeamCount, absolute: true });
   return out;
 }
 

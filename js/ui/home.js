@@ -1,6 +1,6 @@
 import { games } from '../engine/games.js';
 import { medalFor, formatTime } from '../engine/results.js';
-import { t } from '../i18n.js';
+import { t, sportText, gameName } from '../i18n.js';
 import { esc, setTitle } from './dom.js';
 import { icon } from './icons.js';
 import { topBar, footer, wireChrome } from './chrome.js';
@@ -22,10 +22,10 @@ function pill(best, total) {
 }
 
 // What a screen reader hears for a tile: the game first, then its level and progress.
-function tileLabel(game, best, total, fresh) {
+function tileLabel(league, game, best, total, fresh) {
   const medal = best && medalFor(best.score, total);
   return t().sr.tile({
-    game: t().games[game.id],
+    game: gameName(league, game.id),
     level: t().levels[game.level],
     score: best?.score,
     fresh,
@@ -36,7 +36,7 @@ function tileLabel(game, best, total, fresh) {
 }
 
 export function renderHome(ctx) {
-  setTitle(t().homeTitle);
+  setTitle(sportText(ctx.league).homeTitle);
   const { league } = ctx;
   const total = league.teams.length;
   const bests = games.map((g) => bestFor(league.id, g.id, total));
@@ -46,16 +46,16 @@ export function renderHome(ctx) {
   ctx.app.innerHTML = `
     <section class="screen home">
       ${topBar(ctx)}
-      <h1 class="headline">${league.icon ? icon(league.icon, 'sport') : ''}${esc(t().headline)}</h1>
+      <h1 class="headline">${league.icon ? icon(league.icon, 'sport') : ''}${esc(sportText(league).headline)}</h1>
       <nav class="tiles">
         ${games
           .map(
             (g, i) => `
-          <a class="tile game-${g.id}" href="${ctx.urlFor(league.id, g.id)}" data-nav style="--i:${i}" aria-label="${esc(tileLabel(g, bests[i], total, fresh[i]))}">
+          <a class="tile game-${g.id}" href="${ctx.urlFor(league.id, g.id)}" data-nav style="--i:${i}" aria-label="${esc(tileLabel(league, g, bests[i], total, fresh[i]))}">
             ${fresh[i] ? `<span class="sticker">${esc(t().new)}</span>` : ''}
             <span class="level">${esc(t().levels[g.level])} ${pips(g.level)}</span>
             ${icon(g.id, 'tile-bg')}
-            <span class="tile-name">${esc(t().games[g.id])}</span>
+            <span class="tile-name">${esc(gameName(league, g.id))}</span>
             ${pill(bests[i], total)}
           </a>`,
           )

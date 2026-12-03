@@ -43,7 +43,7 @@ tests/                  engine, data, entry page and play screen tests (no brows
 
 Each league and game has a small entry page with its own link preview. After changing `tools/pages.js` or adding a league or game, run `node tools/pages.js` (a test fails while the pages are out of date).
 
-Generated images. After adding a game or changing a game's name or color, run `node tools/images.mjs`: it redraws the link previews and the app icon PNGs from i18n, `css/style.css`, the icons and `assets/icon.svg`. After adding or replacing a logo, run `node tools/logo-scale.mjs --write`. Both need Playwright with Chromium; it is a development tool only, the site itself has no dependencies.
+Generated images. After adding a game or changing a game's name or color, run `node tools/images.mjs`: it redraws every league's link previews (`assets/og/<league>/`) and the app icon PNGs from i18n, `css/style.css`, the icons and `assets/icon.svg`. After adding or replacing a logo, run `node tools/logo-scale.mjs --write`. Both need Playwright with Chromium; it is a development tool only, the site itself has no dependencies.
 
 ## Challenge links
 
@@ -55,7 +55,7 @@ A challenge link replays a run from its seed (`#c=<score>.<seconds>.<seed>`). Th
 - The only external script is Cloudflare Web Analytics. The game must work when it is blocked.
 - `js/engine/` is pure functions covered by tests. No league-specific code: a league is data.
 - No game-specific code in the screens: a game declares how it is shown (`answers`, `labels`, `endCard`, `format` in `js/engine/games.js`), and the screens read those, never a game's id.
-- No UI text in code: strings live in `i18n/` (link preview text in `tools/pages.js`).
+- No UI text in code: strings live in `i18n/` (link preview text in `tools/pages.js`). What depends on the sport lives under `sports.<sport>`; a league's own game names under `leagues.<league>`.
 - Mobile-first CSS, light animations (`transform` and `opacity` only) that respect reduced motion, nothing that depends on hover.
 - Use only features available in every supported browser (see DESIGN.md).
 - Small files, clear names. Comment only to explain why. Delete unused code.

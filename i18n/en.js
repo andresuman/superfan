@@ -1,6 +1,8 @@
 export default {
-  homeTitle: 'Superfan · Pick your football challenge',
-  headline: 'Pick your football challenge',
+  // What depends on the league's sport (league.json "sport").
+  sports: {
+    football: { homeTitle: 'Superfan · Pick your football challenge', headline: 'Pick your football challenge' },
+  },
   best: (score) => `Best ${score}`,
   play: 'Play',
   new: 'NEW',
