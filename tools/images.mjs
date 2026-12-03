@@ -29,13 +29,13 @@ body{width:1200px;height:630px;font-family:-apple-system,Roboto,'Segoe UI',sans-
 
 const named = (strings, league, key, id) => strings.leagues?.[league.id]?.[key]?.[id] ?? strings[key][id];
 
-// A game's preview: its color, the wordmark (FAN in yellow on a color), the challenge name in English (large) and
+// A game's preview: its color, the wordmark (FAN on its yellow tag), the challenge name in English (large) and
 // Portuguese, and the game's icon faded behind.
 const gamePage = (league, g) => {
   const title = named(en, league, 'gameTitles', g.id);
   return `<style>${base}</style>
 <div style="height:100%;background:${colorOf(g.id)};color:#fff;position:relative;padding:60px 72px;display:flex;flex-direction:column">
-  <div style="display:flex;justify-content:space-between;align-items:center"><div class="d" style="font-size:52px;letter-spacing:2px">SUPER<span style="color:#FFD43B">FAN</span></div>
+  <div style="display:flex;justify-content:space-between;align-items:center"><div class="d" style="font-size:52px;letter-spacing:2px;display:flex;align-items:center">SUPER<span style="display:inline-block;margin-left:.1em;padding:.02em .14em 0;border-radius:.1em;background:#FFD43B;color:#15171a;line-height:1;transform:rotate(-4deg)">FAN</span></div>
     <div style="background:rgba(255,255,255,.16);border-radius:99px;padding:10px 24px;font-size:26px;font-weight:700;letter-spacing:.04em">Free · Grátis</div></div>
   <div style="position:absolute;right:-50px;top:70px;font-size:500px;opacity:.16;transform:rotate(-12deg)">${gameIcon(league, g.id)}</div>
   <div style="margin-top:auto;font-size:30px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85;display:flex;align-items:center;gap:14px"><span style="font-size:34px;display:inline-flex">${icon(league.icon)}</span> ${QUIZ[league.sport]}</div>
@@ -47,7 +47,7 @@ const gamePage = (league, g) => {
 // The home preview: the headline in both languages and the game tiles in home order, with no logos.
 const homePage = (league) => `<style>${base}</style>
 <div style="height:100%;background:#f7f5f0;color:#15171a;padding:60px 72px;display:grid;grid-template-columns:1fr 480px;gap:56px;align-items:center">
-  <div><div class="d" style="font-size:60px;letter-spacing:2px">SUPER<span style="color:#c2410c">FAN</span></div>
+  <div><div class="d" style="font-size:60px;letter-spacing:2px;display:flex;align-items:center">SUPER<span style="display:inline-block;margin-left:.1em;padding:.02em .14em 0;border-radius:.1em;background:#FFD43B;color:#15171a;line-height:1;transform:rotate(-4deg)">FAN</span></div>
     <div class="d" style="font-size:84px;line-height:1;margin-top:28px"><span style="font-size:.9em;vertical-align:-.08em">${icon(league.icon)}</span> ${en.sports[league.sport].headline}</div>
     <div class="d" style="font-size:44px;line-height:1.05;color:#4b4f56;margin-top:18px">${pt.sports[league.sport].headline}</div></div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">${games
@@ -64,10 +64,10 @@ const homePage = (league) => `<style>${base}</style>
 const sportsList = JSON.parse(readFileSync(file('leagues/index.json'), 'utf8'));
 const pickerPage = `<style>${base}</style>
 <div style="height:100%;background:#f7f5f0;color:#15171a;padding:60px 72px;display:grid;grid-template-columns:1fr 440px;gap:56px;align-items:center">
-  <div><div class="d" style="font-size:60px;letter-spacing:2px">SUPER<span style="color:#c2410c">FAN</span></div>
+  <div><div class="d" style="font-size:60px;letter-spacing:2px;display:flex;align-items:center">SUPER<span style="display:inline-block;margin-left:.1em;padding:.02em .14em 0;border-radius:.1em;background:#FFD43B;color:#15171a;line-height:1;transform:rotate(-4deg)">FAN</span></div>
     <div class="d" style="font-size:96px;line-height:1;margin-top:28px">${en.picker.headline}</div>
     <div class="d" style="font-size:52px;line-height:1.05;color:#4b4f56;margin-top:18px">${pt.picker.headline}</div>
-    <div style="display:inline-block;margin-top:34px;background:#15171a;color:#fff;border-radius:99px;padding:10px 24px;font-size:26px;font-weight:700;letter-spacing:.04em">Free · Grátis</div></div>
+    <div style="display:inline-block;margin-top:34px;background:#FFD43B;color:#15171a;border-radius:99px;padding:10px 24px;font-size:26px;font-weight:700;letter-spacing:.04em">Free · Grátis</div></div>
   <div style="display:grid;gap:22px">${sportsList
     .map(
       (l) => `

@@ -11,7 +11,7 @@ export function topBar(ctx) {
   const other = lang() === 'pt' ? 'en' : 'pt';
   return `
     <header class="top">
-      <a class="wordmark" href="${ctx.urlFor(ctx.league?.id)}" data-nav>SUPER<span>FAN</span></a>
+      <a class="wordmark" href="${ctx.urlFor(ctx.league?.id)}" data-nav>SUPER<span class="tag">FAN</span></a>
       <button class="lang" type="button" data-lang="${other}" lang="${other === 'pt' ? 'pt-BR' : 'en'}" aria-label="${esc(t().sr.language)}">
         ${['pt', 'en'].map((l) => (l === lang() ? `<b>${l.toUpperCase()}</b>` : l.toUpperCase())).join(' | ')}</button>
     </header>`;
