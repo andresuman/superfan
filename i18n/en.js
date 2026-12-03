@@ -50,10 +50,7 @@ export default {
   newRecord: 'New best!',
   again: 'Again',
   rematch: 'Rematch',
-  // In a challenge already won, playing the same run again.
-  rematchWon: 'Rematch',
   challenge: 'Challenge',
-  challengeFriends: 'Challenge friends',
   home: 'Home',
   vsFriend: (diff) => `${diff > 0 ? '+' : '−'}${Math.abs(diff)} vs your friend`,
   // A tie on score is decided on time, so both times show: yours first, then the friend's.
@@ -75,6 +72,7 @@ export default {
   allGames: 'See all challenges',
   quit: 'Quit',
   copied: 'Copied! Paste it in a chat.',
+  shareFailed: "Couldn't share. Try again.",
   sr: {
     tile: ({ game, level, score, total, medal, time, fresh }) =>
       [game, level, score == null ? fresh && 'new' : `best ${score} of ${total}`, medal, time].filter(Boolean).join(', '),

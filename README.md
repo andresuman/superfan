@@ -44,7 +44,7 @@ tests/                  engine, data, entry page and play screen tests (no brows
 
 Each league and game has a small entry page with its own link preview. After changing `tools/pages.js` or adding a league or game, run `node tools/pages.js` (a test fails while the pages are out of date).
 
-Generated images. After adding a game or changing a game's name or color, run `node tools/images.mjs`: it redraws every league's link previews (`assets/og/<league>/`) and the app icon PNGs from i18n, `css/style.css`, the icons and `assets/icon.svg`. After adding or replacing a logo, run `node tools/logo-scale.mjs --write`. Both need Playwright with Chromium; it is a development tool only, the site itself has no dependencies.
+Generated images. After adding a game or changing a game's name or color, run `node tools/images.mjs`: it redraws the start page's link preview (`assets/og/home.png`), every league's (`assets/og/<league>/`) and the app icon PNGs from i18n, `css/style.css`, the icons and `assets/icon.svg`. After adding or replacing a logo, run `node tools/logo-scale.mjs <league> --write` (e.g. `mlb`; without a league it reads the NFL). Both need Playwright with Chromium; it is a development tool only, the site itself has no dependencies.
 
 ## Challenge links
 

@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { icon } from '../js/ui/icons.js';
+import { findGame } from '../js/engine/games.js';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => JSON.parse(readFileSync(new URL(path, root), 'utf8'));
@@ -39,9 +40,12 @@ for (const league of leagues) {
     for (const t of teams) if ('logoScale' in t) assert.ok(t.logoScale > 1 && t.logoScale <= 1.3, `${t.id}: logoScale`);
   });
 
-  test(`${league}: the league's sport icon exists`, () => {
+  test(`${league}: the league's sport and game icons exist`, () => {
     if (info.icon) assert.ok(!icon(info.icon).includes('undefined'), `unknown icon ${info.icon}`);
-    for (const [game, name] of Object.entries(info.gameIcons ?? {})) assert.ok(!icon(name).includes('undefined'), `unknown icon ${name} for ${game}`);
+    for (const [game, name] of Object.entries(info.gameIcons ?? {})) {
+      assert.ok(findGame(game), `gameIcons names unknown game ${game}`);
+      assert.ok(!icon(name).includes('undefined'), `unknown icon ${name} for ${game}`);
+    }
   });
 
   test(`${league}: ids and full names are unique`, () => {

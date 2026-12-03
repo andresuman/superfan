@@ -1,14 +1,13 @@
-import { games } from '../engine/games.js';
 import { medalFor, formatTime, shareCase } from '../engine/results.js';
-import { headline, againKind, nextGame as pickNextGame } from '../engine/outcome.js';
+import { headline, againKind } from '../engine/outcome.js';
 import { challengeHash, beatsChallenge } from '../engine/challenge.js';
 import { contextLine, placeLine, fullName } from '../engine/teams.js';
 import { isPerfect } from '../engine/run.js';
-import { t, divisionName, gameName, gameTitle } from '../i18n.js';
+import { t, divisionName, gameTitle } from '../i18n.js';
 import { shareOrCopy } from '../share.js';
 import { esc, toast, reducedMotion } from './dom.js';
 import { icon } from './icons.js';
-import { saveResult, bestFor, markPlayed } from './records.js';
+import { saveResult, markPlayed } from './records.js';
 import { teamLogo, wireLogos } from './logo.js';
 import { startRun } from './play.js';
 import { shownLabel } from './run.js';
@@ -85,15 +84,12 @@ export function renderEnd(ctx, game, run, challenge) {
   markPlayed(league.id, game.id);
   const medal = medalFor(run.score, total);
   const perfect = isPerfect(run);
-  const nextGame = pickNextGame(games, game, perfect, (id) => bestFor(league.id, id, total)?.score === total);
   const won = challenge && beatsChallenge(run, challenge);
   const said = perfect ? null : headline(run, total, challenge, record);
   // When "New best!" is the headline, it is not repeated as a chip.
   const recordHeadline = said?.key === 'newRecord';
   const title = !said ? '' : said.key === 'newRecord' ? t().newRecord : said.key === 'close' ? t().reactions.close(t().medals[said.medal]) : t().reactions[said.key];
   const againLabel = t()[againKind(run, challenge)];
-  const nextLink = (className) =>
-    `<a class="${className}" href="${ctx.urlFor(league.id, nextGame.id)}" data-nav="replace">${esc(gameName(league, nextGame.id))} ${icon('caret')}</a>`;
 
   const share = async () => {
     const sentence = t().share[shareCase(run, total, challenge)]({
@@ -106,7 +102,9 @@ export function renderEnd(ctx, game, run, challenge) {
     });
     // The link goes alone on the last line: messaging apps build the preview from it.
     const text = `${league.emoji} ${sentence}\n${ctx.urlFor(league.id, game.id)}${challengeHash(run)}`;
-    if ((await shareOrCopy(text)) === 'copied') toast(t().copied);
+    const result = await shareOrCopy(text);
+    if (result === 'copied') toast(t().copied);
+    if (result === 'failed') toast(t().shareFailed);
   };
 
   const diff = challenge && run.score - challenge.score;
@@ -114,7 +112,17 @@ export function renderEnd(ctx, game, run, challenge) {
   const recordChip = record && !recordHeadline ? `<span class="chip record">${icon('trophy')} ${esc(t().newRecord)}</span>` : '';
   const time = run.score > 0 && run.timeMs >= 1000 ? formatTime(run.timeMs) : '';
   const meta = [medal && `${medal.emoji} <span class="medal-name">${esc(t().medals[medal.id])}</span>`, time].filter(Boolean).join(' · ');
-  // In a challenge, Again is a rematch of the same run; a fresh run starts from the home screen.
+  // The same three actions on every end screen: the main one alone and full width, the other two side by side below
+  // it, with Home always last. The main one is Again (Rematch after a lost challenge), or Challenge on the gold screen,
+  // where the moment is worth sharing. No link to another game: the home lists them all, with their medals.
+  const againButton = (style) => `<button type="button" class="btn ${style}" data-act="again">${icon('again')} ${esc(againLabel)}</button>`;
+  const shareButton = (style) => `<button type="button" class="btn ${style}" data-act="share">${icon('share')} ${esc(t().challenge)}</button>`;
+  const homeButton = `<a class="btn secondary" href="${ctx.urlFor(league.id)}" data-nav="replace">${icon('home')} ${esc(t().home)}</a>`;
+  const actions = (gold) => `
+      <div class="actions">
+        ${gold ? shareButton('primary') : againButton('primary')}
+        <div class="pair">${gold ? againButton('secondary') : shareButton('secondary')}${homeButton}</div>
+      </div>`;
 
   const body = perfect
     ? `
@@ -126,14 +134,7 @@ export function renderEnd(ctx, game, run, challenge) {
         <p class="muted">${esc(t().faster)}</p>
         <div class="chips">${recordChip}${vsFriend}</div>
       </div>
-      <div class="actions">
-        <button type="button" class="btn primary" data-act="share">${icon('share')} ${esc(t().challengeFriends)}</button>
-        <div class="pair">
-          <button type="button" class="btn secondary" data-act="again">${icon('again')} ${esc(againLabel)}</button>
-          ${nextLink('btn secondary')}
-        </div>
-        <div class="links"><a class="home-link" href="${ctx.urlFor(league.id)}" data-nav="replace" aria-label="${esc(t().home)}">${icon('home')}</a></div>
-      </div>`
+      ${actions(true)}`
     : `
       <div class="end-main">
         <div class="result">
@@ -144,13 +145,7 @@ export function renderEnd(ctx, game, run, challenge) {
         </div>
         ${missedCard(ctx, game, run)}
       </div>
-      <div class="actions">
-        <div class="pair">
-          <button type="button" class="btn primary" data-act="again">${icon('again')} ${esc(againLabel)}</button>
-          <button type="button" class="btn secondary" data-act="share">${icon('share')} ${esc(t().challenge)}</button>
-        </div>
-        <div class="links"><a class="home-link" href="${ctx.urlFor(league.id)}" data-nav="replace" aria-label="${esc(t().home)}">${icon('home')}</a>${nextLink('next-link')}</div>
-      </div>`;
+      ${actions(false)}`;
 
   ctx.app.innerHTML = `<section class="screen end ${perfect ? 'is-gold' : ''} game-${game.id}">${body}</section>`;
   wireLogos(ctx.app);

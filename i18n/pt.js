@@ -53,10 +53,7 @@ export default {
   newRecord: 'Novo recorde!',
   again: 'De novo',
   rematch: 'Revanche',
-  // In a challenge already won, playing the same run again is not a revenge.
-  rematchWon: 'De novo',
   challenge: 'Desafiar',
-  challengeFriends: 'Desafiar a galera',
   home: 'Início',
   vsFriend: (diff) => `${diff > 0 ? '+' : '−'}${Math.abs(diff)} vs desafiante`,
   // A tie on score is decided on time, so both times show: yours first, then the friend's.
@@ -78,6 +75,7 @@ export default {
   allGames: 'Ver todos os desafios',
   quit: 'Sair',
   copied: 'Copiado! Cole na conversa.',
+  shareFailed: 'Ops, não deu. Tente de novo.',
   sr: {
     tile: ({ game, level, score, total, medal, time, fresh }) =>
       [game, level, score == null ? fresh && 'novo' : `recorde ${score} de ${total}`, medal, time].filter(Boolean).join(', '),

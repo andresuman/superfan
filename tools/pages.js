@@ -19,16 +19,22 @@ const root = new URL('../', import.meta.url);
 // Preview text is bilingual with English leading (a preview cannot follow the receiver's language). Game names and
 // challenge titles come from i18n, with a league's own names (MLB "Leagues"); the sport sets the quiz's name.
 const SPORTS = {
-  football: { en: 'Football quiz', enA: 'A football quiz', pt: 'Quiz de futebol americano' },
+  football: { word: { en: 'football', pt: 'futebol americano' }, en: 'Football quiz', enA: 'A football quiz', pt: 'Quiz de futebol americano' },
   // "baseball" once in the Portuguese description too: Brazilians type both words when they search.
-  baseball: { en: 'Baseball quiz', enA: 'A baseball quiz', pt: 'Quiz de beisebol', ptLong: 'Quiz de beisebol (baseball)' },
+  baseball: { word: { en: 'baseball', pt: 'beisebol' }, en: 'Baseball quiz', enA: 'A baseball quiz', pt: 'Quiz de beisebol', ptLong: 'Quiz de beisebol (baseball)' },
 };
 
-// The start page (pick a sport): it names the sports, never a league.
-const PICKER = {
-  title: 'Superfan · Pick your sport · Escolha seu esporte',
-  description: 'Free quiz games about football and baseball: teams, cities, stadiums, divisions and the draft. · Quiz grátis de futebol americano e beisebol: times, cidades, estádios, divisões e draft.',
-};
+// The start page (pick a sport): it names the sports (leagues/index.json), never a league or a game, so it stays
+// right when a game or a sport is added.
+const sportsOnStartPage = () =>
+  JSON.parse(readFileSync(new URL('leagues/index.json', root), 'utf8')).map((l) => SPORTS[l.sport].word);
+function pickerCopy() {
+  const words = sportsOnStartPage();
+  return {
+    title: 'Superfan · Pick your sport · Escolha seu esporte',
+    description: `Free quiz games for ${list(words.map((w) => w.en), 'and')} fans. Pick your sport and test what you know. · Quiz grátis para fãs de ${list(words.map((w) => w.pt), 'e')}. Escolha seu esporte e teste o que você sabe.`,
+  };
+}
 
 // What each game asks, after "<Sport> quiz:". n: the league's team count.
 const ASKS = {
@@ -46,10 +52,10 @@ const LEAGUE_ASKS = {
 };
 
 const named = (strings, league, key, id) => strings.leagues?.[league]?.[key]?.[id] ?? strings[key][id];
-const list = (items, and) => `${items.slice(0, -1).join(', ')} ${and} ${items.at(-1)}`;
+const list = (items, and) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} ${and} ${items.at(-1)}`);
 
 function copyFor(league, sport, previewId, n) {
-  if (previewId === 'picker') return PICKER;
+  if (previewId === 'picker') return pickerCopy();
   const words = SPORTS[sport];
   if (previewId === 'home') {
     const en = games.map((g) => (g.id === 'draft' ? 'the draft' : named(enStrings, league, 'games', g.id).toLowerCase()));
