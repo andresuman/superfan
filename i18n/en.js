@@ -41,6 +41,7 @@ export default {
               first_title: { text: 'Living the chase for the first title', reason: 'You want to live the chase for the first title' },
               loyal: { text: 'Always there, through the good and the bad', reason: "You're always there, through the good and the bad" },
               show: { text: 'A show on the field, fun to watch', reason: 'You want a show on the field' },
+              crowd: { text: 'A deafening home crowd', reason: 'You value a deafening home crowd' },
             },
           },
           colors: {
@@ -75,13 +76,14 @@ export default {
               sandwich: { text: 'A loaded sandwich, done right', reason: 'A loaded sandwich is your thing' },
             },
           },
-          values: {
-            text: 'What matters most to you?',
+          mascot: {
+            text: 'What would your mascot be like?',
             options: {
-              trophies: { text: 'Trophies on the shelf', reason: 'You value titles and trophies' },
-              rising: { text: 'A team on the rise, a bright future', reason: 'You value a team on the rise' },
-              history: { text: 'A long history, real roots', reason: 'You value history and roots' },
-              crowd: { text: 'A deafening home crowd', reason: 'You value a deafening home crowd' },
+              power: { text: 'Brute force, scary strong', reason: 'Your mascot has brute force' },
+              hunter: { text: "A hunter's instinct, sharp eyes", reason: "Your mascot has a hunter's instinct" },
+              speed: { text: 'Speed, nobody catches it', reason: 'Your mascot is pure speed' },
+              warrior: { text: 'Warrior spirit, ready for battle', reason: 'Your mascot has a warrior spirit' },
+              roots: { text: "Hometown roots, the city's own face", reason: "Your mascot is the city's own face" },
             },
           },
           city: {
@@ -94,11 +96,11 @@ export default {
             },
           },
           popularity: {
-            text: 'Popular team or hidden gem?',
+            text: 'Popular team or under the radar?',
             options: {
-              popular: { text: 'Popular, easy to follow', reason: 'You like a popular team, easy to follow' },
+              popular: { text: 'Popular, lots of fans to root with', reason: 'You like a popular team, with lots of fans to root with' },
               either: { text: 'Either way works for me' },
-              hidden_gem: { text: 'A hidden gem, close-knit fans', reason: 'You like a hidden gem' },
+              hidden_gem: { text: 'Under the radar, close-knit fans', reason: 'You like a team under the radar, with close-knit fans' },
             },
           },
           music: {
@@ -115,8 +117,7 @@ export default {
         profiles: {
           player: { closer: 'the closer', wall: 'the wall', brain: 'running the show', heart: 'heart of the team' },
           identity: { underdog: 'underdog believer', traditional: 'storied name', hometown: 'hometown loyal', modern: 'pure style' },
-          rooting: { dynasty: 'only titles matter', loyal: 'always there', show: 'here for the show', first_title: 'chasing the first title' },
-          values: { crowd: 'loud-stadium fan', trophies: 'trophy hunter', history: 'real roots', rising: 'eyes on the future' },
+          rooting: { dynasty: 'only titles matter', loyal: 'always there', show: 'here for the show', first_title: 'chasing the first title', crowd: 'loud-stadium fan' },
         },
       },
     },
@@ -332,7 +333,7 @@ export default {
     shareBtn: 'Share',
     share: ({ team, pct }) => `My Superfan match: ${team}, ${pct}%! And yours?`,
     whyMatch: 'Why this match?',
-    fit: { strong: 'Strong fit', some: 'Some fit', none: 'No fit' },
+    fit: { strong: 'Strong fit', some: 'Some fit' },
   },
   footer: 'Fan project, not affiliated with any league or team',
   by: 'by @andresuman',

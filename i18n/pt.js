@@ -44,6 +44,7 @@ export default {
               first_title: { text: 'Torcer pelo primeiro título', reason: 'Você quer ver o primeiro título chegar' },
               loyal: { text: 'Sempre presente, ganhando ou perdendo', reason: 'Você está sempre presente, ganhando ou perdendo' },
               show: { text: 'Show em campo, jogo bonito de ver', reason: 'Você quer show em campo' },
+              crowd: { text: 'Caldeirão, torcida que empurra', reason: 'Você curte um caldeirão que empurra' },
             },
           },
           colors: {
@@ -78,13 +79,14 @@ export default {
               sandwich: { text: 'Sanduíche caprichado, bem recheado', reason: 'Sanduíche caprichado é a sua cara' },
             },
           },
-          values: {
-            text: 'O que pesa mais pra você?',
+          mascot: {
+            text: 'Como seria o seu mascote?',
             options: {
-              trophies: { text: 'Títulos na prateleira, coleção de troféus', reason: 'Você curte títulos e troféus' },
-              rising: { text: 'Time subindo, futuro promissor', reason: 'Você curte um time subindo' },
-              history: { text: 'História longa, raiz de verdade', reason: 'Você curte história e raiz' },
-              crowd: { text: 'Caldeirão, torcida que empurra', reason: 'Você curte um caldeirão que empurra' },
+              power: { text: 'Força bruta, de botar medo', reason: 'Seu mascote tem força bruta' },
+              hunter: { text: 'Garra de caçador, olhar afiado', reason: 'Seu mascote tem garra de caçador' },
+              speed: { text: 'Velocidade, ninguém alcança', reason: 'Seu mascote é pura velocidade' },
+              warrior: { text: 'Espírito guerreiro, pronto pra batalha', reason: 'Seu mascote tem espírito guerreiro' },
+              roots: { text: 'Raiz da cidade, a cara do lugar', reason: 'Seu mascote tem a cara da cidade' },
             },
           },
           city: {
@@ -97,11 +99,11 @@ export default {
             },
           },
           popularity: {
-            text: 'Time popular ou pouco conhecido?',
+            text: 'Time popular ou menos badalado?',
             options: {
-              popular: { text: 'Popular, fácil de acompanhar', reason: 'Você curte time popular, fácil de acompanhar' },
+              popular: { text: 'Popular, muita gente torcendo junto', reason: 'Você curte time popular, muita gente torcendo junto' },
               either: { text: 'Pra mim, tanto faz' },
-              hidden_gem: { text: 'Um time pouco conhecido, torcida unida', reason: 'Você curte um time pouco conhecido' },
+              hidden_gem: { text: 'Menos badalado, torcida unida', reason: 'Você curte time menos badalado, de torcida unida' },
             },
           },
           music: {
@@ -118,8 +120,7 @@ export default {
         profiles: {
           player: { closer: 'quem decide', wall: 'paredão', brain: 'cérebro do time', heart: 'coração do time' },
           identity: { underdog: 'fã do azarão', traditional: 'fã de camisa pesada', hometown: 'time da cidade', modern: 'puro estilo' },
-          rooting: { dynasty: 'só título interessa', loyal: 'sempre presente', show: 'fã do show', first_title: 'em busca do primeiro título' },
-          values: { crowd: 'fã de caldeirão', trophies: 'coleção de títulos', history: 'raiz de verdade', rising: 'olho no futuro' },
+          rooting: { dynasty: 'só título interessa', loyal: 'sempre presente', show: 'fã do show', first_title: 'em busca do primeiro título', crowd: 'fã de caldeirão' },
         },
       },
     },
@@ -335,7 +336,7 @@ export default {
     shareBtn: 'Compartilhar',
     share: ({ team, pct }) => `Meu match no Superfan: ${team}, ${pct}%! E o seu?`,
     whyMatch: 'Por que esse match?',
-    fit: { strong: 'Combinou muito', some: 'Combinou um pouco', none: 'Não combinou' },
+    fit: { strong: 'Combinou muito', some: 'Combinou um pouco' },
   },
   footer: 'Projeto de fã, sem vínculo com ligas ou times',
   by: 'por @andresuman',

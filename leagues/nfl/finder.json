@@ -72,6 +72,11 @@
      "id": "show",
      "emoji": "🎪",
      "reason": true
+    },
+    {
+     "id": "crowd",
+     "emoji": "🏟️",
+     "reason": true
     }
    ]
   },
@@ -168,26 +173,31 @@
    ]
   },
   {
-   "id": "values",
+   "id": "mascot",
    "options": [
     {
-     "id": "trophies",
-     "emoji": "🏆",
+     "id": "power",
+     "emoji": "💪",
      "reason": true
     },
     {
-     "id": "rising",
-     "emoji": "📈",
+     "id": "hunter",
+     "emoji": "🐾",
      "reason": true
     },
     {
-     "id": "history",
-     "emoji": "📜",
+     "id": "speed",
+     "emoji": "💨",
      "reason": true
     },
     {
-     "id": "crowd",
-     "emoji": "🏟️",
+     "id": "warrior",
+     "emoji": "⚔️",
+     "reason": true
+    },
+    {
+     "id": "roots",
+     "emoji": "📍",
      "reason": true
     }
    ]
@@ -273,13 +283,13 @@
   "rooting",
   "style",
   "food",
-  "values",
+  "mascot",
   "city",
   "music"
  ],
  "tiebreak": [
   "player",
-  "values",
+  "mascot",
   "rooting",
   "style",
   "identity",
@@ -292,8 +302,7 @@
  "profileQuestions": [
   "player",
   "identity",
-  "rooting",
-  "values"
+  "rooting"
  ],
  "teams": {
   "ari": {
@@ -318,17 +327,11 @@
      "offense": 0.5
     },
     "colors": {
-     "red": 3,
+     "red": 2,
      "black": 1
     },
     "city": {
      "sun": 3
-    },
-    "values": {
-     "history": 3
-    },
-    "popularity": {
-     "hidden_gem": 0.5
     },
     "food": {
      "spicy": 1.5,
@@ -336,6 +339,12 @@
     },
     "music": {
      "country": 1.5
+    },
+    "mascot": {
+     "hunter": 1
+    },
+    "popularity": {
+     "hidden_gem": 2
     }
    }
   },
@@ -356,7 +365,7 @@
      "first_title": 1.5
     },
     "style": {
-     "offense": 3
+     "offense": 2
     },
     "colors": {
      "red": 2,
@@ -365,19 +374,19 @@
     "city": {
      "big": 3
     },
-    "values": {
-     "rising": 1.5,
-     "history": 1.5
-    },
-    "popularity": {
-     "hidden_gem": 0.5
-    },
     "food": {
      "spicy": 1.5,
      "sandwich": 0.5
     },
     "music": {
      "hip_hop": 3
+    },
+    "mascot": {
+     "speed": 2,
+     "hunter": 1
+    },
+    "popularity": {
+     "hidden_gem": 2
     }
    }
   },
@@ -392,30 +401,28 @@
      "wall": 3
     },
     "rooting": {
-     "dynasty": 0.5
+     "dynasty": 0.5,
+     "crowd": 1
     },
     "style": {
      "physical": 3,
      "defense": 1.5
     },
     "colors": {
-     "purple": 3,
+     "purple": 2,
      "black": 2
     },
     "city": {
      "working": 3
-    },
-    "values": {
-     "crowd": 2
-    },
-    "popularity": {
-     "hidden_gem": 0.5
     },
     "food": {
      "seafood": 3
     },
     "music": {
      "hip_hop": 0.5
+    },
+    "mascot": {
+     "hunter": 2
     }
    }
   },
@@ -433,29 +440,26 @@
     },
     "rooting": {
      "first_title": 3,
-     "loyal": 0.5
+     "loyal": 0.5,
+     "crowd": 2
     },
     "style": {
      "offense": 3,
      "physical": 0.5
     },
     "colors": {
-     "blue": 3,
+     "blue": 2,
      "red": 1
     },
     "city": {
      "working": 1,
      "cold": 3
     },
-    "values": {
-     "rising": 2,
-     "crowd": 2
-    },
-    "popularity": {
-     "hidden_gem": 0.5
-    },
     "food": {
      "spicy": 3
+    },
+    "mascot": {
+     "power": 2
     }
    }
   },
@@ -487,17 +491,17 @@
     "city": {
      "big": 2
     },
-    "values": {
-     "rising": 2
-    },
-    "popularity": {
-     "hidden_gem": 0.5
-    },
     "food": {
      "barbecue": 1.5
     },
     "music": {
      "country": 1.5
+    },
+    "mascot": {
+     "hunter": 2
+    },
+    "popularity": {
+     "hidden_gem": 2
     }
    }
   },
@@ -509,7 +513,7 @@
      "traditional": 3
     },
     "player": {
-     "wall": 3
+     "wall": 2
     },
     "rooting": {
      "loyal": 3
@@ -526,18 +530,16 @@
      "big": 1.5,
      "cold": 3
     },
-    "values": {
-     "history": 2
-    },
-    "popularity": {
-     "hidden_gem": 0.5
-    },
     "food": {
      "pizza": 3
     },
     "music": {
-     "jazz": 2
-    }
+     "jazz": 1
+    },
+    "mascot": {
+     "power": 2
+    },
+    "popularity": {}
    }
   },
   "cin": {
@@ -546,30 +548,31 @@
    "points": {
     "identity": {
      "hometown": 1.5,
-     "underdog": 0.5
+     "underdog": 1.5
     },
     "player": {
-     "closer": 3
+     "closer": 2
     },
     "rooting": {
      "first_title": 3,
-     "loyal": 0.5
+     "loyal": 1.5,
+     "crowd": 2
     },
     "style": {
-     "offense": 3
+     "offense": 2
     },
     "colors": {
-     "orange": 3,
+     "orange": 2,
      "black": 2
     },
     "city": {
      "working": 3
     },
-    "values": {
-     "rising": 3
+    "mascot": {
+     "hunter": 2
     },
     "popularity": {
-     "hidden_gem": 0.5
+     "hidden_gem": 2
     }
    }
   },
@@ -586,28 +589,25 @@
     },
     "rooting": {
      "loyal": 2,
-     "first_title": 2
+     "first_title": 2,
+     "crowd": 1
     },
     "style": {
      "defense": 3,
      "physical": 0.5
     },
     "colors": {
-     "orange": 3
+     "orange": 2
     },
     "city": {
      "working": 3,
      "cold": 1.5
     },
-    "values": {
-     "history": 3,
-     "crowd": 1
-    },
-    "popularity": {
-     "hidden_gem": 0.5
-    },
     "music": {
      "rock": 2
+    },
+    "mascot": {
+     "roots": 2
     }
    }
   },
@@ -633,17 +633,17 @@
     "city": {
      "big": 3
     },
-    "values": {
-     "trophies": 3
-    },
-    "popularity": {
-     "popular": 1.5
-    },
     "food": {
      "barbecue": 3
     },
     "music": {
      "country": 2
+    },
+    "mascot": {
+     "roots": 2
+    },
+    "popularity": {
+     "popular": 3
     }
    }
   },
@@ -658,26 +658,20 @@
      "wall": 3
     },
     "rooting": {
-     "dynasty": 3
+     "dynasty": 3,
+     "crowd": 1
     },
     "style": {
      "defense": 1.5,
      "balanced": 1.5
     },
     "colors": {
-     "orange": 3,
+     "orange": 2,
      "blue": 2
     },
     "city": {
      "cold": 3,
      "big": 0.5
-    },
-    "values": {
-     "trophies": 3,
-     "crowd": 1
-    },
-    "popularity": {
-     "hidden_gem": 0.5
     },
     "food": {
      "barbecue": 1.5
@@ -685,6 +679,13 @@
     "music": {
      "country": 0.5,
      "rock": 0.5
+    },
+    "mascot": {
+     "speed": 2,
+     "power": 1
+    },
+    "popularity": {
+     "popular": 2
     }
    }
   },
@@ -702,31 +703,28 @@
     },
     "rooting": {
      "first_title": 3,
-     "loyal": 0.5
+     "loyal": 0.5,
+     "crowd": 2
     },
     "style": {
-     "offense": 3,
+     "offense": 2,
      "physical": 0.5
     },
     "colors": {
-     "blue": 3,
+     "blue": 2,
      "silver": 1
     },
     "city": {
      "working": 3
-    },
-    "values": {
-     "rising": 3,
-     "crowd": 1
-    },
-    "popularity": {
-     "hidden_gem": 0.5
     },
     "food": {
      "sandwich": 0.5
     },
     "music": {
      "jazz": 3
+    },
+    "mascot": {
+     "hunter": 2
     }
    }
   },
@@ -741,27 +739,27 @@
      "heart": 2
     },
     "rooting": {
-     "dynasty": 3
+     "dynasty": 3,
+     "crowd": 3
     },
     "style": {
      "balanced": 1.5
     },
     "colors": {
-     "green": 3,
+     "green": 2,
      "gold": 2
     },
     "city": {
      "cold": 3
     },
-    "values": {
-     "trophies": 3,
-     "crowd": 3
-    },
-    "popularity": {
-     "popular": 1.5
-    },
     "food": {
      "sandwich": 1
+    },
+    "mascot": {
+     "roots": 2
+    },
+    "popularity": {
+     "popular": 3
     }
    }
   },
@@ -789,12 +787,6 @@
     "city": {
      "big": 3
     },
-    "values": {
-     "rising": 3
-    },
-    "popularity": {
-     "hidden_gem": 0.5
-    },
     "food": {
      "barbecue": 1.5,
      "spicy": 1.5
@@ -802,6 +794,12 @@
     "music": {
      "country": 1.5,
      "hip_hop": 1.5
+    },
+    "mascot": {
+     "power": 2
+    },
+    "popularity": {
+     "hidden_gem": 2
     }
    }
   },
@@ -823,23 +821,22 @@
      "balanced": 3
     },
     "colors": {
-     "blue": 3
+     "blue": 2
     },
     "city": {
      "working": 3
-    },
-    "values": {
-     "history": 1.5,
-     "trophies": 1.5
-    },
-    "popularity": {
-     "hidden_gem": 0.5
     },
     "food": {
      "sandwich": 1.5
     },
     "music": {
      "country": 0.5
+    },
+    "mascot": {
+     "speed": 2
+    },
+    "popularity": {
+     "hidden_gem": 2
     }
    }
   },
@@ -870,17 +867,17 @@
     "city": {
      "sun": 3
     },
-    "values": {
-     "rising": 3
-    },
-    "popularity": {
-     "hidden_gem": 0.5
-    },
     "food": {
      "seafood": 1.5
     },
     "music": {
      "country": 1.5
+    },
+    "mascot": {
+     "hunter": 2
+    },
+    "popularity": {
+     "hidden_gem": 2
     }
    }
   },
@@ -893,27 +890,27 @@
     },
     "rooting": {
      "dynasty": 3,
-     "show": 0.5
+     "show": 0.5,
+     "crowd": 3
     },
     "style": {
      "offense": 3
     },
     "colors": {
-     "red": 3,
+     "red": 2,
      "gold": 1.5
-    },
-    "values": {
-     "trophies": 2,
-     "crowd": 3
-    },
-    "popularity": {
-     "popular": 1
     },
     "food": {
      "barbecue": 3
     },
     "music": {
      "jazz": 3
+    },
+    "mascot": {
+     "warrior": 2
+    },
+    "popularity": {
+     "popular": 2
     }
    }
   },
@@ -938,21 +935,20 @@
      "physical": 3
     },
     "colors": {
-     "black": 3,
+     "black": 2,
      "silver": 2
     },
     "city": {
      "big": 3
     },
-    "values": {
-     "history": 1.5,
-     "trophies": 1.5
-    },
-    "popularity": {
-     "popular": 1.5
-    },
     "music": {
      "pop": 3
+    },
+    "mascot": {
+     "warrior": 2
+    },
+    "popularity": {
+     "popular": 2
     }
    }
   },
@@ -981,19 +977,17 @@
      "sun": 3,
      "big": 3
     },
-    "values": {
-     "rising": 2
-    },
-    "popularity": {
-     "hidden_gem": 0.5
-    },
     "food": {
      "seafood": 1.5
     },
     "music": {
      "hip_hop": 0.5,
      "pop": 1.5
-    }
+    },
+    "mascot": {
+     "speed": 2
+    },
+    "popularity": {}
    }
   },
   "lar": {
@@ -1005,7 +999,7 @@
     },
     "player": {
      "closer": 0.5,
-     "brain": 3
+     "brain": 2
     },
     "rooting": {
      "dynasty": 0.5,
@@ -1022,18 +1016,15 @@
      "big": 3,
      "sun": 3
     },
-    "values": {
-     "trophies": 0.5
-    },
-    "popularity": {
-     "hidden_gem": 0.5
-    },
     "music": {
      "hip_hop": 1.5,
      "pop": 1.5
     },
     "food": {
      "spicy": 1
+    },
+    "mascot": {
+     "power": 2
     }
    }
   },
@@ -1042,10 +1033,10 @@
    "color": "#008E97",
    "points": {
     "identity": {
-     "traditional": 1.5
+     "traditional": 2
     },
     "player": {
-     "closer": 3
+     "closer": 2
     },
     "rooting": {
      "show": 2
@@ -1060,18 +1051,18 @@
     "city": {
      "sun": 3
     },
-    "values": {
-     "history": 3
-    },
-    "popularity": {
-     "popular": 1.5
-    },
     "food": {
      "seafood": 1.5,
      "spicy": 0.5
     },
     "music": {
      "pop": 1.5
+    },
+    "mascot": {
+     "speed": 2
+    },
+    "popularity": {
+     "popular": 2
     }
    }
   },
@@ -1082,7 +1073,7 @@
     "identity": {
      "hometown": 1.5,
      "traditional": 0.5,
-     "underdog": 0.5
+     "underdog": 2
     },
     "player": {
      "closer": 0.5,
@@ -1091,32 +1082,28 @@
     },
     "rooting": {
      "loyal": 3,
-     "first_title": 1.5
+     "first_title": 3,
+     "crowd": 2
     },
     "style": {
      "balanced": 1.5,
      "offense": 1.5
     },
     "colors": {
-     "purple": 3,
+     "purple": 2,
      "gold": 1
     },
     "city": {
      "cold": 3
-    },
-    "values": {
-     "history": 3,
-     "rising": 0.5,
-     "crowd": 2
-    },
-    "popularity": {
-     "hidden_gem": 0.5
     },
     "food": {
      "sandwich": 1.5
     },
     "music": {
      "pop": 1.5
+    },
+    "mascot": {
+     "warrior": 2
     }
    }
   },
@@ -1148,17 +1135,17 @@
      "cold": 1.5,
      "big": 1.5
     },
-    "values": {
-     "trophies": 3
-    },
-    "popularity": {
-     "popular": 1.5
-    },
     "food": {
      "seafood": 1.5
     },
     "music": {
      "rock": 0.5
+    },
+    "mascot": {
+     "warrior": 2
+    },
+    "popularity": {
+     "popular": 3
     }
    }
   },
@@ -1174,24 +1161,18 @@
     },
     "rooting": {
      "loyal": 1,
-     "show": 3
+     "show": 3,
+     "crowd": 2
     },
     "style": {
      "offense": 2
     },
     "colors": {
-     "black": 3,
+     "black": 2,
      "gold": 2
     },
     "city": {
      "sun": 1
-    },
-    "values": {
-     "history": 3,
-     "crowd": 2
-    },
-    "popularity": {
-     "hidden_gem": 0.5
     },
     "food": {
      "seafood": 2,
@@ -1199,6 +1180,9 @@
     },
     "music": {
      "jazz": 3
+    },
+    "mascot": {
+     "roots": 2
     }
    }
   },
@@ -1222,23 +1206,23 @@
      "physical": 1.5
     },
     "colors": {
-     "blue": 3,
+     "blue": 2,
      "red": 1
     },
     "city": {
      "big": 3
-    },
-    "values": {
-     "trophies": 3
-    },
-    "popularity": {
-     "popular": 1.5
     },
     "food": {
      "pizza": 3
     },
     "music": {
      "hip_hop": 1.5
+    },
+    "mascot": {
+     "warrior": 2
+    },
+    "popularity": {
+     "popular": 2
     }
    }
   },
@@ -1261,22 +1245,19 @@
      "defense": 3
     },
     "colors": {
-     "green": 3
+     "green": 2
     },
     "city": {
      "big": 3
-    },
-    "values": {
-     "history": 3
-    },
-    "popularity": {
-     "hidden_gem": 0.5
     },
     "food": {
      "pizza": 3
     },
     "music": {
      "hip_hop": 2
+    },
+    "mascot": {
+     "speed": 2
     }
    }
   },
@@ -1294,26 +1275,20 @@
     },
     "rooting": {
      "dynasty": 1.5,
-     "show": 1
+     "show": 1,
+     "crowd": 2
     },
     "style": {
      "physical": 3,
      "offense": 1
     },
     "colors": {
-     "green": 3,
+     "green": 2,
      "silver": 1
     },
     "city": {
      "big": 1.5,
      "working": 1.5
-    },
-    "values": {
-     "trophies": 1.5,
-     "crowd": 2
-    },
-    "popularity": {
-     "popular": 1.5
     },
     "food": {
      "sandwich": 3,
@@ -1322,6 +1297,12 @@
     "music": {
      "jazz": 0.5,
      "rock": 0.5
+    },
+    "mascot": {
+     "hunter": 2
+    },
+    "popularity": {
+     "popular": 2
     }
    }
   },
@@ -1336,28 +1317,28 @@
      "wall": 3
     },
     "rooting": {
-     "dynasty": 3
+     "dynasty": 3,
+     "crowd": 1
     },
     "style": {
      "defense": 3,
      "physical": 1
     },
     "colors": {
-     "black": 3,
+     "black": 2,
      "gold": 1.5
     },
     "city": {
      "working": 3,
      "cold": 1
     },
-    "values": {
-     "trophies": 3,
-     "crowd": 2
+    "music": {},
+    "mascot": {
+     "roots": 2
     },
     "popularity": {
-     "popular": 1.5
-    },
-    "music": {}
+     "popular": 3
+    }
    }
   },
   "sf": {
@@ -1379,17 +1360,17 @@
      "offense": 0.5
     },
     "colors": {
-     "red": 3,
+     "red": 2,
      "gold": 2
     },
     "city": {
      "big": 3
     },
-    "values": {
-     "trophies": 3
+    "mascot": {
+     "roots": 2
     },
     "popularity": {
-     "popular": 1.5
+     "popular": 3
     }
    }
   },
@@ -1399,7 +1380,7 @@
    "points": {
     "identity": {
      "modern": 3,
-     "hometown": 1.5
+     "hometown": 3
     },
     "player": {
      "wall": 1.5,
@@ -1407,7 +1388,8 @@
     },
     "rooting": {
      "dynasty": 0.5,
-     "loyal": 3
+     "loyal": 3,
+     "crowd": 3
     },
     "style": {
      "defense": 1.5,
@@ -1420,18 +1402,14 @@
     "city": {
      "big": 1.5
     },
-    "values": {
-     "trophies": 0.5,
-     "crowd": 3
-    },
-    "popularity": {
-     "hidden_gem": 0.5
-    },
     "food": {
      "seafood": 1.5
     },
     "music": {
      "rock": 3
+    },
+    "mascot": {
+     "hunter": 2
     }
    }
   },
@@ -1449,10 +1427,11 @@
     },
     "rooting": {
      "dynasty": 0.5,
-     "show": 2
+     "show": 3,
+     "crowd": 2
     },
     "style": {
-     "offense": 3,
+     "offense": 2,
      "defense": 0.5
     },
     "colors": {
@@ -1462,19 +1441,18 @@
     "city": {
      "sun": 3
     },
-    "values": {
-     "trophies": 2,
-     "crowd": 2
-    },
-    "popularity": {
-     "hidden_gem": 0.5
-    },
     "food": {
      "seafood": 1.5,
      "sandwich": 1.5
     },
     "music": {
      "pop": 0.5
+    },
+    "mascot": {
+     "warrior": 2
+    },
+    "popularity": {
+     "hidden_gem": 2
     }
    }
   },
@@ -1505,13 +1483,6 @@
     "city": {
      "big": 1.5
     },
-    "values": {
-     "rising": 1.5,
-     "history": 1.5
-    },
-    "popularity": {
-     "hidden_gem": 0.5
-    },
     "food": {
      "barbecue": 1.5,
      "spicy": 1.5
@@ -1519,6 +1490,12 @@
     "music": {
      "country": 3,
      "jazz": 0.5
+    },
+    "mascot": {
+     "warrior": 2
+    },
+    "popularity": {
+     "hidden_gem": 2
     }
    }
   },
@@ -1538,8 +1515,8 @@
      "dynasty": 1.5
     },
     "style": {
-     "balanced": 1.5,
-     "offense": 1.5
+     "offense": 1.5,
+     "physical": 3
     },
     "colors": {
      "red": 2,
@@ -1548,19 +1525,17 @@
     "city": {
      "big": 3
     },
-    "values": {
-     "trophies": 3,
-     "history": 3,
-     "rising": 1.5
-    },
-    "popularity": {
-     "hidden_gem": 0.5
-    },
     "food": {
      "sandwich": 1.5
     },
     "music": {
-     "jazz": 1.5
+     "jazz": 2
+    },
+    "mascot": {
+     "warrior": 2
+    },
+    "popularity": {
+     "popular": 2
     }
    }
   }

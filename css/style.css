@@ -442,11 +442,9 @@ h1:focus { outline: none; }
 .finder-fit-group ul { list-style: none; display: grid; gap: 0.35rem; }
 .finder-fit-group li { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.95rem; }
 .finder-fit-strong { font-weight: 600; }
-.finder-fit-none { color: var(--muted); }
 .finder-fit-dot { flex: none; width: 0.55rem; height: 0.55rem; border-radius: 99px; margin-top: 0.42rem; }
 .finder-fit-dot.strong { background: var(--game); }
 .finder-fit-dot.some { background: #d0ebff; box-shadow: inset 0 0 0 2px var(--game); }
-.finder-fit-dot.none { height: 2px; background: var(--muted); margin-top: 0.62rem; }
 
 /* Short screens (e.g. 320×568): tighten spacing so everything still fits without scrolling. */
 @media (max-height: 620px) {
