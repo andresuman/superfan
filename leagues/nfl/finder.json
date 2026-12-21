@@ -161,8 +161,8 @@
      "reason": true
     },
     {
-     "id": "burger",
-     "emoji": "🍔",
+     "id": "sandwich",
+     "emoji": "🥪",
      "reason": true
     }
    ]
@@ -206,8 +206,8 @@
      "reason": true
     },
     {
-     "id": "beach",
-     "emoji": "🏖️",
+     "id": "sun",
+     "emoji": "☀️",
      "reason": true
     },
     {
@@ -311,7 +311,7 @@
     },
     "rooting": {
      "loyal": 3,
-     "first_title": 0.5
+     "first_title": 1.5
     },
     "style": {
      "balanced": 1.5,
@@ -322,7 +322,7 @@
      "black": 1
     },
     "city": {
-     "beach": 3
+     "sun": 3
     },
     "values": {
      "history": 3
@@ -374,7 +374,7 @@
     },
     "food": {
      "spicy": 1.5,
-     "burger": 0.5
+     "sandwich": 0.5
     },
     "music": {
      "hip_hop": 3
@@ -445,18 +445,17 @@
     },
     "city": {
      "working": 1,
-     "cold": 1.5
+     "cold": 3
     },
     "values": {
-     "rising": 3,
+     "rising": 2,
      "crowd": 2
     },
     "popularity": {
      "hidden_gem": 0.5
     },
     "food": {
-     "burger": 3,
-     "pizza": 0.5
+     "spicy": 3
     }
    }
   },
@@ -503,7 +502,7 @@
    }
   },
   "chi": {
-   "nickname": "Monsters of the Midway",
+   "nickname": "Bear Down",
    "color": "#0B162A",
    "points": {
     "identity": {
@@ -521,14 +520,14 @@
     },
     "colors": {
      "blue": 2,
-     "orange": 2
+     "orange": 1
     },
     "city": {
      "big": 1.5,
-     "cold": 0.5
+     "cold": 3
     },
     "values": {
-     "history": 3
+     "history": 2
     },
     "popularity": {
      "hidden_gem": 0.5
@@ -537,7 +536,7 @@
      "pizza": 3
     },
     "music": {
-     "jazz": 0.5
+     "jazz": 2
     }
    }
   },
@@ -580,13 +579,14 @@
    "points": {
     "identity": {
      "hometown": 3,
-     "underdog": 3
+     "underdog": 2
     },
     "player": {
      "wall": 1
     },
     "rooting": {
-     "loyal": 3
+     "loyal": 2,
+     "first_title": 2
     },
     "style": {
      "defense": 3,
@@ -596,7 +596,8 @@
      "orange": 3
     },
     "city": {
-     "working": 3
+     "working": 3,
+     "cold": 1.5
     },
     "values": {
      "history": 3,
@@ -606,12 +607,12 @@
      "hidden_gem": 0.5
     },
     "music": {
-     "rock": 1
+     "rock": 2
     }
    }
   },
   "dal": {
-   "nickname": "America's Team",
+   "nickname": "Cowboys Nation",
    "color": "#003594",
    "points": {
     "player": {
@@ -722,7 +723,7 @@
      "hidden_gem": 0.5
     },
     "food": {
-     "burger": 0.5
+     "sandwich": 0.5
     },
     "music": {
      "jazz": 3
@@ -760,7 +761,7 @@
      "popular": 1.5
     },
     "food": {
-     "burger": 1
+     "sandwich": 1
     }
    }
   },
@@ -835,7 +836,7 @@
      "hidden_gem": 0.5
     },
     "food": {
-     "burger": 1.5
+     "sandwich": 1.5
     },
     "music": {
      "country": 0.5
@@ -867,7 +868,7 @@
      "black": 1
     },
     "city": {
-     "beach": 3
+     "sun": 3
     },
     "values": {
      "rising": 3
@@ -902,7 +903,7 @@
      "gold": 1.5
     },
     "values": {
-     "trophies": 0.5,
+     "trophies": 2,
      "crowd": 3
     },
     "popularity": {
@@ -912,7 +913,7 @@
      "barbecue": 3
     },
     "music": {
-     "jazz": 0.5
+     "jazz": 3
     }
    }
   },
@@ -977,7 +978,7 @@
      "gold": 2
     },
     "city": {
-     "beach": 1.5,
+     "sun": 3,
      "big": 3
     },
     "values": {
@@ -1019,7 +1020,7 @@
     },
     "city": {
      "big": 3,
-     "beach": 0.5
+     "sun": 3
     },
     "values": {
      "trophies": 0.5
@@ -1057,7 +1058,7 @@
      "orange": 2
     },
     "city": {
-     "beach": 3
+     "sun": 3
     },
     "values": {
      "history": 3
@@ -1075,7 +1076,7 @@
    }
   },
   "min": {
-   "nickname": "Skol",
+   "nickname": "Skol, Vikings!",
    "color": "#4F2683",
    "points": {
     "identity": {
@@ -1112,7 +1113,7 @@
      "hidden_gem": 0.5
     },
     "food": {
-     "burger": 1.5
+     "sandwich": 1.5
     },
     "music": {
      "pop": 1.5
@@ -1183,7 +1184,7 @@
      "gold": 2
     },
     "city": {
-     "beach": 1
+     "sun": 1
     },
     "values": {
      "history": 3,
@@ -1234,7 +1235,7 @@
      "popular": 1.5
     },
     "food": {
-     "pizza": 1.5
+     "pizza": 3
     },
     "music": {
      "hip_hop": 1.5
@@ -1272,7 +1273,7 @@
      "hidden_gem": 0.5
     },
     "food": {
-     "pizza": 1.5
+     "pizza": 3
     },
     "music": {
      "hip_hop": 2
@@ -1315,7 +1316,7 @@
      "popular": 1.5
     },
     "food": {
-     "burger": 3,
+     "sandwich": 3,
      "pizza": 0.5
     },
     "music": {
@@ -1332,8 +1333,7 @@
      "traditional": 3
     },
     "player": {
-     "wall": 3,
-     "heart": 1
+     "wall": 3
     },
     "rooting": {
      "dynasty": 3
@@ -1344,10 +1344,11 @@
     },
     "colors": {
      "black": 3,
-     "gold": 2
+     "gold": 1.5
     },
     "city": {
-     "working": 1
+     "working": 3,
+     "cold": 1
     },
     "values": {
      "trophies": 3,
@@ -1356,9 +1357,7 @@
     "popularity": {
      "popular": 1.5
     },
-    "music": {
-     "rock": 0.5
-    }
+    "music": {}
    }
   },
   "sf": {
@@ -1461,7 +1460,7 @@
      "orange": 1
     },
     "city": {
-     "beach": 3
+     "sun": 3
     },
     "values": {
      "trophies": 2,
@@ -1472,7 +1471,7 @@
     },
     "food": {
      "seafood": 1.5,
-     "burger": 1.5
+     "sandwich": 1.5
     },
     "music": {
      "pop": 0.5
@@ -1536,8 +1535,7 @@
      "heart": 1.5
     },
     "rooting": {
-     "first_title": 3,
-     "dynasty": 0.5
+     "dynasty": 1.5
     },
     "style": {
      "balanced": 1.5,
@@ -1551,14 +1549,15 @@
      "big": 3
     },
     "values": {
-     "trophies": 1.5,
-     "history": 3
+     "trophies": 3,
+     "history": 3,
+     "rising": 1.5
     },
     "popularity": {
      "hidden_gem": 0.5
     },
     "food": {
-     "burger": 1.5
+     "sandwich": 1.5
     },
     "music": {
      "jazz": 1.5
