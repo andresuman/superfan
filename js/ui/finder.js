@@ -1,4 +1,4 @@
-import { rankTeams, matchPercent, topReasons, profileFor, weightOf, weightsFor, parseFinderHash } from '../engine/finder.js';
+import { rankTeams, matchPercent, topReasons, profileFor, weightOf, weightsFor } from '../engine/finder.js';
 import { shuffle } from '../engine/random.js';
 import { fullName } from '../engine/teams.js';
 import { t, gameTitle, gameDescription, finderText } from '../i18n.js';
@@ -13,8 +13,8 @@ import { saveMatch } from './records.js';
 // is the league's finder.json; the words are the league's finder strings in i18n, by question and option id.
 // Nothing here names a league: a league with no fanbase nickname in its data and strings (the MLB)
 // simply gets no fanbase line on the card or the share image. A shared
-// result link names the sender's team, either as #t=<team id> or as the last path segment (the
-// per-team entry pages, which carry that team's link preview).
+// result link names the sender's team as its last path segment (the per-team entry pages, which
+// carry that team's link preview).
 
 const ADVANCE = 220; // the chosen option pulses before the next question slides in
 const SUSPENSE = 1200;
@@ -37,20 +37,51 @@ function cardColor(hex) {
   return `rgb(${rgb.map((c) => Math.round(c * scale)).join(' ')})`;
 }
 
+// Each league's scoring data, kept after the first load.
+const loaded = new Map();
+async function loadData(ctx) {
+  const { id } = ctx.league;
+  if (!loaded.has(id)) {
+    const r = await fetch(new URL(`leagues/${id}/finder.json`, ctx.root));
+    if (!r.ok) throw new Error('No finder data');
+    loaded.set(id, await r.json());
+  }
+  return loaded.get(id);
+}
+
+// A rounded rectangle path. Canvas has its own roundRect only from Safari 16; the app supports iOS 15.
+function roundRect(g, x, y, w, h, r) {
+  g.beginPath();
+  g.moveTo(x + r, y);
+  g.arcTo(x + w, y, x + w, y + h, r);
+  g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r);
+  g.arcTo(x, y, x + w, y, r);
+  g.closePath();
+}
+
 export async function startFinder(ctx, game, slug = null) {
   setTitle(`${gameTitle(ctx.league, game.id)} · Superfan`);
   let data;
   try {
-    const r = await fetch(new URL(`leagues/${ctx.league.id}/finder.json`, ctx.root));
-    if (!r.ok) throw new Error('No finder data');
-    data = await r.json();
+    data = await loadData(ctx);
+    if (!ctx.live()) return;
   } catch {
+    if (!ctx.live()) return;
     ctx.navigate(ctx.urlFor(ctx.league.id), { replace: true });
     return;
   }
   const teamIds = ctx.league.teams.map((team) => team.id);
-  const senderId = (slug && teamIds.includes(slug) && slug) || parseFinderHash(location.hash, teamIds);
+  const senderId = teamIds.includes(slug) ? slug : null;
   const state = { answers: {}, order: {}, at: 0, locked: false };
+
+  // The one pending step (the next question, the suspense, the result). It is dropped if the player goes back
+  // to the previous question or leaves the finder before it runs, so it never draws over another screen.
+  let step;
+  const later = (fn, ms) => {
+    clearTimeout(step);
+    step = setTimeout(() => ctx.live() && fn(), ms);
+  };
 
   const words = () => finderText(ctx.league);
   const teamOf = (id) => ctx.league.teams.find((team) => team.id === id);
@@ -103,7 +134,7 @@ export async function startFinder(ctx, game, slug = null) {
         ${teamLogo(ctx, sender, 'finder-dare-logo')}
         <p class="finder-dare-team">${esc(fullName(sender))}</p>
         <p class="dare-title">${esc(words().yours)}</p>` : ''}
-        <button type="button" class="btn primary start" data-act="start">${esc(t().accept)}</button>
+        <button type="button" class="btn primary start" data-act="start">${esc(words().find)}</button>
         <a class="link" href="${ctx.urlFor(ctx.league.id)}" data-nav>${esc(t().allGames)}</a>
       </div>`, true);
     ctx.app.querySelector('[data-act="start"]').addEventListener('click', () => showQuestion(0));
@@ -123,6 +154,7 @@ export async function startFinder(ctx, game, slug = null) {
   }
 
   function showQuestion(at, back = false) {
+    clearTimeout(step);
     state.at = at;
     state.locked = false;
     const question = data.questions[at];
@@ -142,7 +174,8 @@ export async function startFinder(ctx, game, slug = null) {
           ${at > 0 ? `<button type="button" class="finder-back" data-act="back">${icon('caret', 'finder-back-icon')} ${esc(words().back)}</button>` : ''}
         </div>
       </div>`);
-    announce(words().questions[question.id].text);
+    // Focus moves to the question, so a screen reader reads it and goes on to the options.
+    ctx.app.querySelector('.finder-ask').focus({ preventScroll: true });
     ctx.app.querySelector('[data-act="back"]')?.addEventListener('click', () => showQuestion(at - 1, true));
     ctx.app.querySelectorAll('.finder-option').forEach((b) =>
       b.addEventListener('click', () => pick(question, b)),
@@ -157,7 +190,7 @@ export async function startFinder(ctx, game, slug = null) {
     button.classList.add('chosen', 'picked');
     button.setAttribute('aria-pressed', 'true');
     const next = state.at + 1;
-    setTimeout(
+    later(
       () => (next < data.questions.length ? showQuestion(next) : showSuspense()),
       reducedMotion() ? 0 : ADVANCE,
     );
@@ -166,7 +199,7 @@ export async function startFinder(ctx, game, slug = null) {
   function showSuspense() {
     shell(`<div class="finder-suspense"><p class="finder-ask">${esc(words().suspense)}</p></div>`);
     announce(words().suspense);
-    setTimeout(showResult, reducedMotion() ? 300 : SUSPENSE);
+    later(showResult, reducedMotion() ? 300 : SUSPENSE);
   }
 
   function resultLink(teamId) {
@@ -240,6 +273,7 @@ export async function startFinder(ctx, game, slug = null) {
       </div>`);
     // The percent stands alone on the card, so the announcement keeps the suspense's words
     // as its context: "Your match is: <team>, 86%".
+    ctx.app.querySelector('.finder-team').focus({ preventScroll: true });
     announce(`${words().suspense.replace('…', '')}: ${fullName(team)}, ${pct}%`);
     const toggle = ctx.app.querySelector('[data-act="weights"]');
     toggle.addEventListener('click', () => {
@@ -248,6 +282,8 @@ export async function startFinder(ctx, game, slug = null) {
       panel.hidden = !open;
       toggle.setAttribute('aria-expanded', String(open));
       toggle.classList.toggle('open', open);
+      // It opens near the bottom of the screen: bring what opened into view.
+      if (open) panel.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' });
     });
     ctx.app.querySelector('[data-act="again"]').addEventListener('click', () => { reset(); showQuestion(0); });
     ctx.app.querySelector('[data-act="share"]').addEventListener('click', () =>
@@ -289,8 +325,7 @@ export async function startFinder(ctx, game, slug = null) {
     g.fillText(words().mine, 540, 320);
     // Identity: logo on its white plate (some logos are the card's own color and would
     // vanish on it), name, the percent alone and large, the profile as a pill seal.
-    g.beginPath();
-    g.roundRect(400, 375, 280, 280, 40);
+    roundRect(g, 400, 375, 280, 280, 40);
     g.fill();
     try {
       const img = new Image();
@@ -314,8 +349,7 @@ export async function startFinder(ctx, game, slug = null) {
     g.fillText(`${pct}%`, 540, 960);
     const pillSize = fit(profileLabel, 52, (size) => `600 ${size}px sans-serif`, 824);
     const pill = g.measureText(profileLabel).width + 96;
-    g.beginPath();
-    g.roundRect(540 - pill / 2, 995, pill, 80, 40);
+    roundRect(g, 540 - pill / 2, 995, pill, 80, 40);
     g.lineWidth = 3;
     g.strokeStyle = 'rgb(255 255 255 / 0.65)';
     g.stroke();
@@ -359,8 +393,7 @@ export async function startFinder(ctx, game, slug = null) {
     g.translate(markLeft + superWidth + 6 + tagWidth / 2, 1580);
     g.rotate((-4 * Math.PI) / 180);
     g.fillStyle = '#ffd43b';
-    g.beginPath();
-    g.roundRect(-tagWidth / 2, -36, tagWidth, 66, 6);
+    roundRect(g, -tagWidth / 2, -36, tagWidth, 66, 6);
     g.fill();
     g.fillStyle = '#15171a';
     g.textAlign = 'center';

@@ -4,8 +4,8 @@ const seus = (n) => (n === 1 ? 'seu 1 acerto' : `seus ${n} acertos`);
 export default {
   // What depends on the league's sport (league.json "sport").
   sports: {
-    football: { name: 'Futebol americano', homeTitle: 'Superfan · Escolha seu desafio de futebol americano', headline: 'Futebol americano' },
-    baseball: { name: 'Beisebol', homeTitle: 'Superfan · Escolha seu desafio de beisebol', headline: 'Beisebol' },
+    football: { name: 'Futebol americano', homeTitle: 'Superfan · Quiz de futebol americano', headline: 'Futebol americano' },
+    baseball: { name: 'Beisebol', homeTitle: 'Superfan · Quiz de beisebol', headline: 'Beisebol' },
   },
   // The start page, where the player picks a sport.
   picker: { homeTitle: 'Superfan · Escolha seu esporte', headline: 'Escolha seu esporte', others: 'Esportes' },
@@ -259,7 +259,7 @@ export default {
   // The pick stays on one line (no-break spaces); the end line names the team that made the pick (`draft.team`, when
   // it was called differently then: "Florida Marlins").
   draftPick: ({ position, year, pick }) => `${position} · ${year} · ${pick}ª\u00a0escolha\u00a0geral`,
-  draftContext: (team, teamName) => `${team.draft.player} · ${team.draft.position} · ${team.draft.team ?? teamName} · ${team.draft.year}, ${team.draft.pick}ª\u00a0escolha\u00a0geral`,
+  draftContext: (team, teamName) => `${team.draft.player}\u00a0· ${team.draft.position}\u00a0· ${team.draft.team ?? teamName}\u00a0· ${team.draft.year}, ${team.draft.pick}ª\u00a0escolha\u00a0geral`,
   // Conferences: one board per conference, the divisions built from its logos.
   board: {
     label: (conference, n, of) => `${conference} · ${n} de ${of}`,
@@ -296,7 +296,7 @@ export default {
   allGames: 'Ver todos os desafios',
   quit: 'Sair',
   copied: 'Copiado! Cole na conversa.',
-  shareFailed: 'Ops, não deu. Tente de novo.',
+  shareFailed: 'Não deu pra compartilhar. Tente de novo.',
   sr: {
     tile: ({ game, level, score, total, medal, time, fresh }) =>
       [game, level, score == null ? fresh && 'novo' : `recorde ${score} de ${total}`, medal, time].filter(Boolean).join(', '),
@@ -351,7 +351,7 @@ export default {
   aboutText: [
     'O Superfan é um projeto de fã, gratuito e educativo. Não tem vínculo, endosso ou patrocínio da NFL, da MLB ou de qualquer time. Nomes e logos dos times são marcas de seus donos.',
     'Para pedidos de remoção, escreva para andresuman@gmail.com.',
-    'As visitas são contadas de forma anônima, sem cookies. Seus recordes ficam só neste aparelho.',
+    'As visitas são contadas de forma anônima, sem cookies. Seus recordes e matches ficam só neste aparelho.',
     'Ícones: Phosphor Icons (MIT). Fonte: Barlow Condensed (SIL Open Font License).',
   ],
 };

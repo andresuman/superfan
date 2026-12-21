@@ -39,6 +39,7 @@ Object.defineProperty(globalThis, 'localStorage', {
 const { startRun } = await import('../js/ui/play.js');
 const { renderHome } = await import('../js/ui/home.js');
 const { renderLoadError } = await import('../js/ui/error.js');
+const { startFinder } = await import('../js/ui/finder.js');
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
 const nfl = { ...read('leagues/nfl/league.json'), teams: read('leagues/nfl/teams.json') };
@@ -486,4 +487,62 @@ test('a perfect run lights the gold medal, then the gold screen', async () => {
   await sleep(150);
   assert.match(fake.html, /is-gold/, 'the gold screen follows');
   assert.match(fake.html, /class="gold-screen"/, 'the gold screen keeps its own scoped class');
+});
+
+// The finder on a minimal root: markup as a string, with its options and buttons clickable.
+async function finderScreen() {
+  globalThis.location = { hash: '#play' };
+  globalThis.fetch = async () => ({ ok: true, json: async () => read('leagues/nfl/finder.json') });
+  let html = '';
+  let nodes = new Map();
+  const node = (key, dataset) => {
+    if (!nodes.has(key)) nodes.set(key, Object.assign(elementStub(), { dataset }));
+    return nodes.get(key);
+  };
+  const app = {
+    get innerHTML() { return html; },
+    set innerHTML(v) { html = v; nodes = new Map(); },
+    querySelector: (sel) => {
+      const act = /^\[data-act="(.+)"\]$/.exec(sel)?.[1];
+      return act && !html.includes(`data-act="${act}"`) ? null : node(sel, {});
+    },
+    querySelectorAll: (sel) =>
+      sel === '.finder-option' ? [...html.matchAll(/data-option="([^"]+)"/g)].map((m) => node(m[1], { option: m[1] })) : [],
+  };
+  let onScreen = true;
+  const ctx = { app, root: 'http://x/', league: nfl, urlFor: () => '/nfl/', navigate: () => {}, live: () => onScreen };
+  await startFinder(ctx, findGame('find-your-team'));
+  const pick = () => app.querySelectorAll('.finder-option')[0].click();
+  return { app, pick, leave: () => { onScreen = false; app.innerHTML = 'home'; } };
+}
+
+test('finder: leaving right after an answer, or during the suspense, never draws over the next screen', async () => {
+  const early = await finderScreen();
+  early.pick();
+  early.leave();
+  await sleep(2000);
+  assert.equal(early.app.innerHTML, 'home');
+
+  store.clear();
+  const late = await finderScreen();
+  for (let i = 0; i < 10; i++) {
+    late.pick();
+    await sleep(220);
+  }
+  assert.match(late.app.innerHTML, /finder-suspense/);
+  late.leave();
+  await sleep(2000);
+  assert.equal(late.app.innerHTML, 'home');
+  assert.equal(store.get('superfan:match:nfl'), undefined, 'a result never shown is not saved');
+});
+
+test('finder: Back tapped right after an answer goes back, not forward', async () => {
+  const { app, pick } = await finderScreen();
+  pick();
+  await sleep(220);
+  assert.match(app.innerHTML, />2\/10</);
+  pick();
+  app.querySelector('[data-act="back"]').click();
+  await sleep(2000);
+  assert.match(app.innerHTML, />1\/10</);
 });

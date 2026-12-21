@@ -281,7 +281,7 @@ test('invalid challenge links are ignored', () => {
 
 test('context line', () => {
   const ne = nfl.teams.find((t) => t.id === 'ne');
-  assert.equal(contextLine(ne), 'New England Patriots · AFC East · Gillette Stadium, Foxborough, MA');
+  assert.equal(contextLine(ne), 'New England Patriots\u00a0· AFC East\u00a0· Gillette Stadium, Foxborough, MA');
 });
 
 test('storage works, and falls back when it is missing or throws', (t) => {
@@ -429,6 +429,25 @@ test('a known seed still gives the same runs (challenge links already shared kee
   assert.deepEqual(boards, [['nyj', 'bal', 'den', 'kc'], ['phi', 'car', 'det', 'no']]);
 });
 
+test('a known MLB seed still gives the same runs', () => {
+  const mlb = leagueOf('mlb');
+  const first3 = (id) => newRun(findGame(id), mlb, 'k9f2').questions.slice(0, 3).map((q) => [q.team.id, q.options.map((o) => o.key)]);
+  assert.deepEqual(first3('teams'), [['col', ['col', 'laa', 'bos', 'sf']], ['kc', ['kc', 'nyy', 'stl', 'nym']], ['sf', ['chc', 'bal', 'det', 'sf']]]);
+  assert.deepEqual(first3('cities'), [
+    ['col', ['Los Angeles', 'Colorado', 'Detroit', 'Kansas City']],
+    ['kc', ['Arizona', 'Miami', 'Colorado', 'Kansas City']],
+    ['sf', ['Chicago', 'San Francisco', 'St. Louis', 'New York']],
+  ]);
+  assert.deepEqual(first3('divisions'), [
+    ['col', ['NL East', 'AL East', 'NL Central', 'NL West']],
+    ['kc', ['AL East', 'AL Central', 'AL West', 'NL East']],
+    ['sf', ['NL Central', 'NL East', 'NL West', 'AL West']],
+  ]);
+  for (const id of ['stadiums', 'draft']) assert.deepEqual(first3(id), first3('teams'), id);
+  const boards = newBoardRun(conferences, mlb, 'k9f2').boards.map((b) => b.teams.slice(0, 4).map((t) => t.id));
+  assert.deepEqual(boards, [['ath', 'cle', 'cws', 'bal'], ['col', 'sd', 'mil', 'stl']]);
+});
+
 // End and challenge screens: what they say, decided without the DOM.
 
 test('end headline: challenge first, then the medal ladder; a new best replaces only the low reactions', () => {
@@ -509,6 +528,6 @@ test('a team can have its own full name, and a Draft line names the team that ma
   const mia = mlb.teams.find((t) => t.id === 'mia');
   assert.equal(fullName(ath), 'Athletics');
   assert.equal(ath.location, 'Sacramento', 'Cities still answers Sacramento');
-  assert.match(en.draftContext(mia, fullName(mia)), /Florida Marlins · 2010/);
-  assert.match(pt.draftContext(ath, fullName(ath)), /Oakland Athletics · 2024, 4ª escolha geral/);
+  assert.match(en.draftContext(mia, fullName(mia)), /Florida Marlins\u00a0· 2010/);
+  assert.match(pt.draftContext(ath, fullName(ath)), /Oakland Athletics\u00a0· 2024, 4ª escolha geral/);
 });

@@ -2,7 +2,7 @@
 // They all boot the same app. Run after changing anything here: node tools/pages.js
 // tests/pages.test.js fails when the committed pages are out of date.
 
-import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { games } from '../js/engine/games.js';
 import { fullName } from '../js/engine/teams.js';
@@ -45,7 +45,6 @@ const ASKS = {
   conferences: { en: () => 'sort the teams into their divisions', pt: () => 'monte as divisões com os times' },
   divisions: { en: (n) => `name the division of each of the ${n} teams`, pt: () => 'acerte a divisão de cada time' },
   draft: { en: (n) => `name the team that drafted each of ${n} famous players`, pt: () => 'acerte quem draftou cada craque' },
-  'find-your-team': { en: () => 'answer ten questions and find the team that fits you', pt: () => 'responda dez perguntas e descubra o time com a sua cara' },
 };
 
 // A league's own wording for what a game asks (baseball says "ballpark").
@@ -94,6 +93,21 @@ function finderCopy(team) {
   };
 }
 
+// Every module of the app and the data of the page's league, announced up front: without this the browser finds each
+// file only after the one that imports it arrives, a chain of round trips that is slow on a mobile connection.
+const modules = ['js/', 'js/engine/', 'js/ui/', 'i18n/'].flatMap((dir) =>
+  readdirSync(new URL(dir, root)).filter((file) => file.endsWith('.js')).sort().map((file) => dir + file),
+);
+function preloads(rel, league) {
+  const data = league
+    ? ['league', 'teams', 'finder'].map((name) => `leagues/${league}/${name}.json`).filter((file) => existsSync(new URL(file, root)))
+    : ['leagues/index.json'];
+  return [
+    ...modules.map((file) => `<link rel="modulepreload" href="${rel}${file}">`),
+    ...data.map((file) => `<link rel="preload" href="${rel}${file}" as="fetch" crossorigin>`),
+  ].join('\n');
+}
+
 function page({ depth, league, sport, previewId, path, teamCount, absolute = false, copy = null }) {
   // Entry pages use relative asset paths from their own folder. The 404 page is different: GitHub Pages
   // serves it under whatever bad URL was asked for, so relative paths would resolve under that URL and
@@ -124,6 +138,7 @@ function page({ depth, league, sport, previewId, path, teamCount, absolute = fal
 <link rel="apple-touch-icon" href="${rel}assets/apple-touch-icon.png">
 <link rel="preload" href="${rel}fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${rel}css/style.css">
+${preloads(rel, league)}
 <script type="module" src="${rel}js/main.js" onerror="${LOAD_FAILED}"></script>
 </head>
 <body>

@@ -19,8 +19,8 @@ function missedBoardCard(ctx, run) {
   return `
     <div class="missed">
       ${teamLogo(ctx, team)}
-      <p class="no"><span class="sr-only">${esc(t().sr.yourAnswer)}</span>${icon('x')} ${esc(team.name)} · ${esc(divisionName(team.division))}</p>
-      <p class="yes"><span class="sr-only">${esc(t().sr.rightAnswer)}</span>${icon('check')} ${esc(divisionName(division))}: ${members.join(' · ')}</p>
+      <p class="no"><span class="sr-only">${esc(t().sr.yourAnswer)}</span>${icon('x')} ${esc(team.name)}\u00a0· ${esc(divisionName(team.division))}</p>
+      <p class="yes"><span class="sr-only">${esc(t().sr.rightAnswer)}</span>${icon('check')} ${esc(divisionName(division))}: ${members.join('\u00a0· ')}</p>
     </div>`;
 }
 
@@ -38,7 +38,7 @@ function missedCard(ctx, game, run) {
           .map((o) => o.name)
           .sort()
           .map(esc)
-          .join(' · ')}</p>`
+          .join('\u00a0· ')}</p>`
       : '';
   const line = card === 'draft' ? t().draftContext(team, fullName(team)) : card === 'division' ? placeLine(team) : contextLine(team, divisionName(team.division));
   return `

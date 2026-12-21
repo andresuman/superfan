@@ -74,13 +74,3 @@ export function weightOf(points) {
 export function weightsFor(row) {
   return [...row.contributions].sort((a, b) => b.points - a.points);
 }
-
-// A shared result link names the sender's team: #t=<team id>. Anything else names no team.
-export function finderHash(teamId) {
-  return `#t=${teamId}`;
-}
-
-export function parseFinderHash(hash, teamIds) {
-  const match = /^#t=([a-z]+)$/.exec(hash ?? '');
-  return match && teamIds.includes(match[1]) ? match[1] : null;
-}

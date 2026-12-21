@@ -13,7 +13,7 @@ export function medalMarks(total) {
 // The bar is one continuous track, filled in the game's color. Bronze and silver each get a small
 // tick inside the track, in the medal's color, centered with the emoji pin below it (dimmed until reached);
 // gold has no tick — the end of the bar IS gold, so its emoji sits flush with the end.
-// The friend's tick (target) is black, centered on the bar, and uncapped.
+// The target tick (the friend's score, or the player's own best) is black, centered on the bar, and uncapped.
 // The fill is sized with scaleX, which collapses its own border-radius to ~1px, so the
 // rounding lives on an untransformed clip wrapper (.fillclip) around it instead; the
 // ticks and pins stay siblings of the wrapper, outside it, so they are not clipped.

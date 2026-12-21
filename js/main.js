@@ -70,15 +70,22 @@ export function navigate(href, { replace = false } = {}) {
 }
 
 let renderedHref = '';
+let renders = 0;
 
 export async function render() {
+  // On a slow connection the player can leave before the data arrives. Only the latest render may draw: an older one
+  // stops here, and a screen with timers of its own asks ctx.live() before each one draws.
+  const id = ++renders;
+  const live = () => id === renders;
   renderedHref = location.href;
   const { leagueId, gameId, slug } = route();
-  if (!leagueId) return renderStart();
-  let league;
+  let league = null;
+  let list = null;
   try {
-    league = await loadLeague(leagueId);
+    if (leagueId) league = await loadLeague(leagueId);
+    else list = await loadLeagueList();
   } catch (error) {
+    if (!live()) return;
     // An unknown league goes to the start page; anything else (a dropped connection) gets a retry, keeping the
     // address and any challenge in it.
     if (error.missing) {
@@ -87,43 +94,25 @@ export async function render() {
     }
     return renderLoadError(app, render);
   }
-  const found = gameId && findGame(gameId);
+  if (!live()) return;
+  const found = league && gameId && findGame(gameId);
   // A game this league does not have (the finder, outside its leagues) is an unknown game here.
   const game = found && (!found.leagues || found.leagues.includes(league.id)) ? found : null;
   // An unknown game shows the league home, with the home's address.
-  if (gameId && !game) history.replaceState(null, '', urlFor(league.id));
-  const ctx = { app, root, league, navigate, urlFor, render };
+  if (league && gameId && !game) history.replaceState(null, '', urlFor(league.id));
+  const ctx = { app, root, league, navigate, urlFor, render, live };
   window.scrollTo(0, 0);
   clearToast();
   document.querySelector('.about')?.remove();
   try {
-    if (!game) renderHome(ctx);
+    if (!league) renderPicker({ ...ctx, leagues: list });
+    else if (!game) renderHome(ctx);
     else if (game.format === 'finder') startFinder(ctx, game, slug);
     else {
       const challenge = parseChallenge(location.hash, league.teams.length);
       if (challenge) renderChallenge(ctx, game, challenge);
       else startRun(ctx, game);
     }
-    rendered = true;
-  } catch (error) {
-    if (rendered) throw error;
-    renderLoadError(app, render);
-  }
-}
-
-// The start page, where the player picks a sport.
-async function renderStart() {
-  let list;
-  try {
-    list = await loadLeagueList();
-  } catch {
-    return renderLoadError(app, render);
-  }
-  window.scrollTo(0, 0);
-  clearToast();
-  document.querySelector('.about')?.remove();
-  try {
-    renderPicker({ app, root, league: null, leagues: list, navigate, urlFor, render });
     rendered = true;
   } catch (error) {
     if (rendered) throw error;
