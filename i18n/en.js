@@ -209,10 +209,10 @@ export default {
             },
           },
           popularity: {
-            text: 'A popular team or a lesser-known one?',
+            text: 'Popular team or under the radar?',
             options: {
-              popular: { text: 'Popular, easy to follow' },
-              hidden_gem: { text: 'A lesser-known team, fans who stick together' },
+              popular: { text: 'Popular, lots of fans to root with' },
+              hidden_gem: { text: 'Under the radar, close-knit fans' },
               either: { text: 'Either way works for me' },
             },
           },
