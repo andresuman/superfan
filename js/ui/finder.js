@@ -227,7 +227,8 @@ export async function startFinder(ctx, game, slug = null) {
         <h2 class="finder-also-title">${esc(words().alsoFit)}</h2>
         <ul class="finder-also">${also}</ul>
         <button type="button" class="finder-weights-toggle" data-act="weights" aria-expanded="false" aria-controls="finder-weights">
-          ${esc(words().whyMatch)}<span class="finder-chevron" aria-hidden="true"></span>
+          <span class="finder-why"><span class="finder-why-title">${esc(words().whyMatch)}</span><span class="finder-why-hint">${esc(words().whyHint)}</span></span>
+          <span class="finder-chevron" aria-hidden="true"></span>
         </button>
         <div class="finder-weights" id="finder-weights" hidden>${weights}</div>
         <div class="pair">

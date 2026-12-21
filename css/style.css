@@ -426,9 +426,14 @@ h1:focus { outline: none; }
 }
 .finder-also .logo, .finder-also .logo-fallback { width: 2.5rem; height: 2.5rem; grid-row: auto; object-fit: contain; }
 .finder-weights-toggle {
-  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
-  min-height: 3rem; padding: 0 0.25rem; font-weight: 700; text-align: left;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; text-align: left;
+  min-height: 3.5rem; padding: 0.6rem 1rem; border-radius: var(--radius); color: var(--game);
+  background: var(--surface); border: 1.5px solid var(--line); box-shadow: 0 2px 0 var(--line);
 }
+.finder-weights-toggle:active { transform: scale(0.98); }
+.finder-why { display: grid; gap: 0.1rem; }
+.finder-why-title { font-weight: 700; font-size: 1.05rem; color: var(--ink); }
+.finder-why-hint { font-size: 0.85rem; color: var(--muted); }
 /* A drawn chevron: right when closed, turned down when open. */
 .finder-chevron {
   width: 0.65rem; height: 0.65rem; flex: none; margin-right: 0.25rem;

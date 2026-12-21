@@ -333,6 +333,8 @@ export default {
     shareBtn: 'Share',
     share: ({ team, pct }) => `My Superfan match: ${team}, ${pct}%! And yours?`,
     whyMatch: 'Why this match?',
+    // Under the expander's title: what is inside. Only the answers that fit are listed, so it promises no more.
+    whyHint: 'See the answers that fit',
     fit: { strong: 'Strong fit', some: 'Some fit' },
   },
   footer: 'Fan project, not affiliated with any league or team',
