@@ -47,7 +47,7 @@ async function loadLeagueList() {
 }
 
 // Paths: '' (the start page: pick a sport), '<league>/' (home), '<league>/<game>/' (a run) and
-// '<league>/find-your-team/<team>/' (a finder challenge naming the challenger's team).
+// '<league>/find-your-team/<team>/' (a shared finder result naming the sender's team).
 function route() {
   const parts = location.pathname
     .slice(new URL(root).pathname.length)

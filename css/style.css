@@ -353,7 +353,7 @@ h1:focus { outline: none; }
 .finder-banner-bg { position: absolute; right: 0.6rem; top: 50%; font-size: 4.2rem; opacity: 0.2; transform: translateY(-50%) rotate(-12deg); }
 /* The name follows the screen width, so it always fits one line. */
 .finder-banner-text strong { font-family: var(--display); font-weight: 700; font-size: clamp(1.3rem, 6.6vw, 1.6rem); line-height: 1; }
-/* The landing screen reuses the challenge screen's dare card; "My match", the challenger's logo
+/* The landing screen reuses the challenge screen's dare card; "My match", the sender's logo
    and name sit where the score would be. No white plate here: the background is light, so the
    logo stands on its own (the plate is for the result card's team-colored background). */
 .finder-dare-logo, .finder .finder-dare-logo.logo-fallback { width: 5.5rem; height: 5.5rem; grid-row: auto; object-fit: contain; margin-top: 0.6rem; }

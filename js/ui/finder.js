@@ -12,8 +12,8 @@ import { saveMatch } from './records.js';
 // Which team fits you?: ten questions of personality and taste, one per screen, then a result card. The scoring data
 // is the league's finder.json; the words are the league's finder strings in i18n, by question and option id.
 // Nothing here names a league: a league with no fanbase nickname in its data and strings (the MLB)
-// simply gets no fanbase line on the card or the share image. A challenge
-// link names the challenger's team, either as #t=<team id> or as the last path segment (the
+// simply gets no fanbase line on the card or the share image. A shared
+// result link names the sender's team, either as #t=<team id> or as the last path segment (the
 // per-team entry pages, which carry that team's link preview).
 
 const ADVANCE = 220; // the chosen option pulses before the next question slides in
@@ -49,7 +49,7 @@ export async function startFinder(ctx, game, slug = null) {
     return;
   }
   const teamIds = ctx.league.teams.map((team) => team.id);
-  const challengerId = (slug && teamIds.includes(slug) && slug) || parseFinderHash(location.hash, teamIds);
+  const senderId = (slug && teamIds.includes(slug) && slug) || parseFinderHash(location.hash, teamIds);
   const state = { answers: {}, order: {}, at: 0, locked: false };
 
   const words = () => finderText(ctx.league);
@@ -85,13 +85,13 @@ export async function startFinder(ctx, game, slug = null) {
   }
 
   // The landing screen, in the challenge screens' shape: the mode's blue card with its one-line
-  // rule, then, for a challenge link, "My match" and the challenger's team where the score
+  // rule, then, for a shared result link, "My match" and the sender's team where the score
   // would be: the logo straight on the light background, no white plate (the plate is only for
   // the result card, whose background is the team's own color). No prose:
   // the card says what it is. Coming from the home banner skips it (see the end of startFinder).
   function showIntro() {
     reset();
-    const challenger = challengerId && teamOf(challengerId);
+    const sender = senderId && teamOf(senderId);
     shell(`
       <div class="dare">
         <div class="dare-card">
@@ -99,9 +99,9 @@ export async function startFinder(ctx, game, slug = null) {
           <h1 class="dare-game">${esc(words().title)}</h1>
           <p class="dare-rule">${esc(gameDescription(ctx.league, game.id))}</p>
         </div>
-        ${challenger ? `<p class="kicker">${esc(words().mine)}</p>
-        ${teamLogo(ctx, challenger, 'finder-dare-logo')}
-        <p class="finder-dare-team">${esc(fullName(challenger))}</p>
+        ${sender ? `<p class="kicker">${esc(words().mine)}</p>
+        ${teamLogo(ctx, sender, 'finder-dare-logo')}
+        <p class="finder-dare-team">${esc(fullName(sender))}</p>
         <p class="dare-title">${esc(words().yours)}</p>` : ''}
         <button type="button" class="btn primary start" data-act="start">${esc(t().accept)}</button>
         <a class="link" href="${ctx.urlFor(ctx.league.id)}" data-nav>${esc(t().allGames)}</a>
@@ -394,8 +394,8 @@ export async function startFinder(ctx, game, slug = null) {
   }
 
   // The home banner already said what this is, so it links here with #play and lands on the
-  // first question. A direct or challenge link keeps the landing screen above.
-  if (!challengerId && location.hash === '#play') {
+  // first question. A direct or shared result link keeps the landing screen above.
+  if (!senderId && location.hash === '#play') {
     reset();
     showQuestion(0);
   } else showIntro();
