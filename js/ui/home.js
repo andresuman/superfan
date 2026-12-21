@@ -52,6 +52,7 @@ export function renderHome(ctx) {
       ${topBar(ctx)}
       <h1 class="headline">${league.icon ? icon(league.icon, 'sport') : ''}${esc(sportText(league).headline)}</h1>
       ${finder ? `<a class="finder-banner game-${finder.id}" href="${ctx.urlFor(league.id, finder.id)}#play" data-nav>
+        ${gameIcon(league, finder.id, 'finder-banner-bg')}
         <span class="finder-banner-text"><strong>${esc(t().finder.title)}</strong><small>${esc(t().finder.banner)}</small></span>
         ${icon('caret')}
       </a>` : ''}

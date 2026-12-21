@@ -3,7 +3,7 @@ import { shuffle } from '../engine/random.js';
 import { fullName } from '../engine/teams.js';
 import { t, gameTitle, gameDescription } from '../i18n.js';
 import { esc, announce, setTitle, reducedMotion, toast } from './dom.js';
-import { icon } from './icons.js';
+import { icon, gameIcon } from './icons.js';
 import { topBar, footer, wireChrome } from './chrome.js';
 import { teamLogo, wireLogos, logoUrl } from './logo.js';
 import { shareOrCopy } from '../share.js';
@@ -62,7 +62,9 @@ export async function startFinder(ctx, game, slug = null) {
   }
 
   // The landing screen, in the challenge screens' shape: the mode's blue card with its one-line
-  // rule, then, for a challenge link, the challenger's team where the score would be. No prose:
+  // rule, then, for a challenge link, "Mine is" and the challenger's team where the score
+  // would be: the logo straight on the light background, no white plate (the plate is only for
+  // the result card, whose background is the team's own color). No prose:
   // the card says what it is. Coming from the home banner skips it (see the end of startFinder).
   function showIntro() {
     reset();
@@ -70,10 +72,12 @@ export async function startFinder(ctx, game, slug = null) {
     shell(`
       <div class="dare">
         <div class="dare-card">
+          ${gameIcon(ctx.league, game.id, 'dare-icon')}
           <h1 class="dare-game">${esc(words().title)}</h1>
           <p class="dare-rule">${esc(gameDescription(ctx.league, game.id))}</p>
         </div>
-        ${challenger ? `<span class="finder-plate">${teamLogo(ctx, challenger, 'finder-logo')}</span>
+        ${challenger ? `<p class="kicker">${esc(words().mine)}</p>
+        ${teamLogo(ctx, challenger, 'finder-dare-logo')}
         <p class="finder-dare-team">${esc(fullName(challenger))}</p>
         <p class="dare-title">${esc(words().yours)}</p>` : ''}
         <button type="button" class="btn primary start" data-act="start">${esc(t().accept)}</button>
@@ -96,9 +100,13 @@ export async function startFinder(ctx, game, slug = null) {
     state.locked = false;
     const question = data.questions[at];
     const total = data.questions.length;
+    // The color question itself stays untinted, so coming back to it does not anchor the choice
+    // in the color picked last time; the tint returns from the next question on.
+    if (question.id === 'cores') state.tint = null;
     shell(`
       <div class="finder-bar">
-        ${at > 0 ? `<button type="button" class="finder-back" data-act="back">${icon('caret', 'finder-back-icon')} ${esc(words().back)}</button>` : '<span></span>'}
+        <a class="quit" href="${ctx.urlFor(ctx.league.id)}" data-nav="replace" aria-label="${esc(t().quit)}">${icon('x')}</a>
+        ${at > 0 ? `<button type="button" class="finder-back" data-act="back">${icon('caret', 'finder-back-icon')} ${esc(words().back)}</button>` : ''}
         <span class="finder-track"><span class="finder-fill" style="transform:scaleX(${(at + 1) / total})"></span></span>
         <span class="finder-count">${at + 1}/${total}</span>
       </div>
@@ -189,6 +197,9 @@ export async function startFinder(ctx, game, slug = null) {
           <p class="finder-fanbase">${esc(words().fanbase({ nickname: info.nickname }))}</p>
           <ul class="finder-reasons">${reasons.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
         </div>
+        <div class="actions">
+          <button type="button" class="btn primary" data-act="share">${icon('share')} ${esc(words().shareBtn)}</button>
+        </div>
         <h2 class="finder-also-title">${esc(words().alsoFit)}</h2>
         <ul class="finder-also">${also}</ul>
         <button type="button" class="finder-weights-toggle" data-act="weights" aria-expanded="false">
@@ -198,12 +209,9 @@ export async function startFinder(ctx, game, slug = null) {
           <p class="muted">${esc(words().weightsExplain)}</p>
           <ul>${weights}</ul>
         </div>
-        <div class="actions">
-          <button type="button" class="btn primary" data-act="share">${icon('share')} ${esc(words().shareBtn)}</button>
-          <div class="pair">
-            <button type="button" class="btn secondary" data-act="again">${icon('again')} ${esc(t().again)}</button>
-            <a class="btn secondary" href="${ctx.urlFor(ctx.league.id)}" data-nav="replace">${icon('home')} ${esc(t().home)}</a>
-          </div>
+        <div class="pair">
+          <button type="button" class="btn secondary" data-act="again">${icon('again')} ${esc(t().again)}</button>
+          <a class="btn secondary" href="${ctx.urlFor(ctx.league.id)}" data-nav="replace">${icon('home')} ${esc(t().home)}</a>
         </div>
       </div>`);
     announce(`${words().yourTeam} ${fullName(team)}`);
@@ -260,7 +268,11 @@ export async function startFinder(ctx, game, slug = null) {
     g.font = '400 48px sans-serif';
     reasons.forEach((reason, i) => g.fillText(reason, 540, 1400 + i * 76, 980));
     g.font = display(56);
-    g.fillText('SUPERFAN', 540, 1780);
+    g.fillText('SUPERFAN', 540, 1760);
+    // The image travels alone when forwarded, so it carries the address back.
+    g.font = '400 40px sans-serif';
+    g.fillStyle = 'rgb(255 255 255 / 0.85)';
+    g.fillText('andresuman.github.io/superfan', 540, 1840);
     return new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
   }
 
