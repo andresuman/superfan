@@ -189,8 +189,8 @@ export default {
         options: {
           grande: { text: 'A big, famous city', reason: 'You like a big, famous city' },
           operaria: { text: 'A hardworking city, crazy about sports', reason: 'You like a hardworking, sports-crazy city' },
-          praia: { text: 'Beach, sun and heat', reason: 'You like beach, sun and heat' },
-          frio: { text: 'Cold, snow and tradition', reason: 'You like cold, snow and tradition' },
+          praia: { text: 'A beach city, sun and heat', reason: 'You like a beach city, sun and heat' },
+          frio: { text: 'A cold city, snow and tradition', reason: 'You like a cold city, snow and tradition' },
         },
       },
       popularidade: {

@@ -122,7 +122,7 @@ export default {
       jogador: {
         text: 'Quem você seria em campo?',
         options: {
-          decisivo: { text: 'Quem decide o jogo', reason: 'Você se vê como quem decide' },
+          decisivo: { text: 'Quem decide o jogo', reason: 'Você se vê como quem decide o jogo' },
           defensor: { text: 'O paredão da defesa', reason: 'Você se vê como o paredão da defesa' },
           cerebro: { text: 'O cérebro que organiza tudo', reason: 'Você se vê como o cérebro do time' },
           capitao: { text: 'O coração do time', reason: 'Você se vê como o coração do time' },
@@ -132,7 +132,7 @@ export default {
         text: 'Que tipo de time combina com você?',
         options: {
           tradicional: { text: 'Tradicional, camisa pesada', reason: 'Você valoriza tradição e camisa pesada' },
-          povo: { text: 'Da cidade, torcida que não abandona', reason: 'Você curte torcida local, que não abandona' },
+          povo: { text: 'Time da cidade, torcida que não abandona', reason: 'Você curte torcida local, que não abandona' },
           moderno: { text: 'Moderno, cheio de estilo', reason: 'Você curte um time moderno, cheio de estilo' },
           azarao: { text: 'Azarão simpático, torcida que acredita', reason: 'Você curte um azarão simpático' },
         },
@@ -141,7 +141,7 @@ export default {
         text: 'Como você gosta de torcer?',
         options: {
           dinastia: { text: 'Ganhar sempre e se acostumar com títulos', reason: 'Você curte time acostumado a ganhar' },
-          ascensao: { text: 'Viver a busca pelo primeiro título', reason: 'Você quer viver a busca pelo primeiro título' },
+          ascensao: { text: 'Torcer pelo primeiro título', reason: 'Você curte a espera pelo primeiro título' },
           fiel: { text: 'Sempre presente, ganhando ou perdendo', reason: 'Você está sempre presente, ganhando ou perdendo' },
           espetaculo: { text: 'Show em campo, jogo bonito de ver', reason: 'Você quer show em campo' },
         },
@@ -160,19 +160,19 @@ export default {
         },
       },
       estilo: {
-        text: 'Que tipo de jogo você curte assistir?',
+        text: 'Que jogo você gosta de ver?',
         options: {
           ataque: { text: 'Muitos pontos, ataque voando', reason: 'Você curte ataque voando, muitos pontos' },
           truncado: { text: 'Jogo pegado, defesa dominando', reason: 'Você curte defesa dominando' },
-          fisico: { text: 'Corrida forte e pancada', reason: 'Você curte jogo físico' },
-          equilibrado: { text: 'Equilibrado, decidido nos últimos segundos', reason: 'Você curte jogo decidido no fim' },
+          fisico: { text: 'Jogo corrido, muita pancada', reason: 'Você curte jogo corrido, muita pancada' },
+          equilibrado: { text: 'Jogo equilibrado, decidido no fim', reason: 'Você curte jogo decidido no fim' },
         },
       },
       comida: {
         text: 'O que tem no seu prato?',
         options: {
           churrasco: { text: 'Churrasco, carne na brasa', reason: 'Churrasco é a sua cara' },
-          frutos_do_mar: { text: 'Frutos do mar, comida da costa', reason: 'Frutos do mar são a sua cara' },
+          frutos_do_mar: { text: 'Frutos do mar bem fresquinhos', reason: 'Frutos do mar são a sua cara' },
           pizza: { text: 'Pizza, massa e queijo', reason: 'Pizza é a sua cara' },
           apimentada: { text: 'Comida apimentada, cheia de tempero', reason: 'Comida apimentada é a sua cara' },
           lanche: { text: 'Hambúrguer caprichado, bem servido', reason: 'Hambúrguer caprichado é a sua cara' },
@@ -182,7 +182,7 @@ export default {
         text: 'O que pesa mais pra você?',
         options: {
           camisa: { text: 'Títulos na prateleira, coleção de troféus', reason: 'Você valoriza títulos e troféus' },
-          ascensao: { text: 'Time subindo, futuro promissor', reason: 'Você valoriza time em ascensão' },
+          ascensao: { text: 'Time subindo, futuro promissor', reason: 'Você curte um time subindo' },
           historia: { text: 'História longa, raiz de verdade', reason: 'Você valoriza história e raiz' },
           ambiente: { text: 'Caldeirão, torcida que empurra', reason: 'Você valoriza um caldeirão que empurra' },
         },
@@ -192,16 +192,16 @@ export default {
         options: {
           grande: { text: 'Cidade grande e famosa', reason: 'Você curte cidade grande e famosa' },
           operaria: { text: 'Cidade trabalhadora, apaixonada por esporte', reason: 'Você curte cidade trabalhadora, apaixonada por esporte' },
-          praia: { text: 'Praia, sol e calor', reason: 'Você curte praia, sol e calor' },
-          frio: { text: 'Frio, neve e tradição', reason: 'Você curte frio, neve e tradição' },
+          praia: { text: 'Cidade de praia, sol e calor', reason: 'Você curte cidade de praia, sol e calor' },
+          frio: { text: 'Cidade fria, com neve e tradição', reason: 'Você curte cidade fria, com neve e tradição' },
         },
       },
       popularidade: {
-        text: 'Time popular ou achado escondido?',
+        text: 'Time popular ou pouco conhecido?',
         options: {
           popular: { text: 'Popular, fácil de acompanhar', reason: 'Você curte time popular, fácil de acompanhar' },
           tanto_faz: { text: 'Pra mim, tanto faz' },
-          fugir: { text: 'Um achado escondido, clima de família', reason: 'Você curte um achado escondido' },
+          fugir: { text: 'Um time pouco conhecido, torcida próxima', reason: 'Você curte um time pouco conhecido' },
         },
       },
       musica: {
@@ -210,14 +210,14 @@ export default {
           country: { text: 'Country, violão e estrada', reason: 'Seu som é country, violão e estrada' },
           jazz: { text: 'Jazz, blues e soul, som com história', reason: 'Seu som é jazz, blues e soul' },
           rock: { text: 'Rock, guitarra e atitude', reason: 'Seu som é rock, guitarra e atitude' },
-          hiphop: { text: 'Hip hop e trap, batida urbana', reason: 'Seu som é hip hop e trap, batida urbana' },
-          pop: { text: 'Pop e espetáculo, show grande', reason: 'Seu som é pop e espetáculo, show grande' },
+          hiphop: { text: 'Hip hop e trap, som da rua', reason: 'Seu som é hip hop e trap, som da rua' },
+          pop: { text: 'Pop de show grande', reason: 'Seu som é pop de show grande' },
         },
       },
     },
     profiles: {
       jogador: { decisivo: 'quem decide', defensor: 'paredão', cerebro: 'cérebro do time', capitao: 'coração do time' },
-      identidade: { azarao: 'fã do azarão', tradicional: 'camisa pesada', povo: 'time da cidade', moderno: 'puro estilo' },
+      identidade: { azarao: 'fã do azarão', tradicional: 'fã de camisa pesada', povo: 'time da cidade', moderno: 'puro estilo' },
       torcer: { dinastia: 'só título interessa', fiel: 'sempre presente', espetaculo: 'fã do show', ascensao: 'em busca do primeiro título' },
       tradicao: { ambiente: 'fã de caldeirão', camisa: 'coleção de títulos', historia: 'raiz de verdade', ascensao: 'olho no futuro' },
     },
