@@ -1,7 +1,7 @@
 import { rankTeams, matchPercent, topReasons, profileFor, weightOf, weightsFor, parseFinderHash } from '../engine/finder.js';
 import { shuffle } from '../engine/random.js';
 import { fullName } from '../engine/teams.js';
-import { t, gameTitle, gameDescription } from '../i18n.js';
+import { t, gameTitle, gameDescription, finderText } from '../i18n.js';
 import { esc, announce, setTitle, reducedMotion, toast } from './dom.js';
 import { icon, gameIcon } from './icons.js';
 import { topBar, footer, wireChrome } from './chrome.js';
@@ -9,7 +9,9 @@ import { teamLogo, wireLogos, logoUrl } from './logo.js';
 import { shareOrCopy } from '../share.js';
 
 // Who should you root for?: ten personality questions, one per screen, then a result card. The scoring data
-// is the league's finder.json; the words come from i18n by question and option id. A challenge
+// is the league's finder.json; the words are the league's finder strings in i18n, by question and option id.
+// Nothing here names a league: a league with no fanbase nickname in its data and strings (the MLB)
+// simply gets no fanbase line on the card or the share image. A challenge
 // link names the challenger's team, either as #t=<team id> or as the last path segment (the
 // per-team entry pages, which carry that team's link preview).
 
@@ -49,7 +51,7 @@ export async function startFinder(ctx, game, slug = null) {
   const challengerId = (slug && teamIds.includes(slug) && slug) || parseFinderHash(location.hash, teamIds);
   const state = { answers: {}, order: {}, at: 0, locked: false };
 
-  const words = () => t().finder;
+  const words = () => finderText(ctx.league);
   const teamOf = (id) => ctx.league.teams.find((team) => team.id === id);
 
   // Options shuffle once per play, so position never steers the answer; colors keep their rainbow
@@ -130,7 +132,7 @@ export async function startFinder(ctx, game, slug = null) {
       </div>
       <div class="finder-question ${back ? 'enter-back' : 'enter'}">
         <h1 class="finder-ask" tabindex="-1">${esc(words().questions[question.id].text)}</h1>
-        <div class="finder-options ${question.id === 'cores' ? 'swatches' : ''}">
+        <div class="finder-options ${question.options.some((o) => o.swatch) ? 'swatches' : ''}">
           ${state.order[question.id].map((o) => optionHtml(question, o)).join('')}
         </div>
         <div class="finder-back-row">
@@ -211,7 +213,7 @@ export async function startFinder(ctx, game, slug = null) {
           <ul class="finder-reasons">${reasons
             .map((r) => `<li><span class="finder-check" aria-hidden="true">✓</span>${esc(r)}</li>`)
             .join('')}</ul>
-          <p class="finder-fanbase">${esc(words().fanbase({ nickname: info.nickname }))}</p>
+          ${info.nickname && words().fanbase ? `<p class="finder-fanbase">${esc(words().fanbase({ nickname: info.nickname }))}</p>` : ''}
         </div>
         <div class="actions">
           <button type="button" class="btn primary" data-act="share">${icon('share')} ${esc(words().shareBtn)}</button>
@@ -317,13 +319,18 @@ export async function startFinder(ctx, game, slug = null) {
       reasonSize -= 2;
       g.font = `400 ${reasonSize}px sans-serif`;
     }
-    lines.forEach((line, i) => g.fillText(line, 540, 1195 + i * 72));
-    // The fanbase under a fine line.
-    g.fillStyle = 'rgb(255 255 255 / 0.35)';
-    g.fillRect(160, 1390, 760, 2);
-    g.fillStyle = '#fff';
-    fit(words().fanbase({ nickname: info.nickname }), 44, (size) => `400 ${size}px sans-serif`);
-    g.fillText(words().fanbase({ nickname: info.nickname }), 540, 1458);
+    // Without a fanbase line the reasons sit a little lower, centered in the space the
+    // line would take, so the four blocks stay balanced either way.
+    const reasonsY = info.nickname && words().fanbase ? 1195 : 1251;
+    lines.forEach((line, i) => g.fillText(line, 540, reasonsY + i * 72));
+    if (info.nickname && words().fanbase) {
+      // The fanbase under a fine line.
+      g.fillStyle = 'rgb(255 255 255 / 0.35)';
+      g.fillRect(160, 1390, 760, 2);
+      g.fillStyle = '#fff';
+      fit(words().fanbase({ nickname: info.nickname }), 44, (size) => `400 ${size}px sans-serif`);
+      g.fillText(words().fanbase({ nickname: info.nickname }), 540, 1458);
+    }
     // The invitation and the address back, in full white: at 85% the address fell below
     // readable contrast on the brightest team colors.
     g.font = display(76);
@@ -337,12 +344,7 @@ export async function startFinder(ctx, game, slug = null) {
 
   async function shareResult(result) {
     const link = resultLink(result.team.id);
-    const text = words().share({
-      team: fullName(result.team),
-      nickname: result.info.nickname,
-      pct: result.pct,
-      link,
-    });
+    const text = words().share({ team: fullName(result.team), pct: result.pct, link });
     try {
       const blob = await cardImage(result);
       const file = blob && new File([blob], 'superfan.png', { type: 'image/png' });
