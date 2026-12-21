@@ -25,8 +25,9 @@ Open http://localhost:8000. Tests (Node 22+, no install needed): `node --test`.
 ## Layout
 
 ```
-index.html, 404.html,   entry pages (one per league and game, plus the 404 page),
-<league>/               written by tools/pages.js
+index.html, 404.html,   entry pages (the start page, one per league, game and
+                        finder team, plus the 404 page),
+<league>/               all written by tools/pages.js
 js/engine/              game logic: pure functions, no DOM (run.js: question games; board.js: Conferences; finder.js: Which team fits you?;
                         outcome.js: what the end and challenge screens say)
 js/ui/                  screens (run.js: what both game formats share while a run is on screen)
@@ -38,8 +39,8 @@ assets/                 logos, link preview images, icon
 css/, fonts/
 tools/                  pages.js (entry pages), images.mjs (preview images, app icon PNGs),
                         logo-scale.mjs (logoScale in teams.json)
-tests/                  engine, data, entry page and play screen tests (no browser needed; the play screen's
-                        timers run on a mocked clock)
+tests/                  engine, data, entry page and screen tests (no browser needed; the screens' timers
+                        run on a mocked clock)
 ```
 
 Each league and game has a small entry page with its own link preview. Each page also announces every script and its league's data to the browser, so they load in parallel. After changing `tools/pages.js` or adding a league, a game or a script file, run `node tools/pages.js` (a test fails while the pages are out of date).
@@ -48,7 +49,7 @@ Generated images. After adding a game or changing a game's name or color, run `n
 
 ## Challenge links
 
-A challenge link replays a run from its seed (`#c=<score>.<seconds>.<seed>`). The run also depends on the order of the teams in `teams.json` and on each game's rules for picking options and boards. Changing either makes every link already shared open a different run, so a challenge is no longer fair. Do it only on purpose; a test pins a known run and fails when that happens.
+A challenge link replays a run from its seed (`#c=<score>.<seconds>.<seed>`). The run also depends on the order of the teams in `teams.json` and on each game's rules for picking options and boards. Changing either makes every link already shared open a different run, so a challenge is no longer fair. Do it only on purpose; tests pin a known run in each league and fail when that happens.
 
 ## Finder weights
 

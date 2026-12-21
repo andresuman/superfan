@@ -8,7 +8,7 @@ import { bestFor, wasPlayed, lastMatch } from './records.js';
 
 const PIPS = { easy: 1, medium: 2, hard: 3 };
 
-export function pips(level) {
+function pips(level) {
   const n = PIPS[level];
   return `<span class="pips" aria-hidden="true">${'<i class="on"></i>'.repeat(n)}${'<i></i>'.repeat(3 - n)}</span>`;
 }
@@ -55,7 +55,7 @@ export function renderHome(ctx) {
 
   ctx.app.innerHTML = `
     <section class="screen home">
-      ${topBar(ctx)}
+      ${topBar(ctx, null)}
       <div class="home-head">
         <h1 class="headline">${league.icon ? icon(league.icon, 'sport') : ''}${esc(sportText(league).headline)}</h1>
         <a class="pill sport-switch" href="${ctx.urlFor(null)}" data-nav>${esc(t().picker.others)} ${icon('caret')}</a>

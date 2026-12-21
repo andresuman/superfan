@@ -3,7 +3,7 @@
 // no DOM and no words: the screens read the text from i18n by question and option id.
 
 // The points one answer is worth to one team. A missing cell is worth nothing.
-export function pointsFor(data, teamId, questionId, optionId) {
+function pointsFor(data, teamId, questionId, optionId) {
   return data.teams[teamId]?.points[questionId]?.[optionId] ?? 0;
 }
 

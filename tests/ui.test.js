@@ -546,3 +546,10 @@ test('finder: Back tapped right after an answer goes back, not forward', async (
   await sleep(2000);
   assert.match(app.innerHTML, />1\/10</);
 });
+
+test('the wordmark goes one level up: the league home to the start page, a landing screen to the league home', async () => {
+  const { topBar } = await import('../js/ui/chrome.js');
+  const ctx = { league: nfl, urlFor: (id) => (id ? `/${id}/` : '/') };
+  assert.match(topBar(ctx, null), /class="wordmark" href="\/"/);
+  assert.match(topBar(ctx), /class="wordmark" href="\/nfl\/"/);
+});

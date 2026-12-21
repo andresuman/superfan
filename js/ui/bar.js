@@ -5,7 +5,7 @@ import { icon } from './icons.js';
 
 const EMOJI = { bronze: '🥉', silver: '🥈', gold: '🥇' };
 
-export function medalMarks(total) {
+function medalMarks(total) {
   return ['bronze', 'silver', 'gold'].map((m) => ({ id: m, at: medalThreshold(m, total) }));
 }
 

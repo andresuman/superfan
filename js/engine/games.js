@@ -8,7 +8,7 @@ import { sample } from './random.js';
 // How the screens show a game, so they never test a game's id:
 // - answers: 'logos' shows the options as team logos in a 2×2 grid (default: names in stacked buttons);
 // - labels: 'division' shows answer labels as division names in the player's language;
-// - format: 'board' (Conferences) or 'finder' (Find your team, a personality quiz with no score);
+// - format: 'board' (Conferences) or 'finder' (Which team fits you?, a personality quiz with no score);
 //   a finder declares the leagues it exists in, since its questions are league data, not shared rules;
 // - endCard: the line under the missed answer on the end screen: 'context' (default: team, division, stadium),
 //   'division' (team and stadium, then the division's teams) or 'draft' (the player's pick).

@@ -8,7 +8,7 @@ import { renderEnd } from './end.js';
 const MISS_HOLD = 1200;
 
 // getRun: the run as it is now (each screen keeps its own state). The section on screen carries the run's seed, so
-// a timer that fires after the player has left (back button, wordmark) does nothing.
+// a timer that fires after the player has left (back button, ✕) does nothing.
 export function runControls(ctx, game, challenge, getRun) {
   let timer = 0;
   let shownAt = 0;
