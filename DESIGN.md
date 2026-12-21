@@ -39,8 +39,8 @@ Superfan (brand)
 It should feel like a game hub, not an app menu.
 
 - Superfan wordmark, with the language toggle (`PT | EN` in that fixed order, plain text, the current language in bold) at the top right.
-- A headline starting with the league's sport icon (in ink; it comes from `league.json`): "Pick your football challenge" / "Escolha seu desafio de futebol americano". The sport stays in the words too: the icon is not read by screen readers and "football" alone is ambiguous outside the US. The Superfan wordmark itself stays sport-neutral.
-- The league's games as colored tiles, two per row, in difficulty order: Teams and Cities (Easy), Stadiums and Conferences (Medium), Divisions and Draft (Hard). The tiles sit right under the headline and grow with the screen up to a limit, so tall screens get compact game cards rather than tall posters; any free space goes above the footer. Each tile has:
+- A headline starting with the league's sport icon (in ink; it comes from `league.json`), naming just the sport: "Football" / "Futebol americano", "Baseball" / "Beisebol". It does not say "challenge": the Find your team banner is not one, so the headline must not frame everything under it as a challenge. The sport stays in the words too: the icon is not read by screen readers and "football" alone is ambiguous outside the US. The Superfan wordmark itself stays sport-neutral.
+- The league's games as colored tiles, two per row, in difficulty order: Teams and Cities (Easy), Stadiums and Conferences (Medium), Divisions and Draft (Hard), under a small "Challenges" / "Desafios" section label. The tiles grow with the screen up to a limit, so tall screens get compact game cards rather than tall posters; any free space goes above the footer. Each tile has:
   - the level, in condensed capitals plus three drawn dots: **EASY ●○○**, **MEDIUM ●●○**, **HARD ●●●**;
   - the game's icon, large and faded in the background (only once: no second small icon);
   - the game name;
@@ -49,7 +49,7 @@ It should feel like a game hub, not an app menu.
 - Tiles are a flat game color with 12 px corners and a light warm shadow.
 - Tiles pop in one after the other when the screen opens and press in when tapped.
 - All games are playable from the start.
-- Above the tiles, where the league has it, the Find your team banner: a full-width bar in the mode's color with its name, one short line ("Ten questions to find yours" / "Dez perguntas pra descobrir o seu") and a caret. It is not a tile: no level, no pill, no NEW tag. It is the one entry for a beginner who cannot play the challenges yet, so it sits before them; the home stays otherwise clean.
+- Above the "Challenges" label, where the league has it, the Find your team banner (no label of its own: it explains itself): a full-width bar in the mode's color with its name, one short line ("Ten questions to find yours" / "Dez perguntas pra descobrir o seu") and a caret. It is not a tile: no level, no pill, no NEW tag. It is the one entry for a beginner who cannot play the challenges yet, so it sits before them; the home stays otherwise clean.
 - Below the tiles, a small "⇄ Change sport" / "Trocar esporte" link back to the start page (the wordmark goes to the league's home).
 - A small footer: "Fan project, not affiliated with any league or team" and, below it, "by @andresuman" and small Instagram and GitHub icons, with equal gaps and no separators. The name opens the about panel (the full disclaimer, the removal contact and Instagram and GitHub buttons); the icons go straight to the maintainer's Instagram and to the project's GitHub repository. The icons are muted, never in brand colors.
 - No team logos on the home screen.
