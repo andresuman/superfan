@@ -17,96 +17,72 @@ const LOAD_FAILED = "document.getElementById('app').innerHTML='<section class=&q
 const ANALYTICS_TOKEN = '1c06d0ff92384caaaf9b6f12019e3e96';
 const root = new URL('../', import.meta.url);
 
-// Preview text is bilingual with English leading (a preview cannot follow the receiver's language). Game names and
-// challenge titles come from i18n, with a league's own names (MLB "Leagues"); the sport sets the quiz's name.
+// Preview text is bilingual with English leading and Portuguese as support (a preview cannot follow the
+// receiver's language, and English is the app's default). One job per surface, each phrase once: the image
+// is the hook, the title names the thing, and the description only adds what neither has said. Game names,
+// challenge titles and tasks come from i18n, with a league's own names (MLB "Leagues"); the sport sets the
+// quiz's name.
 const SPORTS = {
-  football: { word: { en: 'football', pt: 'futebol americano' }, en: 'Football quiz', enA: 'A football quiz', pt: 'Quiz de futebol americano' },
-  // "baseball" once in the Portuguese description too: Brazilians type both words when they search.
-  baseball: { word: { en: 'baseball', pt: 'beisebol' }, en: 'Baseball quiz', enA: 'A baseball quiz', pt: 'Quiz de beisebol', ptLong: 'Quiz de beisebol (baseball)' },
-};
-
-// The start page preview sells the product (free quizzes, the finder and the challenges), naming the sports
-// (leagues/index.json) and never a league, so it stays right when a sport is added.
-const sportsOnStartPage = () =>
-  JSON.parse(readFileSync(new URL('leagues/index.json', root), 'utf8')).map((l) => SPORTS[l.sport].word);
-function pickerCopy() {
-  const words = sportsOnStartPage();
-  return {
-    title: `Superfan · Free ${list(words.map((w) => w.en), 'and')} quizzes · Quiz grátis de ${list(words.map((w) => w.pt), 'e')}`,
-    description: `Free ${list(words.map((w) => w.en), 'and')} quizzes. Find which team fits you and test what you know. · Quiz grátis de ${list(words.map((w) => w.pt), 'e')}. Descubra que time combina com você e teste o que você sabe.`,
-  };
-}
-
-// What each game asks, after "<Sport> quiz:". n: the league's team count.
-const ASKS = {
-  teams: { en: (n) => `name all ${n} teams from their city and colors`, pt: 'acerte o time pela cidade e pelas cores' },
-  cities: { en: (n) => `name where each of the ${n} teams is from`, pt: 'acerte de onde é cada time' },
-  stadiums: { en: () => 'name the team that plays in each stadium', pt: 'acerte quem joga em cada estádio' },
-  conferences: { en: () => 'sort the teams into their divisions', pt: 'monte as divisões com os times' },
-  divisions: { en: (n) => `name the division of each of the ${n} teams`, pt: 'acerte a divisão de cada time' },
-  draft: { en: (n) => `name the team that drafted each of ${n} famous players`, pt: 'acerte quem draftou cada craque' },
-  'find-your-team': { en: () => 'answer ten questions and find the team that fits you', pt: 'responda dez perguntas e descubra o time com a sua cara' },
-};
-
-// A league's own wording for what a game asks (baseball says "ballpark").
-const LEAGUE_ASKS = {
-  mlb: { stadiums: { en: () => 'name the team that plays in each ballpark' } },
+  football: { word: { en: 'football', pt: 'futebol americano' }, en: 'Football quiz', pt: 'Quiz de futebol americano' },
+  baseball: { word: { en: 'baseball', pt: 'beisebol' }, en: 'Baseball quiz', pt: 'Quiz de beisebol' },
 };
 
 const named = (strings, league, key, id) => strings.leagues?.[league]?.[key]?.[id] ?? strings[key][id];
 const list = (items, and) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} ${and} ${items.at(-1)}`);
 
-function copyFor(league, sport, previewId, n) {
+// The start page preview names the sports (leagues/index.json), never a league, so it stays right when a
+// sport is added. Its image carries the finder question; the title and description say what Superfan is.
+const sportsOnStartPage = () =>
+  JSON.parse(readFileSync(new URL('leagues/index.json', root), 'utf8')).map((l) => SPORTS[l.sport].word);
+function pickerCopy() {
+  const words = sportsOnStartPage();
+  const enSports = list(words.map((w) => w.en), 'and');
+  return {
+    title: `Superfan · ${enSports[0].toUpperCase()}${enSports.slice(1)} quizzes · Quiz de ${list(words.map((w) => w.pt), 'e')}`,
+    description: 'Find your team and test what you know. · Descubra seu time e teste o que você sabe.',
+  };
+}
+
+function copyFor(league, sport, previewId) {
   if (previewId === 'picker') return pickerCopy();
   const words = SPORTS[sport];
   if (previewId === 'home') {
-    // The finder is not a knowledge game, so the home preview does not list it among the challenges.
-    const challenges = games.filter((g) => g.format !== 'finder');
-    const en = challenges.map((g) => (g.id === 'draft' ? 'the draft' : named(enStrings, league, 'games', g.id).toLowerCase()));
-    const pt = challenges.map((g) => named(ptStrings, league, 'games', g.id).toLowerCase());
     return {
-      title: `Superfan · ${words.en} · ${words.pt}`,
-      description: `${words.enA}: ${list(en, 'and')}. Get all ${n} right. · ${words.ptLong ?? words.pt}: ${list(pt, 'e')}. Acerte os ${n}.`,
+      title: `${words.en} · ${words.pt} · Superfan`,
+      description: 'Which team fits you? Plus challenges to test what you know. · Que time combina com você? E desafios pra testar o que você sabe.',
     };
   }
-  // The finder preview carries its subtitle, since it travels alone.
+  // The finder description gives the effort, which its title and image have not said. A challenge
+  // description is only the task, without repeating the sport.
   const description = previewId === 'find-your-team'
-    ? `${finderLine(enStrings)} · ${finderLine(ptStrings)}`
-    : `${words.en}: ${(LEAGUE_ASKS[league]?.[previewId] ?? ASKS[previewId]).en(n)}. · ${words.ptLong ?? words.pt}: ${ASKS[previewId].pt}.`;
+    ? 'Ten quick questions. · Dez perguntas rápidas.'
+    : `${named(enStrings, league, 'gameDescriptions', previewId)} · ${named(ptStrings, league, 'gameDescriptions', previewId)}`;
   return {
     title: `${named(enStrings, league, 'gameTitles', previewId)} · ${named(ptStrings, league, 'gameTitles', previewId)}`,
     description,
   };
 }
 
-// The finder's one-line rule, as on its landing screen.
-const finderLine = (strings) => strings.gameDescriptions['find-your-team'];
-
-// A finder result page per team: the share link's preview names the sender's team. The words
-// come from i18n and the league's finder data, like every other preview. A league whose finder
-// data has no fanbase nickname (the MLB) previews the team alone, with no nickname after it.
+// A finder result page per team: the share link's preview names the sender's team first, then the
+// question, and the description puts the invitation before messaging apps truncate it. No fanbase
+// nickname here: the shared result image already carries it in football, and baseball has none.
 // Neither title nor description names the league, as on every other preview.
-function finderCopy(league, team) {
-  const nickname = JSON.parse(readFileSync(new URL(`leagues/${league}/finder.json`, root), 'utf8')).teams[team.id].nickname;
+function finderCopy(team) {
   const name = fullName(team);
-  // The fanbase line reads as on the result card ("In the stands: Bills Mafia"), as its own sentence.
-  const stands = (strings) => {
-    const line = nickname && strings.leagues[league]?.finder?.fanbase?.({ nickname });
-    return line ? ` ${line}${/[.!?]$/.test(line) ? '' : '.'}` : '';
-  };
   return {
-    title: `${name} · ${enStrings.finder.title} · ${ptStrings.finder.title}`,
-    description: `${finderLine(enStrings)} Whoever sent this matched with the ${name}.${stands(enStrings)} · ${finderLine(ptStrings)} O match de quem te mandou foi o ${name}.${stands(ptStrings)} E o seu?`,
+    title: `${name} · ${enStrings.finder.title}`,
+    titleIsFull: true,
+    description: `Their match: ${name}. And yours? · O match de quem te mandou foi o ${name}. E o seu?`,
   };
 }
 
-function page({ depth, league, sport, previewId, path, teamCount, absolute = false, copy = null }) {
+function page({ depth, league, sport, previewId, path, absolute = false, copy = null }) {
   // Entry pages use relative asset paths from their own folder. The 404 page is different: GitHub Pages
   // serves it under whatever bad URL was asked for, so relative paths would resolve under that URL and
   // break. It uses absolute paths from the site root instead.
   const rel = absolute ? sitePath : '../'.repeat(depth);
-  const { title, description } = copy ?? copyFor(league, sport, previewId, teamCount);
-  const fullTitle = previewId === 'home' || previewId === 'picker' ? title : `${title} · Superfan`;
+  const { title, description, titleIsFull } = copy ?? copyFor(league, sport, previewId);
+  const fullTitle = titleIsFull || previewId === 'home' || previewId === 'picker' ? title : `${title} · Superfan`;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -148,20 +124,19 @@ export function pages() {
   const out = {};
   const leagues = readdirSync(new URL('leagues/', root), { withFileTypes: true }).filter((d) => d.isDirectory());
   for (const { name: league } of leagues) {
-    const teamCount = JSON.parse(readFileSync(new URL(`leagues/${league}/teams.json`, root), 'utf8')).length;
     const { sport } = JSON.parse(readFileSync(new URL(`leagues/${league}/league.json`, root), 'utf8'));
-    out[`${league}/index.html`] = page({ depth: 1, league, sport, previewId: 'home', path: `${league}/`, teamCount });
+    out[`${league}/index.html`] = page({ depth: 1, league, sport, previewId: 'home', path: `${league}/` });
     for (const game of games) {
       // A game a league does not have (the finder, outside its leagues) gets no page there.
       if (game.leagues && !game.leagues.includes(league)) continue;
-      out[`${league}/${game.id}/index.html`] = page({ depth: 2, league, sport, previewId: game.id, path: `${league}/${game.id}/`, teamCount });
+      out[`${league}/${game.id}/index.html`] = page({ depth: 2, league, sport, previewId: game.id, path: `${league}/${game.id}/` });
       // The finder also gets one page per team, so a shared result previews that team.
       if (game.format === 'finder') {
         const teams = JSON.parse(readFileSync(new URL(`leagues/${league}/teams.json`, root), 'utf8'));
         for (const team of teams) {
           out[`${league}/${game.id}/${team.id}/index.html`] = page({
-            depth: 3, league, sport, previewId: game.id, path: `${league}/${game.id}/${team.id}/`, teamCount,
-            copy: finderCopy(league, team),
+            depth: 3, league, sport, previewId: game.id, path: `${league}/${game.id}/${team.id}/`,
+            copy: finderCopy(team),
           });
         }
       }

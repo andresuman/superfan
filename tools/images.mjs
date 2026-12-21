@@ -12,8 +12,6 @@ import en from '../i18n/en.js';
 import pt from '../i18n/pt.js';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
-// The quiz's name per sport (league.json "sport"), in both languages: previews are bilingual.
-const QUIZ = { football: 'Football quiz · Quiz de futebol americano', baseball: 'Baseball quiz · Quiz de beisebol' };
 const root = new URL('../', import.meta.url);
 const file = (path) => new URL(path, root);
 
@@ -28,56 +26,50 @@ const base = `@font-face{font-family:D;src:url(data:font/woff2;base64,${font})}*
 body{width:1200px;height:630px;font-family:-apple-system,Roboto,'Segoe UI',sans-serif;overflow:hidden}.d{font-family:D}.icon{width:1em;height:1em}`;
 
 const named = (strings, league, key, id) => strings.leagues?.[league.id]?.[key]?.[id] ?? strings[key][id];
+const wordmark = (size) => `<div class="d" style="font-size:${size}px;letter-spacing:2px;display:flex;align-items:center">SUPER<span style="display:inline-block;margin-left:.1em;padding:.02em .14em 0;border-radius:.1em;background:#FFD43B;color:#15171a;line-height:1;transform:rotate(-4deg)">FAN</span></div>`;
 
-// A game's preview: its color, the wordmark (FAN on its yellow tag), the challenge name in English (large) and
-// Portuguese, and the game's icon faded behind.
+// Preview images are the hook, bilingual with English leading and Portuguese as support. One job per
+// surface: the image does not repeat the title or description, the Free tag appears only on the start
+// page, and no image carries a sport line or a list of games.
+// A game's preview: its color, the wordmark, the sport icon, the name in English (large) and Portuguese,
+// and the game's icon faded behind. The finder follows the same layout on its own color.
 const gamePage = (league, g) => {
   const title = named(en, league, 'gameTitles', g.id);
   return `<style>${base}</style>
 <div style="height:100%;background:${colorOf(g.id)};color:#fff;position:relative;padding:60px 72px;display:flex;flex-direction:column">
-  <div style="display:flex;justify-content:space-between;align-items:center"><div class="d" style="font-size:52px;letter-spacing:2px;display:flex;align-items:center">SUPER<span style="display:inline-block;margin-left:.1em;padding:.02em .14em 0;border-radius:.1em;background:#FFD43B;color:#15171a;line-height:1;transform:rotate(-4deg)">FAN</span></div>
-    <div style="background:rgba(255,255,255,.16);border-radius:99px;padding:10px 24px;font-size:26px;font-weight:700;letter-spacing:.04em">Free · Grátis</div></div>
+  <div style="display:flex;justify-content:space-between;align-items:center">${wordmark(52)}
+    <div style="font-size:54px;display:flex;opacity:.9">${icon(league.icon)}</div></div>
   <div style="position:absolute;right:-50px;top:70px;font-size:500px;opacity:.16;transform:rotate(-12deg)">${gameIcon(league, g.id)}</div>
-  <div style="margin-top:auto;font-size:30px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85;display:flex;align-items:center;gap:14px"><span style="font-size:34px;display:inline-flex">${icon(league.icon)}</span> ${QUIZ[league.sport]}</div>
-  <div class="d" style="font-size:${title.length > 18 ? 116 : 132}px;line-height:.95;margin-top:14px;white-space:nowrap">${title}</div>
-  <div class="d" style="font-size:56px;line-height:1;margin-top:8px;opacity:.85">${named(pt, league, 'gameTitles', g.id)}</div>
+  <div style="margin-top:auto">
+    <div class="d" style="font-size:${title.length > 18 ? 116 : 132}px;line-height:.95;white-space:nowrap">${title}</div>
+    <div class="d" style="font-size:56px;line-height:1;margin-top:10px;opacity:.85">${named(pt, league, 'gameTitles', g.id)}</div>
+  </div>
 </div>`;
 };
 
-// The home preview: the headline in both languages and the game tiles in home order, with no logos (the finder is a
-// banner on the home, not a tile).
+// A league home preview: the wordmark, the sport in English (large) and Portuguese, and the sport icon.
+// No game tiles: the description already promises the finder and the challenges.
 const homePage = (league) => `<style>${base}</style>
-<div style="height:100%;background:#f7f5f0;color:#15171a;padding:60px 72px;display:grid;grid-template-columns:1fr 480px;gap:56px;align-items:center">
-  <div><div class="d" style="font-size:60px;letter-spacing:2px;display:flex;align-items:center">SUPER<span style="display:inline-block;margin-left:.1em;padding:.02em .14em 0;border-radius:.1em;background:#FFD43B;color:#15171a;line-height:1;transform:rotate(-4deg)">FAN</span></div>
-    <div class="d" style="font-size:84px;line-height:1;margin-top:28px"><span style="font-size:.9em;vertical-align:-.08em">${icon(league.icon)}</span> ${en.sports[league.sport].headline}</div>
-    <div class="d" style="font-size:44px;line-height:1.05;color:#4b4f56;margin-top:18px">${pt.sports[league.sport].headline}</div></div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">${games
-    .filter((g) => g.format !== 'finder')
-    .map(
-      (g) => `
-    <div style="background:${colorOf(g.id)};color:#fff;border-radius:28px;height:150px;padding:18px;display:flex;flex-direction:column;box-shadow:0 6px 0 rgba(0,0,0,.18)">
-      <div style="font-size:46px;margin-top:auto">${gameIcon(league, g.id)}</div><div class="d" style="font-size:44px;line-height:1">${named(en, league, 'games', g.id)}</div></div>`,
-    )
-    .join('')}</div>
+<div style="height:100%;background:#f7f5f0;color:#15171a;padding:60px 72px;display:grid;grid-template-columns:1fr 300px;gap:48px;align-items:center">
+  <div>${wordmark(60)}
+    <div class="d" style="font-size:128px;line-height:.95;margin-top:64px">${en.sports[league.sport].headline}</div>
+    <div class="d" style="font-size:56px;line-height:1.05;color:#4b4f56;margin-top:16px">${pt.sports[league.sport].headline}</div></div>
+  <div style="font-size:300px;color:#15171a;display:flex;justify-content:center">${icon(league.icon)}</div>
 </div>`;
 
-// The start page's preview sells the product: the wordmark, what Superfan is in both languages (free quizzes,
-// the finder and the challenges) and one card per sport, by sport name and icon only (no league names or logos).
+// The start page preview: the wordmark, the finder question in English (large) and Portuguese, the sport
+// icons and the one Free tag. No sport cards with text: the title names the quizzes.
 const sportsList = JSON.parse(readFileSync(file('leagues/index.json'), 'utf8'));
 const pickerPage = `<style>${base}</style>
-<div style="height:100%;background:#f7f5f0;color:#15171a;padding:60px 72px;display:grid;grid-template-columns:1fr 440px;gap:56px;align-items:center">
-  <div><div class="d" style="font-size:60px;letter-spacing:2px;display:flex;align-items:center">SUPER<span style="display:inline-block;margin-left:.1em;padding:.02em .14em 0;border-radius:.1em;background:#FFD43B;color:#15171a;line-height:1;transform:rotate(-4deg)">FAN</span></div>
-    <div class="d" style="font-size:76px;line-height:.98;margin-top:22px">Football and baseball quizzes</div>
-    <div class="d" style="font-size:42px;line-height:1.05;color:#4b4f56;margin-top:14px">Quiz de futebol americano e beisebol</div>
-    <div style="font-size:28px;line-height:1.3;font-weight:600;margin-top:20px">Find which team fits you. Test what you know.<br><span style="color:#4b4f56">Descubra que time combina com você. Teste o que você sabe.</span></div>
-    <div style="display:inline-block;margin-top:22px;background:#FFD43B;color:#15171a;border-radius:99px;padding:10px 24px;font-size:26px;font-weight:700;letter-spacing:.04em">Free · Grátis</div></div>
-  <div style="display:grid;gap:22px">${sportsList
-    .map(
-      (l) => `
-    <div style="background:#fff;border-radius:28px;height:170px;padding:0 36px;display:flex;align-items:center;gap:28px;box-shadow:inset 0 0 0 3px #e6e2d9,0 6px 0 rgba(60,40,20,.14)">
-      <div style="font-size:92px;color:#15171a;display:flex">${icon(l.icon)}</div>
-      <div><div class="d" style="font-size:60px;line-height:1">${en.sports[l.sport].name}</div><div class="d" style="font-size:38px;line-height:1;color:#6a665e;margin-top:6px">${pt.sports[l.sport].name}</div></div></div>`,
-    )
+<div style="height:100%;background:#f7f5f0;color:#15171a;padding:60px 72px;display:grid;grid-template-columns:1fr 240px;gap:48px;align-items:center">
+  <div>
+    <div style="display:flex;align-items:center;gap:28px">${wordmark(60)}
+      <div style="background:#FFD43B;color:#15171a;border-radius:99px;padding:9px 22px;font-size:25px;font-weight:700;letter-spacing:.04em">Free · Grátis</div></div>
+    <div class="d" style="font-size:112px;line-height:.95;margin-top:56px">${en.finder.title}</div>
+    <div class="d" style="font-size:54px;line-height:1.05;color:#4b4f56;margin-top:18px">${pt.finder.title}</div>
+  </div>
+  <div style="display:grid;gap:36px;justify-items:center">${sportsList
+    .map((l) => `<div style="font-size:190px;color:#15171a;display:flex">${icon(l.icon)}</div>`)
     .join('')}</div>
 </div>`;
 
