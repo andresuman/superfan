@@ -190,9 +190,11 @@ export async function startFinder(ctx, game, slug = null) {
       )
       .join('');
     // Why this match, grouped by fit instead of bars: a bar proportional to internal points
-    // would fake a precision the words deliberately avoid. Only groups with answers show.
+    // would fake a precision the words deliberately avoid. Only answers that fit are listed:
+    // the percent is a friendly affinity score, and a list of misses would argue with it.
+    // Only groups with answers show.
     const sorted = weightsFor(winner);
-    const weights = ['strong', 'some', 'none']
+    const weights = ['strong', 'some']
       .map((fit) => [fit, sorted.filter((w) => weightOf(w.points) === fit)])
       .filter(([, items]) => items.length)
       .map(([fit, items]) => `
