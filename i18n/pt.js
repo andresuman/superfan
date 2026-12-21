@@ -133,7 +133,7 @@ export default {
         options: {
           tradicional: { text: 'Tradicional, camisa pesada', reason: 'Você valoriza tradição e camisa pesada' },
           povo: { text: 'Da cidade, torcida que não abandona', reason: 'Você curte torcida local, que não abandona' },
-          moderno: { text: 'Moderno, puro hype', reason: 'Você curte um time moderno' },
+          moderno: { text: 'Moderno, cheio de estilo', reason: 'Você curte um time moderno, cheio de estilo' },
           azarao: { text: 'Azarão simpático, torcida que acredita', reason: 'Você curte um azarão simpático' },
         },
       },
@@ -142,7 +142,7 @@ export default {
         options: {
           dinastia: { text: 'Ganhar sempre e se acostumar com títulos', reason: 'Você curte time acostumado a ganhar' },
           ascensao: { text: 'Viver a busca pelo primeiro título', reason: 'Você quer viver a busca pelo primeiro título' },
-          fiel: { text: 'Sempre na boa e na ruim', reason: 'Você está sempre na boa e na ruim' },
+          fiel: { text: 'Sempre presente, ganhando ou perdendo', reason: 'Você está sempre presente, ganhando ou perdendo' },
           espetaculo: { text: 'Show em campo, jogo bonito de ver', reason: 'Você quer show em campo' },
         },
       },
@@ -217,8 +217,8 @@ export default {
     },
     profiles: {
       jogador: { decisivo: 'quem decide', defensor: 'paredão', cerebro: 'cérebro do time', capitao: 'coração do time' },
-      identidade: { azarao: 'fã do azarão', tradicional: 'camisa pesada', povo: 'time da cidade', moderno: 'puro hype' },
-      torcer: { dinastia: 'só título interessa', fiel: 'na boa e na ruim', espetaculo: 'fã do show', ascensao: 'em busca do primeiro título' },
+      identidade: { azarao: 'fã do azarão', tradicional: 'camisa pesada', povo: 'time da cidade', moderno: 'puro estilo' },
+      torcer: { dinastia: 'só título interessa', fiel: 'sempre presente', espetaculo: 'fã do show', ascensao: 'em busca do primeiro título' },
       tradicao: { ambiente: 'fã de caldeirão', camisa: 'coleção de títulos', historia: 'raiz de verdade', ascensao: 'olho no futuro' },
     },
   },

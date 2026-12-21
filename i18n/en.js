@@ -130,7 +130,7 @@ export default {
         options: {
           tradicional: { text: 'Traditional, storied', reason: 'You value tradition, a name that carries weight' },
           povo: { text: "The city's team, local fans who never leave", reason: "You like the city's own team, local fans who never leave" },
-          moderno: { text: 'Modern, pure hype', reason: 'You like a modern team' },
+          moderno: { text: 'Modern, all style', reason: 'You like a modern team, all style' },
           azarao: { text: 'A lovable underdog, fans who believe', reason: 'You like a lovable underdog' },
         },
       },
@@ -214,7 +214,7 @@ export default {
     },
     profiles: {
       jogador: { decisivo: 'the closer', defensor: 'the wall', cerebro: 'running the show', capitao: 'heart of the team' },
-      identidade: { azarao: 'underdog believer', tradicional: 'storied name', povo: 'hometown loyal', moderno: 'pure hype' },
+      identidade: { azarao: 'underdog believer', tradicional: 'storied name', povo: 'hometown loyal', moderno: 'pure style' },
       torcer: { dinastia: 'only titles matter', fiel: 'always there', espetaculo: 'here for the show', ascensao: 'chasing the first title' },
       tradicao: { ambiente: 'loud-stadium fan', camisa: 'trophy hunter', historia: 'real roots', ascensao: 'eyes on the future' },
     },
