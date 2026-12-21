@@ -25,8 +25,8 @@ export default {
   // Division names keep the conference and translate the direction: "AFC East" shows as "AFC Leste".
   directions: { East: 'Leste', West: 'Oeste', North: 'Norte', South: 'Sul', Central: 'Central' },
   levels: { easy: 'Fácil', medium: 'Médio', hard: 'Difícil' },
-  games: { teams: 'Times', cities: 'Cidades', stadiums: 'Estádios', divisions: 'Divisões', conferences: 'Conferências', draft: 'Draft', 'find-your-team': 'Descubra seu time' },
-  gameTitles: { teams: 'Desafio dos Times', cities: 'Desafio das Cidades', stadiums: 'Desafio dos Estádios', divisions: 'Desafio das Divisões', conferences: 'Desafio das Conferências', draft: 'Desafio do Draft', 'find-your-team': 'Descubra seu time' },
+  games: { teams: 'Times', cities: 'Cidades', stadiums: 'Estádios', divisions: 'Divisões', conferences: 'Conferências', draft: 'Draft', 'find-your-team': 'Para quem torcer?' },
+  gameTitles: { teams: 'Desafio dos Times', cities: 'Desafio das Cidades', stadiums: 'Desafio dos Estádios', divisions: 'Desafio das Divisões', conferences: 'Desafio das Conferências', draft: 'Desafio do Draft', 'find-your-team': 'Para quem torcer?' },
   gameDescriptions: {
     teams: 'Acerte o time pela cidade e pelas cores.',
     cities: 'Acerte de onde é cada time.',
@@ -103,10 +103,10 @@ export default {
     tieWonPerfect: ({ title, score, time, friendTime }) => `Gabaritei o ${title} do Superfan: ${score} 🥇 em ${time}, mais rápido que seus ${friendTime}. Sua vez!`,
     tieLostPerfect: ({ title, score, time, friendTime }) => `Gabaritei o ${title} do Superfan: ${score} 🥇 em ${time}, mas seus ${friendTime} foram mais rápidos. Revanche?`,
   },
-  // Find your team: a personality quiz, not a knowledge game. The questions, options and reasons
+  // Para quem torcer? (who should you root for?): a personality quiz, not a knowledge game. The questions, options and reasons
   // live here; the scoring matrix is league data (leagues/<league>/finder.json).
   finder: {
-    title: 'Descubra seu time',
+    title: 'Para quem torcer?',
     banner: 'Dez perguntas, um time pra chamar de seu',
     mine: 'O meu é',
     yours: 'E o seu?',

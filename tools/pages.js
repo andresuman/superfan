@@ -44,7 +44,7 @@ const ASKS = {
   conferences: { en: () => 'sort the teams into their divisions', pt: 'monte as divisões com os times' },
   divisions: { en: (n) => `name the division of each of the ${n} teams`, pt: 'acerte a divisão de cada time' },
   draft: { en: (n) => `name the team that drafted each of ${n} famous players`, pt: 'acerte quem draftou cada craque' },
-  'find-your-team': { en: () => 'answer ten questions and find your team', pt: 'responda dez perguntas e descubra seu time' },
+  'find-your-team': { en: () => 'answer ten questions and pick a team to root for', pt: 'responda dez perguntas e escolha um time pra torcer' },
 };
 
 // A league's own wording for what a game asks (baseball says "ballpark").
@@ -68,9 +68,13 @@ function copyFor(league, sport, previewId, n) {
       description: `${words.enA}: ${list(en, 'and')}. Get all ${n} right. · ${words.ptLong ?? words.pt}: ${list(pt, 'e')}. Acerte os ${n}.`,
     };
   }
+  // The finder preview carries its subtitle, since it travels alone.
+  const description = previewId === 'find-your-team'
+    ? `Ten questions, one team to call your own. · Dez perguntas, um time pra chamar de seu.`
+    : `${words.en}: ${(LEAGUE_ASKS[league]?.[previewId] ?? ASKS[previewId]).en(n)}. · ${words.ptLong ?? words.pt}: ${ASKS[previewId].pt}.`;
   return {
     title: `${named(enStrings, league, 'gameTitles', previewId)} · ${named(ptStrings, league, 'gameTitles', previewId)}`,
-    description: `${words.en}: ${(LEAGUE_ASKS[league]?.[previewId] ?? ASKS[previewId]).en(n)}. · ${words.ptLong ?? words.pt}: ${ASKS[previewId].pt}.`,
+    description,
   };
 }
 
@@ -80,8 +84,8 @@ function finderCopy(league, team) {
   const nickname = JSON.parse(readFileSync(new URL(`leagues/${league}/finder.json`, root), 'utf8')).teams[team.id].nickname;
   const name = `${team.location} ${team.name}`;
   return {
-    title: `${enStrings.finder.title}: ${name} · ${ptStrings.finder.title}`,
-    description: `Ten questions to find your team. This challenger landed on the ${name} (${nickname}). · Dez perguntas pra descobrir seu time. O time do seu desafiante é o ${name} (${nickname}). E o seu?`,
+    title: `${enStrings.finder.title} ${name} · ${ptStrings.finder.title}`,
+    description: `Ten questions, one team to call your own. This challenger landed on the ${name} (${nickname}). · Dez perguntas, um time pra chamar de seu. O time do seu desafiante é o ${name} (${nickname}). E o seu?`,
   };
 }
 
