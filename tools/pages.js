@@ -121,7 +121,7 @@ function page({ depth, league, sport, previewId, path, teamCount, absolute = fal
 <meta property="og:title" content="${fullTitle}">
 <meta property="og:description" content="${description}">
 <meta property="og:url" content="${SITE}${path}">
-<meta property="og:image" content="${SITE}assets/og/${league ? `${league}/${previewId.startsWith('find-your-team') ? 'home' : previewId}` : 'home'}.png">
+<meta property="og:image" content="${SITE}assets/og/${league ? `${league}/${previewId}` : 'home'}.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">

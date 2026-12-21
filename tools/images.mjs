@@ -44,13 +44,15 @@ const gamePage = (league, g) => {
 </div>`;
 };
 
-// The home preview: the headline in both languages and the game tiles in home order, with no logos.
+// The home preview: the headline in both languages and the game tiles in home order, with no logos (the finder is a
+// banner on the home, not a tile).
 const homePage = (league) => `<style>${base}</style>
 <div style="height:100%;background:#f7f5f0;color:#15171a;padding:60px 72px;display:grid;grid-template-columns:1fr 480px;gap:56px;align-items:center">
   <div><div class="d" style="font-size:60px;letter-spacing:2px;display:flex;align-items:center">SUPER<span style="display:inline-block;margin-left:.1em;padding:.02em .14em 0;border-radius:.1em;background:#FFD43B;color:#15171a;line-height:1;transform:rotate(-4deg)">FAN</span></div>
     <div class="d" style="font-size:84px;line-height:1;margin-top:28px"><span style="font-size:.9em;vertical-align:-.08em">${icon(league.icon)}</span> ${en.sports[league.sport].headline}</div>
     <div class="d" style="font-size:44px;line-height:1.05;color:#4b4f56;margin-top:18px">${pt.sports[league.sport].headline}</div></div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">${games
+    .filter((g) => g.format !== 'finder')
     .map(
       (g) => `
     <div style="background:${colorOf(g.id)};color:#fff;border-radius:28px;height:150px;padding:18px;display:flex;flex-direction:column;box-shadow:0 6px 0 rgba(0,0,0,.18)">
@@ -89,7 +91,7 @@ const leagueIds = readdirSync(file('leagues/'), { withFileTypes: true }).filter(
 for (const id of leagueIds) {
   const league = JSON.parse(readFileSync(file(`leagues/${id}/league.json`), 'utf8'));
   mkdirSync(file(`assets/og/${id}/`), { recursive: true });
-  for (const [name, html] of [['home', homePage(league)], ...games.map((g) => [g.id, gamePage(league, g)])]) {
+  for (const [name, html] of [['home', homePage(league)], ...games.filter((g) => !g.leagues || g.leagues.includes(id)).map((g) => [g.id, gamePage(league, g)])]) {
     await page.setContent(html);
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: file(`assets/og/${id}/${name}.png`).pathname });
