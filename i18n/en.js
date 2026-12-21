@@ -144,7 +144,7 @@ export default {
         },
       },
       cores: {
-        text: 'Which color would you wear?',
+        text: "What's your color?",
         options: {
           vermelho: { text: 'Red' },
           laranja: { text: 'Orange' },
