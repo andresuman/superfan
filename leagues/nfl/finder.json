@@ -573,6 +573,9 @@
     },
     "popularity": {
      "hidden_gem": 2
+    },
+    "food": {
+     "spicy": 1.5
     }
    }
   },
@@ -590,11 +593,11 @@
     "rooting": {
      "loyal": 2,
      "first_title": 2,
-     "crowd": 1
+     "crowd": 2
     },
     "style": {
-     "defense": 3,
-     "physical": 0.5
+     "defense": 2,
+     "physical": 2
     },
     "colors": {
      "orange": 2
@@ -608,6 +611,9 @@
     },
     "mascot": {
      "roots": 2
+    },
+    "food": {
+     "sandwich": 1.5
     }
    }
   },
@@ -624,7 +630,8 @@
      "show": 1.5
     },
     "style": {
-     "offense": 3
+     "offense": 2,
+     "defense": 1
     },
     "colors": {
      "blue": 2,
@@ -644,6 +651,9 @@
     },
     "popularity": {
      "popular": 3
+    },
+    "identity": {
+     "traditional": 3
     }
    }
   },
@@ -658,8 +668,8 @@
      "wall": 3
     },
     "rooting": {
-     "dynasty": 3,
-     "crowd": 1
+     "dynasty": 2,
+     "crowd": 2
     },
     "style": {
      "defense": 1.5,
@@ -707,8 +717,8 @@
      "crowd": 2
     },
     "style": {
-     "offense": 2,
-     "physical": 0.5
+     "offense": 1,
+     "physical": 2
     },
     "colors": {
      "blue": 2,
@@ -733,10 +743,12 @@
    "color": "#203731",
    "points": {
     "identity": {
-     "traditional": 3
+     "traditional": 3,
+     "hometown": 1.5
     },
     "player": {
-     "heart": 2
+     "heart": 1.5,
+     "closer": 1
     },
     "rooting": {
      "dynasty": 3,
@@ -911,6 +923,9 @@
     },
     "popularity": {
      "popular": 2
+    },
+    "identity": {
+     "hometown": 1.5
     }
    }
   },
@@ -939,7 +954,8 @@
      "silver": 2
     },
     "city": {
-     "big": 3
+     "big": 3,
+     "sun": 1.5
     },
     "music": {
      "pop": 3
@@ -998,8 +1014,9 @@
      "modern": 3
     },
     "player": {
-     "closer": 0.5,
-     "brain": 2
+     "closer": 1,
+     "brain": 1,
+     "wall": 1
     },
     "rooting": {
      "dynasty": 0.5,
@@ -1056,7 +1073,8 @@
      "spicy": 0.5
     },
     "music": {
-     "pop": 1.5
+     "pop": 2,
+     "hip_hop": 1
     },
     "mascot": {
      "speed": 2
@@ -1172,7 +1190,7 @@
      "gold": 2
     },
     "city": {
-     "sun": 1
+     "sun": 2
     },
     "food": {
      "seafood": 2,
@@ -1275,8 +1293,7 @@
     },
     "rooting": {
      "dynasty": 1.5,
-     "show": 1,
-     "crowd": 2
+     "crowd": 3
     },
     "style": {
      "physical": 3,
@@ -1314,7 +1331,7 @@
      "traditional": 3
     },
     "player": {
-     "wall": 3
+     "wall": 2
     },
     "rooting": {
      "dynasty": 3,
@@ -1346,7 +1363,7 @@
    "color": "#AA0000",
    "points": {
     "identity": {
-     "traditional": 1.5
+     "traditional": 3
     },
     "player": {
      "wall": 0.5,
@@ -1380,7 +1397,7 @@
    "points": {
     "identity": {
      "modern": 3,
-     "hometown": 3
+     "hometown": 1.5
     },
     "player": {
      "wall": 1.5,
@@ -1428,7 +1445,7 @@
     "rooting": {
      "dynasty": 0.5,
      "show": 3,
-     "crowd": 2
+     "crowd": 1
     },
     "style": {
      "offense": 2,
@@ -1465,15 +1482,14 @@
      "underdog": 0.5
     },
     "player": {
-     "wall": 1.5,
-     "heart": 1.5
+     "wall": 1.5
     },
     "rooting": {
      "loyal": 1.5,
      "first_title": 1.5
     },
     "style": {
-     "physical": 3,
+     "physical": 2,
      "defense": 1.5
     },
     "colors": {
@@ -1512,7 +1528,8 @@
      "heart": 1.5
     },
     "rooting": {
-     "dynasty": 1.5
+     "dynasty": 1.5,
+     "loyal": 1
     },
     "style": {
      "offense": 1.5,
