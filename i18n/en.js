@@ -144,7 +144,7 @@ export default {
         },
       },
       cores: {
-        text: 'Which color would you wear?',
+        text: 'What color jersey would you wear?',
         options: {
           vermelho: { text: 'Red' },
           laranja: { text: 'Orange' },
@@ -185,10 +185,10 @@ export default {
         },
       },
       cidade: {
-        text: 'Where would you live?',
+        text: 'Which city fits you?',
         options: {
-          grande: { text: 'Big and famous', reason: 'You like a big, famous city' },
-          operaria: { text: 'Hardworking and crazy about sports', reason: 'You like a hardworking, sports-crazy city' },
+          grande: { text: 'A big, famous city', reason: 'You like a big, famous city' },
+          operaria: { text: 'A hardworking city, crazy about sports', reason: 'You like a hardworking, sports-crazy city' },
           praia: { text: 'Beach, sun and heat', reason: 'You like beach, sun and heat' },
           frio: { text: 'Cold, snow and tradition', reason: 'You like cold, snow and tradition' },
         },
@@ -205,7 +205,7 @@ export default {
         text: "What's in your headphones?",
         options: {
           country: { text: 'Country, guitar and the open road', reason: 'Your sound is country, guitar and the open road' },
-          jazz: { text: 'Jazz, blues and soul, music with roots', reason: 'Your sound is jazz, blues and soul' },
+          jazz: { text: 'Jazz, blues and soul, music with history', reason: 'Your sound is jazz, blues and soul' },
           rock: { text: 'Rock, guitar and attitude', reason: 'Your sound is rock, guitar and attitude' },
           hiphop: { text: 'Hip hop and trap, an urban beat', reason: 'Your sound is hip hop and trap, an urban beat' },
           pop: { text: 'Pop and spectacle, a big show', reason: 'Your sound is pop and spectacle, a big show' },
