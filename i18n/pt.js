@@ -79,14 +79,13 @@ export default {
             },
           },
           mascot: {
-            text: 'Que mascote você levaria pro estádio?',
+            text: 'Como seria o seu mascote?',
             options: {
-              bird: { text: 'Uma ave', reason: 'Seu mascote é uma ave' },
-              cat: { text: 'Um felino', reason: 'Seu mascote é um felino' },
-              beast: { text: 'Um bicho bravo', reason: 'Seu mascote é um bicho bravo' },
-              warrior: { text: 'Um guerreiro', reason: 'Seu mascote é um guerreiro' },
-              worker: { text: 'Um trabalhador raiz', reason: 'Seu mascote é um trabalhador raiz' },
-              symbol: { text: 'Um símbolo, como um raio', reason: 'Seu mascote é um símbolo' },
+              power: { text: 'Força bruta, de botar medo', reason: 'Seu mascote tem força bruta' },
+              hunter: { text: 'Garra de caçador, olhar afiado', reason: 'Seu mascote tem garra de caçador' },
+              speed: { text: 'Velocidade, ninguém alcança', reason: 'Seu mascote é pura velocidade' },
+              warrior: { text: 'Espírito guerreiro, pronto pra batalha', reason: 'Seu mascote tem espírito guerreiro' },
+              roots: { text: 'Raiz da cidade, a cara do lugar', reason: 'Seu mascote tem a cara da cidade' },
             },
           },
           city: {

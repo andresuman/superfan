@@ -76,14 +76,13 @@ export default {
             },
           },
           mascot: {
-            text: 'Which mascot would you bring to the stadium?',
+            text: 'What would your mascot be like?',
             options: {
-              bird: { text: 'A bird', reason: 'Your mascot is a bird' },
-              cat: { text: 'A big cat', reason: 'Your mascot is a big cat' },
-              beast: { text: 'A fierce animal', reason: 'Your mascot is a fierce animal' },
-              warrior: { text: 'A warrior', reason: 'Your mascot is a warrior' },
-              worker: { text: 'A hard worker', reason: 'Your mascot is a hard worker' },
-              symbol: { text: 'A symbol, like a lightning bolt', reason: 'Your mascot is a symbol' },
+              power: { text: 'Brute force, scary strong', reason: 'Your mascot has brute force' },
+              hunter: { text: "A hunter's instinct, sharp eyes", reason: "Your mascot has a hunter's instinct" },
+              speed: { text: 'Speed, nobody catches it', reason: 'Your mascot is pure speed' },
+              warrior: { text: 'Warrior spirit, ready for battle', reason: 'Your mascot has a warrior spirit' },
+              roots: { text: "Hometown roots, the city's own face", reason: "Your mascot is the city's own face" },
             },
           },
           city: {

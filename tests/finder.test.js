@@ -140,7 +140,7 @@ const nflAnswers = {
   colors: 'purple',
   style: 'defense',
   food: 'seafood',
-  mascot: 'bird',
+  mascot: 'hunter',
   city: 'working',
   popularity: 'hidden_gem',
   music: 'hip_hop',
