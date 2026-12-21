@@ -39,7 +39,8 @@ export function renderHome(ctx) {
   setTitle(sportText(ctx.league).homeTitle);
   const { league } = ctx;
   const total = league.teams.length;
-  // The finder is not a tile: it is the banner above them, for whoever has no team yet.
+  // The finder is not a tile: it is the banner above them, for whoever has no team yet. The
+  // banner already says what it is, so it links with #play and skips the landing screen.
   const tiles = games.filter((g) => g.format !== 'finder');
   const finder = games.find((g) => g.format === 'finder' && g.leagues.includes(league.id));
   const bests = tiles.map((g) => bestFor(league.id, g.id, total));
@@ -50,7 +51,7 @@ export function renderHome(ctx) {
     <section class="screen home">
       ${topBar(ctx)}
       <h1 class="headline">${league.icon ? icon(league.icon, 'sport') : ''}${esc(sportText(league).headline)}</h1>
-      ${finder ? `<a class="finder-banner game-${finder.id}" href="${ctx.urlFor(league.id, finder.id)}" data-nav>
+      ${finder ? `<a class="finder-banner game-${finder.id}" href="${ctx.urlFor(league.id, finder.id)}#play" data-nav>
         <span class="finder-banner-text"><strong>${esc(t().finder.title)}</strong><small>${esc(t().finder.banner)}</small></span>
         ${icon('caret')}
       </a>` : ''}

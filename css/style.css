@@ -348,9 +348,9 @@ h1:focus { outline: none; }
 .finder-banner-text strong { font-family: var(--display); font-weight: 700; font-size: 1.6rem; line-height: 1; }
 .finder-banner-text small { font-size: 0.9rem; opacity: 0.9; }
 .finder { transition: background 400ms; }
-.finder-intro { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 1rem; }
-.finder-lead { font-size: 1.05rem; text-wrap: pretty; }
-.finder-challenger { font-weight: 700; text-align: center; text-wrap: balance; }
+/* The landing screen reuses the challenge screen's dare card; the challenger's team sits where
+   the score would be, logo on its white plate. */
+.finder-dare-team { font-family: var(--display); font-weight: 700; font-size: 2rem; line-height: 1; margin-top: 0.7rem; }
 .finder-bar { display: flex; align-items: center; gap: 0.6rem; min-height: 3rem; }
 .finder-back { display: inline-flex; align-items: center; gap: 0.15rem; min-height: 3rem; padding: 0 0.5rem 0 0; color: var(--muted); font-weight: 700; }
 .finder-back-icon { transform: rotate(180deg); }
