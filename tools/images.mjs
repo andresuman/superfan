@@ -41,8 +41,8 @@ const gamePage = (league, g) => {
     <div style="font-size:54px;display:flex;opacity:.9">${icon(league.icon)}</div></div>
   <div style="position:absolute;right:-50px;top:70px;font-size:500px;opacity:.16;transform:rotate(-12deg)">${gameIcon(league, g.id)}</div>
   <div style="margin-top:auto">
-    <div class="d" style="font-size:${title.length > 18 ? 116 : 132}px;line-height:.95;white-space:nowrap">${title}</div>
-    <div class="d" style="font-size:56px;line-height:1;margin-top:10px;opacity:.85">${named(pt, league, 'gameTitles', g.id)}</div>
+    <div class="d" style="font-size:${title.length > 18 ? 112 : 128}px;line-height:.98;white-space:nowrap">${title}</div>
+    <div class="d" style="font-size:72px;line-height:1.08;margin-top:26px;opacity:.92">${named(pt, league, 'gameTitles', g.id)}</div>
   </div>
 </div>`;
 };
@@ -52,8 +52,8 @@ const gamePage = (league, g) => {
 const homePage = (league) => `<style>${base}</style>
 <div style="height:100%;background:#f7f5f0;color:#15171a;padding:60px 72px;display:grid;grid-template-columns:1fr 300px;gap:48px;align-items:center">
   <div>${wordmark(60)}
-    <div class="d" style="font-size:128px;line-height:.95;margin-top:64px">${en.sports[league.sport].headline}</div>
-    <div class="d" style="font-size:56px;line-height:1.05;color:#4b4f56;margin-top:16px">${pt.sports[league.sport].headline}</div></div>
+    <div class="d" style="font-size:124px;line-height:.98;margin-top:56px">${en.sports[league.sport].headline}</div>
+    <div class="d" style="font-size:72px;line-height:1.1;color:#4b4f56;margin-top:28px">${pt.sports[league.sport].headline}</div></div>
   <div style="font-size:300px;color:#15171a;display:flex;justify-content:center">${icon(league.icon)}</div>
 </div>`;
 
@@ -65,8 +65,8 @@ const pickerPage = `<style>${base}</style>
   <div>
     <div style="display:flex;align-items:center;gap:28px">${wordmark(60)}
       <div style="background:#FFD43B;color:#15171a;border-radius:99px;padding:9px 22px;font-size:25px;font-weight:700;letter-spacing:.04em">Free · Grátis</div></div>
-    <div class="d" style="font-size:112px;line-height:.95;margin-top:56px">${en.finder.title}</div>
-    <div class="d" style="font-size:54px;line-height:1.05;color:#4b4f56;margin-top:18px">${pt.finder.title}</div>
+    <div class="d" style="font-size:108px;line-height:.98;margin-top:48px">${en.finder.title}</div>
+    <div class="d" style="font-size:70px;line-height:1.1;color:#4b4f56;margin-top:28px">${pt.finder.title}</div>
   </div>
   <div style="display:grid;gap:36px;justify-items:center">${sportsList
     .map((l) => `<div style="font-size:190px;color:#15171a;display:flex">${icon(l.icon)}</div>`)
