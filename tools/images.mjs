@@ -31,6 +31,10 @@ const line = (text, size, style = '') => `<div class="d line" data-size="${size}
 
 const named = (strings, league, key, id) => strings.leagues?.[league.id]?.[key]?.[id] ?? strings[key][id];
 const wordmark = (size) => `<div class="d" style="font-size:${size}px;letter-spacing:2px;display:flex;align-items:center">SUPER<span style="display:inline-block;margin-left:.1em;padding:.02em .14em 0;border-radius:.1em;background:#FFD43B;color:#15171a;line-height:1;transform:rotate(-4deg)">FAN</span></div>`;
+// One lockup in every preview: the wordmark at one size, with the sport icon beside it in a plain
+// silhouette, no circle or badge. The yellow stays the brand's alone, in the FAN tag.
+const lockup = (league, color = '#fff') =>
+  `<div style="display:flex;align-items:center;gap:22px">${wordmark(72)}<div style="width:68px;height:68px;font-size:68px;color:${color};display:flex;flex:none">${icon(league.icon)}</div></div>`;
 
 // Preview images are the hook, bilingual with English leading and Portuguese as support. One job per
 // surface: the image does not repeat the title or description, the Free tag appears only on the start
@@ -41,8 +45,7 @@ const gamePage = (league, g) => {
   const title = named(en, league, 'gameTitles', g.id);
   return `<style>${base}</style>
 <div style="height:100%;background:${colorOf(g.id)};color:#fff;position:relative;padding:60px 72px;display:flex;flex-direction:column">
-  <div style="display:flex;justify-content:space-between;align-items:center">${wordmark(52)}
-    <div style="width:104px;height:104px;border-radius:50%;background:#FFD43B;color:#15171a;font-size:92px;display:flex;align-items:center;justify-content:center">${icon(league.icon)}</div></div>
+  ${lockup(league)}
   <div style="position:absolute;right:-50px;top:70px;font-size:500px;opacity:.16;transform:rotate(-12deg)">${gameIcon(league, g.id)}</div>
   <div style="margin-top:auto">
     ${line(title, title.length > 18 ? 112 : 128, 'line-height:.98')}
@@ -54,11 +57,12 @@ const gamePage = (league, g) => {
 // A league home preview: the wordmark, the sport in English (large) and Portuguese, and the sport icon.
 // No game tiles: the description already promises the finder and the challenges.
 const homePage = (league) => `<style>${base}</style>
-<div style="height:100%;background:#f7f5f0;color:#15171a;padding:60px 72px;display:grid;grid-template-columns:1fr 300px;gap:48px;align-items:center">
-  <div>${wordmark(60)}
-    ${line(en.sports[league.sport].headline, 124, 'line-height:.98;margin-top:56px')}
-    ${line(pt.sports[league.sport].headline, 72, 'line-height:1.1;color:#4b4f56;margin-top:28px')}</div>
-  <div style="font-size:300px;color:#15171a;display:flex;justify-content:center">${icon(league.icon)}</div>
+<div style="height:100%;background:#f7f5f0;color:#15171a;padding:60px 72px;display:flex;flex-direction:column">
+  ${lockup(league, '#15171a')}
+  <div style="margin-top:auto">
+    ${line(en.sports[league.sport].headline, 124, 'line-height:.98')}
+    ${line(pt.sports[league.sport].headline, 72, 'line-height:1.1;color:#4b4f56;margin-top:28px')}
+  </div>
 </div>${fitLines}`;
 
 // The start page preview: the wordmark, the finder question in English (large) and Portuguese, the sport
@@ -67,7 +71,7 @@ const sportsList = JSON.parse(readFileSync(file('leagues/index.json'), 'utf8'));
 const pickerPage = `<style>${base}</style>
 <div style="height:100%;background:#f7f5f0;color:#15171a;padding:60px 72px;display:grid;grid-template-columns:1fr 240px;gap:48px;align-items:center">
   <div>
-    <div style="display:flex;align-items:center;gap:28px">${wordmark(60)}
+    <div style="display:flex;align-items:center;gap:28px">${wordmark(72)}
       <div style="background:#FFD43B;color:#15171a;border-radius:99px;padding:9px 22px;font-size:25px;font-weight:700;letter-spacing:.04em">Free · Grátis</div></div>
     ${line(en.finder.title, 108, 'line-height:.98;margin-top:48px')}
     ${line(pt.finder.title, 70, 'line-height:1.1;color:#4b4f56;margin-top:28px')}
