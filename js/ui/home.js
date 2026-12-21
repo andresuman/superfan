@@ -54,6 +54,7 @@ export function renderHome(ctx) {
         <span class="finder-banner-text"><strong>${esc(t().finder.title)}</strong><small>${esc(t().finder.banner)}</small></span>
         ${icon('caret')}
       </a>` : ''}
+      <h2 class="section-label">${esc(t().challenges)}</h2>
       <nav class="tiles">
         ${tiles
           .map(

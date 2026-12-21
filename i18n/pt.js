@@ -4,11 +4,13 @@ const seus = (n) => (n === 1 ? 'seu 1 acerto' : `seus ${n} acertos`);
 export default {
   // What depends on the league's sport (league.json "sport").
   sports: {
-    football: { name: 'Futebol americano', homeTitle: 'Superfan · Escolha seu desafio de futebol americano', headline: 'Escolha seu desafio de futebol americano' },
-    baseball: { name: 'Beisebol', homeTitle: 'Superfan · Escolha seu desafio de beisebol', headline: 'Escolha seu desafio de beisebol' },
+    football: { name: 'Futebol americano', homeTitle: 'Superfan · Escolha seu desafio de futebol americano', headline: 'Futebol americano' },
+    baseball: { name: 'Beisebol', homeTitle: 'Superfan · Escolha seu desafio de beisebol', headline: 'Beisebol' },
   },
   // The start page, where the player picks a sport.
   picker: { homeTitle: 'Superfan · Escolha seu esporte', headline: 'Escolha seu esporte', change: 'Trocar esporte' },
+  // The label over the game tiles on a league home: the finder banner above them is not a challenge.
+  challenges: 'Desafios',
   // A league's own names for a game: in the MLB, the two conferences are the leagues (AL and NL).
   leagues: {
     mlb: {

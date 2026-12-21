@@ -1,11 +1,13 @@
 export default {
   // What depends on the league's sport (league.json "sport").
   sports: {
-    football: { name: 'Football', homeTitle: 'Superfan · Pick your football challenge', headline: 'Pick your football challenge' },
-    baseball: { name: 'Baseball', homeTitle: 'Superfan · Pick your baseball challenge', headline: 'Pick your baseball challenge' },
+    football: { name: 'Football', homeTitle: 'Superfan · Pick your football challenge', headline: 'Football' },
+    baseball: { name: 'Baseball', homeTitle: 'Superfan · Pick your baseball challenge', headline: 'Baseball' },
   },
   // The start page, where the player picks a sport.
   picker: { homeTitle: 'Superfan · Pick your sport', headline: 'Pick your sport', change: 'Change sport' },
+  // The label over the game tiles on a league home: the finder banner above them is not a challenge.
+  challenges: 'Challenges',
   // A league's own names for a game: in the MLB, the two conferences are the leagues (AL and NL).
   leagues: {
     // Baseball says "ballpark".
