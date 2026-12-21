@@ -128,7 +128,8 @@ document.addEventListener('click', (event) => {
   const link = event.target.closest('a[data-nav]');
   if (!link || event.metaKey || event.ctrlKey) return;
   event.preventDefault();
-  navigate(link.href, { replace: link.dataset.nav === 'replace' });
+  // A link to the page already open adds no history entry, as in any browser.
+  navigate(link.href, { replace: link.dataset.nav === 'replace' || link.href === location.href });
 });
 
 render();
