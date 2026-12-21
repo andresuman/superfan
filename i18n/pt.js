@@ -8,7 +8,7 @@ export default {
     baseball: { name: 'Beisebol', homeTitle: 'Superfan · Escolha seu desafio de beisebol', headline: 'Beisebol' },
   },
   // The start page, where the player picks a sport.
-  picker: { homeTitle: 'Superfan · Escolha seu esporte', headline: 'Escolha seu esporte', change: 'Trocar esporte' },
+  picker: { homeTitle: 'Superfan · Escolha seu esporte', headline: 'Escolha seu esporte', others: 'Esportes' },
   // The label over the game tiles on a league home: the finder banner above them is not a challenge.
   challenges: 'Desafios',
   // A league's own names for a game: in the MLB, the two conferences are the leagues (AL and NL).
