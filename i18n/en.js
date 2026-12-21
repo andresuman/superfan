@@ -256,7 +256,7 @@ export default {
   // The pick stays on one line (no-break spaces); the end line names the team that made the pick (`draft.team`, when
   // it was called differently then: "Florida Marlins").
   draftPick: ({ position, year, pick }) => `${position} · ${year} · No.\u00a0${pick}\u00a0overall`,
-  draftContext: (team, teamName) => `${team.draft.player} · ${team.draft.position} · ${team.draft.team ?? teamName} · ${team.draft.year}, No.\u00a0${team.draft.pick}\u00a0overall`,
+  draftContext: (team, teamName) => `${team.draft.player}\u00a0· ${team.draft.position}\u00a0· ${team.draft.team ?? teamName}\u00a0· ${team.draft.year}, No.\u00a0${team.draft.pick}\u00a0overall`,
   // Conferences: one board per conference, the divisions built from its logos.
   board: {
     label: (conference, n, of) => `${conference} · ${n} of ${of}`,

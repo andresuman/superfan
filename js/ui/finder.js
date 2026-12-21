@@ -174,7 +174,8 @@ export async function startFinder(ctx, game, slug = null) {
           ${at > 0 ? `<button type="button" class="finder-back" data-act="back">${icon('caret', 'finder-back-icon')} ${esc(words().back)}</button>` : ''}
         </div>
       </div>`);
-    announce(words().questions[question.id].text);
+    // Focus moves to the question, so a screen reader reads it and goes on to the options.
+    ctx.app.querySelector('.finder-ask').focus({ preventScroll: true });
     ctx.app.querySelector('[data-act="back"]')?.addEventListener('click', () => showQuestion(at - 1, true));
     ctx.app.querySelectorAll('.finder-option').forEach((b) =>
       b.addEventListener('click', () => pick(question, b)),
@@ -272,6 +273,7 @@ export async function startFinder(ctx, game, slug = null) {
       </div>`);
     // The percent stands alone on the card, so the announcement keeps the suspense's words
     // as its context: "Your match is: <team>, 86%".
+    ctx.app.querySelector('.finder-team').focus({ preventScroll: true });
     announce(`${words().suspense.replace('…', '')}: ${fullName(team)}, ${pct}%`);
     const toggle = ctx.app.querySelector('[data-act="weights"]');
     toggle.addEventListener('click', () => {
@@ -280,6 +282,8 @@ export async function startFinder(ctx, game, slug = null) {
       panel.hidden = !open;
       toggle.setAttribute('aria-expanded', String(open));
       toggle.classList.toggle('open', open);
+      // It opens near the bottom of the screen: bring what opened into view.
+      if (open) panel.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' });
     });
     ctx.app.querySelector('[data-act="again"]').addEventListener('click', () => { reset(); showQuestion(0); });
     ctx.app.querySelector('[data-act="share"]').addEventListener('click', () =>

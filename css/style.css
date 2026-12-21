@@ -373,7 +373,9 @@ h1:focus { outline: none; }
    (✕, progress, count) and the two opposite actions never sit side by side. The row
    reserves its height on the first question, where there is no back, so nothing shifts. */
 .finder-back-row { min-height: 3rem; display: flex; align-items: center; }
-.finder-back { display: inline-flex; align-items: center; gap: 0.15rem; min-height: 3rem; padding: 0 0.5rem 0 0; color: var(--muted); font-weight: 700; }
+.finder-back { position: relative; display: inline-flex; align-items: center; gap: 0.15rem; min-height: 3rem; padding: 0 0.5rem 0 0; color: var(--muted); font-weight: 700; }
+/* On low screens the button is drawn shorter; the touch area stays at 48 px. */
+.finder-back::after { content: ''; position: absolute; inset: 50% -0.5rem auto 0; height: 3rem; transform: translateY(-50%); }
 .finder-back-icon { transform: rotate(180deg); }
 .finder-track { flex: 1; height: 0.6rem; background: var(--line); border-radius: 99px; overflow: hidden; }
 .finder-fill { display: block; height: 100%; background: var(--game); transform-origin: left; transition: transform 250ms; }
@@ -479,7 +481,7 @@ h1:focus { outline: none; }
   .tile .pill, .finder-banner .pill, .pill.sport-switch { padding: 0.25rem 0.6rem; font-size: 0.95rem; }
   .tile-name { font-size: 1.45rem; }
   .bar { padding-bottom: 1.1rem; }
-  .prompt { gap: 0.45rem; }
+  .prompt { gap: 0.45rem; padding-bottom: 1rem; }
   .subject { gap: 0.45rem; }
   .game-teams .subject {
     min-height: calc(clamp(2.2rem, 11vw, 3rem) * 2 + 0.45rem + clamp(3.5rem, 13vh, 5.6rem));
