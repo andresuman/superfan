@@ -336,6 +336,8 @@ export default {
     shareBtn: 'Compartilhar',
     share: ({ team, pct }) => `Meu match no Superfan: ${team}, ${pct}%! E o seu?`,
     whyMatch: 'Por que esse match?',
+    // Under the expander's title: what is inside. Only the answers that fit are listed, so it promises no more.
+    whyHint: 'Veja as respostas que combinaram',
     fit: { strong: 'Combinou muito', some: 'Combinou um pouco' },
   },
   footer: 'Projeto de fã, sem vínculo com ligas ou times',

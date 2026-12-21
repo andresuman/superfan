@@ -226,10 +226,13 @@ export async function startFinder(ctx, game, slug = null) {
         </div>
         <h2 class="finder-also-title">${esc(words().alsoFit)}</h2>
         <ul class="finder-also">${also}</ul>
+        <div class="finder-why-box">
         <button type="button" class="finder-weights-toggle" data-act="weights" aria-expanded="false" aria-controls="finder-weights">
-          ${esc(words().whyMatch)}<span class="finder-chevron" aria-hidden="true"></span>
+          <span class="finder-why"><span class="finder-why-title">${esc(words().whyMatch)}</span><span class="finder-why-hint">${esc(words().whyHint)}</span></span>
+          <span class="finder-chevron" aria-hidden="true"></span>
         </button>
         <div class="finder-weights" id="finder-weights" hidden>${weights}</div>
+        </div>
         <div class="pair">
           <button type="button" class="btn secondary" data-act="again">${icon('again')} ${esc(t().again)}</button>
           <a class="btn secondary" href="${ctx.urlFor(ctx.league.id)}" data-nav="replace">${icon('home')} ${esc(t().home)}</a>
