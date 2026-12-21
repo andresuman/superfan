@@ -224,7 +224,9 @@ export async function startFinder(ctx, game, slug = null) {
           <a class="btn secondary" href="${ctx.urlFor(ctx.league.id)}" data-nav="replace">${icon('home')} ${esc(t().home)}</a>
         </div>
       </div>`);
-    announce(`${fullName(team)}, ${pct}%`);
+    // The percent stands alone on the card, so the announcement keeps the suspense's words
+    // as its context: "Your match is: <team>, 86%".
+    announce(`${words().suspense.replace('…', '')}: ${fullName(team)}, ${pct}%`);
     const toggle = ctx.app.querySelector('[data-act="weights"]');
     toggle.addEventListener('click', () => {
       const panel = ctx.app.querySelector('.finder-weights');
@@ -253,53 +255,80 @@ export async function startFinder(ctx, game, slug = null) {
     g.fillStyle = '#fff';
     g.textAlign = 'center';
     const display = (size) => `700 ${size}px 'Barlow Condensed', sans-serif`;
+    // Text never squeezes: a line too wide for the card shrinks its font until it fits,
+    // so every line renders at a true width. Returns the size used.
+    const fit = (text, size, font, max = 940) => {
+      let used = size;
+      g.font = font(used);
+      while (g.measureText(text).width > max && used > 30) {
+        used -= 2;
+        g.font = font(used);
+      }
+      return used;
+    };
+    // Four blocks spread over the height, kept clear of the story interface: the poster's
+    // name covers the top, reply and like buttons the bottom, so the title starts below
+    // one and the address ends above the other.
     // The mode's question, so a forwarded image still says what it is.
-    g.font = display(84);
-    g.fillText(words().title, 540, 280, 980);
+    fit(words().title, 84, display);
+    g.fillText(words().title, 540, 320);
     // Identity: logo on its white plate (some logos are the card's own color and would
     // vanish on it), name, the percent alone and large, the profile as a pill seal.
     g.beginPath();
-    g.roundRect(370, 400, 340, 340, 40);
+    g.roundRect(390, 410, 300, 300, 40);
     g.fill();
     try {
       const img = new Image();
       img.src = logoUrl(ctx, team);
       await img.decode();
-      g.drawImage(img, 400, 430, 280, 280);
+      // The logo keeps its own proportion inside the plate, as on the result screen:
+      // forcing a square stretches any logo that is not one.
+      const scale = Math.min(244 / img.naturalWidth, 244 / img.naturalHeight);
+      const w = img.naturalWidth * scale;
+      const h = img.naturalHeight * scale;
+      g.drawImage(img, 540 - w / 2, 560 - h / 2, w, h);
     } catch {
       g.fillStyle = bg;
-      g.font = display(140);
-      g.fillText(team.id.toUpperCase(), 540, 620);
+      g.font = display(130);
+      g.fillText(team.id.toUpperCase(), 540, 605);
       g.fillStyle = '#fff';
     }
-    g.font = display(118);
-    g.fillText(fullName(team), 540, 860, 980);
-    g.font = display(170);
-    g.fillText(`${pct}%`, 540, 1020);
-    g.font = '600 52px sans-serif';
-    const pill = Math.min(920, g.measureText(profileLabel).width + 96);
+    fit(fullName(team), 110, display);
+    g.fillText(fullName(team), 540, 805);
+    g.font = display(160);
+    g.fillText(`${pct}%`, 540, 945);
+    const pillSize = fit(profileLabel, 52, (size) => `600 ${size}px sans-serif`, 824);
+    const pill = g.measureText(profileLabel).width + 96;
     g.beginPath();
-    g.roundRect(540 - pill / 2, 1070, pill, 84, 42);
+    g.roundRect(540 - pill / 2, 990, pill, 80, 40);
     g.lineWidth = 3;
     g.strokeStyle = 'rgb(255 255 255 / 0.65)';
     g.stroke();
-    g.fillText(profileLabel, 540, 1128, pill - 48);
-    // Reasons with their checks, then the fanbase under a fine line.
-    g.font = '400 50px sans-serif';
-    reasons.forEach((reason, i) => g.fillText(`✓  ${reason}`, 540, 1290 + i * 78, 980));
+    g.font = `600 ${pillSize}px sans-serif`;
+    g.fillText(profileLabel, 540, 1044);
+    // Reasons with their checks, all three at one size: the longest line sets it.
+    const lines = reasons.map((reason) => `✓  ${reason}`);
+    let reasonSize = 50;
+    g.font = `400 ${reasonSize}px sans-serif`;
+    while (Math.max(...lines.map((line) => g.measureText(line).width)) > 940 && reasonSize > 34) {
+      reasonSize -= 2;
+      g.font = `400 ${reasonSize}px sans-serif`;
+    }
+    lines.forEach((line, i) => g.fillText(line, 540, 1195 + i * 72));
+    // The fanbase under a fine line.
     g.fillStyle = 'rgb(255 255 255 / 0.35)';
-    g.fillRect(160, 1496, 760, 2);
+    g.fillRect(160, 1390, 760, 2);
     g.fillStyle = '#fff';
-    g.font = '400 44px sans-serif';
-    g.fillText(words().fanbase({ nickname: info.nickname }), 540, 1568, 980);
-    // The invitation and the address back.
+    fit(words().fanbase({ nickname: info.nickname }), 44, (size) => `400 ${size}px sans-serif`);
+    g.fillText(words().fanbase({ nickname: info.nickname }), 540, 1458);
+    // The invitation and the address back, in full white: at 85% the address fell below
+    // readable contrast on the brightest team colors.
     g.font = display(76);
-    g.fillText(words().yours, 540, 1712);
+    g.fillText(words().yours, 540, 1560);
     g.font = display(56);
-    g.fillText('SUPERFAN', 540, 1792);
+    g.fillText('SUPERFAN', 540, 1632);
     g.font = '400 40px sans-serif';
-    g.fillStyle = 'rgb(255 255 255 / 0.85)';
-    g.fillText('andresuman.github.io/superfan', 540, 1856);
+    g.fillText('andresuman.github.io/superfan', 540, 1692);
     return new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
   }
 
