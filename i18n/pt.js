@@ -188,10 +188,10 @@ export default {
         },
       },
       cidade: {
-        text: 'Onde você moraria?',
+        text: 'Que cidade combina com você?',
         options: {
-          grande: { text: 'Grande e famosa', reason: 'Você curte cidade grande e famosa' },
-          operaria: { text: 'Trabalhadora e apaixonada por esporte', reason: 'Você curte cidade trabalhadora, apaixonada por esporte' },
+          grande: { text: 'Cidade grande e famosa', reason: 'Você curte cidade grande e famosa' },
+          operaria: { text: 'Cidade trabalhadora, apaixonada por esporte', reason: 'Você curte cidade trabalhadora, apaixonada por esporte' },
           praia: { text: 'Praia, sol e calor', reason: 'Você curte praia, sol e calor' },
           frio: { text: 'Frio, neve e tradição', reason: 'Você curte frio, neve e tradição' },
         },
@@ -208,7 +208,7 @@ export default {
         text: 'O que toca no seu fone?',
         options: {
           country: { text: 'Country, violão e estrada', reason: 'Seu som é country, violão e estrada' },
-          jazz: { text: 'Jazz, blues e soul, som de raiz', reason: 'Seu som é jazz, blues e soul' },
+          jazz: { text: 'Jazz, blues e soul, som com história', reason: 'Seu som é jazz, blues e soul' },
           rock: { text: 'Rock, guitarra e atitude', reason: 'Seu som é rock, guitarra e atitude' },
           hiphop: { text: 'Hip hop e trap, batida urbana', reason: 'Seu som é hip hop e trap, batida urbana' },
           pop: { text: 'Pop e espetáculo, show grande', reason: 'Seu som é pop e espetáculo, show grande' },
