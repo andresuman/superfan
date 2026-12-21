@@ -147,7 +147,7 @@ export default {
         },
       },
       cores: {
-        text: 'Qual é a sua cor?',
+        text: 'Que cor de camisa você vestiria?',
         options: {
           vermelho: { text: 'Vermelho' },
           laranja: { text: 'Laranja' },
