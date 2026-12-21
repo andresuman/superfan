@@ -108,6 +108,7 @@ export default {
   finder: {
     title: 'Descubra seu time',
     banner: 'Dez perguntas, um time pra chamar de seu',
+    mine: 'O meu é',
     yours: 'E o seu?',
     back: 'Voltar',
     suspense: 'Seu time é…',

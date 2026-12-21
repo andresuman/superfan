@@ -105,6 +105,7 @@ export default {
   finder: {
     title: 'Find your team',
     banner: 'Ten questions, one team to call your own',
+    mine: 'Mine is',
     yours: 'And yours?',
     back: 'Back',
     suspense: 'Your team is…',
