@@ -23,7 +23,7 @@ const leagues = readdirSync(new URL('../leagues/', import.meta.url), { withFileT
 
 const seed = (n) => n.toString(36);
 // Games with questions and 4 options; the board game (Conferences) has its own tests below.
-const questionGames = games.filter((g) => g.format !== 'board');
+const questionGames = games.filter((g) => !g.format);
 
 // An independent check of "this option would also be right", per game.
 const alsoRight = {
@@ -448,9 +448,9 @@ test('challenge screen: a perfect score is a time to beat', () => {
 });
 
 test('every game declares how it is shown with known values only (the screens never test a game id)', () => {
-  const allowed = { format: [undefined, 'board'], answers: [undefined, 'logos'], labels: [undefined, 'division'], endCard: [undefined, 'context', 'division', 'draft'] };
+  const allowed = { format: [undefined, 'board', 'finder'], answers: [undefined, 'logos'], labels: [undefined, 'division'], endCard: [undefined, 'context', 'division', 'draft'] };
   for (const game of games) for (const [key, values] of Object.entries(allowed)) assert.ok(values.includes(game[key]), `${game.id}.${key} = ${game[key]}`);
-  for (const file of ['play', 'board', 'end', 'challenge', 'home', 'run']) {
+  for (const file of ['play', 'board', 'end', 'challenge', 'home', 'run', 'finder']) {
     const src = readFileSync(new URL(`../js/ui/${file}.js`, import.meta.url), 'utf8');
     assert.doesNotMatch(src, /game\.id ===/, `js/ui/${file}.js tests a game id`);
   }

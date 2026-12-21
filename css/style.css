@@ -32,6 +32,7 @@
 .game-conferences { --game: #1f3a5f; }
 .game-divisions { --game: #0b7285; }
 .game-draft { --game: #6741d9; }
+.game-find-your-team { --game: #1864ab; }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-text-size-adjust: 100%; }
@@ -331,6 +332,86 @@ h1:focus { outline: none; }
 @keyframes burst { from { transform: none; } to { transform: translate(var(--x), var(--y)) rotate(var(--r)); } }
 @keyframes fall { from { transform: translate(var(--x), var(--y)) rotate(var(--r)); } to { transform: translate(var(--x), calc(var(--y) + 70vh)) rotate(calc(var(--r) + 300deg)); opacity: 0; } }
 @keyframes toast { from, to { opacity: 0; } 10%, 85% { opacity: 1; } }
+
+/* Find your team */
+/* The banner above the tiles: the one way in that is not a knowledge game, so it does not look
+   like a tile. No level, no pill, no sticker. */
+.finder-banner {
+  display: flex; align-items: center; gap: 0.75rem; margin-bottom: var(--gap);
+  background: var(--game); color: #fff; border-radius: var(--radius); padding: 0.9rem 1rem;
+  box-shadow: 0 2px 0 rgb(60 40 20 / 0.14); animation: pop 180ms both;
+}
+.finder-banner:active { transform: scale(0.98); }
+.finder-banner-text { display: flex; flex-direction: column; margin-right: auto; }
+.finder-banner-text strong { font-family: var(--display); font-weight: 700; font-size: 1.6rem; line-height: 1; }
+.finder-banner-text small { font-size: 0.9rem; opacity: 0.9; }
+.finder { transition: background 400ms; }
+.finder-intro { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 1rem; }
+.finder-lead { font-size: 1.05rem; text-wrap: pretty; }
+.finder-challenger { font-weight: 700; text-align: center; text-wrap: balance; }
+.finder-bar { display: flex; align-items: center; gap: 0.6rem; min-height: 3rem; }
+.finder-back { display: inline-flex; align-items: center; gap: 0.15rem; min-height: 3rem; padding: 0 0.5rem 0 0; color: var(--muted); font-weight: 700; }
+.finder-back-icon { transform: rotate(180deg); }
+.finder-track { flex: 1; height: 0.6rem; background: var(--line); border-radius: 99px; overflow: hidden; }
+.finder-fill { display: block; height: 100%; background: #1971c2; transform-origin: left; transition: transform 250ms; }
+.finder-count { font-family: var(--display); font-weight: 700; font-size: 1.4rem; font-variant-numeric: tabular-nums; min-width: 2.6em; text-align: right; }
+.finder-question { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 1.25rem; padding: 1rem 0; }
+.finder-question.enter { animation: slide 200ms both; }
+.finder-question.enter-back { animation: slide-back 200ms both; }
+@keyframes slide-back { from { opacity: 0; transform: translateX(-1.5rem); } }
+.finder-ask { font-family: var(--display); font-weight: 700; font-size: clamp(1.9rem, 8vw, 2.6rem); line-height: 1.05; text-align: center; text-wrap: balance; }
+.finder-options { display: grid; gap: 0.6rem; }
+.finder-options.swatches { grid-template-columns: 1fr 1fr; }
+.finder-option {
+  display: flex; align-items: center; gap: 0.75rem; text-align: left;
+  min-height: 3.5rem; padding: 0.5rem 1rem; border-radius: var(--radius);
+  background: var(--surface); border: 1.5px solid var(--line); box-shadow: 0 2px 0 var(--line);
+  font-weight: 700; font-size: 1.05rem;
+}
+.finder-option:active { transform: scale(0.98); }
+.finder-option.chosen { border-color: var(--game); box-shadow: inset 0 0 0 2px var(--game); animation: pulse 220ms; }
+.finder-emoji { font-size: 1.4rem; line-height: 1; flex: none; }
+.finder-chip { width: 1.6rem; height: 1.6rem; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15); }
+.finder-suspense { flex: 1; display: grid; place-items: center; }
+.finder-result { display: flex; flex-direction: column; gap: 0.9rem; padding-bottom: 0.5rem; }
+/* The result card wears the team's color; the logo sits on a white plate, since some logos are
+   the card's own color and would vanish on it. */
+.finder-card {
+  color: #fff; border-radius: var(--radius); padding: 1.4rem 1rem 1.2rem; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 0.45rem;
+  box-shadow: 0 2px 0 rgb(60 40 20 / 0.14); animation: pop 250ms both;
+}
+.finder-before { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.8rem; opacity: 0.85; }
+.finder-plate { background: #fff; border-radius: var(--radius); padding: 0.9rem; display: grid; place-items: center; }
+.finder-plate .logo, .finder-plate .logo-fallback { width: 7rem; height: 7rem; grid-row: auto; object-fit: contain; }
+.finder-team { font-family: var(--display); font-weight: 700; font-size: clamp(2.2rem, 10vw, 3rem); line-height: 1; }
+.finder-match { font-family: var(--display); font-weight: 700; font-size: 1.8rem; line-height: 1; }
+.finder-profile { font-weight: 700; }
+.finder-fanbase { opacity: 0.9; }
+.finder-reasons { list-style: none; display: grid; gap: 0.25rem; margin-top: 0.4rem; }
+.finder-also-title { font-family: var(--display); font-weight: 700; font-size: 1.4rem; line-height: 1; }
+.finder-also { list-style: none; display: grid; gap: 0.5rem; }
+.finder-also li {
+  display: flex; align-items: center; gap: 0.75rem; font-weight: 700;
+  background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 0.5rem 1rem;
+}
+.finder-also .logo, .finder-also .logo-fallback { width: 2.5rem; height: 2.5rem; grid-row: auto; object-fit: contain; }
+.finder-weights-toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+  min-height: 3rem; padding: 0 0.25rem; font-weight: 700; text-align: left;
+}
+/* A drawn chevron: down when closed, turned up when open. */
+.finder-chevron {
+  width: 0.65rem; height: 0.65rem; flex: none; margin-right: 0.25rem;
+  border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor;
+  transform: rotate(45deg); transition: transform 200ms;
+}
+.finder-weights-toggle.open .finder-chevron { transform: rotate(225deg); }
+.finder-weights ul { list-style: none; display: grid; gap: 0.55rem; margin-top: 0.6rem; }
+.finder-weights li { display: grid; grid-template-columns: 1fr 5rem 5.5rem; align-items: center; gap: 0.6rem; font-size: 0.92rem; }
+.finder-weight-bar { height: 0.5rem; background: var(--line); border-radius: 99px; overflow: hidden; }
+.finder-weight-bar span { display: block; height: 100%; background: #1971c2; transform-origin: left; }
+.finder-weight-word { font-weight: 700; text-align: right; }
 
 /* Short screens (e.g. 320×568): tighten spacing so everything still fits without scrolling. */
 @media (max-height: 620px) {

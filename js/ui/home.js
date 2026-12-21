@@ -39,16 +39,23 @@ export function renderHome(ctx) {
   setTitle(sportText(ctx.league).homeTitle);
   const { league } = ctx;
   const total = league.teams.length;
-  const bests = games.map((g) => bestFor(league.id, g.id, total));
+  // The finder is not a tile: it is the banner above them, for whoever has no team yet.
+  const tiles = games.filter((g) => g.format !== 'finder');
+  const finder = games.find((g) => g.format === 'finder' && g.leagues.includes(league.id));
+  const bests = tiles.map((g) => bestFor(league.id, g.id, total));
   // NEW until the first finished run, even one that scored 0.
-  const fresh = games.map((g, i) => !bests[i] && !wasPlayed(league.id, g.id));
+  const fresh = tiles.map((g, i) => !bests[i] && !wasPlayed(league.id, g.id));
 
   ctx.app.innerHTML = `
     <section class="screen home">
       ${topBar(ctx)}
       <h1 class="headline">${league.icon ? icon(league.icon, 'sport') : ''}${esc(sportText(league).headline)}</h1>
+      ${finder ? `<a class="finder-banner game-${finder.id}" href="${ctx.urlFor(league.id, finder.id)}" data-nav>
+        <span class="finder-banner-text"><strong>${esc(t().finder.title)}</strong><small>${esc(t().finder.banner)}</small></span>
+        ${icon('caret')}
+      </a>` : ''}
       <nav class="tiles">
-        ${games
+        ${tiles
           .map(
             (g, i) => `
           <a class="tile game-${g.id}" href="${ctx.urlFor(league.id, g.id)}" data-nav style="--i:${i}" aria-label="${esc(tileLabel(league, g, bests[i], total, fresh[i]))}">

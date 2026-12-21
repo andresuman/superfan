@@ -1,6 +1,6 @@
 # Superfan — Design
 
-Superfan is a set of quick, free, browser-based games that help sports fans learn their league and test what they know. No login, no backend, mobile-first. Two sports today, football (NFL) and baseball (MLB), with the same six games; a league is added as data, not new code.
+Superfan is a set of quick, free, browser-based games that help sports fans learn their league and test what they know. One mode, Find your team, is for whoever has no team yet: ten personality questions land on one. No login, no backend, mobile-first. Two sports today, football (NFL) and baseball (MLB), with the same six games; a league is added as data, not new code.
 
 This document is the source of truth for product and gameplay decisions. Keep it current: describe how things are, not how they got here.
 
@@ -18,10 +18,10 @@ This document is the source of truth for product and gameplay decisions. Keep it
 ```
 Superfan (brand)
 └── League (NFL, MLB, …)
-    └── Game (Teams, Cities, Stadiums, Conferences, Divisions, Draft)
+    └── Game (Teams, Cities, Stadiums, Conferences, Divisions, Draft; the NFL also has Find your team)
 ```
 
-- One game engine shared by all leagues. A league is a data folder.
+- One game engine shared by all leagues. A league is a data folder. Find your team is the exception that proves it: its questions are one league's data (`leagues/<league>/finder.json`), so only a league with that data shows it.
 - Nothing assumes a team count. The NFL has 32 teams, MLB 30; the goal is always "all teams".
 - The site's root is a start page where the player picks a sport (see Start page); each sport leads to its league's home.
 - The sport sets the words: "futebol americano" / "football" and "beisebol" / "baseball" (the Portuguese spelling, as Brazilian media writes it; game terms like pitcher stay in English).
@@ -49,6 +49,7 @@ It should feel like a game hub, not an app menu.
 - Tiles are a flat game color with 12 px corners and a light warm shadow.
 - Tiles pop in one after the other when the screen opens and press in when tapped.
 - All games are playable from the start.
+- Above the tiles, where the league has it, the Find your team banner: a full-width bar in the mode's color with its name, one short line ("Ten questions to find yours" / "Dez perguntas pra descobrir o seu") and a caret. It is not a tile: no level, no pill, no NEW tag. It is the one entry for a beginner who cannot play the challenges yet, so it sits before them; the home stays otherwise clean.
 - Below the tiles, a small "⇄ Change sport" / "Trocar esporte" link back to the start page (the wordmark goes to the league's home).
 - A small footer: "Fan project, not affiliated with any league or team" and, below it, "by @andresuman" and small Instagram and GitHub icons, with equal gaps and no separators. The name opens the about panel (the full disclaimer, the removal contact and Instagram and GitHub buttons); the icons go straight to the maintainer's Instagram and to the project's GitHub repository. The icons are muted, never in brand colors.
 - No team logos on the home screen.
@@ -90,6 +91,20 @@ Still tap only and sudden death, but the player builds the league's divisions in
 7. **Wrong:** the tapped logo turns red with ✕ and shakes; the teams still missing from the open division get a green border and ✓. This stays for about 1.2 s (a tap skips it), then the end screen.
 8. The end screen is the same as for question games. Its card shows the tapped team with its real division ("✕ Chiefs · AFC West" / "AFC Oeste") and the whole open division ("✓ AFC South: Texans · Colts · Jaguars · Titans"), with the tapped team's logo.
 9. Everything fits a 320×568 screen without scrolling at the busiest moment (two bands, the open row and the full grid); the grid sits at the bottom, near the thumb. With reduced motion there is no pulse, shake, slide or confetti.
+
+## Find your team
+
+A personality quiz, not a knowledge game: no right answers, no score, no record, no medal. It exists where a league has finder data (the NFL today) and is entered from the home banner or a shared link.
+
+- An intro screen says what it is in one breath ("Ten questions, one NFL team to call your own. No sign-up, no need to know a single player: answer your way and see where you land.") and one button starts. A challenge link shows the challenger's team card first, then the same intro.
+- Ten questions, one per screen, in a fixed order that opens with the most personal one. Each option carries an emoji, except the color question, whose options are color swatches in rainbow order. Options shuffle every play, so position never steers the answer; the color question and the fanbase-size question keep their order (a rainbow and a scale).
+- Tapping an option marks it, pulses briefly and advances on its own; a discreet back link returns to the previous question in the same option order. The progress bar is blue with only "3/10" beside it: no encouragement text. Choosing a color washes the screen in a soft tint of it.
+- Nothing names a player, and nothing depends on a team's current moment: questions and scoring describe what a team is (its city, its fans, its history), so the quiz does not expire in an offseason. Options never show team logos or color pairs, which would let a player pick a team instead of answering.
+- A short suspense ("Your team is…", about a second; shorter with reduced motion), then the result card in the team's color: the logo large on a white plate (some logos are the card's own color), the team name, the match percent (only the winner gets one), the fan profile, "The fanbase is called …" with the fanbase's real nickname, and the three answers that counted most, as reasons.
+- Below the card, the next two teams under "Also a good fit for you", with small logos and no percent, then a closed "How your answers counted" expander: every answer with a proportional bar and a word (Strong, Medium, Weak, Didn't weigh in), never a number. The full scoring matrix is in the public repository for whoever wants to audit it.
+- The fan profile ("Profile: cauldron fan" / "Perfil: torcedor de caldeirão") comes from the answer that counted most among the profile questions. Portuguese copy is gender-neutral and never uses a word that belongs to a Brazilian club's fanbase.
+- Sharing sends the result card as an image drawn on the device (1080×1920, for stories) with the share text, where the device can share files; otherwise the text alone, through the same share-or-copy path as the challenges. The text names the team, its fanbase nickname and the match, and ends with the link on its own line. The link is the team's own entry page (`/nfl/find-your-team/<team>/`), whose preview names that team, so a forwarded message shows where the challenger landed; `#t=<team id>` on the mode's page means the same. Opening it shows the challenger's card and the intro, never a score to beat.
+- Preview images: the finder pages reuse the league home preview image until a dedicated one is drawn.
 
 ## Scoring, records and medals
 
@@ -214,7 +229,7 @@ Stadium names and team details change. Review the data against official team and
 
 ## Logos
 
-- Logos appear only inside the games: in answer feedback, to identify the correct team, and in the Cities and Divisions questions, above the team name (the name always stays), on the Conferences board and as the Draft answers, where the logos are the game (each is read by its full team name to screen readers). Never on the home screen, in the Superfan brand, icon, link previews or promotion.
+- Logos appear only inside the games: on the Find your team result and challenge cards (large, on a white plate, with the team name always beside it) and its two runner-up rows, in answer feedback, to identify the correct team, and in the Cities and Divisions questions, above the team name (the name always stays), on the Conferences board and as the Draft answers, where the logos are the game (each is read by its full team name to screen readers). Never on the home screen, in the Superfan brand, icon, link previews or promotion.
 - Logo files live in their own folder (`assets/logos/<league>/`), separate from code and data, so they can be removed on request without affecting anything else.
 - A logo is the mark fans know at a glance: the NFL's helmet logos, and in the MLB mostly the cap marks ("NY", "TB"), which MLB itself uses on scoreboards and standings.
 - The game must work without logos: if an image is missing, show a circle with the team's colors and abbreviation.
