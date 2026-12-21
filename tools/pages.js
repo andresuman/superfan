@@ -25,15 +25,15 @@ const SPORTS = {
   baseball: { word: { en: 'baseball', pt: 'beisebol' }, en: 'Baseball quiz', enA: 'A baseball quiz', pt: 'Quiz de beisebol', ptLong: 'Quiz de beisebol (baseball)' },
 };
 
-// The start page (pick a sport): it names the sports (leagues/index.json), never a league or a game, so it stays
-// right when a game or a sport is added.
+// The start page preview sells the product (free quizzes, the finder and the challenges), naming the sports
+// (leagues/index.json) and never a league, so it stays right when a sport is added.
 const sportsOnStartPage = () =>
   JSON.parse(readFileSync(new URL('leagues/index.json', root), 'utf8')).map((l) => SPORTS[l.sport].word);
 function pickerCopy() {
   const words = sportsOnStartPage();
   return {
-    title: 'Superfan · Pick your sport · Escolha seu esporte',
-    description: `Free quiz games for ${list(words.map((w) => w.en), 'and')} fans. Pick your sport and test what you know. · Quiz grátis para fãs de ${list(words.map((w) => w.pt), 'e')}. Escolha seu esporte e teste o que você sabe.`,
+    title: `Superfan · Free ${list(words.map((w) => w.en), 'and')} quizzes · Quiz grátis de ${list(words.map((w) => w.pt), 'e')}`,
+    description: `Free ${list(words.map((w) => w.en), 'and')} quizzes. Find which team fits you and test what you know. · Quiz grátis de ${list(words.map((w) => w.pt), 'e')}. Descubra que time combina com você e teste o que você sabe.`,
   };
 }
 

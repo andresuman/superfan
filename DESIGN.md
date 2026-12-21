@@ -31,7 +31,7 @@ Superfan (brand)
 
 - The Superfan wordmark with the language toggle, then "Pick your sport" / "Escolha seu esporte" and one white card per sport, with the sport's icon (in ink, so neither sport takes the brand's color) and name, and a small caret: "Football" / "Futebol americano" and "Baseball" / "Beisebol". Sport names only: never a league's name or logo.
 - Each card opens its league's home. The footer and about panel are the same as on the home.
-- Its link preview is bilingual too: "Pick your sport · Escolha seu esporte", with a card per sport.
+- Its link preview sells the product, bilingual with English leading: "Free football and baseball quizzes · Quiz grátis de futebol americano e beisebol", the finder and the challenges in the description and the image, with a card per sport. "Pick your sport" alone does not say what Superfan is.
 - An unknown address (a league that does not exist) lands here.
 
 ## Home screen

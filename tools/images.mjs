@@ -61,15 +61,16 @@ const homePage = (league) => `<style>${base}</style>
     .join('')}</div>
 </div>`;
 
-// The start page's preview: the wordmark, "pick your sport" in both languages and one card per sport, by sport name
-// and icon only (no league names or logos).
+// The start page's preview sells the product: the wordmark, what Superfan is in both languages (free quizzes,
+// the finder and the challenges) and one card per sport, by sport name and icon only (no league names or logos).
 const sportsList = JSON.parse(readFileSync(file('leagues/index.json'), 'utf8'));
 const pickerPage = `<style>${base}</style>
 <div style="height:100%;background:#f7f5f0;color:#15171a;padding:60px 72px;display:grid;grid-template-columns:1fr 440px;gap:56px;align-items:center">
   <div><div class="d" style="font-size:60px;letter-spacing:2px;display:flex;align-items:center">SUPER<span style="display:inline-block;margin-left:.1em;padding:.02em .14em 0;border-radius:.1em;background:#FFD43B;color:#15171a;line-height:1;transform:rotate(-4deg)">FAN</span></div>
-    <div class="d" style="font-size:96px;line-height:1;margin-top:28px">${en.picker.headline}</div>
-    <div class="d" style="font-size:52px;line-height:1.05;color:#4b4f56;margin-top:18px">${pt.picker.headline}</div>
-    <div style="display:inline-block;margin-top:34px;background:#FFD43B;color:#15171a;border-radius:99px;padding:10px 24px;font-size:26px;font-weight:700;letter-spacing:.04em">Free · Grátis</div></div>
+    <div class="d" style="font-size:76px;line-height:.98;margin-top:22px">Football and baseball quizzes</div>
+    <div class="d" style="font-size:42px;line-height:1.05;color:#4b4f56;margin-top:14px">Quiz de futebol americano e beisebol</div>
+    <div style="font-size:28px;line-height:1.3;font-weight:600;margin-top:20px">Find which team fits you. Test what you know.<br><span style="color:#4b4f56">Descubra que time combina com você. Teste o que você sabe.</span></div>
+    <div style="display:inline-block;margin-top:22px;background:#FFD43B;color:#15171a;border-radius:99px;padding:10px 24px;font-size:26px;font-weight:700;letter-spacing:.04em">Free · Grátis</div></div>
   <div style="display:grid;gap:22px">${sportsList
     .map(
       (l) => `
