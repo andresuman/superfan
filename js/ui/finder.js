@@ -29,7 +29,7 @@ export async function startFinder(ctx, game, slug = null) {
   }
   const teamIds = ctx.league.teams.map((team) => team.id);
   const challengerId = (slug && teamIds.includes(slug) && slug) || parseFinderHash(location.hash, teamIds);
-  const state = { answers: {}, order: {}, at: 0, locked: false, tint: null };
+  const state = { answers: {}, order: {}, at: 0, locked: false };
 
   const words = () => t().finder;
   const teamOf = (id) => ctx.league.teams.find((team) => team.id === id);
@@ -44,7 +44,7 @@ export async function startFinder(ctx, game, slug = null) {
 
   function shell(inner, extra = '') {
     ctx.app.innerHTML = `
-      <section class="screen finder game-${game.id}"${state.tint ? ` style="background:${state.tint}"` : ''}>
+      <section class="screen finder game-${game.id}">
         ${topBar(ctx)}
         ${inner}
         ${extra}
@@ -57,7 +57,6 @@ export async function startFinder(ctx, game, slug = null) {
   function reset() {
     state.at = 0;
     state.answers = {};
-    state.tint = null;
     dealOrder();
   }
 
@@ -100,9 +99,6 @@ export async function startFinder(ctx, game, slug = null) {
     state.locked = false;
     const question = data.questions[at];
     const total = data.questions.length;
-    // The color question itself stays untinted, so coming back to it does not anchor the choice
-    // in the color picked last time; the tint returns from the next question on.
-    if (question.id === 'cores') state.tint = null;
     shell(`
       <div class="finder-bar">
         <a class="quit" href="${ctx.urlFor(ctx.league.id)}" data-nav="replace" aria-label="${esc(t().quit)}">${icon('x')}</a>
@@ -123,25 +119,12 @@ export async function startFinder(ctx, game, slug = null) {
     );
   }
 
-  // A soft wash of a color over the warm background, precomputed: color-mix is too new for the
-  // supported browsers.
-  function tintOf(hex) {
-    const mix = (a, b) => Math.round(a * 0.18 + b * 0.82);
-    const n = parseInt(hex.slice(1), 16);
-    const [r, g, b] = [n >> 16, (n >> 8) & 255, n & 255];
-    return `rgb(${mix(r, 247)}, ${mix(g, 245)}, ${mix(b, 240)})`;
-  }
-
   function pick(question, button) {
     if (state.locked) return;
     state.locked = true;
     const option = question.options.find((o) => o.id === button.dataset.option);
     state.answers[question.id] = option.id;
     button.classList.add('chosen');
-    if (option.swatch) {
-      state.tint = tintOf(option.swatch);
-      ctx.app.querySelector('.finder').style.background = state.tint;
-    }
     const next = state.at + 1;
     setTimeout(
       () => (next < data.questions.length ? showQuestion(next) : showSuspense()),
@@ -170,7 +153,6 @@ export async function startFinder(ctx, game, slug = null) {
     const reasons = topReasons(data, winner).map(
       (r) => words().questions[r.question].options[r.option].reason,
     );
-    state.tint = tintOf(info.color);
     const also = [second, third]
       .map(
         (row) => `<li>${teamLogo(ctx, row.team, 'finder-logo-small')}<span>${esc(fullName(row.team))}</span></li>`,
