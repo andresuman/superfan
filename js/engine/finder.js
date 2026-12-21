@@ -61,11 +61,12 @@ export function profileFor(data, row) {
   return best;
 }
 
-// How an answer weighed in, in words instead of numbers: 'strong', 'medium', 'weak' or 'none'.
+// How an answer fit the winner, in words instead of numbers: 'strong', 'some' or 'none'.
+// Medium and weak share 'some': the distinction is internal scoring detail, not a decision
+// the player makes, and grouping keeps the explanation honest about its own precision.
 export function weightOf(points) {
   if (points >= 3) return 'strong';
-  if (points >= 1.5) return 'medium';
-  if (points > 0) return 'weak';
+  if (points > 0) return 'some';
   return 'none';
 }
 
