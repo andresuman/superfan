@@ -60,15 +60,18 @@ export async function startFinder(ctx, game, slug = null) {
     );
   }
 
-  function shell(inner, extra = '') {
+  // Only the landing carries the top bar, like the challenge screens: it holds the
+  // language selector, and switching language re-renders the screen, which on a screen
+  // with state (questions, suspense, result) would wipe the answers. Those screens
+  // wear no chrome, exactly like a challenge run and its end screen.
+  function shell(inner, chrome = false) {
     ctx.app.innerHTML = `
       <section class="screen finder game-${game.id}">
-        ${topBar(ctx)}
+        ${chrome ? topBar(ctx) : ''}
         ${inner}
-        ${extra}
         ${footer()}
       </section>`;
-    wireChrome(ctx, () => startFinder(ctx, game, slug));
+    if (chrome) wireChrome(ctx, () => startFinder(ctx, game, slug));
     wireLogos(ctx.app);
   }
 
@@ -99,7 +102,7 @@ export async function startFinder(ctx, game, slug = null) {
         <p class="dare-title">${esc(words().yours)}</p>` : ''}
         <button type="button" class="btn primary start" data-act="start">${esc(t().accept)}</button>
         <a class="link" href="${ctx.urlFor(ctx.league.id)}" data-nav>${esc(t().allGames)}</a>
-      </div>`);
+      </div>`, true);
     ctx.app.querySelector('[data-act="start"]').addEventListener('click', () => showQuestion(0));
   }
 
