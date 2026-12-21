@@ -105,11 +105,11 @@ export default {
   finder: {
     title: 'Who should you root for?',
     banner: 'Ten questions, one team to call your own',
-    mine: 'Mine is',
+    mine: 'My match',
     yours: 'And yours?',
     back: 'Back',
-    suspense: 'Your team is…',
-    yourTeam: 'Your team is',
+    suspense: 'Your match is…',
+    yourTeam: 'Your match is',
     match: '% match',
     alsoFit: 'Also a good fit for you',
     shareBtn: 'Share',
@@ -118,7 +118,7 @@ export default {
     weightsExplain: 'The answers that fit the team best counted the most.',
     weight: { strong: 'Strong', medium: 'Medium', weak: 'Weak', none: "Didn't weigh in" },
     fanbase: ({ nickname }) => `The fanbase is called ${nickname}`,
-    share: ({ team, nickname, pct, link }) => `I found my NFL team: ${team} (${nickname}), ${pct}% match! Find yours:\n${link}`,
+    share: ({ team, pct, link }) => `My NFL match: ${team}, ${pct}% match! And yours?\n${link}`,
     questions: {
       jogador: {
         text: 'Who would you be on the field?',

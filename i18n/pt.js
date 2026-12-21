@@ -108,11 +108,11 @@ export default {
   finder: {
     title: 'Para quem torcer?',
     banner: 'Dez perguntas, um time pra chamar de seu',
-    mine: 'O meu é',
+    mine: 'O meu deu',
     yours: 'E o seu?',
     back: 'Voltar',
-    suspense: 'Seu time é…',
-    yourTeam: 'Seu time é',
+    suspense: 'Combina com você…',
+    yourTeam: 'Combina com você',
     match: '% de match',
     alsoFit: 'Também combinam com você',
     shareBtn: 'Compartilhar',
@@ -121,7 +121,7 @@ export default {
     weightsExplain: 'As respostas que mais combinam com o time pesaram mais.',
     weight: { strong: 'Forte', medium: 'Média', weak: 'Fraca', none: 'Não pesou' },
     fanbase: ({ nickname }) => `A torcida se chama ${nickname}`,
-    share: ({ team, nickname, pct, link }) => `Descobri meu time na NFL: ${team} (${nickname}), ${pct}% de match! Descubra o seu:\n${link}`,
+    share: ({ team, pct, link }) => `Meu match na NFL: ${team}, ${pct}% de match! E o seu?\n${link}`,
     questions: {
       jogador: {
         text: 'Quem você seria em campo?',
