@@ -157,12 +157,11 @@ h1:focus { outline: none; }
 .sport-go { margin-left: auto; font-size: 1.25rem; color: var(--muted); }
 .sport-name { font-family: var(--display); font-weight: 700; font-size: 2rem; line-height: 1; }
 /* Small on screen, with a 48 px tap area (::after), so the home still fits a 320×568 screen. */
-/* The way to the other sports sits beside the sport's name, the thing it changes: white with an outline, since it is
-   tappable. Its label is generic ("Other sports"), so it stays right as sports are added. */
-.home-head { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin: 1rem 0 0.9rem; }
-.home-head .headline { margin: 0; }
+/* The way to the other sports closes the list of games, where a player looks for what else there is: a small pill,
+   white with an outline since it is tappable, never competing with the games. Its label is generic ("Other sports"),
+   so it stays right as sports are added. */
 .sport-switch {
-  position: relative; flex: none; display: inline-flex; align-items: center; gap: 0.3rem; min-height: 2.25rem; padding: 0 0.6rem 0 0.8rem;
+  position: relative; align-self: center; display: inline-flex; align-items: center; gap: 0.3rem; min-height: 2.25rem; padding: 0 0.6rem 0 0.8rem;
   border-radius: 99px; background: var(--surface); border: 1.5px solid var(--line); box-shadow: 0 2px 0 var(--line);
   font-weight: 700; font-size: 0.85rem; color: var(--ink);
 }
@@ -468,10 +467,11 @@ h1:focus { outline: none; }
 .finder-fit-dot.some { background: #d0ebff; box-shadow: inset 0 0 0 2px var(--game); }
 
 /* Short screens (e.g. 320×568): tighten spacing so everything still fits without scrolling
-   (on the league home, every game; the footer may scroll). */
+   (on the league home, every game; the other-sports pill and the footer may scroll). */
 @media (max-height: 620px) {
   .headline { font-size: 1.35rem; margin: 0.6rem 0 0.5rem; }
-  .home-head { margin: 0.6rem 0 0.5rem; }
+  .sport-switch { min-height: 1.85rem; }
+  .sport-switch::after { inset: -0.6rem 0; }
   .tiles { min-height: 18.5rem; }
   .tile { padding: 0.6rem 0.85rem; }
   .finder-banner { padding: 0.6rem 0.9rem; }

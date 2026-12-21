@@ -56,10 +56,7 @@ export function renderHome(ctx) {
   ctx.app.innerHTML = `
     <section class="screen home">
       ${topBar(ctx)}
-      <div class="home-head">
-        <h1 class="headline">${league.icon ? icon(league.icon, 'sport') : ''}${esc(sportText(league).headline)}</h1>
-        <a class="sport-switch" href="${ctx.urlFor(null)}" data-nav>${esc(t().picker.others)} ${icon('caret')}</a>
-      </div>
+      <h1 class="headline">${league.icon ? icon(league.icon, 'sport') : ''}${esc(sportText(league).headline)}</h1>
       ${finder ? `<a class="finder-banner game-${finder.id}" href="${ctx.urlFor(league.id, finder.id)}#play" data-nav>
         ${gameIcon(league, finder.id, 'finder-banner-bg')}
         <span class="finder-banner-text"><strong>${esc(t().finder.title)}</strong>${matchPill}</span>
@@ -79,6 +76,7 @@ export function renderHome(ctx) {
           )
           .join('')}
       </nav>
+      <a class="sport-switch" href="${ctx.urlFor(null)}" data-nav>${esc(t().picker.others)} ${icon('caret')}</a>
       ${footer()}
     </section>`;
   wireChrome(ctx, () => renderHome(ctx));
