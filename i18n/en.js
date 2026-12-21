@@ -138,7 +138,7 @@ export default {
               arremessador: { text: 'The one who dominates on the mound', reason: 'You see yourself dominating on the mound' },
               home_run: { text: 'The one who sends it into the stands', reason: 'You see yourself sending it into the stands' },
               completo: { text: 'The one who does it all on the field', reason: 'You see yourself doing it all on the field' },
-              coracao: { text: 'Heart of the team', reason: 'You see yourself as the heart of the team' },
+              coracao: { text: 'The heart of the team', reason: 'You see yourself as the heart of the team' },
             },
           },
           identidade: {
@@ -146,16 +146,16 @@ export default {
             options: {
               tradicional: { text: 'Traditional, a name that carries weight', reason: 'You like tradition and a name that carries weight' },
               moderno: { text: 'Modern, full of style', reason: 'You like a modern team, full of style' },
-              povo: { text: 'The city\'s team, fans who never leave', reason: 'You like a city\'s team, with fans who never leave' },
+              povo: { text: 'The city\'s team, fans who never leave', reason: 'You like the city\'s team, fans who never leave' },
               azarao: { text: 'A lovable underdog, fans who believe', reason: 'You like a lovable underdog' },
             },
           },
           torcer: {
             text: 'How do you like to root for a team?',
             options: {
-              dinastia: { text: 'Winning all the time, getting used to titles', reason: 'You like a team that is used to winning' },
+              dinastia: { text: 'Winning all the time, getting used to titles', reason: "You like a team that's used to winning" },
               primeiro_titulo: { text: 'Rooting for the first title', reason: 'You want to see the first title arrive' },
-              fiel: { text: 'Always there, win or lose', reason: 'You are always there, win or lose' },
+              fiel: { text: 'Always there, win or lose', reason: "You're always there, win or lose" },
               espetaculo: { text: 'A show on the field, fun to watch', reason: 'You want a show on the field, fun to watch' },
             },
           },
@@ -182,7 +182,7 @@ export default {
             },
           },
           comida: {
-            text: 'What is on your plate?',
+            text: "What's on your plate?",
             options: {
               churrasco: { text: 'Barbecue, meat on the grill', reason: 'Barbecue is your thing' },
               frutos_do_mar: { text: 'Seafood, nice and fresh', reason: 'Seafood is your thing' },
@@ -196,7 +196,7 @@ export default {
             options: {
               titulos: { text: 'Titles on the shelf', reason: 'You like titles on the shelf' },
               historia: { text: 'A long history, real roots', reason: 'You like a long history and real roots' },
-              ambiente: { text: 'A packed stadium, fans who push the team', reason: 'You like a packed stadium and fans who push the team' },
+              ambiente: { text: 'A packed ballpark, a crowd that lifts the team', reason: 'You like a packed ballpark and a crowd that lifts the team' },
               ascensao: { text: 'A team on the rise, a bright future', reason: 'You like a team on the rise, with a bright future' },
             },
           },
@@ -218,7 +218,7 @@ export default {
             },
           },
           musica: {
-            text: 'What is playing in your headphones?',
+            text: "What's playing in your headphones?",
             options: {
               country: { text: 'Country, guitar and the open road', reason: 'Country is your thing' },
               jazz: { text: 'Jazz, blues and soul, music with history', reason: 'Jazz, blues and soul are your thing' },
@@ -230,7 +230,7 @@ export default {
         },
         profiles: {
           jogador: { arremessador: 'owns the mound', home_run: 'sends it to the stands', completo: 'does it all', coracao: 'heart of the team' },
-          identidade: { tradicional: 'storied name', moderno: 'pure style', povo: 'city\'s team', azarao: 'underdog believer' },
+          identidade: { tradicional: 'storied name', moderno: 'pure style', povo: 'hometown team', azarao: 'underdog believer' },
           torcer: { dinastia: 'used to winning', primeiro_titulo: 'chasing the first title', fiel: 'always there', espetaculo: 'here for the show' },
           tradicao: { titulos: 'titles on the shelf', historia: 'real roots', ambiente: 'loves a loud crowd', ascensao: 'eyes on the future' },
         },

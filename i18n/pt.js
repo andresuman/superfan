@@ -136,7 +136,7 @@ export default {
           jogador: {
             text: 'Quem você seria em campo?',
             options: {
-              arremessador: { text: 'Quem domina no montinho', reason: 'Você se vê dominando no montinho' },
+              arremessador: { text: 'Quem domina o arremesso', reason: 'Você se vê dominando o arremesso' },
               home_run: { text: 'Quem manda a bola pra arquibancada', reason: 'Você se vê mandando a bola pra arquibancada' },
               completo: { text: 'Quem faz tudo bem em campo', reason: 'Você se vê fazendo tudo bem em campo' },
               coracao: { text: 'O coração do time', reason: 'Você se vê como o coração do time' },
@@ -186,7 +186,7 @@ export default {
             text: 'O que tem no seu prato?',
             options: {
               churrasco: { text: 'Churrasco, carne na brasa', reason: 'Churrasco é a sua cara' },
-              frutos_do_mar: { text: 'Frutos do mar, bem fresquinhos', reason: 'Frutos do mar são a sua cara' },
+              frutos_do_mar: { text: 'Frutos do mar bem fresquinhos', reason: 'Frutos do mar são a sua cara' },
               pizza: { text: 'Pizza, massa e queijo', reason: 'Pizza é a sua cara' },
               apimentada: { text: 'Comida apimentada, cheia de tempero', reason: 'Comida apimentada é a sua cara' },
               hamburguer: { text: 'Hambúrguer caprichado, bem servido', reason: 'Hambúrguer caprichado é a sua cara' },
@@ -225,12 +225,12 @@ export default {
               jazz: { text: 'Jazz, blues e soul, som com história', reason: 'Jazz, blues e soul são a sua cara' },
               rock: { text: 'Rock, guitarra e atitude', reason: 'Rock é a sua cara' },
               hiphop: { text: 'Hip hop e trap, som da rua', reason: 'Hip hop e trap são a sua cara' },
-              pop: { text: 'Pop, showzão e espetáculo', reason: 'Pop é a sua cara' },
+              pop: { text: 'Pop de showzão', reason: 'Seu som é pop de showzão' },
             },
           },
         },
         profiles: {
-          jogador: { arremessador: 'domina no montinho', home_run: 'manda pra arquibancada', completo: 'faz de tudo em campo', coracao: 'coração do time' },
+          jogador: { arremessador: 'domina o arremesso', home_run: 'manda a bola pra arquibancada', completo: 'faz tudo bem em campo', coracao: 'coração do time' },
           identidade: { tradicional: 'camisa pesada', moderno: 'puro estilo', povo: 'time da cidade', azarao: 'acredita no azarão' },
           torcer: { dinastia: 'gosta de ganhar sempre', primeiro_titulo: 'em busca do primeiro título', fiel: 'sempre presente', espetaculo: 'show em campo' },
           tradicao: { titulos: 'coleção de títulos', historia: 'raiz de verdade', ambiente: 'torcida que empurra', ascensao: 'olho no futuro' },
