@@ -23,8 +23,8 @@ export default {
   // Division names keep the conference and translate the direction: "AFC East" shows as "AFC Leste".
   directions: { East: 'Leste', West: 'Oeste', North: 'Norte', South: 'Sul', Central: 'Central' },
   levels: { easy: 'Fácil', medium: 'Médio', hard: 'Difícil' },
-  games: { teams: 'Times', cities: 'Cidades', stadiums: 'Estádios', divisions: 'Divisões', conferences: 'Conferências', draft: 'Draft' },
-  gameTitles: { teams: 'Desafio dos Times', cities: 'Desafio das Cidades', stadiums: 'Desafio dos Estádios', divisions: 'Desafio das Divisões', conferences: 'Desafio das Conferências', draft: 'Desafio do Draft' },
+  games: { teams: 'Times', cities: 'Cidades', stadiums: 'Estádios', divisions: 'Divisões', conferences: 'Conferências', draft: 'Draft', 'find-your-team': "Descubra seu time" },
+  gameTitles: { teams: 'Desafio dos Times', cities: 'Desafio das Cidades', stadiums: 'Desafio dos Estádios', divisions: 'Desafio das Divisões', conferences: 'Desafio das Conferências', draft: 'Desafio do Draft', 'find-your-team': "Descubra seu time" },
   gameDescriptions: {
     teams: 'Acerte o time pela cidade e pelas cores.',
     cities: 'Acerte de onde é cada time.',
@@ -32,6 +32,7 @@ export default {
     divisions: 'Acerte a divisão de cada time.',
     conferences: 'Monte as divisões com os times.',
     draft: 'Acerte quem draftou cada craque.',
+    'find-your-team': 'Dez perguntas pra descobrir o seu.',
   },
   ask: { teams: 'Qual é o time?', cities: 'De onde é o time?', stadiums: 'Quem joga aqui?', divisions: 'Qual é a divisão?', draft: 'Quem draftou?' },
   // Draft: the pick under the player's name, and the end-screen line.
@@ -99,6 +100,130 @@ export default {
     // Both perfect: the race was on time, so both times show. friendTime: the friend's time.
     tieWonPerfect: ({ title, score, time, friendTime }) => `Gabaritei o ${title} do Superfan: ${score} 🥇 em ${time}, mais rápido que seus ${friendTime}. Sua vez!`,
     tieLostPerfect: ({ title, score, time, friendTime }) => `Gabaritei o ${title} do Superfan: ${score} 🥇 em ${time}, mas seus ${friendTime} foram mais rápidos. Revanche?`,
+  },
+  // Find your team: a personality quiz, not a knowledge game. The questions, options and reasons
+  // live here; the scoring matrix is league data (leagues/<league>/finder.json).
+  finder: {
+    title: "Descubra seu time",
+    banner: "Dez perguntas pra descobrir o seu",
+    intro: "Dez perguntas, um time da NFL para chamar de seu. Sem cadastro, sem precisar conhecer jogador nenhum: responda do seu jeito e veja onde você cai.",
+    back: "Voltar",
+    suspense: "Seu time é…",
+    yourTeam: "Seu time é",
+    match: "% de match",
+    alsoFit: "Também combinam com você",
+    again: "Jogar de novo",
+    shareBtn: "Compartilhar",
+    profilePrefix: "Perfil: ",
+    weights: "Como suas respostas pesaram",
+    weightsExplain: "Quanto mais uma resposta combina com o time, mais ela pesou no resultado.",
+    weight: { strong: "Forte", medium: "Médio", weak: "Fraco", none: "Não pesou" },
+    fanbase: ({ nickname }) => `A torcida se chama ${nickname}`,
+    challenger: ({ team }) => `Quem te desafiou caiu no ${team}. E você, cai onde?`,
+    share: ({ team, nickname, pct, link }) => `Descobri meu time na NFL: ${team} (${nickname}), ${pct}% de match! Descobre o seu:\n${link}`,
+    questions: {
+      jogador: {
+        text: "Quem você seria em campo?",
+        options: {
+          decisivo: { text: "Quem decide o jogo", reason: "Você se vê como quem decide" },
+          defensor: { text: "O paredão da defesa", reason: "Você se vê como o paredão da defesa" },
+          cerebro: { text: "Quem comanda o time", reason: "Você se vê como quem comanda" },
+          capitao: { text: "O coração do time", reason: "Você se vê como o coração do time" },
+        },
+      },
+      identidade: {
+        text: "Que tipo de time combina com você?",
+        options: {
+          tradicional: { text: "Tradicional, camisa pesada", reason: "Você curte tradição e camisa pesada" },
+          povo: { text: "Da cidade, torcida local que não abandona", reason: "Você curte time da cidade, torcida local" },
+          moderno: { text: "Moderno, cheio de hype", reason: "Você curte um time moderno" },
+          azarao: { text: "Azarão simpático, torcida que acredita", reason: "Você curte um azarão simpático" },
+        },
+      },
+      torcer: {
+        text: "Como você gosta de torcer?",
+        options: {
+          dinastia: { text: "Ganhar sempre e acostumar com título", reason: "Você curte time acostumado a ganhar" },
+          ascensao: { text: "Viver a busca pelo primeiro título", reason: "Você quer viver a busca pelo primeiro título" },
+          fiel: { text: "Junto sempre, na boa e na ruim", reason: "Você está junto sempre, na boa e na ruim" },
+          espetaculo: { text: "Quero show em campo, jogo bonito de ver", reason: "Você quer show em campo" },
+        },
+      },
+      cores: {
+        text: "Qual cor combina com você?",
+        options: {
+          vermelho: { text: "Vermelho" },
+          laranja: { text: "Laranja" },
+          amarelo: { text: "Amarelo ou dourado" },
+          verde: { text: "Verde" },
+          azul: { text: "Azul" },
+          roxo: { text: "Roxo" },
+          preto: { text: "Preto" },
+          prata: { text: "Prata" },
+        },
+      },
+      estilo: {
+        text: "Que tipo de jogo você curte assistir?",
+        options: {
+          ataque: { text: "Muitos pontos, ataque voando", reason: "Você curte ataque voando" },
+          truncado: { text: "Jogo pegado, defesa dominando", reason: "Você curte defesa dominando" },
+          fisico: { text: "Corrida forte e pancada", reason: "Você curte jogo físico" },
+          equilibrado: { text: "Equilibrado, decidido nos últimos segundos", reason: "Você curte jogo decidido no fim" },
+        },
+      },
+      comida: {
+        text: "Qual comida combina mais com você?",
+        options: {
+          churrasco: { text: "Churrasco, carne na brasa", reason: "Churrasco é a sua cara" },
+          frutos_do_mar: { text: "Frutos do mar, comida da costa", reason: "Frutos do mar são a sua cara" },
+          pizza: { text: "Pizza, massa e queijo", reason: "Pizza é a sua cara" },
+          apimentada: { text: "Comida apimentada, cheia de tempero", reason: "Comida apimentada é a sua cara" },
+          lanche: { text: "Lanche caprichado, bem servido", reason: "Lanche caprichado é a sua cara" },
+        },
+      },
+      tradicao: {
+        text: "O que pesa mais pra você?",
+        options: {
+          camisa: { text: "Camisa pesada, coleção de títulos", reason: "Você valoriza camisa pesada e títulos" },
+          ascensao: { text: "Time subindo, futuro promissor", reason: "Você valoriza time em ascensão" },
+          historia: { text: "História longa, raiz de verdade", reason: "Você valoriza história e raiz" },
+          ambiente: { text: "Caldeirão, torcida que empurra", reason: "Você valoriza ambiente de estádio" },
+        },
+      },
+      cidade: {
+        text: "Que cidade combina com você?",
+        options: {
+          grande: { text: "Grande e famosa", reason: "Você curte cidade grande e famosa" },
+          operaria: { text: "Trabalhadora e apaixonada por esporte", reason: "Você curte cidade trabalhadora e apaixonada" },
+          praia: { text: "Praia, sol e calor", reason: "Você curte praia, sol e calor" },
+          frio: { text: "Frio, neve e tradição", reason: "Você curte frio, neve e tradição" },
+        },
+      },
+      popularidade: {
+        text: "E o tamanho da torcida?",
+        options: {
+          popular: { text: "Popular, fácil de acompanhar", reason: "Você curte time popular, fácil de acompanhar" },
+          tanto_faz: { text: "Tanto faz" },
+          fugir: { text: "Um achado escondido, torcida de verdade", reason: "Você curte um achado escondido" },
+        },
+      },
+      musica: {
+        text: "Que som combina mais com você?",
+        options: {
+          country: { text: "Country, viola e estrada", reason: "Country é a sua cara" },
+          jazz: { text: "Jazz, blues e soul, som de raiz", reason: "Jazz, blues e soul são a sua cara" },
+          rock: { text: "Rock, guitarra e atitude", reason: "Rock é a sua cara" },
+          hiphop: { text: "Hip hop e trap, batida urbana", reason: "Hip hop é a sua cara" },
+          pop: { text: "Pop e espetáculo, show grande", reason: "Pop e espetáculo são a sua cara" },
+        },
+      },
+    },
+    profiles: {
+      jogador: { decisivo: "quem decide", defensor: "paredão", cerebro: "quem comanda", capitao: "coração do time" },
+      identidade: { azarao: "caçador de azarão", tradicional: "camisa pesada", povo: "time da cidade", moderno: "cheio de hype" },
+      torcer: { dinastia: "acostumado a ganhar", fiel: "junto sempre", espetaculo: "torcedor do show", ascensao: "em busca do primeiro título" },
+      tradicao: { ambiente: "torcedor de caldeirão", camisa: "camisa pesada", historia: "raiz de verdade", ascensao: "olho no futuro" },
+    },
   },
   footer: 'Projeto de fã, sem vínculo com ligas ou times',
   by: 'por @andresuman',

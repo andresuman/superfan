@@ -5,6 +5,7 @@ import { startRun } from './ui/play.js';
 import { renderChallenge } from './ui/challenge.js';
 import { renderLoadError } from './ui/error.js';
 import { renderPicker } from './ui/picker.js';
+import { startFinder } from './ui/finder.js';
 import { clearToast } from './ui/dom.js';
 
 // The site root is one folder above this file, so the app works at / locally and at /superfan/ on GitHub Pages.
@@ -45,13 +46,14 @@ async function loadLeagueList() {
   return leagueList;
 }
 
-// Paths: '' (the start page: pick a sport), '<league>/' (home) and '<league>/<game>/' (a run).
+// Paths: '' (the start page: pick a sport), '<league>/' (home), '<league>/<game>/' (a run) and
+// '<league>/find-your-team/<team>/' (a finder challenge naming the challenger's team).
 function route() {
   const parts = location.pathname
     .slice(new URL(root).pathname.length)
     .split('/')
     .filter((part) => part && part !== 'index.html');
-  return { leagueId: parts[0] ?? null, gameId: parts[1] ?? null };
+  return { leagueId: parts[0] ?? null, gameId: parts[1] ?? null, slug: parts[2] ?? null };
 }
 
 // No league: the start page.
@@ -71,7 +73,7 @@ let renderedHref = '';
 
 export async function render() {
   renderedHref = location.href;
-  const { leagueId, gameId } = route();
+  const { leagueId, gameId, slug } = route();
   if (!leagueId) return renderStart();
   let league;
   try {
@@ -85,7 +87,9 @@ export async function render() {
     }
     return renderLoadError(app, render);
   }
-  const game = gameId && findGame(gameId);
+  const found = gameId && findGame(gameId);
+  // A game this league does not have (the finder, outside its leagues) is an unknown game here.
+  const game = found && (!found.leagues || found.leagues.includes(league.id)) ? found : null;
   // An unknown game shows the league home, with the home's address.
   if (gameId && !game) history.replaceState(null, '', urlFor(league.id));
   const ctx = { app, root, league, navigate, urlFor, render };
@@ -94,6 +98,7 @@ export async function render() {
   document.querySelector('.about')?.remove();
   try {
     if (!game) renderHome(ctx);
+    else if (game.format === 'finder') startFinder(ctx, game, slug);
     else {
       const challenge = parseChallenge(location.hash, league.teams.length);
       if (challenge) renderChallenge(ctx, game, challenge);
