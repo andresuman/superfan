@@ -33,7 +33,7 @@ js/ui/                  screens (run.js: what both game formats share while a ru
 js/                     entry point, routing, storage, i18n, share
 i18n/                   UI strings (en, pt)
 leagues/                index.json (the leagues on the start page)
-leagues/<league>/       league.json and teams.json (finder.json where the league has Who should you root for?)
+leagues/<league>/       league.json, teams.json and finder.json (Who should you root for? data)
 assets/                 logos, link preview images, icon
 css/, fonts/
 tools/                  pages.js (entry pages), images.mjs (preview images, app icon PNGs),

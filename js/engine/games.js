@@ -76,7 +76,7 @@ export const games = [
   },
   // Not a knowledge game: ten personality questions land on a team. It has no level, no record and
   // no tile; the home shows it as a banner (see home.js). Only leagues with finder data list it.
-  { id: 'find-your-team', format: 'finder', leagues: ['nfl'] },
+  { id: 'find-your-team', format: 'finder', leagues: ['nfl', 'mlb'] },
 ];
 
 export function findGame(id) {

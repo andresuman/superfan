@@ -1,0 +1,1582 @@
+{
+  "questions": [
+    {
+      "id": "jogador",
+      "options": [
+        {
+          "id": "arremessador",
+          "emoji": "🎯",
+          "reason": true
+        },
+        {
+          "id": "home_run",
+          "emoji": "💥",
+          "reason": true
+        },
+        {
+          "id": "completo",
+          "emoji": "⭐",
+          "reason": true
+        },
+        {
+          "id": "coracao",
+          "emoji": "❤️",
+          "reason": true
+        }
+      ]
+    },
+    {
+      "id": "identidade",
+      "options": [
+        {
+          "id": "tradicional",
+          "emoji": "🏛️",
+          "reason": true
+        },
+        {
+          "id": "moderno",
+          "emoji": "😎",
+          "reason": true
+        },
+        {
+          "id": "povo",
+          "emoji": "🏠",
+          "reason": true
+        },
+        {
+          "id": "azarao",
+          "emoji": "🐎",
+          "reason": true
+        }
+      ]
+    },
+    {
+      "id": "torcer",
+      "options": [
+        {
+          "id": "dinastia",
+          "emoji": "👑",
+          "reason": true
+        },
+        {
+          "id": "primeiro_titulo",
+          "emoji": "🥇",
+          "reason": true
+        },
+        {
+          "id": "fiel",
+          "emoji": "🤝",
+          "reason": true
+        },
+        {
+          "id": "espetaculo",
+          "emoji": "🎪",
+          "reason": true
+        }
+      ]
+    },
+    {
+      "id": "cores",
+      "options": [
+        {
+          "id": "vermelho",
+          "swatch": "#c8102e"
+        },
+        {
+          "id": "laranja",
+          "swatch": "#ef6a1a"
+        },
+        {
+          "id": "amarelo",
+          "swatch": "#e8a90c"
+        },
+        {
+          "id": "verde",
+          "swatch": "#1b7a43"
+        },
+        {
+          "id": "azul",
+          "swatch": "#1555a6"
+        },
+        {
+          "id": "roxo",
+          "swatch": "#4f2683"
+        },
+        {
+          "id": "marrom",
+          "swatch": "#6b4423"
+        },
+        {
+          "id": "preto",
+          "swatch": "#101820"
+        }
+      ]
+    },
+    {
+      "id": "estilo",
+      "options": [
+        {
+          "id": "forca",
+          "emoji": "💪",
+          "reason": true
+        },
+        {
+          "id": "arremesso",
+          "emoji": "⚾",
+          "reason": true
+        },
+        {
+          "id": "velocidade",
+          "emoji": "💨",
+          "reason": true
+        },
+        {
+          "id": "equilibrado",
+          "emoji": "⚖️",
+          "reason": true
+        }
+      ]
+    },
+    {
+      "id": "comida",
+      "options": [
+        {
+          "id": "churrasco",
+          "emoji": "🍖",
+          "reason": true
+        },
+        {
+          "id": "frutos_do_mar",
+          "emoji": "🦐",
+          "reason": true
+        },
+        {
+          "id": "pizza",
+          "emoji": "🍕",
+          "reason": true
+        },
+        {
+          "id": "apimentada",
+          "emoji": "🌶️",
+          "reason": true
+        },
+        {
+          "id": "hamburguer",
+          "emoji": "🍔",
+          "reason": true
+        }
+      ]
+    },
+    {
+      "id": "tradicao",
+      "options": [
+        {
+          "id": "titulos",
+          "emoji": "🏆",
+          "reason": true
+        },
+        {
+          "id": "historia",
+          "emoji": "📜",
+          "reason": true
+        },
+        {
+          "id": "ambiente",
+          "emoji": "🏟️",
+          "reason": true
+        },
+        {
+          "id": "ascensao",
+          "emoji": "📈",
+          "reason": true
+        }
+      ]
+    },
+    {
+      "id": "cidade",
+      "options": [
+        {
+          "id": "grande",
+          "emoji": "🏙️",
+          "reason": true
+        },
+        {
+          "id": "trabalhadora",
+          "emoji": "🏭",
+          "reason": true
+        },
+        {
+          "id": "praia",
+          "emoji": "🏖️",
+          "reason": true
+        },
+        {
+          "id": "fria",
+          "emoji": "❄️",
+          "reason": true
+        }
+      ]
+    },
+    {
+      "id": "popularidade",
+      "options": [
+        {
+          "id": "popular",
+          "emoji": "🌎",
+          "reason": true
+        },
+        {
+          "id": "pouco_conhecido",
+          "emoji": "👥",
+          "reason": true
+        },
+        {
+          "id": "tanto_faz",
+          "emoji": "🤷"
+        }
+      ]
+    },
+    {
+      "id": "musica",
+      "options": [
+        {
+          "id": "country",
+          "emoji": "🤠",
+          "reason": true
+        },
+        {
+          "id": "jazz",
+          "emoji": "🎷",
+          "reason": true
+        },
+        {
+          "id": "rock",
+          "emoji": "🎸",
+          "reason": true
+        },
+        {
+          "id": "hiphop",
+          "emoji": "🎤",
+          "reason": true
+        },
+        {
+          "id": "pop",
+          "emoji": "✨",
+          "reason": true
+        }
+      ]
+    }
+  ],
+  "shuffle": [
+    "jogador",
+    "identidade",
+    "torcer",
+    "estilo",
+    "comida",
+    "tradicao",
+    "cidade",
+    "musica"
+  ],
+  "tiebreak": [
+    "jogador",
+    "identidade",
+    "torcer",
+    "tradicao",
+    "estilo",
+    "cidade",
+    "cores",
+    "comida",
+    "musica",
+    "popularidade"
+  ],
+  "profileQuestions": [
+    "jogador",
+    "identidade",
+    "torcer",
+    "tradicao"
+  ],
+  "teams": {
+    "ari": {
+      "color": "#A71930",
+      "points": {
+        "jogador": {
+          "home_run": 0.5,
+          "completo": 1.5,
+          "coracao": 1
+        },
+        "identidade": {
+          "moderno": 1.5,
+          "povo": 0.5,
+          "azarao": 2
+        },
+        "torcer": {
+          "dinastia": 0.5,
+          "fiel": 1,
+          "espetaculo": 1
+        },
+        "cores": {
+          "vermelho": 1.5,
+          "preto": 1.5
+        },
+        "estilo": {
+          "forca": 0.5,
+          "velocidade": 1,
+          "equilibrado": 1.5
+        },
+        "comida": {
+          "churrasco": 0.5,
+          "apimentada": 3
+        },
+        "tradicao": {
+          "ascensao": 3
+        },
+        "cidade": {
+          "grande": 1,
+          "praia": 2
+        },
+        "popularidade": {
+          "pouco_conhecido": 1.5
+        },
+        "musica": {
+          "country": 1,
+          "rock": 1
+        }
+      }
+    },
+    "ath": {
+      "color": "#003831",
+      "points": {
+        "jogador": {
+          "arremessador": 1,
+          "completo": 1.5
+        },
+        "identidade": {
+          "tradicional": 1.5,
+          "azarao": 2
+        },
+        "torcer": {
+          "fiel": 3
+        },
+        "cores": {
+          "amarelo": 3,
+          "verde": 3
+        },
+        "estilo": {
+          "arremesso": 0.5,
+          "velocidade": 1,
+          "equilibrado": 1
+        },
+        "tradicao": {
+          "titulos": 2,
+          "historia": 2,
+          "ascensao": 1
+        },
+        "cidade": {
+          "praia": 2
+        },
+        "popularidade": {
+          "pouco_conhecido": 1.5
+        },
+        "musica": {
+          "rock": 1,
+          "hiphop": 1.5,
+          "pop": 0.5
+        }
+      }
+    },
+    "atl": {
+      "color": "#13274F",
+      "points": {
+        "jogador": {
+          "arremessador": 1.5,
+          "home_run": 2
+        },
+        "identidade": {
+          "tradicional": 2,
+          "povo": 1.5
+        },
+        "torcer": {
+          "espetaculo": 2
+        },
+        "cores": {
+          "vermelho": 0.5,
+          "azul": 1.5
+        },
+        "estilo": {
+          "forca": 2,
+          "arremesso": 1
+        },
+        "comida": {
+          "churrasco": 2,
+          "apimentada": 1.5
+        },
+        "tradicao": {
+          "titulos": 1.5,
+          "historia": 1,
+          "ambiente": 2
+        },
+        "cidade": {
+          "grande": 2,
+          "praia": 0.5
+        },
+        "popularidade": {
+          "popular": 1.5
+        },
+        "musica": {
+          "country": 1.5,
+          "hiphop": 1.5
+        }
+      }
+    },
+    "bal": {
+      "color": "#DF4601",
+      "points": {
+        "jogador": {
+          "home_run": 2,
+          "completo": 1.5
+        },
+        "identidade": {
+          "tradicional": 1.5,
+          "povo": 2
+        },
+        "torcer": {
+          "fiel": 2,
+          "espetaculo": 1
+        },
+        "cores": {
+          "laranja": 3,
+          "preto": 1.5
+        },
+        "estilo": {
+          "forca": 2,
+          "velocidade": 2
+        },
+        "comida": {
+          "frutos_do_mar": 3
+        },
+        "tradicao": {
+          "titulos": 1,
+          "historia": 0.5,
+          "ambiente": 0.5,
+          "ascensao": 2
+        },
+        "cidade": {
+          "trabalhadora": 2,
+          "praia": 0.5
+        },
+        "popularidade": {
+          "pouco_conhecido": 0.5
+        },
+        "musica": {
+          "rock": 1.5
+        }
+      }
+    },
+    "bos": {
+      "color": "#BD3039",
+      "points": {
+        "jogador": {
+          "arremessador": 1.5,
+          "home_run": 1,
+          "coracao": 2
+        },
+        "identidade": {
+          "tradicional": 2,
+          "povo": 0.5
+        },
+        "torcer": {
+          "dinastia": 2,
+          "fiel": 2
+        },
+        "cores": {
+          "vermelho": 3,
+          "verde": 1
+        },
+        "estilo": {
+          "equilibrado": 2
+        },
+        "comida": {
+          "frutos_do_mar": 1.5,
+          "pizza": 0.5
+        },
+        "tradicao": {
+          "titulos": 2,
+          "historia": 3,
+          "ambiente": 3
+        },
+        "cidade": {
+          "grande": 0.5,
+          "fria": 2
+        },
+        "popularidade": {
+          "popular": 1
+        },
+        "musica": {
+          "rock": 1.5
+        }
+      }
+    },
+    "chc": {
+      "color": "#0E3386",
+      "points": {
+        "jogador": {
+          "home_run": 1.5,
+          "coracao": 2
+        },
+        "identidade": {
+          "tradicional": 2,
+          "povo": 0.5
+        },
+        "torcer": {
+          "fiel": 3
+        },
+        "cores": {
+          "azul": 3
+        },
+        "estilo": {
+          "equilibrado": 2
+        },
+        "comida": {
+          "pizza": 3
+        },
+        "tradicao": {
+          "historia": 3,
+          "ambiente": 2
+        },
+        "cidade": {
+          "grande": 1.5,
+          "fria": 1.5
+        },
+        "popularidade": {
+          "popular": 1
+        },
+        "musica": {
+          "jazz": 1.5,
+          "rock": 1.5
+        }
+      }
+    },
+    "cin": {
+      "color": "#C6011F",
+      "points": {
+        "jogador": {
+          "home_run": 2,
+          "coracao": 0.5
+        },
+        "identidade": {
+          "tradicional": 2,
+          "povo": 3
+        },
+        "torcer": {
+          "primeiro_titulo": 1.5,
+          "fiel": 2
+        },
+        "cores": {
+          "vermelho": 3
+        },
+        "estilo": {
+          "forca": 2
+        },
+        "comida": {
+          "churrasco": 1,
+          "hamburguer": 1.5
+        },
+        "tradicao": {
+          "titulos": 1.5,
+          "historia": 2,
+          "ascensao": 1
+        },
+        "cidade": {
+          "trabalhadora": 2
+        },
+        "popularidade": {
+          "pouco_conhecido": 0.5
+        },
+        "musica": {
+          "country": 2,
+          "rock": 0.5
+        }
+      }
+    },
+    "cle": {
+      "color": "#00385D",
+      "points": {
+        "jogador": {
+          "arremessador": 2,
+          "completo": 2,
+          "coracao": 0.5
+        },
+        "identidade": {
+          "povo": 1.5,
+          "azarao": 2
+        },
+        "torcer": {
+          "primeiro_titulo": 1.5,
+          "fiel": 2
+        },
+        "cores": {
+          "vermelho": 0.5,
+          "azul": 2
+        },
+        "estilo": {
+          "arremesso": 1.5,
+          "velocidade": 1.5
+        },
+        "comida": {
+          "pizza": 1.5,
+          "hamburguer": 2
+        },
+        "tradicao": {
+          "historia": 1,
+          "ambiente": 1.5,
+          "ascensao": 2
+        },
+        "cidade": {
+          "trabalhadora": 3
+        },
+        "popularidade": {
+          "pouco_conhecido": 0.5
+        },
+        "musica": {
+          "rock": 3
+        }
+      }
+    },
+    "col": {
+      "color": "#33006F",
+      "points": {
+        "jogador": {
+          "home_run": 2
+        },
+        "identidade": {
+          "moderno": 2,
+          "azarao": 2
+        },
+        "torcer": {
+          "primeiro_titulo": 3,
+          "fiel": 0.5,
+          "espetaculo": 1.5
+        },
+        "cores": {
+          "roxo": 3,
+          "preto": 0.5
+        },
+        "estilo": {
+          "forca": 2
+        },
+        "comida": {
+          "churrasco": 1.5,
+          "hamburguer": 0.5
+        },
+        "tradicao": {
+          "ambiente": 2,
+          "ascensao": 1
+        },
+        "cidade": {
+          "grande": 0.5,
+          "fria": 1.5
+        },
+        "popularidade": {
+          "pouco_conhecido": 1.5
+        },
+        "musica": {
+          "country": 1.5,
+          "rock": 1.5
+        }
+      }
+    },
+    "cws": {
+      "color": "#27251F",
+      "points": {
+        "jogador": {
+          "arremessador": 1.5,
+          "home_run": 1.5
+        },
+        "identidade": {
+          "tradicional": 1,
+          "povo": 2,
+          "azarao": 1.5
+        },
+        "torcer": {
+          "fiel": 1.5
+        },
+        "cores": {
+          "preto": 3
+        },
+        "estilo": {
+          "forca": 1,
+          "arremesso": 1,
+          "velocidade": 1
+        },
+        "comida": {
+          "pizza": 2,
+          "hamburguer": 2
+        },
+        "tradicao": {
+          "titulos": 0.5,
+          "historia": 1.5,
+          "ascensao": 0.5
+        },
+        "cidade": {
+          "grande": 2,
+          "trabalhadora": 3
+        },
+        "musica": {
+          "jazz": 0.5,
+          "hiphop": 1.5
+        }
+      }
+    },
+    "det": {
+      "color": "#0C2340",
+      "points": {
+        "jogador": {
+          "arremessador": 2,
+          "home_run": 1.5
+        },
+        "identidade": {
+          "tradicional": 2,
+          "moderno": 0.5,
+          "povo": 1.5
+        },
+        "torcer": {
+          "dinastia": 0.5,
+          "fiel": 2
+        },
+        "cores": {
+          "azul": 2
+        },
+        "estilo": {
+          "forca": 1,
+          "arremesso": 2
+        },
+        "comida": {
+          "pizza": 1.5,
+          "hamburguer": 1.5
+        },
+        "tradicao": {
+          "titulos": 1.5,
+          "historia": 3
+        },
+        "cidade": {
+          "trabalhadora": 3,
+          "fria": 2
+        },
+        "popularidade": {
+          "pouco_conhecido": 0.5
+        },
+        "musica": {
+          "jazz": 1.5,
+          "rock": 0.5,
+          "hiphop": 0.5
+        }
+      }
+    },
+    "hou": {
+      "color": "#002D62",
+      "points": {
+        "jogador": {
+          "arremessador": 2,
+          "home_run": 2
+        },
+        "identidade": {
+          "tradicional": 1,
+          "moderno": 2
+        },
+        "torcer": {
+          "dinastia": 2
+        },
+        "cores": {
+          "laranja": 1.5,
+          "azul": 1
+        },
+        "estilo": {
+          "forca": 3,
+          "arremesso": 0.5
+        },
+        "comida": {
+          "churrasco": 2,
+          "apimentada": 1.5
+        },
+        "tradicao": {
+          "titulos": 1.5,
+          "historia": 0.5,
+          "ambiente": 0.5
+        },
+        "cidade": {
+          "grande": 2,
+          "praia": 2
+        },
+        "popularidade": {
+          "popular": 1
+        },
+        "musica": {
+          "hiphop": 1.5
+        }
+      }
+    },
+    "kc": {
+      "color": "#004687",
+      "points": {
+        "jogador": {
+          "completo": 2,
+          "coracao": 1.5
+        },
+        "identidade": {
+          "povo": 2,
+          "azarao": 1.5
+        },
+        "torcer": {
+          "fiel": 2,
+          "espetaculo": 0.5
+        },
+        "cores": {
+          "azul": 3
+        },
+        "estilo": {
+          "velocidade": 2,
+          "equilibrado": 2
+        },
+        "comida": {
+          "churrasco": 3
+        },
+        "tradicao": {
+          "ambiente": 2,
+          "ascensao": 1
+        },
+        "cidade": {
+          "trabalhadora": 2
+        },
+        "popularidade": {
+          "pouco_conhecido": 0.5
+        },
+        "musica": {
+          "jazz": 3
+        }
+      }
+    },
+    "laa": {
+      "color": "#BA0021",
+      "points": {
+        "jogador": {
+          "home_run": 2
+        },
+        "identidade": {
+          "moderno": 1.5,
+          "azarao": 0.5
+        },
+        "torcer": {
+          "fiel": 1,
+          "espetaculo": 2
+        },
+        "cores": {
+          "vermelho": 3
+        },
+        "estilo": {
+          "forca": 1.5,
+          "velocidade": 1.5
+        },
+        "comida": {
+          "hamburguer": 1.5
+        },
+        "tradicao": {
+          "ambiente": 2,
+          "ascensao": 0.5
+        },
+        "cidade": {
+          "grande": 0.5,
+          "praia": 3
+        },
+        "popularidade": {
+          "popular": 0.5
+        },
+        "musica": {
+          "hiphop": 1,
+          "pop": 2
+        }
+      }
+    },
+    "lad": {
+      "color": "#005A9C",
+      "points": {
+        "jogador": {
+          "arremessador": 1.5,
+          "home_run": 2,
+          "completo": 1
+        },
+        "identidade": {
+          "tradicional": 1.5,
+          "moderno": 1
+        },
+        "torcer": {
+          "dinastia": 3,
+          "espetaculo": 0.5
+        },
+        "cores": {
+          "azul": 3
+        },
+        "estilo": {
+          "forca": 2,
+          "arremesso": 0.5
+        },
+        "tradicao": {
+          "titulos": 2,
+          "historia": 0.5,
+          "ambiente": 2
+        },
+        "cidade": {
+          "grande": 3,
+          "praia": 1
+        },
+        "popularidade": {
+          "popular": 1
+        },
+        "musica": {
+          "hiphop": 1.5,
+          "pop": 1.5
+        }
+      }
+    },
+    "mia": {
+      "color": "#00A3E0",
+      "points": {
+        "jogador": {
+          "home_run": 1.5
+        },
+        "identidade": {
+          "moderno": 2,
+          "azarao": 2
+        },
+        "torcer": {
+          "espetaculo": 2
+        },
+        "cores": {
+          "azul": 0.5,
+          "preto": 2
+        },
+        "estilo": {
+          "forca": 1,
+          "velocidade": 2
+        },
+        "comida": {
+          "frutos_do_mar": 1.5,
+          "apimentada": 2
+        },
+        "tradicao": {
+          "titulos": 1,
+          "ascensao": 1
+        },
+        "cidade": {
+          "praia": 3
+        },
+        "popularidade": {
+          "pouco_conhecido": 1.5
+        },
+        "musica": {
+          "hiphop": 2,
+          "pop": 1.5
+        }
+      }
+    },
+    "mil": {
+      "color": "#12284B",
+      "points": {
+        "jogador": {
+          "arremessador": 1,
+          "home_run": 0.5,
+          "completo": 2
+        },
+        "identidade": {
+          "povo": 2,
+          "azarao": 2
+        },
+        "torcer": {
+          "primeiro_titulo": 3,
+          "fiel": 2
+        },
+        "cores": {
+          "amarelo": 2,
+          "azul": 2
+        },
+        "estilo": {
+          "arremesso": 2,
+          "velocidade": 2,
+          "equilibrado": 0.5
+        },
+        "comida": {
+          "churrasco": 1.5,
+          "hamburguer": 1.5
+        },
+        "tradicao": {
+          "historia": 0.5,
+          "ambiente": 2,
+          "ascensao": 2
+        },
+        "cidade": {
+          "trabalhadora": 1.5,
+          "fria": 1
+        },
+        "popularidade": {
+          "pouco_conhecido": 0.5
+        },
+        "musica": {
+          "country": 1.5,
+          "rock": 1.5
+        }
+      }
+    },
+    "min": {
+      "color": "#002B5C",
+      "points": {
+        "jogador": {
+          "home_run": 1,
+          "completo": 2,
+          "coracao": 1
+        },
+        "identidade": {
+          "tradicional": 0.5,
+          "povo": 2
+        },
+        "torcer": {
+          "primeiro_titulo": 1.5,
+          "fiel": 2
+        },
+        "cores": {
+          "azul": 2
+        },
+        "estilo": {
+          "forca": 1,
+          "equilibrado": 3
+        },
+        "comida": {
+          "hamburguer": 2
+        },
+        "tradicao": {
+          "titulos": 0.5,
+          "historia": 2,
+          "ambiente": 1.5,
+          "ascensao": 1.5
+        },
+        "cidade": {
+          "trabalhadora": 0.5,
+          "fria": 3
+        },
+        "popularidade": {
+          "pouco_conhecido": 0.5
+        },
+        "musica": {
+          "jazz": 0.5,
+          "rock": 2,
+          "pop": 0.5
+        }
+      }
+    },
+    "nym": {
+      "color": "#002D72",
+      "points": {
+        "jogador": {
+          "arremessador": 1.5,
+          "home_run": 1.5
+        },
+        "identidade": {
+          "moderno": 2
+        },
+        "torcer": {
+          "fiel": 1.5,
+          "espetaculo": 2
+        },
+        "cores": {
+          "laranja": 2,
+          "azul": 3
+        },
+        "estilo": {
+          "forca": 1.5,
+          "arremesso": 0.5
+        },
+        "comida": {
+          "pizza": 3
+        },
+        "tradicao": {
+          "titulos": 1,
+          "ambiente": 2
+        },
+        "cidade": {
+          "grande": 2,
+          "fria": 1
+        },
+        "popularidade": {
+          "popular": 1.5
+        },
+        "musica": {
+          "hiphop": 2
+        }
+      }
+    },
+    "nyy": {
+      "color": "#0C2340",
+      "points": {
+        "jogador": {
+          "home_run": 3
+        },
+        "identidade": {
+          "tradicional": 3
+        },
+        "torcer": {
+          "dinastia": 3
+        },
+        "cores": {
+          "azul": 1.5
+        },
+        "estilo": {
+          "forca": 2
+        },
+        "comida": {
+          "pizza": 1.5
+        },
+        "tradicao": {
+          "titulos": 3,
+          "historia": 2,
+          "ambiente": 0.5
+        },
+        "cidade": {
+          "grande": 1.5
+        },
+        "popularidade": {
+          "popular": 1
+        },
+        "musica": {
+          "jazz": 1.5,
+          "hiphop": 1.5
+        }
+      }
+    },
+    "phi": {
+      "color": "#E81828",
+      "points": {
+        "jogador": {
+          "home_run": 2,
+          "coracao": 2
+        },
+        "identidade": {
+          "tradicional": 1.5,
+          "povo": 3
+        },
+        "torcer": {
+          "fiel": 2
+        },
+        "cores": {
+          "vermelho": 1.5
+        },
+        "estilo": {
+          "forca": 2,
+          "equilibrado": 0.5
+        },
+        "comida": {
+          "pizza": 2,
+          "hamburguer": 2
+        },
+        "tradicao": {
+          "historia": 0.5,
+          "ambiente": 3
+        },
+        "cidade": {
+          "grande": 1.5,
+          "trabalhadora": 1
+        },
+        "popularidade": {
+          "popular": 0.5
+        },
+        "musica": {
+          "jazz": 1.5,
+          "rock": 1.5,
+          "hiphop": 1
+        }
+      }
+    },
+    "pit": {
+      "color": "#27251F",
+      "points": {
+        "jogador": {
+          "arremessador": 1,
+          "completo": 1,
+          "coracao": 2
+        },
+        "identidade": {
+          "tradicional": 2,
+          "povo": 2,
+          "azarao": 1
+        },
+        "torcer": {
+          "primeiro_titulo": 0.5,
+          "fiel": 2
+        },
+        "cores": {
+          "amarelo": 1.5,
+          "preto": 3
+        },
+        "estilo": {
+          "arremesso": 1,
+          "equilibrado": 1
+        },
+        "comida": {
+          "pizza": 0.5,
+          "hamburguer": 1.5
+        },
+        "tradicao": {
+          "titulos": 1,
+          "historia": 1,
+          "ambiente": 1.5,
+          "ascensao": 0.5
+        },
+        "cidade": {
+          "trabalhadora": 3,
+          "fria": 1
+        },
+        "popularidade": {
+          "pouco_conhecido": 0.5
+        },
+        "musica": {
+          "jazz": 1,
+          "rock": 2
+        }
+      }
+    },
+    "sd": {
+      "color": "#2F241D",
+      "points": {
+        "jogador": {
+          "arremessador": 1.5,
+          "home_run": 1,
+          "completo": 2
+        },
+        "identidade": {
+          "moderno": 3,
+          "povo": 0.5
+        },
+        "torcer": {
+          "primeiro_titulo": 3,
+          "espetaculo": 2
+        },
+        "cores": {
+          "amarelo": 1.5,
+          "marrom": 3
+        },
+        "estilo": {
+          "arremesso": 2,
+          "equilibrado": 1
+        },
+        "comida": {
+          "frutos_do_mar": 1.5,
+          "apimentada": 2
+        },
+        "tradicao": {
+          "ambiente": 1.5
+        },
+        "cidade": {
+          "praia": 3
+        },
+        "musica": {
+          "rock": 1.5,
+          "pop": 1
+        }
+      }
+    },
+    "sea": {
+      "color": "#0C2C56",
+      "points": {
+        "jogador": {
+          "arremessador": 2,
+          "completo": 2,
+          "coracao": 1
+        },
+        "identidade": {
+          "tradicional": 0.5,
+          "moderno": 1.5,
+          "azarao": 2
+        },
+        "torcer": {
+          "primeiro_titulo": 3,
+          "fiel": 1.5
+        },
+        "cores": {
+          "verde": 1.5,
+          "azul": 2
+        },
+        "estilo": {
+          "arremesso": 1.5,
+          "velocidade": 1.5
+        },
+        "comida": {
+          "frutos_do_mar": 3
+        },
+        "tradicao": {
+          "ambiente": 2,
+          "ascensao": 2
+        },
+        "cidade": {
+          "grande": 0.5,
+          "praia": 1,
+          "fria": 0.5
+        },
+        "popularidade": {
+          "popular": 0.5
+        },
+        "musica": {
+          "rock": 3
+        }
+      }
+    },
+    "sf": {
+      "color": "#FD5A1E",
+      "points": {
+        "jogador": {
+          "arremessador": 2,
+          "coracao": 1
+        },
+        "identidade": {
+          "tradicional": 1.5,
+          "moderno": 0.5,
+          "povo": 1
+        },
+        "torcer": {
+          "dinastia": 3,
+          "fiel": 0.5
+        },
+        "cores": {
+          "laranja": 3,
+          "preto": 1.5
+        },
+        "estilo": {
+          "arremesso": 3
+        },
+        "comida": {
+          "frutos_do_mar": 3,
+          "pizza": 0.5
+        },
+        "tradicao": {
+          "titulos": 2,
+          "historia": 2,
+          "ambiente": 0.5
+        },
+        "cidade": {
+          "grande": 2,
+          "praia": 0.5
+        },
+        "popularidade": {
+          "popular": 1
+        },
+        "musica": {
+          "rock": 2,
+          "pop": 0.5
+        }
+      }
+    },
+    "stl": {
+      "color": "#C41E3A",
+      "points": {
+        "jogador": {
+          "completo": 2,
+          "coracao": 2
+        },
+        "identidade": {
+          "tradicional": 2,
+          "povo": 2
+        },
+        "torcer": {
+          "dinastia": 1.5,
+          "fiel": 2
+        },
+        "cores": {
+          "vermelho": 3
+        },
+        "estilo": {
+          "arremesso": 0.5,
+          "equilibrado": 2
+        },
+        "comida": {
+          "churrasco": 1.5
+        },
+        "tradicao": {
+          "titulos": 3,
+          "historia": 2,
+          "ambiente": 2
+        },
+        "cidade": {
+          "trabalhadora": 1.5
+        },
+        "popularidade": {
+          "popular": 1
+        },
+        "musica": {
+          "jazz": 1.5
+        }
+      }
+    },
+    "tb": {
+      "color": "#092C5C",
+      "points": {
+        "jogador": {
+          "arremessador": 2,
+          "completo": 2
+        },
+        "identidade": {
+          "moderno": 1.5,
+          "azarao": 2
+        },
+        "torcer": {
+          "primeiro_titulo": 3
+        },
+        "cores": {
+          "azul": 3
+        },
+        "estilo": {
+          "arremesso": 2,
+          "velocidade": 1.5,
+          "equilibrado": 0.5
+        },
+        "comida": {
+          "frutos_do_mar": 3
+        },
+        "tradicao": {
+          "ambiente": 0.5,
+          "ascensao": 2
+        },
+        "cidade": {
+          "praia": 3
+        },
+        "popularidade": {
+          "pouco_conhecido": 1.5
+        },
+        "musica": {
+          "pop": 1.5
+        }
+      }
+    },
+    "tex": {
+      "color": "#003278",
+      "points": {
+        "jogador": {
+          "home_run": 2,
+          "completo": 0.5
+        },
+        "identidade": {
+          "moderno": 1.5
+        },
+        "torcer": {
+          "fiel": 1,
+          "espetaculo": 2
+        },
+        "cores": {
+          "vermelho": 0.5,
+          "azul": 2
+        },
+        "estilo": {
+          "forca": 3
+        },
+        "comida": {
+          "churrasco": 3,
+          "apimentada": 0.5
+        },
+        "tradicao": {
+          "titulos": 1,
+          "historia": 0.5,
+          "ambiente": 2
+        },
+        "cidade": {
+          "grande": 2
+        },
+        "popularidade": {
+          "popular": 0.5
+        },
+        "musica": {
+          "country": 3
+        }
+      }
+    },
+    "tor": {
+      "color": "#134A8E",
+      "points": {
+        "jogador": {
+          "home_run": 2
+        },
+        "identidade": {
+          "moderno": 2,
+          "povo": 1.5
+        },
+        "torcer": {
+          "primeiro_titulo": 1,
+          "espetaculo": 2
+        },
+        "cores": {
+          "azul": 3
+        },
+        "estilo": {
+          "forca": 2
+        },
+        "comida": {
+          "pizza": 1,
+          "hamburguer": 0.5
+        },
+        "tradicao": {
+          "titulos": 1,
+          "historia": 0.5,
+          "ambiente": 2
+        },
+        "cidade": {
+          "grande": 3,
+          "fria": 2
+        },
+        "popularidade": {
+          "popular": 0.5
+        },
+        "musica": {
+          "rock": 0.5,
+          "hiphop": 1.5,
+          "pop": 2
+        }
+      }
+    },
+    "wsh": {
+      "color": "#AB0003",
+      "points": {
+        "jogador": {
+          "arremessador": 2,
+          "coracao": 1
+        },
+        "identidade": {
+          "moderno": 2,
+          "povo": 1.5
+        },
+        "torcer": {
+          "dinastia": 1,
+          "espetaculo": 1
+        },
+        "cores": {
+          "vermelho": 3
+        },
+        "estilo": {
+          "forca": 1.5,
+          "arremesso": 2
+        },
+        "comida": {
+          "frutos_do_mar": 3,
+          "hamburguer": 1.5
+        },
+        "tradicao": {
+          "titulos": 1,
+          "ambiente": 2
+        },
+        "cidade": {
+          "grande": 2
+        },
+        "popularidade": {
+          "pouco_conhecido": 1
+        },
+        "musica": {
+          "jazz": 0.5,
+          "hiphop": 2
+        }
+      }
+    }
+  }
+}

@@ -5,6 +5,7 @@
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { games } from '../js/engine/games.js';
+import { fullName } from '../js/engine/teams.js';
 import enStrings from '../i18n/en.js';
 import ptStrings from '../i18n/pt.js';
 
@@ -79,13 +80,16 @@ function copyFor(league, sport, previewId, n) {
 }
 
 // A finder result page per team: the share link's preview names the challenger's team. The words
-// come from i18n and the league's finder data, like every other preview.
+// come from i18n and the league's finder data, like every other preview. A league whose finder
+// data has no fanbase nickname (the MLB) previews the team alone, with no nickname after it.
+// Neither title nor description names the league, as on every other preview.
 function finderCopy(league, team) {
   const nickname = JSON.parse(readFileSync(new URL(`leagues/${league}/finder.json`, root), 'utf8')).teams[team.id].nickname;
-  const name = `${team.location} ${team.name}`;
+  const name = fullName(team);
+  const named = nickname ? `${name} (${nickname})` : name;
   return {
     title: `${enStrings.finder.title} ${name} · ${ptStrings.finder.title}`,
-    description: `Ten questions, one team to call your own. This challenger landed on the ${name} (${nickname}). · Dez perguntas, um time pra chamar de seu. O time do seu desafiante é o ${name} (${nickname}). E o seu?`,
+    description: `Ten questions, one team to call your own. This challenger landed on the ${named}. · Dez perguntas, um time pra chamar de seu. O time do seu desafiante é o ${named}. E o seu?`,
   };
 }
 

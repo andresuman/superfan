@@ -10,12 +10,231 @@ export default {
   challenges: 'Challenges',
   // A league's own names for a game: in the MLB, the two conferences are the leagues (AL and NL).
   leagues: {
+    nfl: {
+      // The NFL's own finder words: its questions, profiles, share text and the
+      // fanbase nickname line (baseball has none, so the MLB block below omits it).
+      finder: {
+        fanbase: ({ nickname }) => `The fanbase is called ${nickname}`,
+        share: ({ team, pct, link }) => `My NFL match: ${team}, ${pct}%! And yours?\n${link}`,
+        questions: {
+          jogador: {
+            text: 'Who would you be on the field?',
+            options: {
+              decisivo: { text: 'The closer', reason: 'You see yourself as the closer' },
+              defensor: { text: 'The wall on defense', reason: 'You see yourself as the wall on defense' },
+              cerebro: { text: 'The brain running it all', reason: 'You see yourself as the brain of the team' },
+              capitao: { text: 'The heart of the team', reason: 'You see yourself as the heart of the team' },
+            },
+          },
+          identidade: {
+            text: 'What kind of team fits you?',
+            options: {
+              tradicional: { text: 'Traditional, storied', reason: 'You value tradition, a name that carries weight' },
+              povo: { text: "The city's team, local fans who never leave", reason: "You like the city's own team, local fans who never leave" },
+              moderno: { text: 'Modern, all style', reason: 'You like a modern team, all style' },
+              azarao: { text: 'A lovable underdog, fans who believe', reason: 'You like a lovable underdog' },
+            },
+          },
+          torcer: {
+            text: 'How do you root?',
+            options: {
+              dinastia: { text: 'Winning all the time, getting used to titles', reason: "You like a team that's used to winning" },
+              ascensao: { text: 'Living the chase for the first title', reason: 'You want to live the chase for the first title' },
+              fiel: { text: 'Always there, through the good and the bad', reason: "You're always there, through the good and the bad" },
+              espetaculo: { text: 'A show on the field, fun to watch', reason: 'You want a show on the field' },
+            },
+          },
+          cores: {
+            text: 'What color jersey would you wear?',
+            options: {
+              vermelho: { text: 'Red' },
+              laranja: { text: 'Orange' },
+              amarelo: { text: 'Yellow or gold' },
+              verde: { text: 'Green' },
+              azul: { text: 'Blue' },
+              roxo: { text: 'Purple' },
+              preto: { text: 'Black' },
+              prata: { text: 'Silver' },
+            },
+          },
+          estilo: {
+            text: 'What kind of game do you like to watch?',
+            options: {
+              ataque: { text: 'Lots of points, high-flying offense', reason: 'You like a high-flying offense, lots of points' },
+              truncado: { text: 'A tight game, defense dominating', reason: 'You like defense dominating' },
+              fisico: { text: 'A strong running game and big hits', reason: 'You like a physical game' },
+              equilibrado: { text: 'Balanced, decided in the final seconds', reason: 'You like a game decided at the end' },
+            },
+          },
+          comida: {
+            text: "What's on your plate?",
+            options: {
+              churrasco: { text: 'Barbecue, meat on the grill', reason: 'Barbecue is your thing' },
+              frutos_do_mar: { text: 'Seafood, food from the coast', reason: 'Seafood is your thing' },
+              pizza: { text: 'Pizza, dough and cheese', reason: 'Pizza is your thing' },
+              apimentada: { text: 'Spicy food, full of flavor', reason: 'Spicy food is your thing' },
+              lanche: { text: 'A loaded burger, done right', reason: 'A loaded burger is your thing' },
+            },
+          },
+          tradicao: {
+            text: 'What matters most to you?',
+            options: {
+              camisa: { text: 'Trophies on the shelf', reason: 'You value titles and trophies' },
+              ascensao: { text: 'A team on the rise, a bright future', reason: 'You value a team on the rise' },
+              historia: { text: 'A long history, real roots', reason: 'You value history and roots' },
+              ambiente: { text: 'A deafening home crowd', reason: 'You value a deafening home crowd' },
+            },
+          },
+          cidade: {
+            text: 'Which city fits you?',
+            options: {
+              grande: { text: 'A big, famous city', reason: 'You like a big, famous city' },
+              operaria: { text: 'A hardworking city, crazy about sports', reason: 'You like a hardworking, sports-crazy city' },
+              praia: { text: 'A beach city, sun and heat', reason: 'You like a beach city, sun and heat' },
+              frio: { text: 'A cold city, snow and tradition', reason: 'You like a cold city, snow and tradition' },
+            },
+          },
+          popularidade: {
+            text: 'Popular team or hidden gem?',
+            options: {
+              popular: { text: 'Popular, easy to follow', reason: 'You like a popular team, easy to follow' },
+              tanto_faz: { text: 'Either way works for me' },
+              fugir: { text: 'A hidden gem, close-knit fans', reason: 'You like a hidden gem' },
+            },
+          },
+          musica: {
+            text: "What's in your headphones?",
+            options: {
+              country: { text: 'Country, guitar and the open road', reason: 'Your sound is country, guitar and the open road' },
+              jazz: { text: 'Jazz, blues and soul, music with history', reason: 'Your sound is jazz, blues and soul' },
+              rock: { text: 'Rock, guitar and attitude', reason: 'Your sound is rock, guitar and attitude' },
+              hiphop: { text: 'Hip hop and trap, an urban beat', reason: 'Your sound is hip hop and trap, an urban beat' },
+              pop: { text: 'Pop and spectacle, a big show', reason: 'Your sound is pop and spectacle, a big show' },
+            },
+          },
+        },
+        profiles: {
+          jogador: { decisivo: 'the closer', defensor: 'the wall', cerebro: 'running the show', capitao: 'heart of the team' },
+          identidade: { azarao: 'underdog believer', tradicional: 'storied name', povo: 'hometown loyal', moderno: 'pure style' },
+          torcer: { dinastia: 'only titles matter', fiel: 'always there', espetaculo: 'here for the show', ascensao: 'chasing the first title' },
+          tradicao: { ambiente: 'loud-stadium fan', camisa: 'trophy hunter', historia: 'real roots', ascensao: 'eyes on the future' },
+        },
+      },
+    },
     // Baseball says "ballpark".
     mlb: {
       games: { conferences: 'Leagues', stadiums: 'Ballparks' },
       gameTitles: { conferences: 'Leagues Challenge', stadiums: 'Ballparks Challenge' },
       gameDescriptions: { stadiums: 'Name the team that plays in each ballpark.' },
       conferences: { AL: 'American League', NL: 'National League' },
+      // The MLB's own finder words: its questions, profiles and share text.
+      // There is deliberately no `fanbase` string: baseball has no fanbase nickname line.
+      finder: {
+        share: ({ team, pct, link }) => `My MLB match: ${team}, ${pct}%! And yours?\n${link}`,
+        questions: {
+          jogador: {
+            text: 'Who would you be on the field?',
+            options: {
+              arremessador: { text: 'The one who dominates on the mound', reason: 'You see yourself dominating on the mound' },
+              home_run: { text: 'The one who sends it into the stands', reason: 'You see yourself sending it into the stands' },
+              completo: { text: 'The one who does it all on the field', reason: 'You see yourself doing it all on the field' },
+              coracao: { text: 'Heart of the team', reason: 'You see yourself as the heart of the team' },
+            },
+          },
+          identidade: {
+            text: 'What kind of team fits you?',
+            options: {
+              tradicional: { text: 'Traditional, a name that carries weight', reason: 'You like tradition and a name that carries weight' },
+              moderno: { text: 'Modern, full of style', reason: 'You like a modern team, full of style' },
+              povo: { text: 'The city\'s team, fans who never leave', reason: 'You like a city\'s team, with fans who never leave' },
+              azarao: { text: 'A lovable underdog, fans who believe', reason: 'You like a lovable underdog' },
+            },
+          },
+          torcer: {
+            text: 'How do you like to root for a team?',
+            options: {
+              dinastia: { text: 'Winning all the time, getting used to titles', reason: 'You like a team that is used to winning' },
+              primeiro_titulo: { text: 'Rooting for the first title', reason: 'You want to see the first title arrive' },
+              fiel: { text: 'Always there, win or lose', reason: 'You are always there, win or lose' },
+              espetaculo: { text: 'A show on the field, fun to watch', reason: 'You want a show on the field, fun to watch' },
+            },
+          },
+          cores: {
+            text: 'What color jersey would you wear?',
+            options: {
+              vermelho: { text: 'Red' },
+              laranja: { text: 'Orange' },
+              amarelo: { text: 'Yellow or gold' },
+              verde: { text: 'Green' },
+              azul: { text: 'Blue' },
+              roxo: { text: 'Purple' },
+              marrom: { text: 'Brown' },
+              preto: { text: 'Black' },
+            },
+          },
+          estilo: {
+            text: 'What kind of game do you like to watch?',
+            options: {
+              forca: { text: 'Power and home runs', reason: 'You like power and home runs' },
+              arremesso: { text: 'Dominant pitching', reason: 'You like dominant pitching' },
+              velocidade: { text: 'Speed and stolen bases', reason: 'You like speed and stolen bases' },
+              equilibrado: { text: 'A balanced game, decided at the end', reason: 'You like a balanced game, decided at the end' },
+            },
+          },
+          comida: {
+            text: 'What is on your plate?',
+            options: {
+              churrasco: { text: 'Barbecue, meat on the grill', reason: 'Barbecue is your thing' },
+              frutos_do_mar: { text: 'Seafood, nice and fresh', reason: 'Seafood is your thing' },
+              pizza: { text: 'Pizza, dough and cheese', reason: 'Pizza is your thing' },
+              apimentada: { text: 'Spicy food, full of flavor', reason: 'Spicy food is your thing' },
+              hamburguer: { text: 'A loaded burger, done right', reason: 'A loaded burger is your thing' },
+            },
+          },
+          tradicao: {
+            text: 'What matters most to you?',
+            options: {
+              titulos: { text: 'Titles on the shelf', reason: 'You like titles on the shelf' },
+              historia: { text: 'A long history, real roots', reason: 'You like a long history and real roots' },
+              ambiente: { text: 'A packed stadium, fans who push the team', reason: 'You like a packed stadium and fans who push the team' },
+              ascensao: { text: 'A team on the rise, a bright future', reason: 'You like a team on the rise, with a bright future' },
+            },
+          },
+          cidade: {
+            text: 'Which city fits you?',
+            options: {
+              grande: { text: 'A big, famous city', reason: 'You like a big, famous city' },
+              trabalhadora: { text: 'A hardworking city, crazy about sports', reason: 'You like a hardworking city, crazy about sports' },
+              praia: { text: 'A beach city, sun and heat', reason: 'You like a beach city, sun and heat' },
+              fria: { text: 'A cold city, with snow and tradition', reason: 'You like a cold city, with snow and tradition' },
+            },
+          },
+          popularidade: {
+            text: 'A popular team or a lesser-known one?',
+            options: {
+              popular: { text: 'Popular, easy to follow', reason: 'You like a popular team, easy to follow' },
+              pouco_conhecido: { text: 'A lesser-known team, fans who stick together', reason: 'You like a lesser-known team, with fans who stick together' },
+              tanto_faz: { text: 'Either way works for me' },
+            },
+          },
+          musica: {
+            text: 'What is playing in your headphones?',
+            options: {
+              country: { text: 'Country, guitar and the open road', reason: 'Country is your thing' },
+              jazz: { text: 'Jazz, blues and soul, music with history', reason: 'Jazz, blues and soul are your thing' },
+              rock: { text: 'Rock, guitar and attitude', reason: 'Rock is your thing' },
+              hiphop: { text: 'Hip hop and trap, the sound of the street', reason: 'Hip hop and trap are your thing' },
+              pop: { text: 'Pop, with a big-show feel', reason: 'Pop is your thing' },
+            },
+          },
+        },
+        profiles: {
+          jogador: { arremessador: 'owns the mound', home_run: 'sends it to the stands', completo: 'does it all', coracao: 'heart of the team' },
+          identidade: { tradicional: 'storied name', moderno: 'pure style', povo: 'city\'s team', azarao: 'underdog believer' },
+          torcer: { dinastia: 'used to winning', primeiro_titulo: 'chasing the first title', fiel: 'always there', espetaculo: 'here for the show' },
+          tradicao: { titulos: 'titles on the shelf', historia: 'real roots', ambiente: 'loves a loud crowd', ascensao: 'eyes on the future' },
+        },
+      },
     },
   },
   best: (score) => `Best ${score}`,
@@ -100,8 +319,10 @@ export default {
     tieWonPerfect: ({ title, score, time, friendTime }) => `Perfect ${score} 🥇 in the ${title} on Superfan in ${time}, faster than your ${friendTime}. Your turn!`,
     tieLostPerfect: ({ title, score, time, friendTime }) => `Perfect ${score} 🥇 in the ${title} on Superfan in ${time}, but your ${friendTime} was faster. Rematch?`,
   },
-  // Who should you root for?: a personality quiz, not a knowledge game. The questions, options and reasons
-  // live here; the scoring matrix is league data (leagues/<league>/finder.json).
+  // Who should you root for?: a personality quiz, not a knowledge game. Only the words every
+  // league shares live here; each league's questions, options, reasons, profiles and share
+  // text are under leagues.<league>.finder above, and its scoring matrix is league data
+  // (leagues/<league>/finder.json). See finderText in js/i18n.js.
   finder: {
     title: 'Who should you root for?',
     banner: 'Ten questions, one team to call your own',
@@ -113,111 +334,6 @@ export default {
     shareBtn: 'Share',
     whyMatch: 'Why this match?',
     fit: { strong: 'Strong fit', some: 'Some fit', none: 'No fit' },
-    fanbase: ({ nickname }) => `The fanbase is called ${nickname}`,
-    share: ({ team, pct, link }) => `My NFL match: ${team}, ${pct}%! And yours?\n${link}`,
-    questions: {
-      jogador: {
-        text: 'Who would you be on the field?',
-        options: {
-          decisivo: { text: 'The closer', reason: 'You see yourself as the closer' },
-          defensor: { text: 'The wall on defense', reason: 'You see yourself as the wall on defense' },
-          cerebro: { text: 'The brain running it all', reason: 'You see yourself as the brain of the team' },
-          capitao: { text: 'The heart of the team', reason: 'You see yourself as the heart of the team' },
-        },
-      },
-      identidade: {
-        text: 'What kind of team fits you?',
-        options: {
-          tradicional: { text: 'Traditional, storied', reason: 'You value tradition, a name that carries weight' },
-          povo: { text: "The city's team, local fans who never leave", reason: "You like the city's own team, local fans who never leave" },
-          moderno: { text: 'Modern, all style', reason: 'You like a modern team, all style' },
-          azarao: { text: 'A lovable underdog, fans who believe', reason: 'You like a lovable underdog' },
-        },
-      },
-      torcer: {
-        text: 'How do you root?',
-        options: {
-          dinastia: { text: 'Winning all the time, getting used to titles', reason: "You like a team that's used to winning" },
-          ascensao: { text: 'Living the chase for the first title', reason: 'You want to live the chase for the first title' },
-          fiel: { text: 'Always there, through the good and the bad', reason: "You're always there, through the good and the bad" },
-          espetaculo: { text: 'A show on the field, fun to watch', reason: 'You want a show on the field' },
-        },
-      },
-      cores: {
-        text: 'What color jersey would you wear?',
-        options: {
-          vermelho: { text: 'Red' },
-          laranja: { text: 'Orange' },
-          amarelo: { text: 'Yellow or gold' },
-          verde: { text: 'Green' },
-          azul: { text: 'Blue' },
-          roxo: { text: 'Purple' },
-          preto: { text: 'Black' },
-          prata: { text: 'Silver' },
-        },
-      },
-      estilo: {
-        text: 'What kind of game do you like to watch?',
-        options: {
-          ataque: { text: 'Lots of points, high-flying offense', reason: 'You like a high-flying offense, lots of points' },
-          truncado: { text: 'A tight game, defense dominating', reason: 'You like defense dominating' },
-          fisico: { text: 'A strong running game and big hits', reason: 'You like a physical game' },
-          equilibrado: { text: 'Balanced, decided in the final seconds', reason: 'You like a game decided at the end' },
-        },
-      },
-      comida: {
-        text: "What's on your plate?",
-        options: {
-          churrasco: { text: 'Barbecue, meat on the grill', reason: 'Barbecue is your thing' },
-          frutos_do_mar: { text: 'Seafood, food from the coast', reason: 'Seafood is your thing' },
-          pizza: { text: 'Pizza, dough and cheese', reason: 'Pizza is your thing' },
-          apimentada: { text: 'Spicy food, full of flavor', reason: 'Spicy food is your thing' },
-          lanche: { text: 'A loaded burger, done right', reason: 'A loaded burger is your thing' },
-        },
-      },
-      tradicao: {
-        text: 'What matters most to you?',
-        options: {
-          camisa: { text: 'Trophies on the shelf', reason: 'You value titles and trophies' },
-          ascensao: { text: 'A team on the rise, a bright future', reason: 'You value a team on the rise' },
-          historia: { text: 'A long history, real roots', reason: 'You value history and roots' },
-          ambiente: { text: 'A deafening home crowd', reason: 'You value a deafening home crowd' },
-        },
-      },
-      cidade: {
-        text: 'Which city fits you?',
-        options: {
-          grande: { text: 'A big, famous city', reason: 'You like a big, famous city' },
-          operaria: { text: 'A hardworking city, crazy about sports', reason: 'You like a hardworking, sports-crazy city' },
-          praia: { text: 'A beach city, sun and heat', reason: 'You like a beach city, sun and heat' },
-          frio: { text: 'A cold city, snow and tradition', reason: 'You like a cold city, snow and tradition' },
-        },
-      },
-      popularidade: {
-        text: 'Popular team or hidden gem?',
-        options: {
-          popular: { text: 'Popular, easy to follow', reason: 'You like a popular team, easy to follow' },
-          tanto_faz: { text: 'Either way works for me' },
-          fugir: { text: 'A hidden gem, close-knit fans', reason: 'You like a hidden gem' },
-        },
-      },
-      musica: {
-        text: "What's in your headphones?",
-        options: {
-          country: { text: 'Country, guitar and the open road', reason: 'Your sound is country, guitar and the open road' },
-          jazz: { text: 'Jazz, blues and soul, music with history', reason: 'Your sound is jazz, blues and soul' },
-          rock: { text: 'Rock, guitar and attitude', reason: 'Your sound is rock, guitar and attitude' },
-          hiphop: { text: 'Hip hop and trap, an urban beat', reason: 'Your sound is hip hop and trap, an urban beat' },
-          pop: { text: 'Pop and spectacle, a big show', reason: 'Your sound is pop and spectacle, a big show' },
-        },
-      },
-    },
-    profiles: {
-      jogador: { decisivo: 'the closer', defensor: 'the wall', cerebro: 'running the show', capitao: 'heart of the team' },
-      identidade: { azarao: 'underdog believer', tradicional: 'storied name', povo: 'hometown loyal', moderno: 'pure style' },
-      torcer: { dinastia: 'only titles matter', fiel: 'always there', espetaculo: 'here for the show', ascensao: 'chasing the first title' },
-      tradicao: { ambiente: 'loud-stadium fan', camisa: 'trophy hunter', historia: 'real roots', ascensao: 'eyes on the future' },
-    },
   },
   footer: 'Fan project, not affiliated with any league or team',
   by: 'by @andresuman',
