@@ -102,7 +102,6 @@ export async function startFinder(ctx, game, slug = null) {
     shell(`
       <div class="finder-bar">
         <a class="quit" href="${ctx.urlFor(ctx.league.id)}" data-nav="replace" aria-label="${esc(t().quit)}">${icon('x')}</a>
-        ${at > 0 ? `<button type="button" class="finder-back" data-act="back">${icon('caret', 'finder-back-icon')} ${esc(words().back)}</button>` : ''}
         <span class="finder-track"><span class="finder-fill" style="transform:scaleX(${(at + 1) / total})"></span></span>
         <span class="finder-count">${at + 1}/${total}</span>
       </div>
@@ -110,6 +109,9 @@ export async function startFinder(ctx, game, slug = null) {
         <h1 class="finder-ask" tabindex="-1">${esc(words().questions[question.id].text)}</h1>
         <div class="finder-options ${question.id === 'cores' ? 'swatches' : ''}">
           ${state.order[question.id].map((o) => optionHtml(question, o)).join('')}
+        </div>
+        <div class="finder-back-row">
+          ${at > 0 ? `<button type="button" class="finder-back" data-act="back">${icon('caret', 'finder-back-icon')} ${esc(words().back)}</button>` : ''}
         </div>
       </div>`);
     announce(words().questions[question.id].text);

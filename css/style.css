@@ -356,6 +356,10 @@ h1:focus { outline: none; }
 .finder-dare-logo, .finder .finder-dare-logo.logo-fallback { width: 5.5rem; height: 5.5rem; grid-row: auto; object-fit: contain; margin-top: 0.6rem; }
 .finder-dare-team { font-family: var(--display); font-weight: 700; font-size: 2rem; line-height: 1; margin-top: 0.5rem; }
 .finder-bar { display: flex; align-items: center; gap: 0.6rem; min-height: 3rem; }
+/* Back lives below the options, near the thumb: the bar keeps the challenges' shape
+   (✕, progress, count) and the two opposite actions never sit side by side. The row
+   reserves its height on the first question, where there is no back, so nothing shifts. */
+.finder-back-row { min-height: 3rem; display: flex; align-items: center; }
 .finder-back { display: inline-flex; align-items: center; gap: 0.15rem; min-height: 3rem; padding: 0 0.5rem 0 0; color: var(--muted); font-weight: 700; }
 .finder-back-icon { transform: rotate(180deg); }
 .finder-track { flex: 1; height: 0.6rem; background: var(--line); border-radius: 99px; overflow: hidden; }
