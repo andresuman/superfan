@@ -311,7 +311,7 @@ h1:focus { outline: none; }
 /* Flat: it is not tappable, unlike the home tiles. */
 .dare-card { width: 100%; background: var(--game); color: #fff; border-radius: var(--radius); padding: 1.1rem 1rem 1.2rem; margin-bottom: 1.4rem; }
 .dare-icon { font-size: 2.5rem; }
-.dare-game { font-family: var(--display); font-size: 2.1rem; line-height: 1; margin-top: 0.3rem; }
+.dare-game { font-family: var(--display); font-size: 2.1rem; line-height: 1; margin-top: 0.3rem; text-wrap: balance; }
 .dare-rule { margin-top: 0.4rem; text-wrap: balance; }
 .kicker { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.8rem; color: var(--muted); }
 .num { display: flex; align-items: baseline; justify-content: center; font-family: var(--display); font-weight: 700; font-size: 4rem; line-height: 1; margin-top: 0.2rem; white-space: nowrap; }
@@ -350,7 +350,7 @@ h1:focus { outline: none; }
 .finder-banner-text { position: relative; display: flex; flex-direction: column; margin-right: auto; padding-right: 2.4rem; }
 /* The mode's pennant as a ghost, like the tiles' background icons. */
 .finder-banner-bg { position: absolute; right: 0.6rem; top: 50%; font-size: 4.2rem; opacity: 0.2; transform: translateY(-50%) rotate(-12deg); }
-.finder-banner-text strong { font-family: var(--display); font-weight: 700; font-size: 1.6rem; line-height: 1; }
+.finder-banner-text strong { font-family: var(--display); font-weight: 700; font-size: 1.6rem; line-height: 1; text-wrap: balance; }
 .finder-banner-text small { font-size: 0.85rem; opacity: 0.9; text-wrap: balance; }
 /* The landing screen reuses the challenge screen's dare card; "My match", the challenger's logo
    and name sit where the score would be. No white plate here: the background is light, so the
@@ -367,7 +367,8 @@ h1:focus { outline: none; }
 .finder-track { flex: 1; height: 0.6rem; background: var(--line); border-radius: 99px; overflow: hidden; }
 .finder-fill { display: block; height: 100%; background: var(--game); transform-origin: left; transition: transform 250ms; }
 .finder-count { font-family: var(--display); font-weight: 700; font-size: 1.4rem; font-variant-numeric: tabular-nums; min-width: 2.6em; text-align: right; }
-.finder-question { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 1.25rem; padding: 1rem 0; }
+/* Like a challenge prompt: the question sits right over the options, the options near the thumb. */
+.finder-question { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 1.25rem; padding: 1rem 0 0; }
 .finder-question.enter { animation: slide 200ms backwards; }
 .finder-question.enter-back { animation: slide-back 200ms backwards; }
 @keyframes slide-back { from { opacity: 0; transform: translateX(-1.5rem); } }
@@ -446,11 +447,17 @@ h1:focus { outline: none; }
 .finder-fit-dot.strong { background: var(--game); }
 .finder-fit-dot.some { background: #d0ebff; box-shadow: inset 0 0 0 2px var(--game); }
 
-/* Short screens (e.g. 320×568): tighten spacing so everything still fits without scrolling. */
+/* Short screens (e.g. 320×568): tighten spacing so everything still fits without scrolling
+   (on the league home, every game; the change-sport link and the footer may scroll). */
 @media (max-height: 620px) {
   .headline { font-size: 1.35rem; margin: 0.6rem 0 0.5rem; }
-  .tiles { min-height: 20rem; }
-  .tile { padding: 0.7rem 0.85rem; }
+  .tiles { min-height: 18.5rem; }
+  .tile { padding: 0.6rem 0.85rem; }
+  .finder-banner { padding: 0.6rem 0.9rem; }
+  .finder-banner-text strong { font-size: 1.4rem; }
+  .finder-banner-text small { font-size: 0.8rem; }
+  .tile-name { margin-bottom: 0.4rem; }
+  .tile .pill { padding: 0.25rem 0.6rem; font-size: 0.95rem; }
   .tile-name { font-size: 1.45rem; }
   .bar { padding-bottom: 1.1rem; }
   .prompt { gap: 0.45rem; }
@@ -465,6 +472,11 @@ h1:focus { outline: none; }
   .dare-game { font-size: 1.8rem; }
   .num { font-size: 3.4rem; }
   .dare-title { font-size: 1.6rem; margin-top: 0.5rem; }
+  .finder-dare-logo, .finder .finder-dare-logo.logo-fallback { width: 3.6rem; height: 3.6rem; margin-top: 0.3rem; }
+  .finder-dare-team { font-size: 1.7rem; margin-top: 0.3rem; }
+  /* The finder's name is the longest: a smaller title and a tighter card keep its challenge landing on screen. */
+  .finder .dare-game { font-size: 1.6rem; }
+  .finder .dare-card { margin-bottom: 0.6rem; }
   /* Board: two built divisions, the open one and the full grid still fit at 320×568. */
   .board-play .ask { margin-bottom: 0.45rem; }
   .row { height: 2.9rem; }

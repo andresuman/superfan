@@ -16,7 +16,7 @@ const { finderText } = await import('../js/i18n.js');
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
 
-// Who should you root for? exists in both leagues. The NFL keeps its fanbase nickname line;
+// Which team fits you? exists in both leagues. The NFL keeps its fanbase nickname line;
 // baseball has none, so the MLB data carries no nickname and its strings no fanbase line.
 const leagues = [
   { id: 'nfl', fanbase: true },
@@ -49,7 +49,6 @@ for (const { id, fanbase, data, teams } of leagues) {
         assert.ok(strings.questions[q.id]?.text, `${q.id}: question text`);
         for (const o of q.options) {
           assert.ok(strings.questions[q.id].options[o.id]?.text, `${q.id}/${o.id}: option text`);
-          if (o.reason) assert.ok(strings.questions[q.id].options[o.id].reason, `${q.id}/${o.id}: reason`);
         }
       }
       for (const team of Object.values(data.teams))

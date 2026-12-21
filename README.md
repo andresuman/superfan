@@ -27,13 +27,13 @@ Open http://localhost:8000. Tests (Node 22+, no install needed): `node --test`.
 ```
 index.html, 404.html,   entry pages (one per league and game, plus the 404 page),
 <league>/               written by tools/pages.js
-js/engine/              game logic: pure functions, no DOM (run.js: question games; board.js: Conferences; finder.js: Who should you root for?;
+js/engine/              game logic: pure functions, no DOM (run.js: question games; board.js: Conferences; finder.js: Which team fits you?;
                         outcome.js: what the end and challenge screens say)
 js/ui/                  screens (run.js: what both game formats share while a run is on screen)
 js/                     entry point, routing, storage, i18n, share
 i18n/                   UI strings (en, pt)
 leagues/                index.json (the leagues on the start page)
-leagues/<league>/       league.json, teams.json and finder.json (Who should you root for? data)
+leagues/<league>/       league.json, teams.json and finder.json (Which team fits you? data)
 assets/                 logos, link preview images, icon
 css/, fonts/
 tools/                  pages.js (entry pages), images.mjs (preview images, app icon PNGs),
