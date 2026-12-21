@@ -32,7 +32,7 @@ test('every page shows a retry message if the app fails to download', () => {
   }
 });
 
-test('finder pages: one per team in both leagues, nickname only where the data has one', () => {
+test('finder pages: one per team in both leagues, the match first in both languages', () => {
   const all = pages();
   for (const league of ['nfl', 'mlb']) {
     const teams = JSON.parse(readFileSync(new URL(`leagues/${league}/teams.json`, root), 'utf8'));
@@ -40,14 +40,12 @@ test('finder pages: one per team in both leagues, nickname only where the data h
     for (const team of teams)
       assert.ok(all[`${league}/find-your-team/${team.id}/index.html`], `${league}/${team.id} finder page`);
   }
-  // The NFL preview carries the card's fanbase line, as its own sentence; baseball has none to show.
-  const ravens = all['nfl/find-your-team/bal/index.html'];
-  assert.match(ravens, /matched with the Baltimore Ravens\. In the stands: Ravens Flock\./);
-  assert.match(ravens, /foi o Baltimore Ravens\. Na arquibancada: Ravens Flock\. E o seu\?/);
-  assert.match(all['nfl/find-your-team/min/index.html'], /In the stands: Skol, Vikings! ·/);
-  const orioles = all['mlb/find-your-team/bal/index.html'];
-  assert.match(orioles, /matched with the Baltimore Orioles\. ·/);
-  assert.ok(!/stands|arquibancada/.test(orioles), 'no fanbase line in baseball');
+  // A messenger shows about two lines: the description is the match itself, short, in both languages.
+  assert.match(
+    all['nfl/find-your-team/bal/index.html'],
+    /content="Whoever sent this matched with the Baltimore Ravens\. And yours\? · O match de quem te mandou foi o Baltimore Ravens\. E o seu\?"/,
+  );
+  assert.match(all['mlb/find-your-team/bal/index.html'], /matched with the Baltimore Orioles\. And yours\? ·/);
   // The Athletics' official name has no place, in the preview as in the game.
   assert.match(all['mlb/find-your-team/ath/index.html'], /<title>Athletics · Which team fits you\? · Que time combina com você\? · Superfan<\/title>/);
 });

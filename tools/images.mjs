@@ -44,19 +44,28 @@ const gamePage = (league, g) => {
 </div>`;
 };
 
-// The home preview: the headline in both languages and the game tiles in home order, with no logos (the finder is a
-// banner on the home, not a tile).
+// The home preview: the headline in both languages, the free tag, and the home in its order: the finder banner on top,
+// then the game tiles, with no logos.
+const finder = games.find((g) => g.format === 'finder');
 const homePage = (league) => `<style>${base}</style>
-<div style="height:100%;background:#f7f5f0;color:#15171a;padding:60px 72px;display:grid;grid-template-columns:1fr 480px;gap:56px;align-items:center">
+<div style="height:100%;background:#f7f5f0;color:#15171a;padding:40px 72px;display:grid;grid-template-columns:1fr 480px;gap:56px;align-items:center">
   <div><div class="d" style="font-size:60px;letter-spacing:2px;display:flex;align-items:center">SUPER<span style="display:inline-block;margin-left:.1em;padding:.02em .14em 0;border-radius:.1em;background:#FFD43B;color:#15171a;line-height:1;transform:rotate(-4deg)">FAN</span></div>
     <div class="d" style="font-size:84px;line-height:1;margin-top:28px"><span style="font-size:.9em;vertical-align:-.08em">${icon(league.icon)}</span> ${en.sports[league.sport].headline}</div>
-    <div class="d" style="font-size:44px;line-height:1.05;color:#4b4f56;margin-top:18px">${pt.sports[league.sport].headline}</div></div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">${games
+    <div class="d" style="font-size:44px;line-height:1.05;color:#4b4f56;margin-top:18px">${pt.sports[league.sport].headline}</div>
+    <div style="display:inline-block;margin-top:34px;background:#FFD43B;color:#15171a;border-radius:99px;padding:10px 24px;font-size:26px;font-weight:700;letter-spacing:.04em">Free · Grátis</div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">${
+    finder && finder.leagues.includes(league.id)
+      ? `
+    <div style="grid-column:1/-1;position:relative;overflow:hidden;background:${colorOf(finder.id)};color:#fff;border-radius:28px;height:96px;padding:0 24px;display:flex;align-items:center;box-shadow:0 6px 0 rgba(0,0,0,.18)">
+      <div style="position:absolute;right:-6px;top:-14px;font-size:130px;opacity:.16;transform:rotate(-12deg);display:flex">${gameIcon(league, finder.id)}</div>
+      <div class="d" style="font-size:44px;line-height:1;position:relative">${en.finder.title}</div></div>`
+      : ''
+  }${games
     .filter((g) => g.format !== 'finder')
     .map(
       (g) => `
-    <div style="background:${colorOf(g.id)};color:#fff;border-radius:28px;height:150px;padding:18px;display:flex;flex-direction:column;box-shadow:0 6px 0 rgba(0,0,0,.18)">
-      <div style="font-size:46px;margin-top:auto">${gameIcon(league, g.id)}</div><div class="d" style="font-size:44px;line-height:1">${named(en, league, 'games', g.id)}</div></div>`,
+    <div style="background:${colorOf(g.id)};color:#fff;border-radius:28px;height:128px;padding:16px 18px;display:flex;flex-direction:column;box-shadow:0 6px 0 rgba(0,0,0,.18)">
+      <div style="font-size:40px;margin-top:auto">${gameIcon(league, g.id)}</div><div class="d" style="font-size:42px;line-height:1">${named(en, league, 'games', g.id)}</div></div>`,
     )
     .join('')}</div>
 </div>`;
@@ -65,7 +74,7 @@ const homePage = (league) => `<style>${base}</style>
 // and icon only (no league names or logos).
 const sportsList = JSON.parse(readFileSync(file('leagues/index.json'), 'utf8'));
 const pickerPage = `<style>${base}</style>
-<div style="height:100%;background:#f7f5f0;color:#15171a;padding:60px 72px;display:grid;grid-template-columns:1fr 440px;gap:56px;align-items:center">
+<div style="height:100%;background:#f7f5f0;color:#15171a;padding:60px 72px;display:grid;grid-template-columns:1fr 470px;gap:48px;align-items:center">
   <div><div class="d" style="font-size:60px;letter-spacing:2px;display:flex;align-items:center">SUPER<span style="display:inline-block;margin-left:.1em;padding:.02em .14em 0;border-radius:.1em;background:#FFD43B;color:#15171a;line-height:1;transform:rotate(-4deg)">FAN</span></div>
     <div class="d" style="font-size:96px;line-height:1;margin-top:28px">${en.picker.headline}</div>
     <div class="d" style="font-size:52px;line-height:1.05;color:#4b4f56;margin-top:18px">${pt.picker.headline}</div>
@@ -74,8 +83,8 @@ const pickerPage = `<style>${base}</style>
     .map(
       (l) => `
     <div style="background:#fff;border-radius:28px;height:170px;padding:0 36px;display:flex;align-items:center;gap:28px;box-shadow:inset 0 0 0 3px #e6e2d9,0 6px 0 rgba(60,40,20,.14)">
-      <div style="font-size:92px;color:#15171a;display:flex">${icon(l.icon)}</div>
-      <div><div class="d" style="font-size:60px;line-height:1">${en.sports[l.sport].name}</div><div class="d" style="font-size:38px;line-height:1;color:#6a665e;margin-top:6px">${pt.sports[l.sport].name}</div></div></div>`,
+      <div style="font-size:84px;color:#15171a;display:flex">${icon(l.icon)}</div>
+      <div><div class="d" style="font-size:60px;line-height:1">${en.sports[l.sport].name}</div><div class="d" style="font-size:38px;line-height:1;color:#6a665e;margin-top:6px;white-space:nowrap">${pt.sports[l.sport].name}</div></div></div>`,
     )
     .join('')}</div>
 </div>`;
