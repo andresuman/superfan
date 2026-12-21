@@ -31,7 +31,7 @@ export default {
     divisions: "Name each team's division.",
     conferences: 'Sort the teams into their divisions.',
     draft: 'Name the team that drafted each star.',
-    'find-your-team': 'Ten questions to find yours.',
+    'find-your-team': 'Ten questions, one team to call your own.',
   },
   ask: { teams: 'Which team?', cities: 'Where are they from?', stadiums: 'Who plays here?', divisions: 'Which division?', draft: 'Who drafted him?' },
   // Draft: the pick under the player's name, and the end-screen line.
@@ -104,7 +104,7 @@ export default {
   // live here; the scoring matrix is league data (leagues/<league>/finder.json).
   finder: {
     title: 'Find your team',
-    banner: 'Ten questions to find yours',
+    banner: 'Ten questions, one team to call your own',
     intro: 'Ten questions, one NFL team to call your own. No sign-up, no need to know a single player: answer your way and see where you land.',
     back: 'Back',
     suspense: 'Your team is…',

@@ -34,7 +34,7 @@ export default {
     divisions: 'Acerte a divisão de cada time.',
     conferences: 'Monte as divisões com os times.',
     draft: 'Acerte quem draftou cada craque.',
-    'find-your-team': 'Dez perguntas pra descobrir o seu.',
+    'find-your-team': 'Dez perguntas, um time pra chamar de seu.',
   },
   ask: { teams: 'Qual é o time?', cities: 'De onde é o time?', stadiums: 'Quem joga aqui?', divisions: 'Qual é a divisão?', draft: 'Quem draftou?' },
   // Draft: the pick under the player's name, and the end-screen line.
@@ -107,7 +107,7 @@ export default {
   // live here; the scoring matrix is league data (leagues/<league>/finder.json).
   finder: {
     title: 'Descubra seu time',
-    banner: 'Dez perguntas pra descobrir o seu',
+    banner: 'Dez perguntas, um time pra chamar de seu',
     intro: 'Dez perguntas, um time da NFL para chamar de seu. Sem cadastro, sem precisar conhecer jogador nenhum: responda do seu jeito e veja onde você cai.',
     back: 'Voltar',
     suspense: 'Seu time é…',
