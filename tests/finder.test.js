@@ -122,11 +122,11 @@ test('finder: the profile comes from the heaviest profile answer', () => {
   assert.equal(profile.points, heaviest);
 });
 
-test('finder: weights speak in words, heaviest first', () => {
+test('finder: fit speaks in words, heaviest first', () => {
   assert.equal(weightOf(3), 'strong');
-  assert.equal(weightOf(2), 'medium');
-  assert.equal(weightOf(1.5), 'medium');
-  assert.equal(weightOf(0.5), 'weak');
+  assert.equal(weightOf(2), 'some');
+  assert.equal(weightOf(1.5), 'some');
+  assert.equal(weightOf(0.5), 'some');
   assert.equal(weightOf(0), 'none');
   const [winner] = rankTeams(data, teams, answers);
   const weights = weightsFor(winner);

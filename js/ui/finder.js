@@ -163,15 +163,22 @@ export async function startFinder(ctx, game, slug = null) {
         (row) => `<li>${teamLogo(ctx, row.team, 'finder-logo-small')}<span>${esc(fullName(row.team))}</span></li>`,
       )
       .join('');
-    const weights = weightsFor(winner)
-      .map((w) => {
-        const label = words().questions[w.question].options[w.option].text;
-        return `<li>
-          <span class="finder-weight-label">${esc(label)}</span>
-          <span class="finder-weight-bar"><span style="transform:scaleX(${w.points / 3})"></span></span>
-          <span class="finder-weight-word">${esc(words().weight[weightOf(w.points)])}</span>
-        </li>`;
-      })
+    // Why this match, grouped by fit instead of bars: a bar proportional to internal points
+    // would fake a precision the words deliberately avoid. Only groups with answers show.
+    const sorted = weightsFor(winner);
+    const weights = ['strong', 'some', 'none']
+      .map((fit) => [fit, sorted.filter((w) => weightOf(w.points) === fit)])
+      .filter(([, items]) => items.length)
+      .map(([fit, items]) => `
+        <section class="finder-fit-group">
+          <h3 class="section-label finder-fit-title">${esc(words().fit[fit])} · ${items.length}</h3>
+          <ul>${items
+            .map((w) => `<li class="finder-fit-${fit}">
+              <span class="finder-fit-dot ${fit}" aria-hidden="true"></span>
+              <span>${esc(words().questions[w.question].options[w.option].text)}</span>
+            </li>`)
+            .join('')}</ul>
+        </section>`)
       .join('');
     shell(`
       <div class="finder-result">
@@ -189,13 +196,10 @@ export async function startFinder(ctx, game, slug = null) {
         </div>
         <h2 class="finder-also-title">${esc(words().alsoFit)}</h2>
         <ul class="finder-also">${also}</ul>
-        <button type="button" class="finder-weights-toggle" data-act="weights" aria-expanded="false">
-          ${esc(words().weights)}<span class="finder-chevron" aria-hidden="true"></span>
+        <button type="button" class="finder-weights-toggle" data-act="weights" aria-expanded="false" aria-controls="finder-weights">
+          ${esc(words().whyMatch)}<span class="finder-chevron" aria-hidden="true"></span>
         </button>
-        <div class="finder-weights" hidden>
-          <p class="muted">${esc(words().weightsExplain)}</p>
-          <ul>${weights}</ul>
-        </div>
+        <div class="finder-weights" id="finder-weights" hidden>${weights}</div>
         <div class="pair">
           <button type="button" class="btn secondary" data-act="again">${icon('again')} ${esc(t().again)}</button>
           <a class="btn secondary" href="${ctx.urlFor(ctx.league.id)}" data-nav="replace">${icon('home')} ${esc(t().home)}</a>

@@ -425,13 +425,19 @@ h1:focus { outline: none; }
   transform: rotate(-45deg); transition: transform 200ms;
 }
 .finder-weights-toggle.open .finder-chevron { transform: rotate(45deg); }
-.finder-weights ul { list-style: none; display: grid; gap: 0.55rem; margin-top: 0.6rem; }
-.finder-weights li { display: grid; grid-template-columns: 1fr 5rem 5.5rem; align-items: start; gap: 0.6rem; font-size: 0.92rem; }
-.finder-weight-label { overflow-wrap: break-word; }
-.finder-weights .finder-weight-bar { margin-top: 0.35rem; }
-.finder-weight-bar { height: 0.5rem; background: var(--line); border-radius: 99px; overflow: hidden; }
-.finder-weight-bar span { display: block; height: 100%; background: #1971c2; transform-origin: left; }
-.finder-weight-word { font-weight: 700; text-align: right; }
+/* Why this match: answers grouped by fit, no bars. A bar proportional to internal points
+   would fake precision; the group titles carry the whole explanation. */
+.finder-weights { display: grid; gap: 1rem; padding: 0.25rem; }
+.finder-weights[hidden] { display: none; }
+.finder-fit-title { margin: 0 0 0.4rem; }
+.finder-fit-group ul { list-style: none; display: grid; gap: 0.35rem; }
+.finder-fit-group li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.95rem; }
+.finder-fit-strong { font-weight: 600; }
+.finder-fit-none { color: var(--muted); }
+.finder-fit-dot { flex: none; width: 0.55rem; height: 0.55rem; border-radius: 99px; }
+.finder-fit-dot.strong { background: #1971c2; }
+.finder-fit-dot.some { background: #d0ebff; box-shadow: inset 0 0 0 2px #1971c2; }
+.finder-fit-dot.none { height: 2px; background: var(--muted); }
 
 /* Short screens (e.g. 320×568): tighten spacing so everything still fits without scrolling. */
 @media (max-height: 620px) {

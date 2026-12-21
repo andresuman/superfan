@@ -114,9 +114,8 @@ export default {
     alsoFit: 'Also a good fit for you',
     shareBtn: 'Share',
     profilePrefix: 'Profile: ',
-    weights: 'How your answers counted',
-    weightsExplain: 'The answers that fit the team best counted the most.',
-    weight: { strong: 'Strong', medium: 'Medium', weak: 'Weak', none: "Didn't weigh in" },
+    whyMatch: 'Why this match?',
+    fit: { strong: 'Strong fit', some: 'Some fit', none: 'No fit' },
     fanbase: ({ nickname }) => `The fanbase is called ${nickname}`,
     share: ({ team, pct, link }) => `My NFL match: ${team}, ${pct}% match! And yours?\n${link}`,
     questions: {

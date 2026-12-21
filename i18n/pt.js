@@ -117,9 +117,8 @@ export default {
     alsoFit: 'Também combinam com você',
     shareBtn: 'Compartilhar',
     profilePrefix: 'Perfil: ',
-    weights: 'Como suas respostas pesaram',
-    weightsExplain: 'As respostas que mais combinam com o time pesaram mais.',
-    weight: { strong: 'Forte', medium: 'Média', weak: 'Fraca', none: 'Não pesou' },
+    whyMatch: 'Por que esse match?',
+    fit: { strong: 'Combinou muito', some: 'Combinou um pouco', none: 'Não combinou' },
     fanbase: ({ nickname }) => `A torcida se chama ${nickname}`,
     share: ({ team, pct, link }) => `Meu match na NFL: ${team}, ${pct}% de match! E o seu?\n${link}`,
     questions: {
