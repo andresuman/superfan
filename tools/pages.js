@@ -82,7 +82,7 @@ function copyFor(league, sport, previewId, n) {
 // The finder's one-line rule, as on its landing screen.
 const finderLine = (strings) => strings.gameDescriptions['find-your-team'];
 
-// A finder result page per team: the share link's preview names the challenger's team. The words
+// A finder result page per team: the share link's preview names the sender's team. The words
 // come from i18n and the league's finder data, like every other preview. A league whose finder
 // data has no fanbase nickname (the MLB) previews the team alone, with no nickname after it.
 // Neither title nor description names the league, as on every other preview.
@@ -96,7 +96,7 @@ function finderCopy(league, team) {
   };
   return {
     title: `${name} · ${enStrings.finder.title} · ${ptStrings.finder.title}`,
-    description: `${finderLine(enStrings)} This challenger matched with the ${name}.${stands(enStrings)} · ${finderLine(ptStrings)} O match do seu desafiante foi o ${name}.${stands(ptStrings)} E o seu?`,
+    description: `${finderLine(enStrings)} Whoever sent this matched with the ${name}.${stands(enStrings)} · ${finderLine(ptStrings)} O match de quem te mandou foi o ${name}.${stands(ptStrings)} E o seu?`,
   };
 }
 
