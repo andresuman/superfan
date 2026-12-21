@@ -39,13 +39,13 @@ function pickerCopy() {
 
 // What each game asks, after "<Sport> quiz:". n: the league's team count.
 const ASKS = {
-  teams: { en: (n) => `name all ${n} teams from their city and colors`, pt: 'acerte o time pela cidade e pelas cores' },
-  cities: { en: (n) => `name where each of the ${n} teams is from`, pt: 'acerte de onde é cada time' },
-  stadiums: { en: () => 'name the team that plays in each stadium', pt: 'acerte quem joga em cada estádio' },
-  conferences: { en: () => 'sort the teams into their divisions', pt: 'monte as divisões com os times' },
-  divisions: { en: (n) => `name the division of each of the ${n} teams`, pt: 'acerte a divisão de cada time' },
-  draft: { en: (n) => `name the team that drafted each of ${n} famous players`, pt: 'acerte quem draftou cada craque' },
-  'find-your-team': { en: () => 'answer ten questions and find the team that fits you', pt: 'responda dez perguntas e descubra o time com a sua cara' },
+  teams: { en: (n) => `name all ${n} teams from their city and colors`, pt: (n) => `acerte os ${n} times pela cidade e pelas cores` },
+  cities: { en: (n) => `name where each of the ${n} teams is from`, pt: () => 'acerte de onde é cada time' },
+  stadiums: { en: () => 'name the team that plays in each stadium', pt: () => 'acerte quem joga em cada estádio' },
+  conferences: { en: () => 'sort the teams into their divisions', pt: () => 'monte as divisões com os times' },
+  divisions: { en: (n) => `name the division of each of the ${n} teams`, pt: () => 'acerte a divisão de cada time' },
+  draft: { en: (n) => `name the team that drafted each of ${n} famous players`, pt: () => 'acerte quem draftou cada craque' },
+  'find-your-team': { en: () => 'answer ten questions and find the team that fits you', pt: () => 'responda dez perguntas e descubra o time com a sua cara' },
 };
 
 // A league's own wording for what a game asks (baseball says "ballpark").
@@ -72,7 +72,7 @@ function copyFor(league, sport, previewId, n) {
   // The finder preview carries its subtitle, since it travels alone.
   const description = previewId === 'find-your-team'
     ? `${finderLine(enStrings)} · ${finderLine(ptStrings)}`
-    : `${words.en}: ${(LEAGUE_ASKS[league]?.[previewId] ?? ASKS[previewId]).en(n)}. · ${words.ptLong ?? words.pt}: ${ASKS[previewId].pt}.`;
+    : `${words.en}: ${(LEAGUE_ASKS[league]?.[previewId] ?? ASKS[previewId]).en(n)}. · ${words.ptLong ?? words.pt}: ${ASKS[previewId].pt(n)}.`;
   return {
     title: `${named(enStrings, league, 'gameTitles', previewId)} · ${named(ptStrings, league, 'gameTitles', previewId)}`,
     description,
@@ -83,20 +83,14 @@ function copyFor(league, sport, previewId, n) {
 const finderLine = (strings) => strings.gameDescriptions['find-your-team'];
 
 // A finder result page per team: the share link's preview names the sender's team. The words
-// come from i18n and the league's finder data, like every other preview. A league whose finder
-// data has no fanbase nickname (the MLB) previews the team alone, with no nickname after it.
+// come from i18n, like every other preview. A messenger shows about two lines of description,
+// so it opens with the match itself, short, in both languages; the image is the mode's own.
 // Neither title nor description names the league, as on every other preview.
-function finderCopy(league, team) {
-  const nickname = JSON.parse(readFileSync(new URL(`leagues/${league}/finder.json`, root), 'utf8')).teams[team.id].nickname;
+function finderCopy(team) {
   const name = fullName(team);
-  // The fanbase line reads as on the result card ("In the stands: Bills Mafia"), as its own sentence.
-  const stands = (strings) => {
-    const line = nickname && strings.leagues[league]?.finder?.fanbase?.({ nickname });
-    return line ? ` ${line}${/[.!?]$/.test(line) ? '' : '.'}` : '';
-  };
   return {
     title: `${name} · ${enStrings.finder.title} · ${ptStrings.finder.title}`,
-    description: `${finderLine(enStrings)} Whoever sent this matched with the ${name}.${stands(enStrings)} · ${finderLine(ptStrings)} O match de quem te mandou foi o ${name}.${stands(ptStrings)} E o seu?`,
+    description: `Whoever sent this matched with the ${name}. ${enStrings.finder.yours} · O match de quem te mandou foi o ${name}. ${ptStrings.finder.yours}`,
   };
 }
 
@@ -161,7 +155,7 @@ export function pages() {
         for (const team of teams) {
           out[`${league}/${game.id}/${team.id}/index.html`] = page({
             depth: 3, league, sport, previewId: game.id, path: `${league}/${game.id}/${team.id}/`, teamCount,
-            copy: finderCopy(league, team),
+            copy: finderCopy(team),
           });
         }
       }
