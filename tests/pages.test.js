@@ -46,5 +46,5 @@ test('finder pages: one per team in both leagues, nickname only where the data h
   assert.match(orioles, /landed on the Baltimore Orioles\./);
   assert.ok(!/landed on the Baltimore Orioles \(/.test(orioles), 'no nickname after the team');
   // The Athletics' official name has no place, in the preview as in the game.
-  assert.match(all['mlb/find-your-team/ath/index.html'], /<title>Who should you root for\? Athletics ·/);
+  assert.match(all['mlb/find-your-team/ath/index.html'], /<title>Athletics · Who should you root for\? · Para quem torcer\? · Superfan<\/title>/);
 });

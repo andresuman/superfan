@@ -1,152 +1,152 @@
 {
  "questions": [
   {
-   "id": "jogador",
+   "id": "player",
    "options": [
     {
-     "id": "decisivo",
+     "id": "closer",
      "emoji": "⚡",
      "reason": true
     },
     {
-     "id": "defensor",
+     "id": "wall",
      "emoji": "🛡️",
      "reason": true
     },
     {
-     "id": "cerebro",
+     "id": "brain",
      "emoji": "🧠",
      "reason": true
     },
     {
-     "id": "capitao",
+     "id": "heart",
      "emoji": "❤️",
      "reason": true
     }
    ]
   },
   {
-   "id": "identidade",
+   "id": "identity",
    "options": [
     {
-     "id": "tradicional",
+     "id": "traditional",
      "emoji": "🏛️",
      "reason": true
     },
     {
-     "id": "povo",
+     "id": "hometown",
      "emoji": "🏠",
      "reason": true
     },
     {
-     "id": "moderno",
+     "id": "modern",
      "emoji": "🚀",
      "reason": true
     },
     {
-     "id": "azarao",
+     "id": "underdog",
      "emoji": "🐎",
      "reason": true
     }
    ]
   },
   {
-   "id": "torcer",
+   "id": "rooting",
    "options": [
     {
-     "id": "dinastia",
+     "id": "dynasty",
      "emoji": "🏆",
      "reason": true
     },
     {
-     "id": "ascensao",
+     "id": "first_title",
      "emoji": "🎯",
      "reason": true
     },
     {
-     "id": "fiel",
+     "id": "loyal",
      "emoji": "❤️",
      "reason": true
     },
     {
-     "id": "espetaculo",
+     "id": "show",
      "emoji": "🎪",
      "reason": true
     }
    ]
   },
   {
-   "id": "cores",
+   "id": "colors",
    "options": [
     {
-     "id": "vermelho",
+     "id": "red",
      "swatch": "#c8102e"
     },
     {
-     "id": "laranja",
+     "id": "orange",
      "swatch": "#ef6a1a"
     },
     {
-     "id": "amarelo",
+     "id": "gold",
      "swatch": "#e8a90c"
     },
     {
-     "id": "verde",
+     "id": "green",
      "swatch": "#1b7a43"
     },
     {
-     "id": "azul",
+     "id": "blue",
      "swatch": "#1555a6"
     },
     {
-     "id": "roxo",
+     "id": "purple",
      "swatch": "#4f2683"
     },
     {
-     "id": "preto",
+     "id": "black",
      "swatch": "#101820"
     },
     {
-     "id": "prata",
+     "id": "silver",
      "swatch": "#a5acaf"
     }
    ]
   },
   {
-   "id": "estilo",
+   "id": "style",
    "options": [
     {
-     "id": "ataque",
+     "id": "offense",
      "emoji": "🔥",
      "reason": true
     },
     {
-     "id": "truncado",
+     "id": "defense",
      "emoji": "🧱",
      "reason": true
     },
     {
-     "id": "fisico",
+     "id": "physical",
      "emoji": "💪",
      "reason": true
     },
     {
-     "id": "equilibrado",
+     "id": "balanced",
      "emoji": "⚖️",
      "reason": true
     }
    ]
   },
   {
-   "id": "comida",
+   "id": "food",
    "options": [
     {
-     "id": "churrasco",
+     "id": "barbecue",
      "emoji": "🍖",
      "reason": true
     },
     {
-     "id": "frutos_do_mar",
+     "id": "seafood",
      "emoji": "🦐",
      "reason": true
     },
@@ -156,69 +156,69 @@
      "reason": true
     },
     {
-     "id": "apimentada",
+     "id": "spicy",
      "emoji": "🌶️",
      "reason": true
     },
     {
-     "id": "lanche",
+     "id": "burger",
      "emoji": "🍔",
      "reason": true
     }
    ]
   },
   {
-   "id": "tradicao",
+   "id": "values",
    "options": [
     {
-     "id": "camisa",
+     "id": "trophies",
      "emoji": "🏆",
      "reason": true
     },
     {
-     "id": "ascensao",
+     "id": "rising",
      "emoji": "📈",
      "reason": true
     },
     {
-     "id": "historia",
+     "id": "history",
      "emoji": "📜",
      "reason": true
     },
     {
-     "id": "ambiente",
+     "id": "crowd",
      "emoji": "🏟️",
      "reason": true
     }
    ]
   },
   {
-   "id": "cidade",
+   "id": "city",
    "options": [
     {
-     "id": "grande",
+     "id": "big",
      "emoji": "🏙️",
      "reason": true
     },
     {
-     "id": "operaria",
+     "id": "working",
      "emoji": "🏭",
      "reason": true
     },
     {
-     "id": "praia",
+     "id": "beach",
      "emoji": "🏖️",
      "reason": true
     },
     {
-     "id": "frio",
+     "id": "cold",
      "emoji": "❄️",
      "reason": true
     }
    ]
   },
   {
-   "id": "popularidade",
+   "id": "popularity",
    "options": [
     {
      "id": "popular",
@@ -226,18 +226,18 @@
      "reason": true
     },
     {
-     "id": "fugir",
+     "id": "hidden_gem",
      "emoji": "🔎",
      "reason": true
     },
     {
-     "id": "tanto_faz",
+     "id": "either",
      "emoji": "🤷"
     }
    ]
   },
   {
-   "id": "musica",
+   "id": "music",
    "options": [
     {
      "id": "country",
@@ -255,7 +255,7 @@
      "reason": true
     },
     {
-     "id": "hiphop",
+     "id": "hip_hop",
      "emoji": "🎤",
      "reason": true
     },
@@ -268,73 +268,73 @@
   }
  ],
  "shuffle": [
-  "jogador",
-  "identidade",
-  "torcer",
-  "estilo",
-  "comida",
-  "tradicao",
-  "cidade",
-  "musica"
+  "player",
+  "identity",
+  "rooting",
+  "style",
+  "food",
+  "values",
+  "city",
+  "music"
  ],
  "tiebreak": [
-  "jogador",
-  "tradicao",
-  "torcer",
-  "estilo",
-  "identidade",
-  "cidade",
-  "cores",
-  "comida",
-  "musica",
-  "popularidade"
+  "player",
+  "values",
+  "rooting",
+  "style",
+  "identity",
+  "city",
+  "colors",
+  "food",
+  "music",
+  "popularity"
  ],
  "profileQuestions": [
-  "jogador",
-  "identidade",
-  "torcer",
-  "tradicao"
+  "player",
+  "identity",
+  "rooting",
+  "values"
  ],
  "teams": {
   "ari": {
    "nickname": "Red Sea",
    "color": "#97233F",
    "points": {
-    "identidade": {
-     "povo": 1.5,
-     "tradicional": 0.5,
-     "azarao": 3
+    "identity": {
+     "hometown": 1.5,
+     "traditional": 0.5,
+     "underdog": 3
     },
-    "jogador": {
-     "decisivo": 1.5,
-     "capitao": 0.5
+    "player": {
+     "closer": 1.5,
+     "heart": 0.5
     },
-    "torcer": {
-     "fiel": 3,
-     "ascensao": 0.5
+    "rooting": {
+     "loyal": 3,
+     "first_title": 0.5
     },
-    "estilo": {
-     "equilibrado": 1.5,
-     "ataque": 0.5
+    "style": {
+     "balanced": 1.5,
+     "offense": 0.5
     },
-    "cores": {
-     "vermelho": 3,
-     "preto": 1
+    "colors": {
+     "red": 3,
+     "black": 1
     },
-    "cidade": {
-     "praia": 3
+    "city": {
+     "beach": 3
     },
-    "tradicao": {
-     "historia": 3
+    "values": {
+     "history": 3
     },
-    "popularidade": {
-     "fugir": 0.5
+    "popularity": {
+     "hidden_gem": 0.5
     },
-    "comida": {
-     "apimentada": 1.5,
-     "churrasco": 0.5
+    "food": {
+     "spicy": 1.5,
+     "barbecue": 0.5
     },
-    "musica": {
+    "music": {
      "country": 1.5
     }
    }
@@ -343,41 +343,41 @@
    "nickname": "Dirty Birds",
    "color": "#A71930",
    "points": {
-    "identidade": {
-     "povo": 3,
-     "azarao": 1.5
+    "identity": {
+     "hometown": 3,
+     "underdog": 1.5
     },
-    "jogador": {
-     "decisivo": 1.5,
-     "capitao": 0.5
+    "player": {
+     "closer": 1.5,
+     "heart": 0.5
     },
-    "torcer": {
-     "fiel": 1.5,
-     "ascensao": 1.5
+    "rooting": {
+     "loyal": 1.5,
+     "first_title": 1.5
     },
-    "estilo": {
-     "ataque": 3
+    "style": {
+     "offense": 3
     },
-    "cores": {
-     "vermelho": 2,
-     "preto": 2
+    "colors": {
+     "red": 2,
+     "black": 2
     },
-    "cidade": {
-     "grande": 3
+    "city": {
+     "big": 3
     },
-    "tradicao": {
-     "ascensao": 1.5,
-     "historia": 1.5
+    "values": {
+     "rising": 1.5,
+     "history": 1.5
     },
-    "popularidade": {
-     "fugir": 0.5
+    "popularity": {
+     "hidden_gem": 0.5
     },
-    "comida": {
-     "apimentada": 1.5,
-     "lanche": 0.5
+    "food": {
+     "spicy": 1.5,
+     "burger": 0.5
     },
-    "musica": {
-     "hiphop": 3
+    "music": {
+     "hip_hop": 3
     }
    }
   },
@@ -385,37 +385,37 @@
    "nickname": "Ravens Flock",
    "color": "#241773",
    "points": {
-    "identidade": {
-     "moderno": 3
+    "identity": {
+     "modern": 3
     },
-    "jogador": {
-     "defensor": 3
+    "player": {
+     "wall": 3
     },
-    "torcer": {
-     "dinastia": 0.5
+    "rooting": {
+     "dynasty": 0.5
     },
-    "estilo": {
-     "fisico": 3,
-     "truncado": 1.5
+    "style": {
+     "physical": 3,
+     "defense": 1.5
     },
-    "cores": {
-     "roxo": 3,
-     "preto": 2
+    "colors": {
+     "purple": 3,
+     "black": 2
     },
-    "cidade": {
-     "operaria": 3
+    "city": {
+     "working": 3
     },
-    "tradicao": {
-     "ambiente": 2
+    "values": {
+     "crowd": 2
     },
-    "popularidade": {
-     "fugir": 0.5
+    "popularity": {
+     "hidden_gem": 0.5
     },
-    "comida": {
-     "frutos_do_mar": 3
+    "food": {
+     "seafood": 3
     },
-    "musica": {
-     "hiphop": 0.5
+    "music": {
+     "hip_hop": 0.5
     }
    }
   },
@@ -423,39 +423,39 @@
    "nickname": "Bills Mafia",
    "color": "#00338D",
    "points": {
-    "identidade": {
-     "povo": 3,
-     "azarao": 0.5
+    "identity": {
+     "hometown": 3,
+     "underdog": 0.5
     },
-    "jogador": {
-     "decisivo": 1.5,
-     "capitao": 1
+    "player": {
+     "closer": 1.5,
+     "heart": 1
     },
-    "torcer": {
-     "ascensao": 3,
-     "fiel": 0.5
+    "rooting": {
+     "first_title": 3,
+     "loyal": 0.5
     },
-    "estilo": {
-     "ataque": 3,
-     "fisico": 0.5
+    "style": {
+     "offense": 3,
+     "physical": 0.5
     },
-    "cores": {
-     "azul": 3,
-     "vermelho": 1
+    "colors": {
+     "blue": 3,
+     "red": 1
     },
-    "cidade": {
-     "operaria": 1,
-     "frio": 1.5
+    "city": {
+     "working": 1,
+     "cold": 1.5
     },
-    "tradicao": {
-     "ascensao": 3,
-     "ambiente": 2
+    "values": {
+     "rising": 3,
+     "crowd": 2
     },
-    "popularidade": {
-     "fugir": 0.5
+    "popularity": {
+     "hidden_gem": 0.5
     },
-    "comida": {
-     "lanche": 3,
+    "food": {
+     "burger": 3,
      "pizza": 0.5
     }
    }
@@ -464,40 +464,40 @@
    "nickname": "Keep Pounding",
    "color": "#0085CA",
    "points": {
-    "identidade": {
-     "povo": 3,
-     "moderno": 1.5,
-     "azarao": 1.5
+    "identity": {
+     "hometown": 3,
+     "modern": 1.5,
+     "underdog": 1.5
     },
-    "jogador": {
-     "capitao": 1.5,
-     "defensor": 0.5
+    "player": {
+     "heart": 1.5,
+     "wall": 0.5
     },
-    "torcer": {
-     "ascensao": 1.5,
-     "fiel": 2
+    "rooting": {
+     "first_title": 1.5,
+     "loyal": 2
     },
-    "estilo": {
-     "equilibrado": 3
+    "style": {
+     "balanced": 3
     },
-    "cores": {
-     "azul": 2,
-     "preto": 2,
-     "prata": 1
+    "colors": {
+     "blue": 2,
+     "black": 2,
+     "silver": 1
     },
-    "cidade": {
-     "grande": 2
+    "city": {
+     "big": 2
     },
-    "tradicao": {
-     "ascensao": 2
+    "values": {
+     "rising": 2
     },
-    "popularidade": {
-     "fugir": 0.5
+    "popularity": {
+     "hidden_gem": 0.5
     },
-    "comida": {
-     "churrasco": 1.5
+    "food": {
+     "barbecue": 1.5
     },
-    "musica": {
+    "music": {
      "country": 1.5
     }
    }
@@ -506,37 +506,37 @@
    "nickname": "Monsters of the Midway",
    "color": "#0B162A",
    "points": {
-    "identidade": {
-     "tradicional": 3
+    "identity": {
+     "traditional": 3
     },
-    "jogador": {
-     "defensor": 3
+    "player": {
+     "wall": 3
     },
-    "torcer": {
-     "fiel": 3
+    "rooting": {
+     "loyal": 3
     },
-    "estilo": {
-     "truncado": 3,
-     "fisico": 0.5
+    "style": {
+     "defense": 3,
+     "physical": 0.5
     },
-    "cores": {
-     "azul": 2,
-     "laranja": 2
+    "colors": {
+     "blue": 2,
+     "orange": 2
     },
-    "cidade": {
-     "grande": 1.5,
-     "frio": 0.5
+    "city": {
+     "big": 1.5,
+     "cold": 0.5
     },
-    "tradicao": {
-     "historia": 3
+    "values": {
+     "history": 3
     },
-    "popularidade": {
-     "fugir": 0.5
+    "popularity": {
+     "hidden_gem": 0.5
     },
-    "comida": {
+    "food": {
      "pizza": 3
     },
-    "musica": {
+    "music": {
      "jazz": 0.5
     }
    }
@@ -545,32 +545,32 @@
    "nickname": "Who Dey",
    "color": "#D94F00",
    "points": {
-    "identidade": {
-     "povo": 1.5,
-     "azarao": 0.5
+    "identity": {
+     "hometown": 1.5,
+     "underdog": 0.5
     },
-    "jogador": {
-     "decisivo": 3
+    "player": {
+     "closer": 3
     },
-    "torcer": {
-     "ascensao": 3,
-     "fiel": 0.5
+    "rooting": {
+     "first_title": 3,
+     "loyal": 0.5
     },
-    "estilo": {
-     "ataque": 3
+    "style": {
+     "offense": 3
     },
-    "cores": {
-     "laranja": 3,
-     "preto": 2
+    "colors": {
+     "orange": 3,
+     "black": 2
     },
-    "cidade": {
-     "operaria": 3
+    "city": {
+     "working": 3
     },
-    "tradicao": {
-     "ascensao": 3
+    "values": {
+     "rising": 3
     },
-    "popularidade": {
-     "fugir": 0.5
+    "popularity": {
+     "hidden_gem": 0.5
     }
    }
   },
@@ -578,34 +578,34 @@
    "nickname": "Dawg Pound",
    "color": "#311D00",
    "points": {
-    "identidade": {
-     "povo": 3,
-     "azarao": 3
+    "identity": {
+     "hometown": 3,
+     "underdog": 3
     },
-    "jogador": {
-     "defensor": 1
+    "player": {
+     "wall": 1
     },
-    "torcer": {
-     "fiel": 3
+    "rooting": {
+     "loyal": 3
     },
-    "estilo": {
-     "truncado": 3,
-     "fisico": 0.5
+    "style": {
+     "defense": 3,
+     "physical": 0.5
     },
-    "cores": {
-     "laranja": 3
+    "colors": {
+     "orange": 3
     },
-    "cidade": {
-     "operaria": 3
+    "city": {
+     "working": 3
     },
-    "tradicao": {
-     "historia": 3,
-     "ambiente": 1
+    "values": {
+     "history": 3,
+     "crowd": 1
     },
-    "popularidade": {
-     "fugir": 0.5
+    "popularity": {
+     "hidden_gem": 0.5
     },
-    "musica": {
+    "music": {
      "rock": 1
     }
    }
@@ -614,34 +614,34 @@
    "nickname": "America's Team",
    "color": "#003594",
    "points": {
-    "jogador": {
-     "decisivo": 1.5,
-     "capitao": 0.5
+    "player": {
+     "closer": 1.5,
+     "heart": 0.5
     },
-    "torcer": {
-     "dinastia": 1.5,
-     "espetaculo": 1.5
+    "rooting": {
+     "dynasty": 1.5,
+     "show": 1.5
     },
-    "estilo": {
-     "ataque": 3
+    "style": {
+     "offense": 3
     },
-    "cores": {
-     "azul": 2,
-     "prata": 2
+    "colors": {
+     "blue": 2,
+     "silver": 2
     },
-    "cidade": {
-     "grande": 3
+    "city": {
+     "big": 3
     },
-    "tradicao": {
-     "camisa": 3
+    "values": {
+     "trophies": 3
     },
-    "popularidade": {
+    "popularity": {
      "popular": 1.5
     },
-    "comida": {
-     "churrasco": 3
+    "food": {
+     "barbecue": 3
     },
-    "musica": {
+    "music": {
      "country": 2
     }
    }
@@ -650,38 +650,38 @@
    "nickname": "Broncos Country",
    "color": "#002244",
    "points": {
-    "identidade": {
-     "tradicional": 1.5
+    "identity": {
+     "traditional": 1.5
     },
-    "jogador": {
-     "defensor": 3
+    "player": {
+     "wall": 3
     },
-    "torcer": {
-     "dinastia": 3
+    "rooting": {
+     "dynasty": 3
     },
-    "estilo": {
-     "truncado": 1.5,
-     "equilibrado": 1.5
+    "style": {
+     "defense": 1.5,
+     "balanced": 1.5
     },
-    "cores": {
-     "laranja": 3,
-     "azul": 2
+    "colors": {
+     "orange": 3,
+     "blue": 2
     },
-    "cidade": {
-     "frio": 3,
-     "grande": 0.5
+    "city": {
+     "cold": 3,
+     "big": 0.5
     },
-    "tradicao": {
-     "camisa": 3,
-     "ambiente": 1
+    "values": {
+     "trophies": 3,
+     "crowd": 1
     },
-    "popularidade": {
-     "fugir": 0.5
+    "popularity": {
+     "hidden_gem": 0.5
     },
-    "comida": {
-     "churrasco": 1.5
+    "food": {
+     "barbecue": 1.5
     },
-    "musica": {
+    "music": {
      "country": 0.5,
      "rock": 0.5
     }
@@ -691,40 +691,40 @@
    "nickname": "One Pride",
    "color": "#0076B6",
    "points": {
-    "identidade": {
-     "povo": 3,
-     "azarao": 0.5
+    "identity": {
+     "hometown": 3,
+     "underdog": 0.5
     },
-    "jogador": {
-     "cerebro": 0.5,
-     "capitao": 1.5
+    "player": {
+     "brain": 0.5,
+     "heart": 1.5
     },
-    "torcer": {
-     "ascensao": 3,
-     "fiel": 0.5
+    "rooting": {
+     "first_title": 3,
+     "loyal": 0.5
     },
-    "estilo": {
-     "ataque": 3,
-     "fisico": 0.5
+    "style": {
+     "offense": 3,
+     "physical": 0.5
     },
-    "cores": {
-     "azul": 3,
-     "prata": 1
+    "colors": {
+     "blue": 3,
+     "silver": 1
     },
-    "cidade": {
-     "operaria": 3
+    "city": {
+     "working": 3
     },
-    "tradicao": {
-     "ascensao": 3,
-     "ambiente": 1
+    "values": {
+     "rising": 3,
+     "crowd": 1
     },
-    "popularidade": {
-     "fugir": 0.5
+    "popularity": {
+     "hidden_gem": 0.5
     },
-    "comida": {
-     "lanche": 0.5
+    "food": {
+     "burger": 0.5
     },
-    "musica": {
+    "music": {
      "jazz": 3
     }
    }
@@ -733,34 +733,34 @@
    "nickname": "Cheeseheads",
    "color": "#203731",
    "points": {
-    "identidade": {
-     "tradicional": 3
+    "identity": {
+     "traditional": 3
     },
-    "jogador": {
-     "capitao": 2
+    "player": {
+     "heart": 2
     },
-    "torcer": {
-     "dinastia": 3
+    "rooting": {
+     "dynasty": 3
     },
-    "estilo": {
-     "equilibrado": 1.5
+    "style": {
+     "balanced": 1.5
     },
-    "cores": {
-     "verde": 3,
-     "amarelo": 2
+    "colors": {
+     "green": 3,
+     "gold": 2
     },
-    "cidade": {
-     "frio": 3
+    "city": {
+     "cold": 3
     },
-    "tradicao": {
-     "camisa": 3,
-     "ambiente": 3
+    "values": {
+     "trophies": 3,
+     "crowd": 3
     },
-    "popularidade": {
+    "popularity": {
      "popular": 1.5
     },
-    "comida": {
-     "lanche": 1
+    "food": {
+     "burger": 1
     }
    }
   },
@@ -768,39 +768,39 @@
    "nickname": "Battle Red",
    "color": "#03202F",
    "points": {
-    "identidade": {
-     "moderno": 1.5
+    "identity": {
+     "modern": 1.5
     },
-    "jogador": {
-     "cerebro": 2
+    "player": {
+     "brain": 2
     },
-    "torcer": {
-     "ascensao": 3
+    "rooting": {
+     "first_title": 3
     },
-    "estilo": {
-     "ataque": 1.5,
-     "equilibrado": 1.5
+    "style": {
+     "offense": 1.5,
+     "balanced": 1.5
     },
-    "cores": {
-     "azul": 2,
-     "vermelho": 2
+    "colors": {
+     "blue": 2,
+     "red": 2
     },
-    "cidade": {
-     "grande": 3
+    "city": {
+     "big": 3
     },
-    "tradicao": {
-     "ascensao": 3
+    "values": {
+     "rising": 3
     },
-    "popularidade": {
-     "fugir": 0.5
+    "popularity": {
+     "hidden_gem": 0.5
     },
-    "comida": {
-     "churrasco": 1.5,
-     "apimentada": 1.5
+    "food": {
+     "barbecue": 1.5,
+     "spicy": 1.5
     },
-    "musica": {
+    "music": {
      "country": 1.5,
-     "hiphop": 1.5
+     "hip_hop": 1.5
     }
    }
   },
@@ -808,36 +808,36 @@
    "nickname": "Colts Nation",
    "color": "#002C5F",
    "points": {
-    "identidade": {
-     "tradicional": 3
+    "identity": {
+     "traditional": 3
     },
-    "jogador": {
-     "cerebro": 1.5
+    "player": {
+     "brain": 1.5
     },
-    "torcer": {
-     "fiel": 3,
-     "dinastia": 0.5
+    "rooting": {
+     "loyal": 3,
+     "dynasty": 0.5
     },
-    "estilo": {
-     "equilibrado": 3
+    "style": {
+     "balanced": 3
     },
-    "cores": {
-     "azul": 3
+    "colors": {
+     "blue": 3
     },
-    "cidade": {
-     "operaria": 3
+    "city": {
+     "working": 3
     },
-    "tradicao": {
-     "historia": 1.5,
-     "camisa": 1.5
+    "values": {
+     "history": 1.5,
+     "trophies": 1.5
     },
-    "popularidade": {
-     "fugir": 0.5
+    "popularity": {
+     "hidden_gem": 0.5
     },
-    "comida": {
-     "lanche": 1.5
+    "food": {
+     "burger": 1.5
     },
-    "musica": {
+    "music": {
      "country": 0.5
     }
    }
@@ -846,39 +846,39 @@
    "nickname": "DUUUVAL",
    "color": "#006778",
    "points": {
-    "identidade": {
-     "povo": 3,
-     "azarao": 1.5
+    "identity": {
+     "hometown": 3,
+     "underdog": 1.5
     },
-    "jogador": {
-     "capitao": 0.5,
-     "decisivo": 0.5
+    "player": {
+     "heart": 0.5,
+     "closer": 0.5
     },
-    "torcer": {
-     "fiel": 1.5,
-     "ascensao": 1.5
+    "rooting": {
+     "loyal": 1.5,
+     "first_title": 1.5
     },
-    "estilo": {
-     "equilibrado": 3
+    "style": {
+     "balanced": 3
     },
-    "cores": {
-     "azul": 2,
-     "amarelo": 1,
-     "preto": 1
+    "colors": {
+     "blue": 2,
+     "gold": 1,
+     "black": 1
     },
-    "cidade": {
-     "praia": 3
+    "city": {
+     "beach": 3
     },
-    "tradicao": {
-     "ascensao": 3
+    "values": {
+     "rising": 3
     },
-    "popularidade": {
-     "fugir": 0.5
+    "popularity": {
+     "hidden_gem": 0.5
     },
-    "comida": {
-     "frutos_do_mar": 1.5
+    "food": {
+     "seafood": 1.5
     },
-    "musica": {
+    "music": {
      "country": 1.5
     }
    }
@@ -887,31 +887,31 @@
    "nickname": "Chiefs Kingdom",
    "color": "#E31837",
    "points": {
-    "jogador": {
-     "decisivo": 3
+    "player": {
+     "closer": 3
     },
-    "torcer": {
-     "dinastia": 3,
-     "espetaculo": 0.5
+    "rooting": {
+     "dynasty": 3,
+     "show": 0.5
     },
-    "estilo": {
-     "ataque": 3
+    "style": {
+     "offense": 3
     },
-    "cores": {
-     "vermelho": 3,
-     "amarelo": 1.5
+    "colors": {
+     "red": 3,
+     "gold": 1.5
     },
-    "tradicao": {
-     "camisa": 0.5,
-     "ambiente": 3
+    "values": {
+     "trophies": 0.5,
+     "crowd": 3
     },
-    "popularidade": {
+    "popularity": {
      "popular": 1
     },
-    "comida": {
-     "churrasco": 3
+    "food": {
+     "barbecue": 3
     },
-    "musica": {
+    "music": {
      "jazz": 0.5
     }
    }
@@ -920,37 +920,37 @@
    "nickname": "Raider Nation",
    "color": "#101820",
    "points": {
-    "identidade": {
-     "tradicional": 1.5,
-     "moderno": 0.5
+    "identity": {
+     "traditional": 1.5,
+     "modern": 0.5
     },
-    "jogador": {
-     "capitao": 0.5,
-     "decisivo": 0.5
+    "player": {
+     "heart": 0.5,
+     "closer": 0.5
     },
-    "torcer": {
-     "fiel": 1.5,
-     "dinastia": 0.5,
-     "espetaculo": 3
+    "rooting": {
+     "loyal": 1.5,
+     "dynasty": 0.5,
+     "show": 3
     },
-    "estilo": {
-     "fisico": 3
+    "style": {
+     "physical": 3
     },
-    "cores": {
-     "preto": 3,
-     "prata": 2
+    "colors": {
+     "black": 3,
+     "silver": 2
     },
-    "cidade": {
-     "grande": 3
+    "city": {
+     "big": 3
     },
-    "tradicao": {
-     "historia": 1.5,
-     "camisa": 1.5
+    "values": {
+     "history": 1.5,
+     "trophies": 1.5
     },
-    "popularidade": {
+    "popularity": {
      "popular": 1.5
     },
-    "musica": {
+    "music": {
      "pop": 3
     }
    }
@@ -959,38 +959,38 @@
    "nickname": "Bolt Up",
    "color": "#0080C6",
    "points": {
-    "identidade": {
-     "moderno": 3
+    "identity": {
+     "modern": 3
     },
-    "jogador": {
-     "cerebro": 1.5
+    "player": {
+     "brain": 1.5
     },
-    "torcer": {
-     "ascensao": 2,
-     "fiel": 2
+    "rooting": {
+     "first_title": 2,
+     "loyal": 2
     },
-    "estilo": {
-     "ataque": 3
+    "style": {
+     "offense": 3
     },
-    "cores": {
-     "azul": 2,
-     "amarelo": 2
+    "colors": {
+     "blue": 2,
+     "gold": 2
     },
-    "cidade": {
-     "praia": 1.5,
-     "grande": 3
+    "city": {
+     "beach": 1.5,
+     "big": 3
     },
-    "tradicao": {
-     "ascensao": 2
+    "values": {
+     "rising": 2
     },
-    "popularidade": {
-     "fugir": 0.5
+    "popularity": {
+     "hidden_gem": 0.5
     },
-    "comida": {
-     "frutos_do_mar": 1.5
+    "food": {
+     "seafood": 1.5
     },
-    "musica": {
-     "hiphop": 0.5,
+    "music": {
+     "hip_hop": 0.5,
      "pop": 1.5
     }
    }
@@ -999,40 +999,40 @@
    "nickname": "Rams House",
    "color": "#003594",
    "points": {
-    "identidade": {
-     "moderno": 3
+    "identity": {
+     "modern": 3
     },
-    "jogador": {
-     "decisivo": 0.5,
-     "cerebro": 3
+    "player": {
+     "closer": 0.5,
+     "brain": 3
     },
-    "torcer": {
-     "dinastia": 0.5,
-     "espetaculo": 2
+    "rooting": {
+     "dynasty": 0.5,
+     "show": 2
     },
-    "estilo": {
-     "ataque": 3
+    "style": {
+     "offense": 3
     },
-    "cores": {
-     "azul": 2,
-     "amarelo": 2
+    "colors": {
+     "blue": 2,
+     "gold": 2
     },
-    "cidade": {
-     "grande": 3,
-     "praia": 0.5
+    "city": {
+     "big": 3,
+     "beach": 0.5
     },
-    "tradicao": {
-     "camisa": 0.5
+    "values": {
+     "trophies": 0.5
     },
-    "popularidade": {
-     "fugir": 0.5
+    "popularity": {
+     "hidden_gem": 0.5
     },
-    "musica": {
-     "hiphop": 1.5,
+    "music": {
+     "hip_hop": 1.5,
      "pop": 1.5
     },
-    "comida": {
-     "apimentada": 1
+    "food": {
+     "spicy": 1
     }
    }
   },
@@ -1040,36 +1040,36 @@
    "nickname": "Fins Up",
    "color": "#008E97",
    "points": {
-    "identidade": {
-     "tradicional": 1.5
+    "identity": {
+     "traditional": 1.5
     },
-    "jogador": {
-     "decisivo": 3
+    "player": {
+     "closer": 3
     },
-    "torcer": {
-     "espetaculo": 2
+    "rooting": {
+     "show": 2
     },
-    "estilo": {
-     "ataque": 3
+    "style": {
+     "offense": 3
     },
-    "cores": {
-     "azul": 2,
-     "laranja": 2
+    "colors": {
+     "blue": 2,
+     "orange": 2
     },
-    "cidade": {
-     "praia": 3
+    "city": {
+     "beach": 3
     },
-    "tradicao": {
-     "historia": 3
+    "values": {
+     "history": 3
     },
-    "popularidade": {
+    "popularity": {
      "popular": 1.5
     },
-    "comida": {
-     "frutos_do_mar": 1.5,
-     "apimentada": 0.5
+    "food": {
+     "seafood": 1.5,
+     "spicy": 0.5
     },
-    "musica": {
+    "music": {
      "pop": 1.5
     }
    }
@@ -1078,43 +1078,43 @@
    "nickname": "Skol",
    "color": "#4F2683",
    "points": {
-    "identidade": {
-     "povo": 1.5,
-     "tradicional": 0.5,
-     "azarao": 0.5
+    "identity": {
+     "hometown": 1.5,
+     "traditional": 0.5,
+     "underdog": 0.5
     },
-    "jogador": {
-     "decisivo": 0.5,
-     "cerebro": 0.5,
-     "capitao": 0.5
+    "player": {
+     "closer": 0.5,
+     "brain": 0.5,
+     "heart": 0.5
     },
-    "torcer": {
-     "fiel": 3,
-     "ascensao": 1.5
+    "rooting": {
+     "loyal": 3,
+     "first_title": 1.5
     },
-    "estilo": {
-     "equilibrado": 1.5,
-     "ataque": 1.5
+    "style": {
+     "balanced": 1.5,
+     "offense": 1.5
     },
-    "cores": {
-     "roxo": 3,
-     "amarelo": 1
+    "colors": {
+     "purple": 3,
+     "gold": 1
     },
-    "cidade": {
-     "frio": 3
+    "city": {
+     "cold": 3
     },
-    "tradicao": {
-     "historia": 3,
-     "ascensao": 0.5,
-     "ambiente": 2
+    "values": {
+     "history": 3,
+     "rising": 0.5,
+     "crowd": 2
     },
-    "popularidade": {
-     "fugir": 0.5
+    "popularity": {
+     "hidden_gem": 0.5
     },
-    "comida": {
-     "lanche": 1.5
+    "food": {
+     "burger": 1.5
     },
-    "musica": {
+    "music": {
      "pop": 1.5
     }
    }
@@ -1123,40 +1123,40 @@
    "nickname": "Pats Nation",
    "color": "#002244",
    "points": {
-    "identidade": {
-     "tradicional": 3
+    "identity": {
+     "traditional": 3
     },
-    "jogador": {
-     "defensor": 1.5,
-     "cerebro": 1.5,
-     "capitao": 0.5
+    "player": {
+     "wall": 1.5,
+     "brain": 1.5,
+     "heart": 0.5
     },
-    "torcer": {
-     "dinastia": 3
+    "rooting": {
+     "dynasty": 3
     },
-    "estilo": {
-     "equilibrado": 3,
-     "truncado": 0.5
+    "style": {
+     "balanced": 3,
+     "defense": 0.5
     },
-    "cores": {
-     "azul": 2,
-     "vermelho": 2,
-     "prata": 1
+    "colors": {
+     "blue": 2,
+     "red": 2,
+     "silver": 1
     },
-    "cidade": {
-     "frio": 1.5,
-     "grande": 1.5
+    "city": {
+     "cold": 1.5,
+     "big": 1.5
     },
-    "tradicao": {
-     "camisa": 3
+    "values": {
+     "trophies": 3
     },
-    "popularidade": {
+    "popularity": {
      "popular": 1.5
     },
-    "comida": {
-     "frutos_do_mar": 1.5
+    "food": {
+     "seafood": 1.5
     },
-    "musica": {
+    "music": {
      "rock": 0.5
     }
    }
@@ -1165,38 +1165,38 @@
    "nickname": "Who Dat",
    "color": "#101820",
    "points": {
-    "identidade": {
-     "povo": 3
+    "identity": {
+     "hometown": 3
     },
-    "jogador": {
-     "capitao": 1
+    "player": {
+     "heart": 1
     },
-    "torcer": {
-     "fiel": 1,
-     "espetaculo": 3
+    "rooting": {
+     "loyal": 1,
+     "show": 3
     },
-    "estilo": {
-     "ataque": 2
+    "style": {
+     "offense": 2
     },
-    "cores": {
-     "preto": 3,
-     "amarelo": 2
+    "colors": {
+     "black": 3,
+     "gold": 2
     },
-    "cidade": {
-     "praia": 1
+    "city": {
+     "beach": 1
     },
-    "tradicao": {
-     "historia": 3,
-     "ambiente": 2
+    "values": {
+     "history": 3,
+     "crowd": 2
     },
-    "popularidade": {
-     "fugir": 0.5
+    "popularity": {
+     "hidden_gem": 0.5
     },
-    "comida": {
-     "frutos_do_mar": 2,
-     "apimentada": 2
+    "food": {
+     "seafood": 2,
+     "spicy": 2
     },
-    "musica": {
+    "music": {
      "jazz": 3
     }
    }
@@ -1205,39 +1205,39 @@
    "nickname": "Big Blue",
    "color": "#0B2265",
    "points": {
-    "identidade": {
-     "tradicional": 3
+    "identity": {
+     "traditional": 3
     },
-    "jogador": {
-     "defensor": 1.5,
-     "capitao": 1.5
+    "player": {
+     "wall": 1.5,
+     "heart": 1.5
     },
-    "torcer": {
-     "dinastia": 1.5,
-     "fiel": 0.5
+    "rooting": {
+     "dynasty": 1.5,
+     "loyal": 0.5
     },
-    "estilo": {
-     "truncado": 2,
-     "fisico": 1.5
+    "style": {
+     "defense": 2,
+     "physical": 1.5
     },
-    "cores": {
-     "azul": 3,
-     "vermelho": 1
+    "colors": {
+     "blue": 3,
+     "red": 1
     },
-    "cidade": {
-     "grande": 3
+    "city": {
+     "big": 3
     },
-    "tradicao": {
-     "camisa": 3
+    "values": {
+     "trophies": 3
     },
-    "popularidade": {
+    "popularity": {
      "popular": 1.5
     },
-    "comida": {
+    "food": {
      "pizza": 1.5
     },
-    "musica": {
-     "hiphop": 1.5
+    "music": {
+     "hip_hop": 1.5
     }
    }
   },
@@ -1245,37 +1245,37 @@
    "nickname": "Gang Green",
    "color": "#125740",
    "points": {
-    "identidade": {
-     "povo": 1.5,
-     "azarao": 2
+    "identity": {
+     "hometown": 1.5,
+     "underdog": 2
     },
-    "jogador": {
-     "defensor": 1.5,
-     "capitao": 0.5
+    "player": {
+     "wall": 1.5,
+     "heart": 0.5
     },
-    "torcer": {
-     "fiel": 3
+    "rooting": {
+     "loyal": 3
     },
-    "estilo": {
-     "truncado": 3
+    "style": {
+     "defense": 3
     },
-    "cores": {
-     "verde": 3
+    "colors": {
+     "green": 3
     },
-    "cidade": {
-     "grande": 3
+    "city": {
+     "big": 3
     },
-    "tradicao": {
-     "historia": 3
+    "values": {
+     "history": 3
     },
-    "popularidade": {
-     "fugir": 0.5
+    "popularity": {
+     "hidden_gem": 0.5
     },
-    "comida": {
+    "food": {
      "pizza": 1.5
     },
-    "musica": {
-     "hiphop": 2
+    "music": {
+     "hip_hop": 2
     }
    }
   },
@@ -1283,42 +1283,42 @@
    "nickname": "Bird Gang",
    "color": "#004C54",
    "points": {
-    "identidade": {
-     "povo": 2
+    "identity": {
+     "hometown": 2
     },
-    "jogador": {
-     "decisivo": 1.5,
-     "cerebro": 1,
-     "capitao": 1.5
+    "player": {
+     "closer": 1.5,
+     "brain": 1,
+     "heart": 1.5
     },
-    "torcer": {
-     "dinastia": 1.5,
-     "espetaculo": 1
+    "rooting": {
+     "dynasty": 1.5,
+     "show": 1
     },
-    "estilo": {
-     "fisico": 3,
-     "ataque": 1
+    "style": {
+     "physical": 3,
+     "offense": 1
     },
-    "cores": {
-     "verde": 3,
-     "prata": 1
+    "colors": {
+     "green": 3,
+     "silver": 1
     },
-    "cidade": {
-     "grande": 1.5,
-     "operaria": 1.5
+    "city": {
+     "big": 1.5,
+     "working": 1.5
     },
-    "tradicao": {
-     "camisa": 1.5,
-     "ambiente": 2
+    "values": {
+     "trophies": 1.5,
+     "crowd": 2
     },
-    "popularidade": {
+    "popularity": {
      "popular": 1.5
     },
-    "comida": {
-     "lanche": 3,
+    "food": {
+     "burger": 3,
      "pizza": 0.5
     },
-    "musica": {
+    "music": {
      "jazz": 0.5,
      "rock": 0.5
     }
@@ -1328,35 +1328,35 @@
    "nickname": "Steelers Nation",
    "color": "#101820",
    "points": {
-    "identidade": {
-     "tradicional": 3
+    "identity": {
+     "traditional": 3
     },
-    "jogador": {
-     "defensor": 3,
-     "capitao": 1
+    "player": {
+     "wall": 3,
+     "heart": 1
     },
-    "torcer": {
-     "dinastia": 3
+    "rooting": {
+     "dynasty": 3
     },
-    "estilo": {
-     "truncado": 3,
-     "fisico": 1
+    "style": {
+     "defense": 3,
+     "physical": 1
     },
-    "cores": {
-     "preto": 3,
-     "amarelo": 2
+    "colors": {
+     "black": 3,
+     "gold": 2
     },
-    "cidade": {
-     "operaria": 1
+    "city": {
+     "working": 1
     },
-    "tradicao": {
-     "camisa": 3,
-     "ambiente": 2
+    "values": {
+     "trophies": 3,
+     "crowd": 2
     },
-    "popularidade": {
+    "popularity": {
      "popular": 1.5
     },
-    "musica": {
+    "music": {
      "rock": 0.5
     }
    }
@@ -1365,31 +1365,31 @@
    "nickname": "Faithful",
    "color": "#AA0000",
    "points": {
-    "identidade": {
-     "tradicional": 1.5
+    "identity": {
+     "traditional": 1.5
     },
-    "jogador": {
-     "defensor": 0.5,
-     "cerebro": 3
+    "player": {
+     "wall": 0.5,
+     "brain": 3
     },
-    "torcer": {
-     "dinastia": 3
+    "rooting": {
+     "dynasty": 3
     },
-    "estilo": {
-     "equilibrado": 3,
-     "ataque": 0.5
+    "style": {
+     "balanced": 3,
+     "offense": 0.5
     },
-    "cores": {
-     "vermelho": 3,
-     "amarelo": 2
+    "colors": {
+     "red": 3,
+     "gold": 2
     },
-    "cidade": {
-     "grande": 3
+    "city": {
+     "big": 3
     },
-    "tradicao": {
-     "camisa": 3
+    "values": {
+     "trophies": 3
     },
-    "popularidade": {
+    "popularity": {
      "popular": 1.5
     }
    }
@@ -1398,40 +1398,40 @@
    "nickname": "12s",
    "color": "#002244",
    "points": {
-    "identidade": {
-     "moderno": 3,
-     "povo": 1.5
+    "identity": {
+     "modern": 3,
+     "hometown": 1.5
     },
-    "jogador": {
-     "defensor": 1.5,
-     "capitao": 0.5
+    "player": {
+     "wall": 1.5,
+     "heart": 0.5
     },
-    "torcer": {
-     "dinastia": 0.5,
-     "fiel": 3
+    "rooting": {
+     "dynasty": 0.5,
+     "loyal": 3
     },
-    "estilo": {
-     "truncado": 1.5,
-     "fisico": 1.5
+    "style": {
+     "defense": 1.5,
+     "physical": 1.5
     },
-    "cores": {
-     "azul": 2,
-     "verde": 2
+    "colors": {
+     "blue": 2,
+     "green": 2
     },
-    "cidade": {
-     "grande": 1.5
+    "city": {
+     "big": 1.5
     },
-    "tradicao": {
-     "camisa": 0.5,
-     "ambiente": 3
+    "values": {
+     "trophies": 0.5,
+     "crowd": 3
     },
-    "popularidade": {
-     "fugir": 0.5
+    "popularity": {
+     "hidden_gem": 0.5
     },
-    "comida": {
-     "frutos_do_mar": 1.5
+    "food": {
+     "seafood": 1.5
     },
-    "musica": {
+    "music": {
      "rock": 3
     }
    }
@@ -1440,41 +1440,41 @@
    "nickname": "Krewe",
    "color": "#D50A0A",
    "points": {
-    "identidade": {
-     "moderno": 1.5,
-     "povo": 2
+    "identity": {
+     "modern": 1.5,
+     "hometown": 2
     },
-    "jogador": {
-     "decisivo": 2,
-     "capitao": 0.5
+    "player": {
+     "closer": 2,
+     "heart": 0.5
     },
-    "torcer": {
-     "dinastia": 0.5,
-     "espetaculo": 2
+    "rooting": {
+     "dynasty": 0.5,
+     "show": 2
     },
-    "estilo": {
-     "ataque": 3,
-     "truncado": 0.5
+    "style": {
+     "offense": 3,
+     "defense": 0.5
     },
-    "cores": {
-     "vermelho": 2,
-     "laranja": 1
+    "colors": {
+     "red": 2,
+     "orange": 1
     },
-    "cidade": {
-     "praia": 3
+    "city": {
+     "beach": 3
     },
-    "tradicao": {
-     "camisa": 2,
-     "ambiente": 2
+    "values": {
+     "trophies": 2,
+     "crowd": 2
     },
-    "popularidade": {
-     "fugir": 0.5
+    "popularity": {
+     "hidden_gem": 0.5
     },
-    "comida": {
-     "frutos_do_mar": 1.5,
-     "lanche": 1.5
+    "food": {
+     "seafood": 1.5,
+     "burger": 1.5
     },
-    "musica": {
+    "music": {
      "pop": 0.5
     }
    }
@@ -1483,41 +1483,41 @@
    "nickname": "Titan Up",
    "color": "#0C2340",
    "points": {
-    "identidade": {
-     "povo": 3,
-     "azarao": 0.5
+    "identity": {
+     "hometown": 3,
+     "underdog": 0.5
     },
-    "jogador": {
-     "defensor": 1.5,
-     "capitao": 1.5
+    "player": {
+     "wall": 1.5,
+     "heart": 1.5
     },
-    "torcer": {
-     "fiel": 1.5,
-     "ascensao": 1.5
+    "rooting": {
+     "loyal": 1.5,
+     "first_title": 1.5
     },
-    "estilo": {
-     "fisico": 3,
-     "truncado": 1.5
+    "style": {
+     "physical": 3,
+     "defense": 1.5
     },
-    "cores": {
-     "azul": 2,
-     "vermelho": 1
+    "colors": {
+     "blue": 2,
+     "red": 1
     },
-    "cidade": {
-     "grande": 1.5
+    "city": {
+     "big": 1.5
     },
-    "tradicao": {
-     "ascensao": 1.5,
-     "historia": 1.5
+    "values": {
+     "rising": 1.5,
+     "history": 1.5
     },
-    "popularidade": {
-     "fugir": 0.5
+    "popularity": {
+     "hidden_gem": 0.5
     },
-    "comida": {
-     "churrasco": 1.5,
-     "apimentada": 1.5
+    "food": {
+     "barbecue": 1.5,
+     "spicy": 1.5
     },
-    "musica": {
+    "music": {
      "country": 3,
      "jazz": 0.5
     }
@@ -1527,40 +1527,40 @@
    "nickname": "HTTC",
    "color": "#5A1414",
    "points": {
-    "identidade": {
-     "tradicional": 3,
-     "azarao": 0.5
+    "identity": {
+     "traditional": 3,
+     "underdog": 0.5
     },
-    "jogador": {
-     "defensor": 0.5,
-     "capitao": 1.5
+    "player": {
+     "wall": 0.5,
+     "heart": 1.5
     },
-    "torcer": {
-     "ascensao": 3,
-     "dinastia": 0.5
+    "rooting": {
+     "first_title": 3,
+     "dynasty": 0.5
     },
-    "estilo": {
-     "equilibrado": 1.5,
-     "ataque": 1.5
+    "style": {
+     "balanced": 1.5,
+     "offense": 1.5
     },
-    "cores": {
-     "vermelho": 2,
-     "amarelo": 2
+    "colors": {
+     "red": 2,
+     "gold": 2
     },
-    "cidade": {
-     "grande": 3
+    "city": {
+     "big": 3
     },
-    "tradicao": {
-     "camisa": 1.5,
-     "historia": 3
+    "values": {
+     "trophies": 1.5,
+     "history": 3
     },
-    "popularidade": {
-     "fugir": 0.5
+    "popularity": {
+     "hidden_gem": 0.5
     },
-    "comida": {
-     "lanche": 1.5
+    "food": {
+     "burger": 1.5
     },
-    "musica": {
+    "music": {
      "jazz": 1.5
     }
    }
