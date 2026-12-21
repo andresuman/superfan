@@ -130,7 +130,7 @@ export default {
         options: {
           tradicional: { text: 'Traditional, storied', reason: 'You value tradition, a name that carries weight' },
           povo: { text: "The city's team, local fans who never leave", reason: "You like the city's own team, local fans who never leave" },
-          moderno: { text: 'Modern, pure hype', reason: 'You like a modern team' },
+          moderno: { text: 'Modern, all style', reason: 'You like a modern team, all style' },
           azarao: { text: 'A lovable underdog, fans who believe', reason: 'You like a lovable underdog' },
         },
       },
@@ -166,7 +166,7 @@ export default {
         },
       },
       comida: {
-        text: 'What would you order?',
+        text: "What's on your plate?",
         options: {
           churrasco: { text: 'Barbecue, meat on the grill', reason: 'Barbecue is your thing' },
           frutos_do_mar: { text: 'Seafood, food from the coast', reason: 'Seafood is your thing' },
@@ -189,15 +189,15 @@ export default {
         options: {
           grande: { text: 'A big, famous city', reason: 'You like a big, famous city' },
           operaria: { text: 'A hardworking city, crazy about sports', reason: 'You like a hardworking, sports-crazy city' },
-          praia: { text: 'Beach, sun and heat', reason: 'You like beach, sun and heat' },
-          frio: { text: 'Cold, snow and tradition', reason: 'You like cold, snow and tradition' },
+          praia: { text: 'A beach city, sun and heat', reason: 'You like a beach city, sun and heat' },
+          frio: { text: 'A cold city, snow and tradition', reason: 'You like a cold city, snow and tradition' },
         },
       },
       popularidade: {
-        text: 'And the size of the fanbase?',
+        text: 'Popular team or hidden gem?',
         options: {
           popular: { text: 'Popular, easy to follow', reason: 'You like a popular team, easy to follow' },
-          tanto_faz: { text: "Doesn't matter, the team picks me" },
+          tanto_faz: { text: 'Either way works for me' },
           fugir: { text: 'A hidden gem, close-knit fans', reason: 'You like a hidden gem' },
         },
       },
@@ -214,7 +214,7 @@ export default {
     },
     profiles: {
       jogador: { decisivo: 'the closer', defensor: 'the wall', cerebro: 'running the show', capitao: 'heart of the team' },
-      identidade: { azarao: 'underdog believer', tradicional: 'storied name', povo: 'hometown loyal', moderno: 'pure hype' },
+      identidade: { azarao: 'underdog believer', tradicional: 'storied name', povo: 'hometown loyal', moderno: 'pure style' },
       torcer: { dinastia: 'only titles matter', fiel: 'always there', espetaculo: 'here for the show', ascensao: 'chasing the first title' },
       tradicao: { ambiente: 'loud-stadium fan', camisa: 'trophy hunter', historia: 'real roots', ascensao: 'eyes on the future' },
     },

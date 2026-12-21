@@ -20,7 +20,7 @@
     },
     {
      "id": "capitao",
-     "emoji": "👑",
+     "emoji": "❤️",
      "reason": true
     }
    ]
@@ -172,7 +172,7 @@
    "options": [
     {
      "id": "camisa",
-     "emoji": "👕",
+     "emoji": "🏆",
      "reason": true
     },
     {
@@ -226,13 +226,13 @@
      "reason": true
     },
     {
-     "id": "tanto_faz",
-     "emoji": "🤷"
-    },
-    {
      "id": "fugir",
      "emoji": "🔎",
      "reason": true
+    },
+    {
+     "id": "tanto_faz",
+     "emoji": "🤷"
     }
    ]
   },

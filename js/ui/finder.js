@@ -53,7 +53,7 @@ export async function startFinder(ctx, game, slug = null) {
   const teamOf = (id) => ctx.league.teams.find((team) => team.id === id);
 
   // Options shuffle once per play, so position never steers the answer; colors keep their rainbow
-  // order and the fanbase question its scale, as the data declares.
+  // order and the fanbase question its poles with "either way" last, as the data declares.
   function dealOrder() {
     state.order = Object.fromEntries(
       data.questions.map((q) => [q.id, data.shuffle.includes(q.id) ? shuffle(q.options, Math.random) : q.options]),
