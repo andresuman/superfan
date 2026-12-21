@@ -181,7 +181,7 @@ export default {
           camisa: { text: 'Trophies on the shelf', reason: 'You value titles and trophies' },
           ascensao: { text: 'A team on the rise, a bright future', reason: 'You value a team on the rise' },
           historia: { text: 'A long history, real roots', reason: 'You value history and roots' },
-          ambiente: { text: 'A deafening home crowd', reason: 'You value stadium atmosphere' },
+          ambiente: { text: 'A deafening home crowd', reason: 'You value a deafening home crowd' },
         },
       },
       cidade: {
@@ -214,7 +214,7 @@ export default {
     },
     profiles: {
       jogador: { decisivo: 'the closer', defensor: 'the wall', cerebro: 'running the show', capitao: 'heart of the team' },
-      identidade: { azarao: 'underdog hunter', tradicional: 'storied name', povo: 'hometown loyal', moderno: 'pure hype' },
+      identidade: { azarao: 'underdog believer', tradicional: 'storied name', povo: 'hometown loyal', moderno: 'pure hype' },
       torcer: { dinastia: 'only titles matter', fiel: 'always there', espetaculo: 'here for the show', ascensao: 'chasing the first title' },
       tradicao: { ambiente: 'loud-stadium fan', camisa: 'trophy hunter', historia: 'real roots', ascensao: 'eyes on the future' },
     },
