@@ -61,7 +61,7 @@ export async function startFinder(ctx, game, slug = null) {
   }
 
   // The landing screen, in the challenge screens' shape: the mode's blue card with its one-line
-  // rule, then, for a challenge link, "Mine is" and the challenger's team where the score
+  // rule, then, for a challenge link, "My match" and the challenger's team where the score
   // would be: the logo straight on the light background, no white plate (the plate is only for
   // the result card, whose background is the team's own color). No prose:
   // the card says what it is. Coming from the home banner skips it (see the end of startFinder).
