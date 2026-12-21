@@ -282,10 +282,11 @@ export async function startFinder(ctx, game, slug = null) {
     };
     // Four groups with the same air between them, all inside the story-safe band (about
     // 250 px at the top for the poster's name, 250 at the bottom for reply and like):
-    // the mode's question, so a forwarded image still says what it is; the team's identity;
-    // why it fits; and the invitation with the signature.
-    fit(words().title, 84, display);
-    g.fillText(words().title, 540, 320);
+    // "My match", the sender introducing the team; the team's identity; why it fits; and the
+    // mode's question, now asked of whoever sees it, with the signature, so a forwarded image
+    // still says what it is and invites the viewer to play.
+    g.font = display(84);
+    g.fillText(words().mine, 540, 320);
     // Identity: logo on its white plate (some logos are the card's own color and would
     // vanish on it), name, the percent alone and large, the profile as a pill seal.
     g.beginPath();
@@ -341,10 +342,10 @@ export async function startFinder(ctx, game, slug = null) {
       fit(fanbase, 44, (size) => `600 ${size}px sans-serif`);
       g.fillText(fanbase, 540, 1372);
     }
-    // The invitation and the address back, in full white: at 85% the address fell below
+    // The invitation and the address in full white: at 85% the address fell below
     // readable contrast on the brightest team colors.
-    g.font = display(80);
-    g.fillText(words().yours, 540, 1508);
+    fit(words().title, 72, display);
+    g.fillText(words().title, 540, 1508);
     // The wordmark as on the site: SUPER, then FAN on the yellow sticker tag, tilted.
     g.font = display(64);
     const superWidth = g.measureText('SUPER').width;
