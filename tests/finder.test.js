@@ -70,14 +70,14 @@ for (const { id, fanbase, data, teams } of leagues) {
       // The color question keeps its rainbow (swatch) order.
       if (q.options.some((o) => o.swatch)) assert.ok(!data.shuffle.includes(q.id), `${q.id} must not shuffle`);
       // "Either way" is the way out: fixed last, its question never shuffles.
-      if (q.options.some((o) => o.id === 'tanto_faz')) {
-        assert.equal(q.options.at(-1).id, 'tanto_faz', `${q.id}: either way is last`);
+      if (q.options.some((o) => o.id === 'either')) {
+        assert.equal(q.options.at(-1).id, 'either', `${q.id}: either way is last`);
         assert.ok(!data.shuffle.includes(q.id), `${q.id} must not shuffle`);
       }
     }
     // Every other question shuffles, so position never steers the answer.
     for (const q of data.questions)
-      if (!q.options.some((o) => o.swatch || o.id === 'tanto_faz'))
+      if (!q.options.some((o) => o.swatch || o.id === 'either'))
         assert.ok(data.shuffle.includes(q.id), `${q.id} shuffles`);
   });
 
@@ -119,38 +119,31 @@ for (const { id, fanbase, data, teams } of leagues) {
   });
 }
 
-test('finder share text names the league, the team and the percent', () => {
-  const link = 'https://example.test/team/';
-  assert.equal(
-    finderText({ id: 'nfl' }, pt).share({ team: 'Baltimore Ravens', pct: 86, link }),
-    `Meu match na NFL: Baltimore Ravens, 86%! E o seu?\n${link}`,
-  );
-  assert.equal(
-    finderText({ id: 'nfl' }, en).share({ team: 'Baltimore Ravens', pct: 86, link }),
-    `My NFL match: Baltimore Ravens, 86%! And yours?\n${link}`,
-  );
-  assert.equal(
-    finderText({ id: 'mlb' }, pt).share({ team: 'Baltimore Orioles', pct: 86, link }),
-    `Meu match na MLB: Baltimore Orioles, 86%! E o seu?\n${link}`,
-  );
-  assert.equal(
-    finderText({ id: 'mlb' }, en).share({ team: 'Baltimore Orioles', pct: 86, link }),
-    `My MLB match: Baltimore Orioles, 86%! And yours?\n${link}`,
-  );
+test('finder share text names the team and the percent, never a league', () => {
+  for (const league of leagues) {
+    const team = { nfl: 'Baltimore Ravens', mlb: 'Baltimore Orioles' }[league.id];
+    for (const lang of [pt, en]) {
+      const sentence = finderText(league, lang).share({ team, pct: 86 });
+      assert.ok(sentence.includes(`${team}, 86%`), sentence);
+      assert.ok(!/\bNFL\b|\bMLB\b|Super Bowl|World Series/.test(sentence.replace(team, '')), sentence);
+    }
+  }
+  assert.equal(finderText({ id: 'nfl' }, pt).share({ team: 'Baltimore Ravens', pct: 86 }), 'Meu match no Superfan: Baltimore Ravens, 86%! E o seu?');
+  assert.equal(finderText({ id: 'mlb' }, en).share({ team: 'Baltimore Orioles', pct: 86 }), 'My Superfan match: Baltimore Orioles, 86%! And yours?');
 });
 
 // A full set of NFL answers, one per question, in the quiz's order.
 const nflAnswers = {
-  jogador: 'defensor',
-  identidade: 'azarao',
-  torcer: 'fiel',
-  cores: 'roxo',
-  estilo: 'truncado',
-  comida: 'frutos_do_mar',
-  tradicao: 'ambiente',
-  cidade: 'operaria',
-  popularidade: 'fugir',
-  musica: 'hiphop',
+  player: 'wall',
+  identity: 'underdog',
+  rooting: 'loyal',
+  colors: 'purple',
+  style: 'defense',
+  food: 'seafood',
+  values: 'crowd',
+  city: 'working',
+  popularity: 'hidden_gem',
+  music: 'hip_hop',
 };
 
 test('nfl finder: the underdog, defense-first, purple answers land on Baltimore', () => {
@@ -159,7 +152,7 @@ test('nfl finder: the underdog, defense-first, purple answers land on Baltimore'
   assert.equal(rows[0].team.id, 'bal');
   const reasons = topReasons(data, rows[0]);
   assert.equal(reasons.length, 3);
-  assert.ok(reasons.every((r) => r.points > 0 && r.question !== 'cores'));
+  assert.ok(reasons.every((r) => r.points > 0 && r.question !== 'colors'));
   for (let i = 1; i < reasons.length; i++) assert.ok(reasons[i - 1].points >= reasons[i].points);
   const profile = profileFor(data, rows[0]);
   const heaviest = Math.max(

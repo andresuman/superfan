@@ -14,113 +14,112 @@ export default {
   // A league's own names for a game: in the MLB, the two conferences are the leagues (AL and NL).
   leagues: {
     nfl: {
-      // The NFL's own finder words: its questions, profiles, share text and the
+      // The NFL's own finder words: its questions, profiles and the
       // fanbase nickname line (baseball has none, so the MLB block below omits it).
       finder: {
         fanbase: ({ nickname }) => `A torcida se chama ${nickname}`,
-        share: ({ team, pct, link }) => `Meu match na NFL: ${team}, ${pct}%! E o seu?\n${link}`,
         questions: {
-          jogador: {
+          player: {
             text: 'Quem você seria em campo?',
             options: {
-              decisivo: { text: 'Quem decide o jogo', reason: 'Você se vê como quem decide o jogo' },
-              defensor: { text: 'O paredão da defesa', reason: 'Você se vê como o paredão da defesa' },
-              cerebro: { text: 'O cérebro que organiza tudo', reason: 'Você se vê como o cérebro do time' },
-              capitao: { text: 'O coração do time', reason: 'Você se vê como o coração do time' },
+              closer: { text: 'Quem decide o jogo', reason: 'Você se vê como quem decide o jogo' },
+              wall: { text: 'O paredão da defesa', reason: 'Você se vê como o paredão da defesa' },
+              brain: { text: 'O cérebro que organiza tudo', reason: 'Você se vê como o cérebro do time' },
+              heart: { text: 'O coração do time', reason: 'Você se vê como o coração do time' },
             },
           },
-          identidade: {
+          identity: {
             text: 'Que tipo de time combina com você?',
             options: {
-              tradicional: { text: 'Tradicional, camisa pesada', reason: 'Você curte tradição e camisa pesada' },
-              povo: { text: 'Time da cidade, torcida que não abandona', reason: 'Você curte torcida local, que não abandona' },
-              moderno: { text: 'Moderno, cheio de estilo', reason: 'Você curte um time moderno, cheio de estilo' },
-              azarao: { text: 'Azarão simpático, torcida que acredita', reason: 'Você curte um azarão simpático' },
+              traditional: { text: 'Tradicional, camisa pesada', reason: 'Você curte tradição e camisa pesada' },
+              hometown: { text: 'Time da cidade, torcida que não abandona', reason: 'Você curte torcida local, que não abandona' },
+              modern: { text: 'Moderno, cheio de estilo', reason: 'Você curte um time moderno, cheio de estilo' },
+              underdog: { text: 'Azarão simpático, torcida que acredita', reason: 'Você curte um azarão simpático' },
             },
           },
-          torcer: {
+          rooting: {
             text: 'Como você gosta de torcer?',
             options: {
-              dinastia: { text: 'Ganhar sempre e se acostumar com títulos', reason: 'Você curte time acostumado a ganhar' },
-              ascensao: { text: 'Torcer pelo primeiro título', reason: 'Você quer ver o primeiro título chegar' },
-              fiel: { text: 'Sempre presente, ganhando ou perdendo', reason: 'Você está sempre presente, ganhando ou perdendo' },
-              espetaculo: { text: 'Show em campo, jogo bonito de ver', reason: 'Você quer show em campo' },
+              dynasty: { text: 'Ganhar sempre e se acostumar com títulos', reason: 'Você curte time acostumado a ganhar' },
+              first_title: { text: 'Torcer pelo primeiro título', reason: 'Você quer ver o primeiro título chegar' },
+              loyal: { text: 'Sempre presente, ganhando ou perdendo', reason: 'Você está sempre presente, ganhando ou perdendo' },
+              show: { text: 'Show em campo, jogo bonito de ver', reason: 'Você quer show em campo' },
             },
           },
-          cores: {
+          colors: {
             text: 'Que cor de camisa você vestiria?',
             options: {
-              vermelho: { text: 'Vermelho' },
-              laranja: { text: 'Laranja' },
-              amarelo: { text: 'Amarelo ou dourado' },
-              verde: { text: 'Verde' },
-              azul: { text: 'Azul' },
-              roxo: { text: 'Roxo' },
-              preto: { text: 'Preto' },
-              prata: { text: 'Prata' },
+              red: { text: 'Vermelho' },
+              orange: { text: 'Laranja' },
+              gold: { text: 'Amarelo ou dourado' },
+              green: { text: 'Verde' },
+              blue: { text: 'Azul' },
+              purple: { text: 'Roxo' },
+              black: { text: 'Preto' },
+              silver: { text: 'Prata' },
             },
           },
-          estilo: {
+          style: {
             text: 'Que jogo você gosta de ver?',
             options: {
-              ataque: { text: 'Muitos pontos, ataque voando', reason: 'Você curte ataque voando, muitos pontos' },
-              truncado: { text: 'Jogo pegado, defesa dominando', reason: 'Você curte defesa dominando' },
-              fisico: { text: 'Corrida com a bola, muita pancada', reason: 'Você curte corrida com a bola, muita pancada' },
-              equilibrado: { text: 'Jogo equilibrado, decidido no fim', reason: 'Você curte jogo decidido no fim' },
+              offense: { text: 'Muitos pontos, ataque voando', reason: 'Você curte ataque voando, muitos pontos' },
+              defense: { text: 'Jogo pegado, defesa dominando', reason: 'Você curte defesa dominando' },
+              physical: { text: 'Corrida com a bola, muita pancada', reason: 'Você curte corrida com a bola, muita pancada' },
+              balanced: { text: 'Jogo equilibrado, decidido no fim', reason: 'Você curte jogo decidido no fim' },
             },
           },
-          comida: {
+          food: {
             text: 'O que tem no seu prato?',
             options: {
-              churrasco: { text: 'Churrasco, carne na brasa', reason: 'Churrasco é a sua cara' },
-              frutos_do_mar: { text: 'Frutos do mar bem fresquinhos', reason: 'Frutos do mar são a sua cara' },
+              barbecue: { text: 'Churrasco, carne na brasa', reason: 'Churrasco é a sua cara' },
+              seafood: { text: 'Frutos do mar bem fresquinhos', reason: 'Frutos do mar são a sua cara' },
               pizza: { text: 'Pizza, massa e queijo', reason: 'Pizza é a sua cara' },
-              apimentada: { text: 'Comida apimentada, cheia de tempero', reason: 'Comida apimentada é a sua cara' },
-              lanche: { text: 'Hambúrguer caprichado, bem servido', reason: 'Hambúrguer caprichado é a sua cara' },
+              spicy: { text: 'Comida apimentada, cheia de tempero', reason: 'Comida apimentada é a sua cara' },
+              burger: { text: 'Hambúrguer caprichado, bem servido', reason: 'Hambúrguer caprichado é a sua cara' },
             },
           },
-          tradicao: {
+          values: {
             text: 'O que pesa mais pra você?',
             options: {
-              camisa: { text: 'Títulos na prateleira, coleção de troféus', reason: 'Você curte títulos e troféus' },
-              ascensao: { text: 'Time subindo, futuro promissor', reason: 'Você curte um time subindo' },
-              historia: { text: 'História longa, raiz de verdade', reason: 'Você curte história e raiz' },
-              ambiente: { text: 'Caldeirão, torcida que empurra', reason: 'Você curte um caldeirão que empurra' },
+              trophies: { text: 'Títulos na prateleira, coleção de troféus', reason: 'Você curte títulos e troféus' },
+              rising: { text: 'Time subindo, futuro promissor', reason: 'Você curte um time subindo' },
+              history: { text: 'História longa, raiz de verdade', reason: 'Você curte história e raiz' },
+              crowd: { text: 'Caldeirão, torcida que empurra', reason: 'Você curte um caldeirão que empurra' },
             },
           },
-          cidade: {
+          city: {
             text: 'Que cidade combina com você?',
             options: {
-              grande: { text: 'Cidade grande e famosa', reason: 'Você curte cidade grande e famosa' },
-              operaria: { text: 'Cidade trabalhadora, apaixonada por esporte', reason: 'Você curte cidade trabalhadora, apaixonada por esporte' },
-              praia: { text: 'Cidade de praia, sol e calor', reason: 'Você curte cidade de praia, sol e calor' },
-              frio: { text: 'Cidade fria, com neve e tradição', reason: 'Você curte cidade fria, com neve e tradição' },
+              big: { text: 'Cidade grande e famosa', reason: 'Você curte cidade grande e famosa' },
+              working: { text: 'Cidade trabalhadora, apaixonada por esporte', reason: 'Você curte cidade trabalhadora, apaixonada por esporte' },
+              beach: { text: 'Cidade de praia, sol e calor', reason: 'Você curte cidade de praia, sol e calor' },
+              cold: { text: 'Cidade fria, com neve e tradição', reason: 'Você curte cidade fria, com neve e tradição' },
             },
           },
-          popularidade: {
+          popularity: {
             text: 'Time popular ou pouco conhecido?',
             options: {
               popular: { text: 'Popular, fácil de acompanhar', reason: 'Você curte time popular, fácil de acompanhar' },
-              tanto_faz: { text: 'Pra mim, tanto faz' },
-              fugir: { text: 'Um time pouco conhecido, torcida unida', reason: 'Você curte um time pouco conhecido' },
+              either: { text: 'Pra mim, tanto faz' },
+              hidden_gem: { text: 'Um time pouco conhecido, torcida unida', reason: 'Você curte um time pouco conhecido' },
             },
           },
-          musica: {
+          music: {
             text: 'O que toca no seu fone?',
             options: {
               country: { text: 'Country, violão e estrada', reason: 'Seu som é country, violão e estrada' },
               jazz: { text: 'Jazz, blues e soul, som com história', reason: 'Seu som é jazz, blues e soul' },
               rock: { text: 'Rock, guitarra e atitude', reason: 'Seu som é rock, guitarra e atitude' },
-              hiphop: { text: 'Hip hop e trap, som da rua', reason: 'Seu som é hip hop e trap, som da rua' },
+              hip_hop: { text: 'Hip hop e trap, som da rua', reason: 'Seu som é hip hop e trap, som da rua' },
               pop: { text: 'Pop de showzão', reason: 'Seu som é pop de showzão' },
             },
           },
         },
         profiles: {
-          jogador: { decisivo: 'quem decide', defensor: 'paredão', cerebro: 'cérebro do time', capitao: 'coração do time' },
-          identidade: { azarao: 'fã do azarão', tradicional: 'fã de camisa pesada', povo: 'time da cidade', moderno: 'puro estilo' },
-          torcer: { dinastia: 'só título interessa', fiel: 'sempre presente', espetaculo: 'fã do show', ascensao: 'em busca do primeiro título' },
-          tradicao: { ambiente: 'fã de caldeirão', camisa: 'coleção de títulos', historia: 'raiz de verdade', ascensao: 'olho no futuro' },
+          player: { closer: 'quem decide', wall: 'paredão', brain: 'cérebro do time', heart: 'coração do time' },
+          identity: { underdog: 'fã do azarão', traditional: 'fã de camisa pesada', hometown: 'time da cidade', modern: 'puro estilo' },
+          rooting: { dynasty: 'só título interessa', loyal: 'sempre presente', show: 'fã do show', first_title: 'em busca do primeiro título' },
+          values: { crowd: 'fã de caldeirão', trophies: 'coleção de títulos', history: 'raiz de verdade', rising: 'olho no futuro' },
         },
       },
     },
@@ -128,112 +127,111 @@ export default {
       games: { conferences: 'Ligas' },
       gameTitles: { conferences: 'Desafio das Ligas' },
       conferences: { AL: 'Liga Americana', NL: 'Liga Nacional' },
-      // The MLB's own finder words: its questions, profiles and share text.
+      // The MLB's own finder words: its questions and profiles.
       // There is deliberately no `fanbase` string: baseball has no fanbase nickname line.
       finder: {
-        share: ({ team, pct, link }) => `Meu match na MLB: ${team}, ${pct}%! E o seu?\n${link}`,
         questions: {
-          jogador: {
+          player: {
             text: 'Quem você seria em campo?',
             options: {
-              arremessador: { text: 'Quem domina o arremesso', reason: 'Você se vê dominando o arremesso' },
-              home_run: { text: 'Quem manda a bola pra arquibancada', reason: 'Você se vê mandando a bola pra arquibancada' },
-              completo: { text: 'Quem faz tudo bem em campo', reason: 'Você se vê fazendo tudo bem em campo' },
-              coracao: { text: 'O coração do time', reason: 'Você se vê como o coração do time' },
+              ace: { text: 'Quem domina o arremesso', reason: 'Você se vê dominando o arremesso' },
+              slugger: { text: 'Quem manda a bola pra arquibancada', reason: 'Você se vê mandando a bola pra arquibancada' },
+              all_around: { text: 'Quem faz tudo bem em campo', reason: 'Você se vê fazendo tudo bem em campo' },
+              heart: { text: 'O coração do time', reason: 'Você se vê como o coração do time' },
             },
           },
-          identidade: {
+          identity: {
             text: 'Que tipo de time combina com você?',
             options: {
-              tradicional: { text: 'Tradicional, camisa pesada', reason: 'Você curte tradição e camisa pesada' },
-              moderno: { text: 'Moderno, cheio de estilo', reason: 'Você curte um time moderno, cheio de estilo' },
-              povo: { text: 'Time da cidade, torcida que não abandona', reason: 'Você curte time da cidade, torcida que não abandona' },
-              azarao: { text: 'Azarão simpático, torcida que acredita', reason: 'Você curte um azarão simpático' },
+              traditional: { text: 'Tradicional, camisa pesada', reason: 'Você curte tradição e camisa pesada' },
+              modern: { text: 'Moderno, cheio de estilo', reason: 'Você curte um time moderno, cheio de estilo' },
+              hometown: { text: 'Time da cidade, torcida que não abandona', reason: 'Você curte time da cidade, torcida que não abandona' },
+              underdog: { text: 'Azarão simpático, torcida que acredita', reason: 'Você curte um azarão simpático' },
             },
           },
-          torcer: {
+          rooting: {
             text: 'Como você gosta de torcer?',
             options: {
-              dinastia: { text: 'Ganhar sempre e se acostumar com títulos', reason: 'Você curte time acostumado a ganhar' },
-              primeiro_titulo: { text: 'Torcer pelo primeiro título', reason: 'Você quer ver o primeiro título chegar' },
-              fiel: { text: 'Sempre presente, ganhando ou perdendo', reason: 'Você está sempre presente, ganhando ou perdendo' },
-              espetaculo: { text: 'Show em campo, jogo bonito de ver', reason: 'Você quer show em campo, jogo bonito de ver' },
+              dynasty: { text: 'Ganhar sempre e se acostumar com títulos', reason: 'Você curte time acostumado a ganhar' },
+              first_title: { text: 'Torcer pelo primeiro título', reason: 'Você quer ver o primeiro título chegar' },
+              loyal: { text: 'Sempre presente, ganhando ou perdendo', reason: 'Você está sempre presente, ganhando ou perdendo' },
+              show: { text: 'Show em campo, jogo bonito de ver', reason: 'Você quer show em campo, jogo bonito de ver' },
             },
           },
-          cores: {
+          colors: {
             text: 'Que cor de camisa você vestiria?',
             options: {
-              vermelho: { text: 'Vermelho' },
-              laranja: { text: 'Laranja' },
-              amarelo: { text: 'Amarelo ou dourado' },
-              verde: { text: 'Verde' },
-              azul: { text: 'Azul' },
-              roxo: { text: 'Roxo' },
-              marrom: { text: 'Marrom' },
-              preto: { text: 'Preto' },
+              red: { text: 'Vermelho' },
+              orange: { text: 'Laranja' },
+              gold: { text: 'Amarelo ou dourado' },
+              green: { text: 'Verde' },
+              blue: { text: 'Azul' },
+              purple: { text: 'Roxo' },
+              brown: { text: 'Marrom' },
+              black: { text: 'Preto' },
             },
           },
-          estilo: {
+          style: {
             text: 'Que jogo você gosta de ver?',
             options: {
-              forca: { text: 'Força e home run', reason: 'Você curte força e home run' },
-              arremesso: { text: 'Arremesso dominante', reason: 'Você curte arremesso dominante' },
-              velocidade: { text: 'Velocidade e base roubada', reason: 'Você curte velocidade e base roubada' },
-              equilibrado: { text: 'Jogo equilibrado, decidido no fim', reason: 'Você curte jogo equilibrado, decidido no fim' },
+              power: { text: 'Força e home run', reason: 'Você curte força e home run' },
+              pitching: { text: 'Arremesso dominante', reason: 'Você curte arremesso dominante' },
+              speed: { text: 'Velocidade e base roubada', reason: 'Você curte velocidade e base roubada' },
+              balanced: { text: 'Jogo equilibrado, decidido no fim', reason: 'Você curte jogo equilibrado, decidido no fim' },
             },
           },
-          comida: {
+          food: {
             text: 'O que tem no seu prato?',
             options: {
-              churrasco: { text: 'Churrasco, carne na brasa', reason: 'Churrasco é a sua cara' },
-              frutos_do_mar: { text: 'Frutos do mar bem fresquinhos', reason: 'Frutos do mar são a sua cara' },
+              barbecue: { text: 'Churrasco, carne na brasa', reason: 'Churrasco é a sua cara' },
+              seafood: { text: 'Frutos do mar bem fresquinhos', reason: 'Frutos do mar são a sua cara' },
               pizza: { text: 'Pizza, massa e queijo', reason: 'Pizza é a sua cara' },
-              apimentada: { text: 'Comida apimentada, cheia de tempero', reason: 'Comida apimentada é a sua cara' },
-              hamburguer: { text: 'Hambúrguer caprichado, bem servido', reason: 'Hambúrguer caprichado é a sua cara' },
+              spicy: { text: 'Comida apimentada, cheia de tempero', reason: 'Comida apimentada é a sua cara' },
+              burger: { text: 'Hambúrguer caprichado, bem servido', reason: 'Hambúrguer caprichado é a sua cara' },
             },
           },
-          tradicao: {
+          values: {
             text: 'O que pesa mais pra você?',
             options: {
-              titulos: { text: 'Títulos na prateleira', reason: 'Você curte títulos na prateleira' },
-              historia: { text: 'História longa, raiz de verdade', reason: 'Você curte história longa, raiz de verdade' },
-              ambiente: { text: 'Estádio cheio, torcida que empurra', reason: 'Você curte estádio cheio, torcida que empurra' },
-              ascensao: { text: 'Time subindo, futuro promissor', reason: 'Você curte time subindo, futuro promissor' },
+              trophies: { text: 'Títulos na prateleira', reason: 'Você curte títulos na prateleira' },
+              history: { text: 'História longa, raiz de verdade', reason: 'Você curte história longa, raiz de verdade' },
+              crowd: { text: 'Estádio cheio, torcida que empurra', reason: 'Você curte estádio cheio, torcida que empurra' },
+              rising: { text: 'Time subindo, futuro promissor', reason: 'Você curte time subindo, futuro promissor' },
             },
           },
-          cidade: {
+          city: {
             text: 'Que cidade combina com você?',
             options: {
-              grande: { text: 'Cidade grande e famosa', reason: 'Você curte cidade grande e famosa' },
-              trabalhadora: { text: 'Cidade trabalhadora, apaixonada por esporte', reason: 'Você curte cidade trabalhadora, apaixonada por esporte' },
-              praia: { text: 'Cidade de praia, sol e calor', reason: 'Você curte cidade de praia, sol e calor' },
-              fria: { text: 'Cidade fria, com neve e tradição', reason: 'Você curte cidade fria, com neve e tradição' },
+              big: { text: 'Cidade grande e famosa', reason: 'Você curte cidade grande e famosa' },
+              working: { text: 'Cidade trabalhadora, apaixonada por esporte', reason: 'Você curte cidade trabalhadora, apaixonada por esporte' },
+              beach: { text: 'Cidade de praia, sol e calor', reason: 'Você curte cidade de praia, sol e calor' },
+              cold: { text: 'Cidade fria, com neve e tradição', reason: 'Você curte cidade fria, com neve e tradição' },
             },
           },
-          popularidade: {
+          popularity: {
             text: 'Time popular ou pouco conhecido?',
             options: {
               popular: { text: 'Popular, fácil de acompanhar', reason: 'Você curte time popular, fácil de acompanhar' },
-              pouco_conhecido: { text: 'Um time pouco conhecido, torcida unida', reason: 'Você curte um time pouco conhecido, de torcida unida' },
-              tanto_faz: { text: 'Pra mim, tanto faz' },
+              hidden_gem: { text: 'Um time pouco conhecido, torcida unida', reason: 'Você curte um time pouco conhecido, de torcida unida' },
+              either: { text: 'Pra mim, tanto faz' },
             },
           },
-          musica: {
+          music: {
             text: 'O que toca no seu fone?',
             options: {
               country: { text: 'Country, violão e estrada', reason: 'Country é a sua cara' },
               jazz: { text: 'Jazz, blues e soul, som com história', reason: 'Jazz, blues e soul são a sua cara' },
               rock: { text: 'Rock, guitarra e atitude', reason: 'Rock é a sua cara' },
-              hiphop: { text: 'Hip hop e trap, som da rua', reason: 'Hip hop e trap são a sua cara' },
+              hip_hop: { text: 'Hip hop e trap, som da rua', reason: 'Hip hop e trap são a sua cara' },
               pop: { text: 'Pop de showzão', reason: 'Seu som é pop de showzão' },
             },
           },
         },
         profiles: {
-          jogador: { arremessador: 'domina o arremesso', home_run: 'manda a bola pra arquibancada', completo: 'faz tudo bem em campo', coracao: 'coração do time' },
-          identidade: { tradicional: 'camisa pesada', moderno: 'puro estilo', povo: 'time da cidade', azarao: 'acredita no azarão' },
-          torcer: { dinastia: 'gosta de ganhar sempre', primeiro_titulo: 'em busca do primeiro título', fiel: 'sempre presente', espetaculo: 'show em campo' },
-          tradicao: { titulos: 'coleção de títulos', historia: 'raiz de verdade', ambiente: 'torcida que empurra', ascensao: 'olho no futuro' },
+          player: { ace: 'domina o arremesso', slugger: 'manda a bola pra arquibancada', all_around: 'faz tudo bem em campo', heart: 'coração do time' },
+          identity: { traditional: 'camisa pesada', modern: 'puro estilo', hometown: 'time da cidade', underdog: 'acredita no azarão' },
+          rooting: { dynasty: 'gosta de ganhar sempre', first_title: 'em busca do primeiro título', loyal: 'sempre presente', show: 'show em campo' },
+          values: { trophies: 'coleção de títulos', history: 'raiz de verdade', crowd: 'torcida que empurra', rising: 'olho no futuro' },
         },
       },
     },
@@ -323,8 +321,8 @@ export default {
     tieLostPerfect: ({ title, score, time, friendTime }) => `Gabaritei o ${title} do Superfan: ${score} 🥇 em ${time}, mas seus ${friendTime} foram mais rápidos. Revanche?`,
   },
   // Who should you root for?: a personality quiz, not a knowledge game. Only the words every
-  // league shares live here; each league's questions, options, reasons, profiles and share
-  // text are under leagues.<league>.finder above, and its scoring matrix is league data
+  // league shares live here (the share text among them); each league's questions, options,
+  // reasons and profiles are under leagues.<league>.finder above, and its scoring matrix is league data
   // (leagues/<league>/finder.json). See finderText in js/i18n.js.
   finder: {
     title: 'Para quem torcer?',
@@ -335,6 +333,7 @@ export default {
     suspense: 'Combina com você…',
     alsoFit: 'Também combinam com você',
     shareBtn: 'Compartilhar',
+    share: ({ team, pct }) => `Meu match no Superfan: ${team}, ${pct}%! E o seu?`,
     whyMatch: 'Por que esse match?',
     fit: { strong: 'Combinou muito', some: 'Combinou um pouco', none: 'Não combinou' },
   },

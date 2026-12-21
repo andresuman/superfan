@@ -312,7 +312,7 @@ h1:focus { outline: none; }
 .dare-card { width: 100%; background: var(--game); color: #fff; border-radius: var(--radius); padding: 1.1rem 1rem 1.2rem; margin-bottom: 1.4rem; }
 .dare-icon { font-size: 2.5rem; }
 .dare-game { font-family: var(--display); font-size: 2.1rem; line-height: 1; margin-top: 0.3rem; }
-.dare-rule { margin-top: 0.4rem; }
+.dare-rule { margin-top: 0.4rem; text-wrap: balance; }
 .kicker { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.8rem; color: var(--muted); }
 .num { display: flex; align-items: baseline; justify-content: center; font-family: var(--display); font-weight: 700; font-size: 4rem; line-height: 1; margin-top: 0.2rem; white-space: nowrap; }
 .num-medal { font-size: 0.45em; margin-right: 0.1em; }
@@ -368,8 +368,8 @@ h1:focus { outline: none; }
 .finder-fill { display: block; height: 100%; background: var(--game); transform-origin: left; transition: transform 250ms; }
 .finder-count { font-family: var(--display); font-weight: 700; font-size: 1.4rem; font-variant-numeric: tabular-nums; min-width: 2.6em; text-align: right; }
 .finder-question { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 1.25rem; padding: 1rem 0; }
-.finder-question.enter { animation: slide 200ms both; }
-.finder-question.enter-back { animation: slide-back 200ms both; }
+.finder-question.enter { animation: slide 200ms backwards; }
+.finder-question.enter-back { animation: slide-back 200ms backwards; }
 @keyframes slide-back { from { opacity: 0; transform: translateX(-1.5rem); } }
 .finder-ask { font-family: var(--display); font-weight: 700; font-size: clamp(1.9rem, 8vw, 2.6rem); line-height: 1.05; text-align: center; text-wrap: balance; }
 .finder-options { display: grid; gap: 0.6rem; }

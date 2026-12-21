@@ -111,11 +111,13 @@ export async function startFinder(ctx, game, slug = null) {
   function optionHtml(question, option) {
     const label = words().questions[question.id].options[option.id].text;
     // Going back re-shows the saved answer marked, so reviewing never relies on memory.
-    const chosen = state.answers[question.id] === option.id ? ' chosen' : '';
+    const isChosen = state.answers[question.id] === option.id;
+    const chosen = isChosen ? ' chosen' : '';
+    const pressed = `aria-pressed="${isChosen}"`;
     if (option.swatch)
-      return `<button type="button" class="finder-option swatch${chosen}" data-option="${option.id}">
+      return `<button type="button" class="finder-option swatch${chosen}" ${pressed} data-option="${option.id}">
         <span class="finder-chip" style="background:${option.swatch}"></span>${esc(label)}</button>`;
-    return `<button type="button" class="finder-option${chosen}" data-option="${option.id}">
+    return `<button type="button" class="finder-option${chosen}" ${pressed} data-option="${option.id}">
       <span class="finder-emoji" aria-hidden="true">${option.emoji ?? ''}</span>${esc(label)}</button>`;
   }
 
@@ -152,6 +154,7 @@ export async function startFinder(ctx, game, slug = null) {
     const option = question.options.find((o) => o.id === button.dataset.option);
     state.answers[question.id] = option.id;
     button.classList.add('chosen', 'picked');
+    button.setAttribute('aria-pressed', 'true');
     const next = state.at + 1;
     setTimeout(
       () => (next < data.questions.length ? showQuestion(next) : showSuspense()),
@@ -344,7 +347,8 @@ export async function startFinder(ctx, game, slug = null) {
 
   async function shareResult(result) {
     const link = resultLink(result.team.id);
-    const text = words().share({ team: fullName(result.team), pct: result.pct, link });
+    // Like the challenges: the league's emoji, the sentence, then the link on its own line.
+    const text = `${ctx.league.emoji} ${words().share({ team: fullName(result.team), pct: result.pct })}\n${link}`;
     try {
       const blob = await cardImage(result);
       const file = blob && new File([blob], 'superfan.png', { type: 'image/png' });
