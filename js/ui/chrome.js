@@ -54,8 +54,8 @@ function openAbout(event) {
   const panel = document.createElement('div');
   panel.className = 'about';
   panel.innerHTML = `
-    <div class="about-card" role="dialog" aria-modal="true" aria-label="${esc(t().about)}">
-      <h2 class="about-title">${esc(t().aboutTitle)}</h2>
+    <div class="about-card" role="dialog" aria-modal="true" aria-labelledby="about-title">
+      <h2 class="about-title" id="about-title">${esc(t().aboutTitle)}</h2>
       ${t().aboutText.map((p, i, all) => `<p${i === all.length - 1 ? ' class="credits"' : ''}>${withMail(esc(p))}</p>`).join('')}
       <p>${esc(t().madeBy)}</p>
       <div class="social">${social('social-link', true)}</div>

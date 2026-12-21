@@ -134,7 +134,7 @@ export async function startFinder(ctx, game, slug = null) {
         ${teamLogo(ctx, sender, 'finder-dare-logo')}
         <p class="finder-dare-team">${esc(fullName(sender))}</p>
         <p class="dare-title">${esc(words().yours)}</p>` : ''}
-        <button type="button" class="btn primary start" data-act="start">${esc(t().accept)}</button>
+        <button type="button" class="btn primary start" data-act="start">${esc(words().find)}</button>
         <a class="link" href="${ctx.urlFor(ctx.league.id)}" data-nav>${esc(t().allGames)}</a>
       </div>`, true);
     ctx.app.querySelector('[data-act="start"]').addEventListener('click', () => showQuestion(0));

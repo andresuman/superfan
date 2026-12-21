@@ -1,8 +1,8 @@
 export default {
   // What depends on the league's sport (league.json "sport").
   sports: {
-    football: { name: 'Football', homeTitle: 'Superfan · Pick your football challenge', headline: 'Football' },
-    baseball: { name: 'Baseball', homeTitle: 'Superfan · Pick your baseball challenge', headline: 'Baseball' },
+    football: { name: 'Football', homeTitle: 'Superfan · Football quiz', headline: 'Football' },
+    baseball: { name: 'Baseball', homeTitle: 'Superfan · Baseball quiz', headline: 'Baseball' },
   },
   // The start page, where the player picks a sport.
   picker: { homeTitle: 'Superfan · Pick your sport', headline: 'Pick your sport', others: 'Sports' },
@@ -19,7 +19,7 @@ export default {
           player: {
             text: 'Who would you be on the field?',
             options: {
-              closer: { text: 'The closer' },
+              closer: { text: 'The clutch player' },
               wall: { text: 'The wall on defense' },
               brain: { text: 'The brain running it all' },
               heart: { text: 'The heart of the team' },
@@ -37,7 +37,7 @@ export default {
           rooting: {
             text: 'How do you like to root for a team?',
             options: {
-              dynasty: { text: 'Winning all the time, getting used to titles' },
+              dynasty: { text: 'Winning all the time, titles every year' },
               first_title: { text: 'Rooting for the first title' },
               loyal: { text: 'Always there, win or lose' },
               show: { text: 'A show on the field, fun to watch' },
@@ -61,7 +61,7 @@ export default {
             text: 'What kind of game do you like to watch?',
             options: {
               offense: { text: 'Lots of points, high-flying offense' },
-              defense: { text: 'A tight game, defense dominating' },
+              defense: { text: 'A tight game, defense in control' },
               physical: { text: 'A strong running game and big hits' },
               balanced: { text: 'A balanced game, decided at the end' },
             },
@@ -71,7 +71,7 @@ export default {
             options: {
               barbecue: { text: 'Barbecue, meat on the grill' },
               seafood: { text: 'Seafood, nice and fresh' },
-              pizza: { text: 'Pizza, dough and cheese' },
+              pizza: { text: 'Pizza, deep dish or thin crust' },
               spicy: { text: 'Spicy food, full of flavor' },
               sandwich: { text: 'A loaded sandwich, done right' },
             },
@@ -109,14 +109,14 @@ export default {
               country: { text: 'Country, guitar and the open road' },
               jazz: { text: 'Jazz, blues and soul, music with history' },
               rock: { text: 'Rock, guitar and attitude' },
-              hip_hop: { text: 'Hip hop and trap, the sound of the street' },
+              hip_hop: { text: 'Hip hop and trap, the sound of the streets' },
               pop: { text: 'Pop, with a big-show feel' },
             },
           },
         },
         profiles: {
-          player: { closer: 'the closer', wall: 'the wall', brain: 'running the show', heart: 'heart of the team' },
-          identity: { underdog: 'underdog believer', traditional: 'storied name', hometown: 'hometown fan', modern: 'pure style' },
+          player: { closer: 'clutch player', wall: 'the wall', brain: 'running the show', heart: 'heart of the team' },
+          identity: { underdog: 'underdog believer', traditional: 'all about tradition', hometown: 'hometown fan', modern: 'pure style' },
           rooting: { dynasty: 'only titles matter', loyal: 'always there', show: 'here for the show', first_title: 'chasing a first title', crowd: 'loud-stadium fan' },
         },
       },
@@ -135,7 +135,7 @@ export default {
             text: 'Who would you be on the field?',
             options: {
               ace: { text: 'The one who dominates on the mound' },
-              slugger: { text: 'The one who sends it into the stands' },
+              slugger: { text: 'The one who hits it out of the park' },
               all_around: { text: 'The one who does it all on the field' },
               heart: { text: 'The heart of the team' },
             },
@@ -152,7 +152,7 @@ export default {
           rooting: {
             text: 'How do you like to root for a team?',
             options: {
-              dynasty: { text: 'Winning all the time, getting used to titles' },
+              dynasty: { text: 'Winning all the time, titles every year' },
               first_title: { text: 'Rooting for the first title' },
               loyal: { text: 'Always there, win or lose' },
               show: { text: 'A show on the field, fun to watch' },
@@ -185,7 +185,7 @@ export default {
             options: {
               barbecue: { text: 'Barbecue, meat on the grill' },
               seafood: { text: 'Seafood, nice and fresh' },
-              pizza: { text: 'Pizza, dough and cheese' },
+              pizza: { text: 'Pizza, deep dish or thin crust' },
               spicy: { text: 'Spicy food, full of flavor' },
               burger: { text: 'A loaded burger, done right' },
             },
@@ -222,14 +222,14 @@ export default {
               country: { text: 'Country, guitar and the open road' },
               jazz: { text: 'Jazz, blues and soul, music with history' },
               rock: { text: 'Rock, guitar and attitude' },
-              hip_hop: { text: 'Hip hop and trap, the sound of the street' },
+              hip_hop: { text: 'Hip hop and trap, the sound of the streets' },
               pop: { text: 'Pop, with a big-show feel' },
             },
           },
         },
         profiles: {
           player: { ace: 'pitching fan', slugger: 'home run fan', all_around: 'does it all', heart: 'heart of the team' },
-          identity: { traditional: 'storied name', modern: 'pure style', hometown: 'hometown fan', underdog: 'underdog believer' },
+          identity: { traditional: 'all about tradition', modern: 'pure style', hometown: 'hometown fan', underdog: 'underdog believer' },
           rooting: { dynasty: 'only titles matter', first_title: 'chasing a first title', loyal: 'always there', show: 'here for the show' },
           values: { trophies: 'titles on the shelf', history: 'old-school fan', crowd: 'loves a packed park', rising: 'eyes on the future' },
         },
@@ -315,8 +315,8 @@ export default {
     tieWon: ({ title, friend }) => `Tied your ${friend} in the ${title} on Superfan and won on time. Your turn!`,
     tieLost: ({ title, friend }) => `Tied your ${friend} in the ${title} on Superfan but lost on time. Rematch?`,
     // Both perfect: the race was on time, so both times show. friendTime: the friend's time.
-    tieWonPerfect: ({ title, score, time, friendTime }) => `Perfect ${score} 🥇 in the ${title} on Superfan in ${time}, faster than your ${friendTime}. Your turn!`,
-    tieLostPerfect: ({ title, score, time, friendTime }) => `Perfect ${score} 🥇 in the ${title} on Superfan in ${time}, but your ${friendTime} was faster. Rematch?`,
+    tieWonPerfect: ({ title, score, time, friendTime }) => `Perfect score in the ${title} on Superfan: ${score} 🥇 in ${time}, faster than your ${friendTime}. Your turn!`,
+    tieLostPerfect: ({ title, score, time, friendTime }) => `Perfect score in the ${title} on Superfan: ${score} 🥇 in ${time}, but your ${friendTime} was faster. Rematch?`,
   },
   // Which team fits you?: an affinity quiz of personality and taste, not a knowledge game. Only the words every
   // league shares live here (the share text among them); each league's questions, options and
@@ -348,7 +348,7 @@ export default {
   aboutText: [
     'Superfan is a free, educational fan project. It is not affiliated with, endorsed by or sponsored by the NFL, MLB or any team. Team names and logos are trademarks of their respective owners.',
     'For removal requests, contact andresuman@gmail.com.',
-    'Visits are counted anonymously, without cookies. Your best scores stay on this device.',
+    'Visits are counted anonymously, without cookies. Your best scores and matches stay on this device.',
     'Icons: Phosphor Icons (MIT). Font: Barlow Condensed (SIL Open Font License).',
   ],
 };
