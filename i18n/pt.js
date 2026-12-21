@@ -210,10 +210,10 @@ export default {
             },
           },
           popularity: {
-            text: 'Time popular ou pouco conhecido?',
+            text: 'Time popular ou menos badalado?',
             options: {
-              popular: { text: 'Popular, fácil de acompanhar' },
-              hidden_gem: { text: 'Um time pouco conhecido, torcida unida' },
+              popular: { text: 'Popular, muita gente torcendo junto' },
+              hidden_gem: { text: 'Menos badalado, torcida unida' },
               either: { text: 'Pra mim, tanto faz' },
             },
           },
