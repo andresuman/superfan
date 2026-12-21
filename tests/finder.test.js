@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { rankTeams, matchPercent, topReasons, profileFor, weightOf, weightsFor, finderHash, parseFinderHash } from '../js/engine/finder.js';
+import { rankTeams, matchPercent, topReasons, profileFor, weightOf, weightsFor } from '../js/engine/finder.js';
 import { findGame } from '../js/engine/games.js';
 import en from '../i18n/en.js';
 import pt from '../i18n/pt.js';
@@ -269,14 +269,4 @@ test('finder: fit speaks in words, heaviest first', () => {
   const weights = weightsFor(winner);
   assert.equal(weights.length, 10);
   for (let i = 1; i < weights.length; i++) assert.ok(weights[i - 1].points >= weights[i].points);
-});
-
-test('finder: the challenge hash names a team, anything else is ignored', () => {
-  for (const { teams } of leagues) {
-    const teamIds = teams.map((t) => t.id);
-    assert.equal(parseFinderHash(finderHash(teamIds[0]), teamIds), teamIds[0]);
-    assert.equal(parseFinderHash('#t=xxx', teamIds), null);
-    assert.equal(parseFinderHash('#c=19.58.k9f2', teamIds), null);
-    assert.equal(parseFinderHash('', teamIds), null);
-  }
 });

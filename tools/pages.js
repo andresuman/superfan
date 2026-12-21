@@ -45,7 +45,6 @@ const ASKS = {
   conferences: { en: () => 'sort the teams into their divisions', pt: () => 'monte as divisões com os times' },
   divisions: { en: (n) => `name the division of each of the ${n} teams`, pt: () => 'acerte a divisão de cada time' },
   draft: { en: (n) => `name the team that drafted each of ${n} famous players`, pt: () => 'acerte quem draftou cada craque' },
-  'find-your-team': { en: () => 'answer ten questions and find the team that fits you', pt: () => 'responda dez perguntas e descubra o time com a sua cara' },
 };
 
 // A league's own wording for what a game asks (baseball says "ballpark").
