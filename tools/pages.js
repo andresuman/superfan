@@ -68,9 +68,9 @@ function copyFor(league, sport, previewId, n) {
       description: `${words.enA}: ${list(en, 'and')}. Get all ${n} right. · ${words.ptLong ?? words.pt}: ${list(pt, 'e')}. Acerte os ${n}.`,
     };
   }
-  // The finder preview carries its subtitle with the league named, since it travels alone.
+  // The finder preview carries its subtitle, since it travels alone.
   const description = previewId === 'find-your-team'
-    ? `Ten questions, one ${league.toUpperCase()} team to call your own. · Dez perguntas, um time da ${league.toUpperCase()} pra chamar de seu.`
+    ? `Ten questions, one team to call your own. · Dez perguntas, um time pra chamar de seu.`
     : `${words.en}: ${(LEAGUE_ASKS[league]?.[previewId] ?? ASKS[previewId]).en(n)}. · ${words.ptLong ?? words.pt}: ${ASKS[previewId].pt}.`;
   return {
     title: `${named(enStrings, league, 'gameTitles', previewId)} · ${named(ptStrings, league, 'gameTitles', previewId)}`,
@@ -85,7 +85,7 @@ function finderCopy(league, team) {
   const name = `${team.location} ${team.name}`;
   return {
     title: `${enStrings.finder.title} ${name} · ${ptStrings.finder.title}`,
-    description: `Ten questions, one ${league.toUpperCase()} team to call your own. This challenger landed on the ${name} (${nickname}). · Dez perguntas, um time da ${league.toUpperCase()} pra chamar de seu. O time do seu desafiante é o ${name} (${nickname}). E o seu?`,
+    description: `Ten questions, one team to call your own. This challenger landed on the ${name} (${nickname}). · Dez perguntas, um time pra chamar de seu. O time do seu desafiante é o ${name} (${nickname}). E o seu?`,
   };
 }
 
