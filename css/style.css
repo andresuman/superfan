@@ -346,9 +346,8 @@ h1:focus { outline: none; }
 }
 .finder-banner:active { transform: scale(0.98); }
 .finder-banner-text { position: relative; display: flex; flex-direction: column; margin-right: auto; }
-/* The mode's compass as a ghost, like the tiles' background icons. */
-.finder-banner-bg { position: absolute; right: 1.6rem; top: 50%; font-size: 4.5rem; opacity: 0.2; transform: translateY(-50%) rotate(-12deg); }
-.finder-banner .icon:last-child { position: relative; }
+/* The mode's pennant as a ghost, like the tiles' background icons. */
+.finder-banner-bg { position: absolute; right: 0.8rem; top: 50%; font-size: 5rem; opacity: 0.2; transform: translateY(-50%) rotate(-12deg); }
 .finder-banner-text strong { font-family: var(--display); font-weight: 700; font-size: 1.6rem; line-height: 1; }
 .finder-banner-text small { font-size: 0.9rem; opacity: 0.9; }
 .finder { transition: background 400ms; }
