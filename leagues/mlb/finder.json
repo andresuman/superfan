@@ -328,11 +328,12 @@
           "spicy": 3
         },
         "values": {
-          "rising": 3
+          "rising": 1.5,
+          "trophies": 1
         },
         "city": {
           "big": 1,
-          "beach": 2
+          "beach": 1
         },
         "popularity": {
           "hidden_gem": 1.5
@@ -352,18 +353,18 @@
         },
         "identity": {
           "traditional": 1.5,
-          "underdog": 2
+          "underdog": 3
         },
         "rooting": {
-          "loyal": 3
+          "loyal": 2
         },
         "colors": {
-          "gold": 3,
-          "green": 3
+          "gold": 2,
+          "green": 2
         },
         "style": {
-          "pitching": 0.5,
-          "speed": 1,
+          "pitching": 1.5,
+          "speed": 2,
           "balanced": 1
         },
         "values": {
@@ -371,11 +372,9 @@
           "history": 2,
           "rising": 1
         },
-        "city": {
-          "beach": 2
-        },
+        "city": {},
         "popularity": {
-          "hidden_gem": 1.5
+          "hidden_gem": 2
         },
         "music": {
           "rock": 1,
@@ -388,7 +387,7 @@
       "color": "#13274F",
       "points": {
         "player": {
-          "ace": 1.5,
+          "ace": 2,
           "slugger": 2
         },
         "identity": {
@@ -396,7 +395,8 @@
           "hometown": 1.5
         },
         "rooting": {
-          "show": 2
+          "show": 1,
+          "dynasty": 1.5
         },
         "colors": {
           "red": 0.5,
@@ -412,7 +412,7 @@
         },
         "values": {
           "trophies": 1.5,
-          "history": 1,
+          "history": 2,
           "crowd": 2
         },
         "city": {
@@ -424,7 +424,7 @@
         },
         "music": {
           "country": 1.5,
-          "hip_hop": 1.5
+          "hip_hop": 2
         }
       }
     },
@@ -444,7 +444,7 @@
           "show": 1
         },
         "colors": {
-          "orange": 3,
+          "orange": 2,
           "black": 1.5
         },
         "style": {
@@ -458,7 +458,7 @@
           "trophies": 1,
           "history": 0.5,
           "crowd": 0.5,
-          "rising": 2
+          "rising": 1.5
         },
         "city": {
           "working": 2,
@@ -489,7 +489,7 @@
           "loyal": 2
         },
         "colors": {
-          "red": 3,
+          "red": 2,
           "green": 1
         },
         "style": {
@@ -531,7 +531,7 @@
           "loyal": 3
         },
         "colors": {
-          "blue": 3
+          "blue": 2
         },
         "style": {
           "balanced": 2
@@ -548,7 +548,7 @@
           "cold": 1.5
         },
         "popularity": {
-          "popular": 1
+          "popular": 1.5
         },
         "music": {
           "jazz": 1.5,
@@ -568,11 +568,10 @@
           "hometown": 3
         },
         "rooting": {
-          "first_title": 1.5,
           "loyal": 2
         },
         "colors": {
-          "red": 3
+          "red": 2
         },
         "style": {
           "power": 2
@@ -583,8 +582,9 @@
         },
         "values": {
           "trophies": 1.5,
-          "history": 2,
-          "rising": 1
+          "history": 3,
+          "rising": 1,
+          "crowd": 1
         },
         "city": {
           "working": 2
@@ -603,7 +603,7 @@
       "points": {
         "player": {
           "ace": 2,
-          "all_around": 2,
+          "all_around": 1,
           "heart": 0.5
         },
         "identity": {
@@ -629,7 +629,7 @@
         "values": {
           "history": 1,
           "crowd": 1.5,
-          "rising": 2
+          "rising": 1
         },
         "city": {
           "working": 3
@@ -658,7 +658,7 @@
           "show": 1.5
         },
         "colors": {
-          "purple": 3,
+          "purple": 2,
           "black": 0.5
         },
         "style": {
@@ -694,14 +694,14 @@
         },
         "identity": {
           "traditional": 1,
-          "hometown": 2,
+          "hometown": 3,
           "underdog": 1.5
         },
         "rooting": {
           "loyal": 1.5
         },
         "colors": {
-          "black": 3
+          "black": 2
         },
         "style": {
           "power": 1,
@@ -722,7 +722,7 @@
           "working": 3
         },
         "music": {
-          "jazz": 0.5,
+          "jazz": 2,
           "hip_hop": 1.5
         }
       }
@@ -731,7 +731,7 @@
       "color": "#0C2340",
       "points": {
         "player": {
-          "ace": 2,
+          "ace": 1.5,
           "slugger": 1.5
         },
         "identity": {
@@ -799,9 +799,9 @@
           "spicy": 1.5
         },
         "values": {
-          "trophies": 1.5,
+          "trophies": 2,
           "history": 0.5,
-          "crowd": 0.5
+          "crowd": 1.5
         },
         "city": {
           "big": 2,
@@ -831,7 +831,7 @@
           "show": 0.5
         },
         "colors": {
-          "blue": 3
+          "blue": 2
         },
         "style": {
           "speed": 2,
@@ -863,25 +863,28 @@
         },
         "identity": {
           "modern": 1.5,
-          "underdog": 0.5
+          "underdog": 0.5,
+          "hometown": 1.5
         },
         "rooting": {
-          "loyal": 1,
+          "loyal": 2,
           "show": 2
         },
         "colors": {
-          "red": 3
+          "red": 2
         },
         "style": {
           "power": 1.5,
           "speed": 1.5
         },
         "food": {
-          "burger": 1.5
+          "burger": 1.5,
+          "spicy": 1
         },
         "values": {
           "crowd": 2,
-          "rising": 0.5
+          "rising": 0.5,
+          "trophies": 1
         },
         "city": {
           "big": 0.5,
@@ -900,12 +903,12 @@
       "color": "#005A9C",
       "points": {
         "player": {
-          "ace": 1.5,
-          "slugger": 2,
+          "ace": 2,
+          "slugger": 1.5,
           "all_around": 1
         },
         "identity": {
-          "traditional": 1.5,
+          "traditional": 2,
           "modern": 1
         },
         "rooting": {
@@ -913,14 +916,14 @@
           "show": 0.5
         },
         "colors": {
-          "blue": 3
+          "blue": 2
         },
         "style": {
           "power": 2,
           "pitching": 0.5
         },
         "values": {
-          "trophies": 2,
+          "trophies": 2.5,
           "history": 0.5,
           "crowd": 2
         },
@@ -929,11 +932,14 @@
           "beach": 1
         },
         "popularity": {
-          "popular": 1
+          "popular": 1.5
         },
         "music": {
           "hip_hop": 1.5,
           "pop": 1.5
+        },
+        "food": {
+          "spicy": 1
         }
       }
     },
@@ -999,8 +1005,8 @@
           "blue": 2
         },
         "style": {
-          "pitching": 2,
-          "speed": 2,
+          "pitching": 1.5,
+          "speed": 1,
           "balanced": 0.5
         },
         "food": {
@@ -1010,7 +1016,7 @@
         "values": {
           "history": 0.5,
           "crowd": 2,
-          "rising": 2
+          "rising": 1
         },
         "city": {
           "working": 1.5,
@@ -1038,7 +1044,6 @@
           "hometown": 2
         },
         "rooting": {
-          "first_title": 1.5,
           "loyal": 2
         },
         "colors": {
@@ -1046,7 +1051,7 @@
         },
         "style": {
           "power": 1,
-          "balanced": 3
+          "balanced": 2
         },
         "food": {
           "burger": 2
@@ -1066,8 +1071,8 @@
         },
         "music": {
           "jazz": 0.5,
-          "rock": 2,
-          "pop": 0.5
+          "rock": 1,
+          "pop": 2
         }
       }
     },
@@ -1079,15 +1084,16 @@
           "slugger": 1.5
         },
         "identity": {
-          "modern": 2
+          "modern": 2,
+          "underdog": 2
         },
         "rooting": {
-          "loyal": 1.5,
+          "loyal": 2,
           "show": 2
         },
         "colors": {
           "orange": 2,
-          "blue": 3
+          "blue": 2
         },
         "style": {
           "power": 1.5,
@@ -1142,7 +1148,7 @@
           "big": 1.5
         },
         "popularity": {
-          "popular": 1
+          "popular": 2
         },
         "music": {
           "jazz": 1.5,
@@ -1204,7 +1210,7 @@
         "identity": {
           "traditional": 2,
           "hometown": 2,
-          "underdog": 1
+          "underdog": 2
         },
         "rooting": {
           "first_title": 0.5,
@@ -1212,7 +1218,7 @@
         },
         "colors": {
           "gold": 1.5,
-          "black": 3
+          "black": 2
         },
         "style": {
           "pitching": 1,
@@ -1250,7 +1256,7 @@
           "all_around": 2
         },
         "identity": {
-          "modern": 3,
+          "modern": 2,
           "hometown": 0.5
         },
         "rooting": {
@@ -1259,7 +1265,7 @@
         },
         "colors": {
           "gold": 1.5,
-          "brown": 3
+          "brown": 2
         },
         "style": {
           "pitching": 2,
@@ -1270,7 +1276,7 @@
           "spicy": 2
         },
         "values": {
-          "crowd": 1.5
+          "crowd": 2
         },
         "city": {
           "beach": 3
@@ -1307,11 +1313,11 @@
           "speed": 1.5
         },
         "food": {
-          "seafood": 3
+          "seafood": 2
         },
         "values": {
           "crowd": 2,
-          "rising": 2
+          "rising": 1
         },
         "city": {
           "big": 0.5,
@@ -1339,15 +1345,15 @@
           "hometown": 1
         },
         "rooting": {
-          "dynasty": 3,
+          "dynasty": 2,
           "loyal": 0.5
         },
         "colors": {
-          "orange": 3,
+          "orange": 2,
           "black": 1.5
         },
         "style": {
-          "pitching": 3
+          "pitching": 2
         },
         "food": {
           "seafood": 3,
@@ -1355,7 +1361,7 @@
         },
         "values": {
           "trophies": 2,
-          "history": 2,
+          "history": 3,
           "crowd": 0.5
         },
         "city": {
@@ -1387,7 +1393,7 @@
           "loyal": 2
         },
         "colors": {
-          "red": 3
+          "red": 2
         },
         "style": {
           "pitching": 0.5,
@@ -1427,15 +1433,15 @@
           "first_title": 3
         },
         "colors": {
-          "blue": 3
+          "blue": 2
         },
         "style": {
-          "pitching": 2,
+          "pitching": 1.5,
           "speed": 1.5,
           "balanced": 0.5
         },
         "food": {
-          "seafood": 3
+          "seafood": 2
         },
         "values": {
           "crowd": 0.5,
@@ -1460,7 +1466,8 @@
           "all_around": 0.5
         },
         "identity": {
-          "modern": 1.5
+          "modern": 1.5,
+          "hometown": 1.5
         },
         "rooting": {
           "loyal": 1,
@@ -1501,14 +1508,14 @@
         },
         "identity": {
           "modern": 2,
-          "hometown": 1.5
+          "hometown": 3
         },
         "rooting": {
-          "first_title": 1,
-          "show": 2
+          "show": 2,
+          "loyal": 1.5
         },
         "colors": {
-          "blue": 3
+          "blue": 2
         },
         "style": {
           "power": 2
@@ -1531,7 +1538,7 @@
         },
         "music": {
           "rock": 0.5,
-          "hip_hop": 1.5,
+          "hip_hop": 2,
           "pop": 2
         }
       }
@@ -1552,7 +1559,7 @@
           "show": 1
         },
         "colors": {
-          "red": 3
+          "red": 2
         },
         "style": {
           "power": 1.5,
