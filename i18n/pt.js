@@ -44,6 +44,7 @@ export default {
               first_title: { text: 'Torcer pelo primeiro título', reason: 'Você quer ver o primeiro título chegar' },
               loyal: { text: 'Sempre presente, ganhando ou perdendo', reason: 'Você está sempre presente, ganhando ou perdendo' },
               show: { text: 'Show em campo, jogo bonito de ver', reason: 'Você quer show em campo' },
+              crowd: { text: 'Caldeirão, torcida que empurra', reason: 'Você curte um caldeirão que empurra' },
             },
           },
           colors: {
@@ -119,7 +120,7 @@ export default {
         profiles: {
           player: { closer: 'quem decide', wall: 'paredão', brain: 'cérebro do time', heart: 'coração do time' },
           identity: { underdog: 'fã do azarão', traditional: 'fã de camisa pesada', hometown: 'time da cidade', modern: 'puro estilo' },
-          rooting: { dynasty: 'só título interessa', loyal: 'sempre presente', show: 'fã do show', first_title: 'em busca do primeiro título' },
+          rooting: { dynasty: 'só título interessa', loyal: 'sempre presente', show: 'fã do show', first_title: 'em busca do primeiro título', crowd: 'fã de caldeirão' },
         },
       },
     },

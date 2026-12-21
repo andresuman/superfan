@@ -41,6 +41,7 @@ export default {
               first_title: { text: 'Living the chase for the first title', reason: 'You want to live the chase for the first title' },
               loyal: { text: 'Always there, through the good and the bad', reason: "You're always there, through the good and the bad" },
               show: { text: 'A show on the field, fun to watch', reason: 'You want a show on the field' },
+              crowd: { text: 'A deafening home crowd', reason: 'You value a deafening home crowd' },
             },
           },
           colors: {
@@ -116,7 +117,7 @@ export default {
         profiles: {
           player: { closer: 'the closer', wall: 'the wall', brain: 'running the show', heart: 'heart of the team' },
           identity: { underdog: 'underdog believer', traditional: 'storied name', hometown: 'hometown loyal', modern: 'pure style' },
-          rooting: { dynasty: 'only titles matter', loyal: 'always there', show: 'here for the show', first_title: 'chasing the first title' },
+          rooting: { dynasty: 'only titles matter', loyal: 'always there', show: 'here for the show', first_title: 'chasing the first title', crowd: 'loud-stadium fan' },
         },
       },
     },

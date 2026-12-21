@@ -72,6 +72,11 @@
      "id": "show",
      "emoji": "🎪",
      "reason": true
+    },
+    {
+     "id": "crowd",
+     "emoji": "🏟️",
+     "reason": true
     }
    ]
   },
@@ -396,7 +401,8 @@
      "wall": 3
     },
     "rooting": {
-     "dynasty": 0.5
+     "dynasty": 0.5,
+     "crowd": 1
     },
     "style": {
      "physical": 3,
@@ -434,7 +440,8 @@
     },
     "rooting": {
      "first_title": 3,
-     "loyal": 0.5
+     "loyal": 0.5,
+     "crowd": 2
     },
     "style": {
      "offense": 3,
@@ -548,7 +555,8 @@
     },
     "rooting": {
      "first_title": 3,
-     "loyal": 1.5
+     "loyal": 1.5,
+     "crowd": 2
     },
     "style": {
      "offense": 2
@@ -581,7 +589,8 @@
     },
     "rooting": {
      "loyal": 2,
-     "first_title": 2
+     "first_title": 2,
+     "crowd": 1
     },
     "style": {
      "defense": 3,
@@ -649,7 +658,8 @@
      "wall": 3
     },
     "rooting": {
-     "dynasty": 3
+     "dynasty": 3,
+     "crowd": 1
     },
     "style": {
      "defense": 1.5,
@@ -693,7 +703,8 @@
     },
     "rooting": {
      "first_title": 3,
-     "loyal": 0.5
+     "loyal": 0.5,
+     "crowd": 2
     },
     "style": {
      "offense": 2,
@@ -728,7 +739,8 @@
      "heart": 2
     },
     "rooting": {
-     "dynasty": 3
+     "dynasty": 3,
+     "crowd": 3
     },
     "style": {
      "balanced": 1.5
@@ -878,7 +890,8 @@
     },
     "rooting": {
      "dynasty": 3,
-     "show": 0.5
+     "show": 0.5,
+     "crowd": 3
     },
     "style": {
      "offense": 3
@@ -1069,7 +1082,8 @@
     },
     "rooting": {
      "loyal": 3,
-     "first_title": 3
+     "first_title": 3,
+     "crowd": 2
     },
     "style": {
      "balanced": 1.5,
@@ -1147,7 +1161,8 @@
     },
     "rooting": {
      "loyal": 1,
-     "show": 3
+     "show": 3,
+     "crowd": 2
     },
     "style": {
      "offense": 2
@@ -1260,7 +1275,8 @@
     },
     "rooting": {
      "dynasty": 1.5,
-     "show": 1
+     "show": 1,
+     "crowd": 2
     },
     "style": {
      "physical": 3,
@@ -1301,7 +1317,8 @@
      "wall": 3
     },
     "rooting": {
-     "dynasty": 3
+     "dynasty": 3,
+     "crowd": 1
     },
     "style": {
      "defense": 3,
@@ -1371,7 +1388,8 @@
     },
     "rooting": {
      "dynasty": 0.5,
-     "loyal": 3
+     "loyal": 3,
+     "crowd": 3
     },
     "style": {
      "defense": 1.5,
@@ -1409,7 +1427,8 @@
     },
     "rooting": {
      "dynasty": 0.5,
-     "show": 3
+     "show": 3,
+     "crowd": 2
     },
     "style": {
      "offense": 2,
