@@ -75,7 +75,7 @@ export function weightsFor(row) {
   return [...row.contributions].sort((a, b) => b.points - a.points);
 }
 
-// A challenge link names the challenger's team: #t=<team id>. Anything else is not a challenge.
+// A shared result link names the sender's team: #t=<team id>. Anything else names no team.
 export function finderHash(teamId) {
   return `#t=${teamId}`;
 }
