@@ -87,10 +87,12 @@ export async function startFinder(ctx, game, slug = null) {
 
   function optionHtml(question, option) {
     const label = words().questions[question.id].options[option.id].text;
+    // Going back re-shows the saved answer marked, so reviewing never relies on memory.
+    const chosen = state.answers[question.id] === option.id ? ' chosen' : '';
     if (option.swatch)
-      return `<button type="button" class="finder-option swatch" data-option="${option.id}">
+      return `<button type="button" class="finder-option swatch${chosen}" data-option="${option.id}">
         <span class="finder-chip" style="background:${option.swatch}"></span>${esc(label)}</button>`;
-    return `<button type="button" class="finder-option" data-option="${option.id}">
+    return `<button type="button" class="finder-option${chosen}" data-option="${option.id}">
       <span class="finder-emoji" aria-hidden="true">${option.emoji ?? ''}</span>${esc(label)}</button>`;
   }
 
@@ -102,7 +104,7 @@ export async function startFinder(ctx, game, slug = null) {
     shell(`
       <div class="finder-bar">
         <a class="quit" href="${ctx.urlFor(ctx.league.id)}" data-nav="replace" aria-label="${esc(t().quit)}">${icon('x')}</a>
-        <span class="finder-track"><span class="finder-fill" style="transform:scaleX(${(at + 1) / total})"></span></span>
+        <span class="finder-track" role="progressbar" aria-label="${esc(t().sr.progress)}" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${at}"><span class="finder-fill" style="transform:scaleX(${at / total})"></span></span>
         <span class="finder-count">${at + 1}/${total}</span>
       </div>
       <div class="finder-question ${back ? 'enter-back' : 'enter'}">
@@ -126,7 +128,7 @@ export async function startFinder(ctx, game, slug = null) {
     state.locked = true;
     const option = question.options.find((o) => o.id === button.dataset.option);
     state.answers[question.id] = option.id;
-    button.classList.add('chosen');
+    button.classList.add('chosen', 'picked');
     const next = state.at + 1;
     setTimeout(
       () => (next < data.questions.length ? showQuestion(next) : showSuspense()),
@@ -151,7 +153,8 @@ export async function startFinder(ctx, game, slug = null) {
     const info = data.teams[team.id];
     const pct = matchPercent(winner.score);
     const profile = profileFor(data, winner);
-    const profileLabel = words().profiles[profile.question][profile.option];
+    const rawProfile = words().profiles[profile.question][profile.option];
+    const profileLabel = rawProfile.charAt(0).toUpperCase() + rawProfile.slice(1);
     const reasons = topReasons(data, winner).map(
       (r) => words().questions[r.question].options[r.option].reason,
     );
