@@ -22,8 +22,8 @@ export default {
   play: 'Play',
   new: 'NEW',
   levels: { easy: 'Easy', medium: 'Medium', hard: 'Hard' },
-  games: { teams: 'Teams', cities: 'Cities', stadiums: 'Stadiums', divisions: 'Divisions', conferences: 'Conferences', draft: 'Draft', 'find-your-team': 'Find your team' },
-  gameTitles: { teams: 'Teams Challenge', cities: 'Cities Challenge', stadiums: 'Stadiums Challenge', divisions: 'Divisions Challenge', conferences: 'Conferences Challenge', draft: 'Draft Challenge', 'find-your-team': 'Find your team' },
+  games: { teams: 'Teams', cities: 'Cities', stadiums: 'Stadiums', divisions: 'Divisions', conferences: 'Conferences', draft: 'Draft', 'find-your-team': 'Who should you root for?' },
+  gameTitles: { teams: 'Teams Challenge', cities: 'Cities Challenge', stadiums: 'Stadiums Challenge', divisions: 'Divisions Challenge', conferences: 'Conferences Challenge', draft: 'Draft Challenge', 'find-your-team': 'Who should you root for?' },
   gameDescriptions: {
     teams: 'Name the team from its city and colors.',
     cities: 'Name where each team is from.',
@@ -100,10 +100,10 @@ export default {
     tieWonPerfect: ({ title, score, time, friendTime }) => `Perfect ${score} 🥇 in the ${title} on Superfan in ${time}, faster than your ${friendTime}. Your turn!`,
     tieLostPerfect: ({ title, score, time, friendTime }) => `Perfect ${score} 🥇 in the ${title} on Superfan in ${time}, but your ${friendTime} was faster. Rematch?`,
   },
-  // Find your team: a personality quiz, not a knowledge game. The questions, options and reasons
+  // Who should you root for?: a personality quiz, not a knowledge game. The questions, options and reasons
   // live here; the scoring matrix is league data (leagues/<league>/finder.json).
   finder: {
-    title: 'Find your team',
+    title: 'Who should you root for?',
     banner: 'Ten questions, one team to call your own',
     mine: 'Mine is',
     yours: 'And yours?',
