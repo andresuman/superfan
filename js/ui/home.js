@@ -8,7 +8,7 @@ import { bestFor, wasPlayed, lastMatch } from './records.js';
 
 const PIPS = { easy: 1, medium: 2, hard: 3 };
 
-export function pips(level) {
+function pips(level) {
   const n = PIPS[level];
   return `<span class="pips" aria-hidden="true">${'<i class="on"></i>'.repeat(n)}${'<i></i>'.repeat(3 - n)}</span>`;
 }
