@@ -345,7 +345,8 @@ h1:focus { outline: none; }
   box-shadow: 0 2px 0 rgb(60 40 20 / 0.14); animation: pop 180ms both;
 }
 .finder-banner:active { transform: scale(0.98); }
-.finder-banner-text { position: relative; display: flex; flex-direction: column; margin-right: auto; }
+/* Padding keeps the subtitle clear of the pennant ghost on narrow screens. */
+.finder-banner-text { position: relative; display: flex; flex-direction: column; margin-right: auto; padding-right: 3.5rem; }
 /* The mode's pennant as a ghost, like the tiles' background icons. */
 .finder-banner-bg { position: absolute; right: 0.8rem; top: 50%; font-size: 5rem; opacity: 0.2; transform: translateY(-50%) rotate(-12deg); }
 .finder-banner-text strong { font-family: var(--display); font-weight: 700; font-size: 1.6rem; line-height: 1; }
@@ -379,7 +380,8 @@ h1:focus { outline: none; }
   font-weight: 700; font-size: 1.05rem;
 }
 .finder-option:active { transform: scale(0.98); }
-.finder-option.chosen { border-color: var(--game); box-shadow: inset 0 0 0 2px var(--game); animation: pulse 220ms; }
+.finder-option.chosen { border-color: var(--game); box-shadow: inset 0 0 0 2px var(--game); }
+.finder-option.chosen.picked { animation: pulse 220ms; }
 .finder-emoji { font-size: 1.4rem; line-height: 1; flex: none; }
 .finder-chip { width: 1.6rem; height: 1.6rem; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15); }
 .finder-suspense { flex: 1; display: grid; place-items: center; }
@@ -395,19 +397,20 @@ h1:focus { outline: none; }
   display: flex; flex-direction: column; align-items: center; gap: 0.45rem;
   box-shadow: 0 2px 0 rgb(60 40 20 / 0.14); animation: pop 250ms both;
 }
-.finder-before { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.8rem; opacity: 0.85; }
+.finder-before { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.8rem; }
 .finder-plate { background: #fff; border-radius: var(--radius); padding: 0.9rem; display: grid; place-items: center; }
 .finder-plate .logo, .finder-plate .logo-fallback { width: 7rem; height: 7rem; grid-row: auto; object-fit: contain; }
 .finder-team { font-family: var(--display); font-weight: 700; font-size: clamp(2.2rem, 10vw, 3rem); line-height: 1; }
 .finder-match { font-family: var(--display); font-weight: 700; font-size: 1.8rem; line-height: 1; }
 .finder-profile { font-weight: 700; }
-.finder-fanbase { opacity: 0.9; }
-.finder-reasons { list-style: none; display: grid; gap: 0.25rem; margin-top: 0.4rem; }
+.finder-fanbase { font-size: 0.92rem; }
+.finder-reasons { list-style: none; display: grid; gap: 0.3rem; margin-top: 0.4rem; font-size: 1.05rem; }
 .finder-also-title { font-family: var(--display); font-weight: 700; font-size: 1.4rem; line-height: 1; }
-.finder-also { list-style: none; display: grid; gap: 0.5rem; }
+/* Runner-up rows are plain lines, not buttons: only the winner is a destination. */
+.finder-also { list-style: none; display: grid; gap: 0.25rem; }
 .finder-also li {
   display: flex; align-items: center; gap: 0.75rem; font-weight: 700;
-  background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 0.5rem 1rem;
+  padding: 0.25rem 0.25rem;
 }
 .finder-also .logo, .finder-also .logo-fallback { width: 2.5rem; height: 2.5rem; grid-row: auto; object-fit: contain; }
 .finder-weights-toggle {
@@ -422,7 +425,9 @@ h1:focus { outline: none; }
 }
 .finder-weights-toggle.open .finder-chevron { transform: rotate(45deg); }
 .finder-weights ul { list-style: none; display: grid; gap: 0.55rem; margin-top: 0.6rem; }
-.finder-weights li { display: grid; grid-template-columns: 1fr 5rem 5.5rem; align-items: center; gap: 0.6rem; font-size: 0.92rem; }
+.finder-weights li { display: grid; grid-template-columns: 1fr 5rem 5.5rem; align-items: start; gap: 0.6rem; font-size: 0.92rem; }
+.finder-weight-label { overflow-wrap: break-word; }
+.finder-weights .finder-weight-bar { margin-top: 0.35rem; }
 .finder-weight-bar { height: 0.5rem; background: var(--line); border-radius: 99px; overflow: hidden; }
 .finder-weight-bar span { display: block; height: 100%; background: #1971c2; transform-origin: left; }
 .finder-weight-word { font-weight: 700; text-align: right; }
