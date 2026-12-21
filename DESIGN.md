@@ -50,7 +50,7 @@ It should feel like a game hub, not an app menu.
 - Tiles pop in one after the other when the screen opens and press in when tapped.
 - All games are playable from the start.
 - Above the "Challenges" label, on both league homes, the finder banner (no label of its own: it explains itself): a full-width bar in the mode's color with its name on one line (its size follows the screen width) and, like a tile, a white pill: "Find out ▸" / "Descobrir ▸" until a first result, then the last match ("Titans · 80%"; the team's short name, no logo), with the mode's pennant as a ghost icon like the tiles'. It is not a tile: no level, no NEW tag, no explaining line. It is the one entry that asks for no knowledge, open to a beginner and to any fan, so it sits before the challenges; the home stays otherwise clean.
-- Below the tiles, a small "⇄ Change sport" / "Trocar esporte" link back to the start page (the wordmark goes to the league's home).
+- Beside the headline, on its right, an "Other sports ▸" / "Outros esportes ▸" pill that opens the start page: next to the sport's name, the thing it changes, and white with an outline, since it is tappable. The label stays generic, so it holds as sports are added. The wordmark goes to the league's home.
 - A small footer: "Fan project, not affiliated with any league or team" and, below it, "by @andresuman" and small Instagram and GitHub icons, with equal gaps and no separators. The name opens the about panel (the full disclaimer, the removal contact and Instagram and GitHub buttons); the icons go straight to the maintainer's Instagram and to the project's GitHub repository. The icons are muted, never in brand colors.
 - No team logos on the home screen.
 
