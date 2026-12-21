@@ -1,7 +1,7 @@
 import { rankTeams, matchPercent, topReasons, profileFor, weightOf, weightsFor, parseFinderHash } from '../engine/finder.js';
 import { shuffle } from '../engine/random.js';
 import { fullName } from '../engine/teams.js';
-import { t, gameTitle } from '../i18n.js';
+import { t, gameTitle, gameDescription } from '../i18n.js';
 import { esc, announce, setTitle, reducedMotion, toast } from './dom.js';
 import { icon } from './icons.js';
 import { topBar, footer, wireChrome } from './chrome.js';
@@ -54,26 +54,29 @@ export async function startFinder(ctx, game, slug = null) {
     wireLogos(ctx.app);
   }
 
-  function showIntro() {
+  function reset() {
     state.at = 0;
     state.answers = {};
     state.tint = null;
     dealOrder();
+  }
+
+  // The landing screen, in the challenge screens' shape: the mode's blue card with its one-line
+  // rule, then, for a challenge link, the challenger's team where the score would be. No prose:
+  // the card says what it is. Coming from the home banner skips it (see the end of startFinder).
+  function showIntro() {
+    reset();
     const challenger = challengerId && teamOf(challengerId);
-    const card = challenger
-      ? `<div class="finder-card" style="background:${data.teams[challenger.id].color}">
-           <span class="finder-plate">${teamLogo(ctx, challenger, 'finder-logo')}</span>
-           <p class="finder-team">${esc(fullName(challenger))}</p>
-           <p class="finder-fanbase">${esc(words().fanbase({ nickname: data.teams[challenger.id].nickname }))}</p>
-         </div>
-         <p class="finder-challenger">${esc(words().challenger({ team: fullName(challenger) }))}</p>`
-      : '';
     shell(`
-      <div class="finder-intro">
-        <h1 class="headline">${esc(words().title)}</h1>
-        ${card}
-        <p class="finder-lead">${esc(words().intro)}</p>
-        <button type="button" class="btn primary" data-act="start">${esc(t().accept)}</button>
+      <div class="dare">
+        <div class="dare-card">
+          <h1 class="dare-game">${esc(words().title)}</h1>
+          <p class="dare-rule">${esc(gameDescription(ctx.league, game.id))}</p>
+        </div>
+        ${challenger ? `<span class="finder-plate">${teamLogo(ctx, challenger, 'finder-logo')}</span>
+        <p class="finder-dare-team">${esc(fullName(challenger))}</p>
+        <p class="dare-title">${esc(words().yours)}</p>` : ''}
+        <button type="button" class="btn primary start" data-act="start">${esc(t().accept)}</button>
         <a class="link" href="${ctx.urlFor(ctx.league.id)}" data-nav>${esc(t().allGames)}</a>
       </div>`);
     ctx.app.querySelector('[data-act="start"]').addEventListener('click', () => showQuestion(0));
@@ -212,7 +215,7 @@ export async function startFinder(ctx, game, slug = null) {
       toggle.setAttribute('aria-expanded', String(open));
       toggle.classList.toggle('open', open);
     });
-    ctx.app.querySelector('[data-act="again"]').addEventListener('click', showIntro);
+    ctx.app.querySelector('[data-act="again"]').addEventListener('click', () => { reset(); showQuestion(0); });
     ctx.app.querySelector('[data-act="share"]').addEventListener('click', () =>
       shareResult({ team, info, pct, profileLabel, reasons }),
     );
@@ -284,5 +287,10 @@ export async function startFinder(ctx, game, slug = null) {
     if (outcome === 'failed') toast(t().shareFailed);
   }
 
-  showIntro();
+  // The home banner already said what this is, so it links here with #play and lands on the
+  // first question. A direct or challenge link keeps the landing screen above.
+  if (!challengerId && location.hash === '#play') {
+    reset();
+    showQuestion(0);
+  } else showIntro();
 }

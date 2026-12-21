@@ -105,7 +105,7 @@ export default {
   finder: {
     title: 'Find your team',
     banner: 'Ten questions, one team to call your own',
-    intro: 'Ten questions, one NFL team to call your own. No sign-up, no need to know a single player: answer your way and see where you land.',
+    yours: 'And yours?',
     back: 'Back',
     suspense: 'Your team is…',
     yourTeam: 'Your team is',
@@ -117,7 +117,6 @@ export default {
     weightsExplain: 'The more an answer fits the team, the more it counted toward the result.',
     weight: { strong: 'Strong', medium: 'Medium', weak: 'Weak', none: "Didn't weigh in" },
     fanbase: ({ nickname }) => `The fanbase is called ${nickname}`,
-    challenger: ({ team }) => `Your challenger landed on the ${team}. Where do you land?`,
     share: ({ team, nickname, pct, link }) => `I found my NFL team: ${team} (${nickname}), ${pct}% match! Find yours:\n${link}`,
     questions: {
       jogador: {

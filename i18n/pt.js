@@ -108,7 +108,7 @@ export default {
   finder: {
     title: 'Descubra seu time',
     banner: 'Dez perguntas, um time pra chamar de seu',
-    intro: 'Dez perguntas, um time da NFL para chamar de seu. Sem cadastro, sem precisar conhecer jogador nenhum: responda do seu jeito e veja onde você cai.',
+    yours: 'E o seu?',
     back: 'Voltar',
     suspense: 'Seu time é…',
     yourTeam: 'Seu time é',
@@ -120,7 +120,6 @@ export default {
     weightsExplain: 'Quanto mais uma resposta combina com o time, mais ela pesou no resultado.',
     weight: { strong: 'Forte', medium: 'Médio', weak: 'Fraco', none: 'Não pesou' },
     fanbase: ({ nickname }) => `A torcida se chama ${nickname}`,
-    challenger: ({ team }) => `O time do seu desafiante é o ${team}. E o seu?`,
     share: ({ team, nickname, pct, link }) => `Descobri meu time na NFL: ${team} (${nickname}), ${pct}% de match! Descubra o seu:\n${link}`,
     questions: {
       jogador: {
