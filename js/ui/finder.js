@@ -198,7 +198,7 @@ export async function startFinder(ctx, game, slug = null) {
         <div class="actions">
           <button type="button" class="btn primary" data-act="share">${icon('share')} ${esc(words().shareBtn)}</button>
           <div class="pair">
-            <button type="button" class="btn secondary" data-act="again">${icon('again')} ${esc(words().again)}</button>
+            <button type="button" class="btn secondary" data-act="again">${icon('again')} ${esc(t().again)}</button>
             <a class="btn secondary" href="${ctx.urlFor(ctx.league.id)}" data-nav="replace">${icon('home')} ${esc(t().home)}</a>
           </div>
         </div>
