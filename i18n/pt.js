@@ -117,7 +117,7 @@ export default {
     whyMatch: 'Por que esse match?',
     fit: { strong: 'Combinou muito', some: 'Combinou um pouco', none: 'Não combinou' },
     fanbase: ({ nickname }) => `A torcida se chama ${nickname}`,
-    share: ({ team, pct, link }) => `Meu match na NFL: ${team}, ${pct}% de match! E o seu?\n${link}`,
+    share: ({ team, pct, link }) => `Meu match na NFL: ${team}, ${pct}%! E o seu?\n${link}`,
     questions: {
       jogador: {
         text: 'Quem você seria em campo?',
@@ -140,9 +140,9 @@ export default {
       torcer: {
         text: 'Como você gosta de torcer?',
         options: {
-          dinastia: { text: 'Ganhar sempre e acostumar com título', reason: 'Você curte time acostumado a ganhar' },
+          dinastia: { text: 'Ganhar sempre e se acostumar com títulos', reason: 'Você curte time acostumado a ganhar' },
           ascensao: { text: 'Viver a busca pelo primeiro título', reason: 'Você quer viver a busca pelo primeiro título' },
-          fiel: { text: 'Junto sempre, na boa e na ruim', reason: 'Você está junto sempre, na boa e na ruim' },
+          fiel: { text: 'Sempre na boa e na ruim', reason: 'Você está sempre na boa e na ruim' },
           espetaculo: { text: 'Show em campo, jogo bonito de ver', reason: 'Você quer show em campo' },
         },
       },
@@ -162,7 +162,7 @@ export default {
       estilo: {
         text: 'Que tipo de jogo você curte assistir?',
         options: {
-          ataque: { text: 'Muitos pontos, ataque voando', reason: 'Ataque voando, muitos pontos' },
+          ataque: { text: 'Muitos pontos, ataque voando', reason: 'Você curte ataque voando, muitos pontos' },
           truncado: { text: 'Jogo pegado, defesa dominando', reason: 'Você curte defesa dominando' },
           fisico: { text: 'Corrida forte e pancada', reason: 'Você curte jogo físico' },
           equilibrado: { text: 'Equilibrado, decidido nos últimos segundos', reason: 'Você curte jogo decidido no fim' },
@@ -184,7 +184,7 @@ export default {
           camisa: { text: 'Títulos na prateleira, coleção de troféus', reason: 'Você valoriza títulos e troféus' },
           ascensao: { text: 'Time subindo, futuro promissor', reason: 'Você valoriza time em ascensão' },
           historia: { text: 'História longa, raiz de verdade', reason: 'Você valoriza história e raiz' },
-          ambiente: { text: 'Caldeirão, torcida que empurra', reason: 'Você valoriza ambiente de estádio' },
+          ambiente: { text: 'Caldeirão, torcida que empurra', reason: 'Você valoriza um caldeirão que empurra' },
         },
       },
       cidade: {
@@ -192,7 +192,7 @@ export default {
         options: {
           grande: { text: 'Grande e famosa', reason: 'Você curte cidade grande e famosa' },
           operaria: { text: 'Trabalhadora e apaixonada por esporte', reason: 'Você curte cidade trabalhadora, apaixonada por esporte' },
-          praia: { text: 'Praia, sol e calor', reason: 'Praia, sol e calor' },
+          praia: { text: 'Praia, sol e calor', reason: 'Você curte praia, sol e calor' },
           frio: { text: 'Frio, neve e tradição', reason: 'Você curte frio, neve e tradição' },
         },
       },
@@ -218,7 +218,7 @@ export default {
     profiles: {
       jogador: { decisivo: 'quem decide', defensor: 'paredão', cerebro: 'cérebro do time', capitao: 'coração do time' },
       identidade: { azarao: 'fã do azarão', tradicional: 'camisa pesada', povo: 'time da cidade', moderno: 'puro hype' },
-      torcer: { dinastia: 'só título interessa', fiel: 'junto sempre', espetaculo: 'fã do show', ascensao: 'em busca do primeiro título' },
+      torcer: { dinastia: 'só título interessa', fiel: 'na boa e na ruim', espetaculo: 'fã do show', ascensao: 'em busca do primeiro título' },
       tradicao: { ambiente: 'fã de caldeirão', camisa: 'coleção de títulos', historia: 'raiz de verdade', ascensao: 'olho no futuro' },
     },
   },

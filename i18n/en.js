@@ -109,33 +109,33 @@ export default {
     yours: 'And yours?',
     back: 'Back',
     suspense: 'Your match is…',
-    alsoFit: 'Also a good fit for you',
+    alsoFit: 'These also fit you',
     shareBtn: 'Share',
     whyMatch: 'Why this match?',
     fit: { strong: 'Strong fit', some: 'Some fit', none: 'No fit' },
     fanbase: ({ nickname }) => `The fanbase is called ${nickname}`,
-    share: ({ team, pct, link }) => `My NFL match: ${team}, ${pct}% match! And yours?\n${link}`,
+    share: ({ team, pct, link }) => `My NFL match: ${team}, ${pct}%! And yours?\n${link}`,
     questions: {
       jogador: {
         text: 'Who would you be on the field?',
         options: {
-          decisivo: { text: 'Decides the game', reason: 'You see yourself as the closer' },
+          decisivo: { text: 'The closer', reason: 'You see yourself as the closer' },
           defensor: { text: 'The wall on defense', reason: 'You see yourself as the wall on defense' },
           cerebro: { text: 'The brain running it all', reason: 'You see yourself as the brain of the team' },
-          capitao: { text: 'Heart of the team', reason: 'You see yourself as the heart of the team' },
+          capitao: { text: 'The heart of the team', reason: 'You see yourself as the heart of the team' },
         },
       },
       identidade: {
         text: 'What kind of team fits you?',
         options: {
-          tradicional: { text: 'Traditional, a name that carries weight', reason: 'You value tradition and a name that carries weight' },
-          povo: { text: "The city's team, local fans who never leave", reason: "You like a city's team, with local fans" },
-          moderno: { text: 'Modern, full of hype', reason: 'You like a modern team' },
+          tradicional: { text: 'Traditional, storied', reason: 'You value tradition, a name that carries weight' },
+          povo: { text: "The city's team, local fans who never leave", reason: "You like the city's own team, local fans who never leave" },
+          moderno: { text: 'Modern, pure hype', reason: 'You like a modern team' },
           azarao: { text: 'A lovable underdog, fans who believe', reason: 'You like a lovable underdog' },
         },
       },
       torcer: {
-        text: 'How do you like to root for a team?',
+        text: 'How do you root?',
         options: {
           dinastia: { text: 'Winning all the time, getting used to titles', reason: "You like a team that's used to winning" },
           ascensao: { text: 'Living the chase for the first title', reason: 'You want to live the chase for the first title' },
@@ -159,7 +159,7 @@ export default {
       estilo: {
         text: 'What kind of game do you like to watch?',
         options: {
-          ataque: { text: 'Lots of points, high-flying offense', reason: 'High-flying offense, lots of points' },
+          ataque: { text: 'Lots of points, high-flying offense', reason: 'You like a high-flying offense, lots of points' },
           truncado: { text: 'A tight game, defense dominating', reason: 'You like defense dominating' },
           fisico: { text: 'A strong running game and big hits', reason: 'You like a physical game' },
           equilibrado: { text: 'Balanced, decided in the final seconds', reason: 'You like a game decided at the end' },
@@ -181,7 +181,7 @@ export default {
           camisa: { text: 'Trophies on the shelf', reason: 'You value titles and trophies' },
           ascensao: { text: 'A team on the rise, a bright future', reason: 'You value a team on the rise' },
           historia: { text: 'A long history, real roots', reason: 'You value history and roots' },
-          ambiente: { text: 'A deafening home crowd', reason: 'You value stadium atmosphere' },
+          ambiente: { text: 'A deafening home crowd', reason: 'You value a deafening home crowd' },
         },
       },
       cidade: {
@@ -189,7 +189,7 @@ export default {
         options: {
           grande: { text: 'Big and famous', reason: 'You like a big, famous city' },
           operaria: { text: 'Hardworking and crazy about sports', reason: 'You like a hardworking, sports-crazy city' },
-          praia: { text: 'Beach, sun and heat', reason: 'Beach, sun and heat' },
+          praia: { text: 'Beach, sun and heat', reason: 'You like beach, sun and heat' },
           frio: { text: 'Cold, snow and tradition', reason: 'You like cold, snow and tradition' },
         },
       },
@@ -214,8 +214,8 @@ export default {
     },
     profiles: {
       jogador: { decisivo: 'the closer', defensor: 'the wall', cerebro: 'running the show', capitao: 'heart of the team' },
-      identidade: { azarao: 'underdog hunter', tradicional: 'storied name', povo: 'hometown loyal', moderno: 'full of hype' },
-      torcer: { dinastia: 'used to winning', fiel: 'always there', espetaculo: 'here for the show', ascensao: 'chasing the first title' },
+      identidade: { azarao: 'underdog believer', tradicional: 'storied name', povo: 'hometown loyal', moderno: 'pure hype' },
+      torcer: { dinastia: 'only titles matter', fiel: 'always there', espetaculo: 'here for the show', ascensao: 'chasing the first title' },
       tradicao: { ambiente: 'loud-stadium fan', camisa: 'trophy hunter', historia: 'real roots', ascensao: 'eyes on the future' },
     },
   },
