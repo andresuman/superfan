@@ -50,6 +50,10 @@ Generated images. After adding a game or changing a game's name or color, run `n
 
 A challenge link replays a run from its seed (`#c=<score>.<seconds>.<seed>`). The run also depends on the order of the teams in `teams.json` and on each game's rules for picking options and boards. Changing either makes every link already shared open a different run, so a challenge is no longer fair. Do it only on purpose; a test pins a known run and fails when that happens.
 
+## Finder weights
+
+The finder's scoring matrix (`leagues/<league>/finder.json`) must keep DESIGN's rules, and tests check them on every change: a color weighs at most 2, answering as a team's fan lands on that team, and the biggest fanbases (listed in `tests/finder.test.js`) win at least an even share of every possible answer set, counted exhaustively.
+
 ## Code guidelines
 
 - Plain HTML, CSS and JavaScript (ES modules). No framework, no dependencies, no build step.

@@ -28,18 +28,18 @@ export default {
           identity: {
             text: 'What kind of team fits you?',
             options: {
-              traditional: { text: 'Traditional, storied' },
-              hometown: { text: "The city's team, local fans who never leave" },
-              modern: { text: 'Modern, all style' },
+              traditional: { text: 'Traditional, a name that carries weight' },
+              hometown: { text: "The city's team, fans who never leave" },
+              modern: { text: 'Modern, full of style' },
               underdog: { text: 'A lovable underdog, fans who believe' },
             },
           },
           rooting: {
-            text: 'How do you root?',
+            text: 'How do you like to root for a team?',
             options: {
               dynasty: { text: 'Winning all the time, getting used to titles' },
-              first_title: { text: 'Living the chase for the first title' },
-              loyal: { text: 'Always there, through the good and the bad' },
+              first_title: { text: 'Rooting for the first title' },
+              loyal: { text: 'Always there, win or lose' },
               show: { text: 'A show on the field, fun to watch' },
               crowd: { text: 'A deafening home crowd' },
             },
@@ -63,14 +63,14 @@ export default {
               offense: { text: 'Lots of points, high-flying offense' },
               defense: { text: 'A tight game, defense dominating' },
               physical: { text: 'A strong running game and big hits' },
-              balanced: { text: 'Balanced, decided in the final seconds' },
+              balanced: { text: 'A balanced game, decided at the end' },
             },
           },
           food: {
             text: "What's on your plate?",
             options: {
               barbecue: { text: 'Barbecue, meat on the grill' },
-              seafood: { text: 'Seafood, food from the coast' },
+              seafood: { text: 'Seafood, nice and fresh' },
               pizza: { text: 'Pizza, dough and cheese' },
               spicy: { text: 'Spicy food, full of flavor' },
               sandwich: { text: 'A loaded sandwich, done right' },
@@ -83,7 +83,7 @@ export default {
               hunter: { text: "A hunter's instinct, sharp eyes" },
               speed: { text: 'Speed, nobody catches it' },
               warrior: { text: 'Warrior spirit, ready for battle' },
-              roots: { text: "Hometown roots, the city's own face" },
+              roots: { text: 'Local roots, true to the city' },
             },
           },
           city: {
@@ -92,7 +92,7 @@ export default {
               big: { text: 'A big, famous city' },
               working: { text: 'A hardworking city, crazy about sports' },
               sun: { text: 'Sun and heat all year round' },
-              cold: { text: 'A cold city, snow and tradition' },
+              cold: { text: 'A cold city, with snow and tradition' },
             },
           },
           popularity: {
@@ -104,13 +104,13 @@ export default {
             },
           },
           music: {
-            text: "What's in your headphones?",
+            text: "What's playing in your headphones?",
             options: {
               country: { text: 'Country, guitar and the open road' },
               jazz: { text: 'Jazz, blues and soul, music with history' },
               rock: { text: 'Rock, guitar and attitude' },
-              hip_hop: { text: 'Hip hop and trap, an urban beat' },
-              pop: { text: 'Pop and spectacle, a big show' },
+              hip_hop: { text: 'Hip hop and trap, the sound of the street' },
+              pop: { text: 'Pop, with a big-show feel' },
             },
           },
         },

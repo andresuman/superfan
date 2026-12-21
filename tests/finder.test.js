@@ -18,9 +18,11 @@ const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta
 
 // Which team fits you? exists in both leagues. The NFL keeps its fanbase nickname line;
 // baseball has none, so the MLB data carries no nickname and its strings no fanbase line.
+// biggest: the largest fanbases in Brazil (football: the league's own Brazilian survey) or, where no
+// Brazilian ranking exists (baseball), worldwide. DESIGN asks them to win at least an even share.
 const leagues = [
-  { id: 'nfl', fanbase: true },
-  { id: 'mlb', fanbase: false },
+  { id: 'nfl', fanbase: true, biggest: ['gb', 'sf', 'ne', 'kc'] },
+  { id: 'mlb', fanbase: false, biggest: ['chc', 'lad', 'bos', 'nyy'] },
 ].map((league) => ({
   ...league,
   data: read(`leagues/${league.id}/finder.json`),
@@ -31,7 +33,7 @@ test('finder: the game lists both leagues', () => {
   assert.deepEqual(findGame('find-your-team').leagues, ['nfl', 'mlb']);
 });
 
-for (const { id, fanbase, data, teams } of leagues) {
+for (const { id, fanbase, biggest, data, teams } of leagues) {
   const teamIds = teams.map((t) => t.id);
   const words = [en, pt].map((strings) => finderText({ id }, strings));
 
@@ -115,6 +117,71 @@ for (const { id, fanbase, data, teams } of leagues) {
     const profile = profileFor(data, rows[0]);
     assert.ok(data.profileQuestions.includes(profile.question));
     assert.equal(weightsFor(rows[0]).length, 10);
+  });
+
+  test(`${id} finder: a color weighs at most a medium fit`, () => {
+    for (const [teamId, { points }] of Object.entries(data.teams))
+      for (const [option, value] of Object.entries(points.colors ?? {})) assert.ok(value <= 2, `${teamId} ${option} ${value}`);
+  });
+
+  test(`${id} finder: answering as a team's fan lands on that team`, () => {
+    // The fan's answers: on each question, the option that gives the team the most points.
+    for (const team of teams) {
+      const points = data.teams[team.id].points;
+      const answers = Object.fromEntries(
+        data.questions.map((q) => {
+          const best = q.options.reduce((a, b) => ((points[q.id]?.[b.id] ?? 0) > (points[q.id]?.[a.id] ?? 0) ? b : a));
+          return [q.id, best.id];
+        }),
+      );
+      assert.equal(rankTeams(data, teams, answers)[0].team.id, team.id, team.id);
+    }
+  });
+
+  test(`${id} finder: the biggest fanbases win at least an even share of all answer sets`, () => {
+    // Every answer combination, scored incrementally with rankTeams' own order (score, the
+    // tiebreak questions, then name); a sample is checked against rankTeams itself.
+    const questions = data.questions;
+    const table = questions.map((q) => q.options.map((o) => teams.map((t) => data.teams[t.id].points[q.id]?.[o.id] ?? 0)));
+    const tiebreak = data.tiebreak.map((qid) => questions.findIndex((q) => q.id === qid));
+    const names = teams.map((t) => `${t.location} ${t.name}`);
+    const score = new Float64Array(teams.length);
+    const byQuestion = questions.map(() => new Float64Array(teams.length));
+    const wins = new Array(teams.length).fill(0);
+    const better = (a, b) => {
+      if (score[a] !== score[b]) return score[a] > score[b];
+      for (const k of tiebreak) if (byQuestion[k][a] !== byQuestion[k][b]) return byQuestion[k][a] > byQuestion[k][b];
+      return names[a] < names[b];
+    };
+    const picked = [];
+    let total = 0;
+    const walk = (k) => {
+      if (k === questions.length) {
+        let best = 0;
+        for (let i = 1; i < teams.length; i++) if (better(i, best)) best = i;
+        wins[best]++;
+        if (total++ % 99991 === 0) {
+          const answers = Object.fromEntries(questions.map((q, j) => [q.id, q.options[picked[j]].id]));
+          assert.equal(rankTeams(data, teams, answers)[0].team.id, teams[best].id);
+        }
+        return;
+      }
+      table[k].forEach((row, o) => {
+        picked[k] = o;
+        for (let i = 0; i < teams.length; i++) {
+          score[i] += row[i];
+          byQuestion[k][i] = row[i];
+        }
+        walk(k + 1);
+        for (let i = 0; i < teams.length; i++) score[i] -= row[i];
+      });
+    };
+    walk(0);
+    assert.equal(total, questions.reduce((n, q) => n * q.options.length, 1));
+    for (const teamId of biggest) {
+      const share = wins[teamIds.indexOf(teamId)] / total;
+      assert.ok(share >= 1 / teams.length, `${teamId} ${(100 * share).toFixed(1)}%`);
+    }
   });
 }
 
