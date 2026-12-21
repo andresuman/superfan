@@ -313,6 +313,8 @@ h1:focus { outline: none; }
 .dare-icon { font-size: 2.5rem; }
 .dare-game { font-family: var(--display); font-size: 2.1rem; line-height: 1; margin-top: 0.3rem; text-wrap: balance; }
 .dare-rule { margin-top: 0.4rem; text-wrap: balance; }
+/* The finder's name is the longest: it follows the screen width, so it always fits one line. */
+.finder .dare-game { font-size: clamp(1.4rem, 7.2vw, 2.1rem); }
 .kicker { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.8rem; color: var(--muted); }
 .num { display: flex; align-items: baseline; justify-content: center; font-family: var(--display); font-weight: 700; font-size: 4rem; line-height: 1; margin-top: 0.2rem; white-space: nowrap; }
 .num-medal { font-size: 0.45em; margin-right: 0.1em; }
@@ -345,13 +347,12 @@ h1:focus { outline: none; }
   box-shadow: 0 2px 0 rgb(60 40 20 / 0.14); animation: pop 180ms both;
 }
 .finder-banner:active { transform: scale(0.98); }
-/* Padding keeps the subtitle clear of the pennant ghost without wrapping it on phones:
-   the ghost is small enough that one line fits beside it in both languages. */
-.finder-banner-text { position: relative; display: flex; flex-direction: column; margin-right: auto; padding-right: 2.4rem; }
+/* Name and pill, like a tile: the pennant ghost sits behind, as the tiles' icons do. */
+.finder-banner-text { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 0.55rem; margin-right: auto; }
 /* The mode's pennant as a ghost, like the tiles' background icons. */
 .finder-banner-bg { position: absolute; right: 0.6rem; top: 50%; font-size: 4.2rem; opacity: 0.2; transform: translateY(-50%) rotate(-12deg); }
-.finder-banner-text strong { font-family: var(--display); font-weight: 700; font-size: 1.6rem; line-height: 1; text-wrap: balance; }
-.finder-banner-text small { font-size: 0.85rem; opacity: 0.9; text-wrap: balance; }
+/* The name follows the screen width, so it always fits one line. */
+.finder-banner-text strong { font-family: var(--display); font-weight: 700; font-size: clamp(1.3rem, 6.6vw, 1.6rem); line-height: 1; }
 /* The landing screen reuses the challenge screen's dare card; "My match", the challenger's logo
    and name sit where the score would be. No white plate here: the background is light, so the
    logo stands on its own (the plate is for the result card's team-colored background). */
@@ -454,10 +455,8 @@ h1:focus { outline: none; }
   .tiles { min-height: 18.5rem; }
   .tile { padding: 0.6rem 0.85rem; }
   .finder-banner { padding: 0.6rem 0.9rem; }
-  .finder-banner-text strong { font-size: 1.4rem; }
-  .finder-banner-text small { font-size: 0.8rem; }
   .tile-name { margin-bottom: 0.4rem; }
-  .tile .pill { padding: 0.25rem 0.6rem; font-size: 0.95rem; }
+  .tile .pill, .finder-banner .pill { padding: 0.25rem 0.6rem; font-size: 0.95rem; }
   .tile-name { font-size: 1.45rem; }
   .bar { padding-bottom: 1.1rem; }
   .prompt { gap: 0.45rem; }
@@ -474,8 +473,6 @@ h1:focus { outline: none; }
   .dare-title { font-size: 1.6rem; margin-top: 0.5rem; }
   .finder-dare-logo, .finder .finder-dare-logo.logo-fallback { width: 3.6rem; height: 3.6rem; margin-top: 0.3rem; }
   .finder-dare-team { font-size: 1.7rem; margin-top: 0.3rem; }
-  /* The finder's name is the longest: a smaller title and a tighter card keep its challenge landing on screen. */
-  .finder .dare-game { font-size: 1.6rem; }
   .finder .dare-card { margin-bottom: 0.6rem; }
   /* Board: two built divisions, the open one and the full grid still fit at 320×568. */
   .board-play .ask { margin-bottom: 0.45rem; }

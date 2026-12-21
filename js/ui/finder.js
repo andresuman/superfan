@@ -7,6 +7,7 @@ import { icon, gameIcon } from './icons.js';
 import { topBar, footer, wireChrome } from './chrome.js';
 import { teamLogo, wireLogos, logoUrl } from './logo.js';
 import { shareOrCopy } from '../share.js';
+import { saveMatch } from './records.js';
 
 // Which team fits you?: ten questions of personality and taste, one per screen, then a result card. The scoring data
 // is the league's finder.json; the words are the league's finder strings in i18n, by question and option id.
@@ -178,6 +179,7 @@ export async function startFinder(ctx, game, slug = null) {
     const team = winner.team;
     const info = data.teams[team.id];
     const pct = matchPercent(winner.score);
+    saveMatch(ctx.league.id, team.id, pct);
     const profile = profileFor(data, winner);
     const rawProfile = words().profiles[profile.question][profile.option];
     const profileLabel = rawProfile.charAt(0).toUpperCase() + rawProfile.slice(1);

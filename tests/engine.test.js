@@ -11,7 +11,7 @@ import pt from '../i18n/pt.js';
 import { challengeHash, parseChallenge, beatsChallenge } from '../js/engine/challenge.js';
 import { contextLine, fullName } from '../js/engine/teams.js';
 import { load, save } from '../js/storage.js';
-import { saveResult, bestFor } from '../js/ui/records.js';
+import { saveResult, bestFor, lastMatch, saveMatch } from '../js/ui/records.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
 const leagueOf = (id) => ({ ...read(`leagues/${id}/league.json`), teams: read(`leagues/${id}/teams.json`) });
@@ -250,6 +250,22 @@ test('a stored best in a bad shape is ignored', (t) => {
   }
   data.set('superfan:best:nfl:teams', '{"score":5,"timeMs":9000}');
   assert.deepEqual(bestFor('nfl', 'teams', 32), { score: 5, timeMs: 9000 });
+});
+
+test('the last finder match round-trips, and a bad one is ignored', (t) => {
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  t.after(() => (original ? Object.defineProperty(globalThis, 'localStorage', original) : delete globalThis.localStorage));
+  const data = new Map();
+  Object.defineProperty(globalThis, 'localStorage', { value: { getItem: (k) => data.get(k) ?? null, setItem: (k, v) => data.set(k, v) }, configurable: true });
+  const teams = [{ id: 'ten', name: 'Titans' }];
+  assert.equal(lastMatch('nfl', teams), null);
+  saveMatch('nfl', 'ten', 80);
+  assert.deepEqual(lastMatch('nfl', teams), { team: teams[0], pct: 80 });
+  assert.equal(lastMatch('mlb', teams), null, 'one match per league');
+  for (const bad of ['"oops"', '{"team":"xyz","pct":80}', '{"team":"ten","pct":"80"}', '{"team":"ten","pct":0}', '{"team":"ten","pct":100}']) {
+    data.set('superfan:match:nfl', bad);
+    assert.equal(lastMatch('nfl', teams), null, bad);
+  }
 });
 
 test('every division direction has a Portuguese word', () => {

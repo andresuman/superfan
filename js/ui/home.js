@@ -4,7 +4,7 @@ import { t, sportText, gameName } from '../i18n.js';
 import { esc, setTitle } from './dom.js';
 import { icon, gameIcon } from './icons.js';
 import { topBar, footer, wireChrome } from './chrome.js';
-import { bestFor, wasPlayed } from './records.js';
+import { bestFor, wasPlayed, lastMatch } from './records.js';
 
 const PIPS = { easy: 1, medium: 2, hard: 3 };
 
@@ -39,13 +39,19 @@ export function renderHome(ctx) {
   setTitle(sportText(ctx.league).homeTitle);
   const { league } = ctx;
   const total = league.teams.length;
-  // The finder is not a tile: it is the banner above them, for whoever has no team yet. The
-  // banner already says what it is, so it links with #play and skips the landing screen.
+  // The finder is not a tile: it is the banner above them, open to any fan. Like a tile, it ends in a
+  // white pill: "Find out" until a first result, then the last match ("Titans · 80%"; no logo, as
+  // nowhere on the home). The banner already says what it is, so it links with #play and skips the
+  // landing screen.
   const tiles = games.filter((g) => g.format !== 'finder');
   const finder = games.find((g) => g.format === 'finder' && g.leagues.includes(league.id));
   const bests = tiles.map((g) => bestFor(league.id, g.id, total));
   // NEW until the first finished run, even one that scored 0.
   const fresh = tiles.map((g, i) => !bests[i] && !wasPlayed(league.id, g.id));
+  const match = finder && lastMatch(league.id, league.teams);
+  const matchPill = match
+    ? `<span class="pill">${esc(match.team.name)} · ${match.pct}%</span>`
+    : `<span class="pill">${esc(t().finder.find)} ${icon('caret')}</span>`;
 
   ctx.app.innerHTML = `
     <section class="screen home">
@@ -53,7 +59,7 @@ export function renderHome(ctx) {
       <h1 class="headline">${league.icon ? icon(league.icon, 'sport') : ''}${esc(sportText(league).headline)}</h1>
       ${finder ? `<a class="finder-banner game-${finder.id}" href="${ctx.urlFor(league.id, finder.id)}#play" data-nav>
         ${gameIcon(league, finder.id, 'finder-banner-bg')}
-        <span class="finder-banner-text"><strong>${esc(t().finder.title)}</strong><small>${esc(t().finder.banner)}</small></span>
+        <span class="finder-banner-text"><strong>${esc(t().finder.title)}</strong>${matchPill}</span>
       </a>` : ''}
       <h2 class="section-label">${esc(t().challenges)}</h2>
       <nav class="tiles">

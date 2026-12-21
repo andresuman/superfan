@@ -249,7 +249,7 @@ export default {
     divisions: "Name each team's division.",
     conferences: 'Sort the teams into their divisions.',
     draft: 'Name the team that drafted each star.',
-    'find-your-team': 'Ten questions about you, one team that fits.',
+    'find-your-team': 'Your personality and taste will tell.',
   },
   ask: { teams: 'Which team?', cities: 'Where are they from?', stadiums: 'Who plays here?', divisions: 'Which division?', draft: 'Who drafted him?' },
   // Draft: the pick under the player's name, and the end-screen line.
@@ -324,7 +324,7 @@ export default {
   // (leagues/<league>/finder.json). See finderText in js/i18n.js.
   finder: {
     title: 'Which team fits you?',
-    banner: 'Ten questions about you, one team that fits',
+    find: 'Find out',
     mine: 'My match',
     yours: 'And yours?',
     back: 'Back',

@@ -252,7 +252,7 @@ export default {
     divisions: 'Acerte a divisão de cada time.',
     conferences: 'Monte as divisões com os times.',
     draft: 'Acerte quem draftou cada craque.',
-    'find-your-team': 'Dez perguntas sobre você, um time com a sua cara.',
+    'find-your-team': 'Seu jeito e seus gostos dizem qual.',
   },
   ask: { teams: 'Qual é o time?', cities: 'De onde é o time?', stadiums: 'Quem joga aqui?', divisions: 'Qual é a divisão?', draft: 'Quem draftou?' },
   // Draft: the pick under the player's name, and the end-screen line.
@@ -327,7 +327,7 @@ export default {
   // (leagues/<league>/finder.json). See finderText in js/i18n.js.
   finder: {
     title: 'Que time combina com você?',
-    banner: 'Dez perguntas sobre você, um time com a sua cara',
+    find: 'Descobrir',
     mine: 'Meu match',
     yours: 'E o seu?',
     back: 'Voltar',
