@@ -112,11 +112,8 @@ export default {
     yours: 'E o seu?',
     back: 'Voltar',
     suspense: 'Combina com você…',
-    yourTeam: 'Combina com você',
-    match: '% de match',
     alsoFit: 'Também combinam com você',
     shareBtn: 'Compartilhar',
-    profilePrefix: 'Perfil: ',
     whyMatch: 'Por que esse match?',
     fit: { strong: 'Combinou muito', some: 'Combinou um pouco', none: 'Não combinou' },
     fanbase: ({ nickname }) => `A torcida se chama ${nickname}`,
@@ -165,7 +162,7 @@ export default {
       estilo: {
         text: 'Que tipo de jogo você curte assistir?',
         options: {
-          ataque: { text: 'Muitos pontos, ataque voando', reason: 'Combina com você: ataque voando, muitos pontos' },
+          ataque: { text: 'Muitos pontos, ataque voando', reason: 'Ataque voando, muitos pontos' },
           truncado: { text: 'Jogo pegado, defesa dominando', reason: 'Você curte defesa dominando' },
           fisico: { text: 'Corrida forte e pancada', reason: 'Você curte jogo físico' },
           equilibrado: { text: 'Equilibrado, decidido nos últimos segundos', reason: 'Você curte jogo decidido no fim' },
@@ -195,7 +192,7 @@ export default {
         options: {
           grande: { text: 'Grande e famosa', reason: 'Você curte cidade grande e famosa' },
           operaria: { text: 'Trabalhadora e apaixonada por esporte', reason: 'Você curte cidade trabalhadora, apaixonada por esporte' },
-          praia: { text: 'Praia, sol e calor', reason: 'Combina com você: praia, sol e calor' },
+          praia: { text: 'Praia, sol e calor', reason: 'Praia, sol e calor' },
           frio: { text: 'Frio, neve e tradição', reason: 'Você curte frio, neve e tradição' },
         },
       },

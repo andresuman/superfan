@@ -392,20 +392,29 @@ h1:focus { outline: none; }
 @keyframes suspense { from { opacity: 0.55; transform: scale(0.98); } }
 .finder-result { display: flex; flex-direction: column; gap: 0.9rem; padding-bottom: 0.5rem; }
 /* The result card wears the team's color; the logo sits on a white plate, since some logos are
-   the card's own color and would vanish on it. */
+   the card's own color and would vanish on it. Identity first (logo, name, the percent alone
+   and large, the profile as a pill seal), reasons under it, the fanbase discreet at the foot.
+   No kicker and no labels explaining what the drawing already says. */
 .finder-card {
-  color: #fff; border-radius: var(--radius); padding: 1.4rem 1rem 1.2rem; text-align: center;
-  display: flex; flex-direction: column; align-items: center; gap: 0.45rem;
+  color: #fff; border-radius: var(--radius); padding: 1.4rem 1rem 1.1rem; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
   box-shadow: 0 2px 0 rgb(60 40 20 / 0.14); animation: pop 250ms both;
 }
-.finder-before { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.8rem; }
-.finder-plate { background: #fff; border-radius: var(--radius); padding: 0.9rem; display: grid; place-items: center; }
-.finder-plate .logo, .finder-plate .logo-fallback { width: 7rem; height: 7rem; grid-row: auto; object-fit: contain; }
-.finder-team { font-family: var(--display); font-weight: 700; font-size: clamp(2.2rem, 10vw, 3rem); line-height: 1; }
-.finder-match { font-family: var(--display); font-weight: 700; font-size: 1.8rem; line-height: 1; }
-.finder-profile { font-weight: 700; }
-.finder-fanbase { font-size: 0.92rem; }
-.finder-reasons { list-style: none; display: grid; gap: 0.3rem; margin-top: 0.4rem; font-size: 1.05rem; }
+.finder-plate { background: #fff; border-radius: var(--radius); padding: 0.6rem; display: grid; place-items: center; }
+.finder-plate .logo, .finder-plate .logo-fallback { width: 5.5rem; height: 5.5rem; grid-row: auto; object-fit: contain; }
+.finder-team { font-family: var(--display); font-weight: 700; font-size: clamp(2.2rem, 10vw, 3rem); line-height: 1; margin-top: 0.3rem; }
+.finder-match { font-family: var(--display); font-weight: 700; font-size: 3.6rem; line-height: 1; }
+.finder-profile {
+  font-weight: 700; font-size: 0.95rem; border: 1.5px solid rgb(255 255 255 / 0.65);
+  border-radius: 99px; padding: 0.25rem 0.95rem;
+}
+.finder-reasons { list-style: none; display: grid; gap: 0.45rem; margin-top: 0.7rem; font-size: 1.05rem; text-align: left; }
+.finder-reasons li { display: flex; gap: 0.55rem; align-items: baseline; }
+.finder-check { flex: none; font-weight: 700; }
+.finder-fanbase {
+  font-size: 0.85rem; width: 100%; margin-top: 0.6rem; padding-top: 0.75rem;
+  border-top: 1px solid rgb(255 255 255 / 0.35);
+}
 .finder-also-title { font-family: var(--display); font-weight: 700; font-size: 1.4rem; line-height: 1; }
 /* Runner-up rows are plain lines, not buttons: only the winner is a destination. */
 .finder-also { list-style: none; display: grid; gap: 0.25rem; }

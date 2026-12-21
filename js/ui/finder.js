@@ -16,6 +16,24 @@ import { shareOrCopy } from '../share.js';
 const ADVANCE = 220; // the chosen option pulses before the next question slides in
 const SUSPENSE = 1200;
 
+// The result card wears the team's color with white text. A few team colors (a bright teal,
+// an orange) fall short of readable contrast for the card's small lines, so those, and only
+// those, darken a shade until white text clears 4.5:1. Challenge colors never change; this
+// is the finder card only.
+function cardColor(hex) {
+  const rgb = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const luminance = (channels) => {
+    const [r, g, b] = channels.map((c) => {
+      const v = c / 255;
+      return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  let scale = 1;
+  while (1.05 / (luminance(rgb.map((c) => c * scale)) + 0.05) < 4.5 && scale > 0.5) scale -= 0.02;
+  return `rgb(${rgb.map((c) => Math.round(c * scale)).join(' ')})`;
+}
+
 export async function startFinder(ctx, game, slug = null) {
   setTitle(`${gameTitle(ctx.league, game.id)} · Superfan`);
   let data;
@@ -182,14 +200,15 @@ export async function startFinder(ctx, game, slug = null) {
       .join('');
     shell(`
       <div class="finder-result">
-        <div class="finder-card" style="background:${info.color}">
-          <p class="finder-before">${esc(words().yourTeam)}</p>
+        <div class="finder-card" style="background:${cardColor(info.color)}">
           <span class="finder-plate">${teamLogo(ctx, team, 'finder-logo')}</span>
           <h1 class="finder-team" tabindex="-1">${esc(fullName(team))}</h1>
-          <p class="finder-match">${pct}${esc(words().match)}</p>
-          <p class="finder-profile">${esc(words().profilePrefix + profileLabel)}</p>
+          <p class="finder-match">${pct}%</p>
+          <p class="finder-profile">${esc(profileLabel)}</p>
+          <ul class="finder-reasons">${reasons
+            .map((r) => `<li><span class="finder-check" aria-hidden="true">✓</span>${esc(r)}</li>`)
+            .join('')}</ul>
           <p class="finder-fanbase">${esc(words().fanbase({ nickname: info.nickname }))}</p>
-          <ul class="finder-reasons">${reasons.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
         </div>
         <div class="actions">
           <button type="button" class="btn primary" data-act="share">${icon('share')} ${esc(words().shareBtn)}</button>
@@ -205,7 +224,7 @@ export async function startFinder(ctx, game, slug = null) {
           <a class="btn secondary" href="${ctx.urlFor(ctx.league.id)}" data-nav="replace">${icon('home')} ${esc(t().home)}</a>
         </div>
       </div>`);
-    announce(`${words().yourTeam} ${fullName(team)}`);
+    announce(`${fullName(team)}, ${pct}%`);
     const toggle = ctx.app.querySelector('[data-act="weights"]');
     toggle.addEventListener('click', () => {
       const panel = ctx.app.querySelector('.finder-weights');
@@ -220,50 +239,67 @@ export async function startFinder(ctx, game, slug = null) {
     );
   }
 
-  // The share card as an image, drawn on the device: team color, logo on its white plate, the
-  // match, the profile and the reasons. Falls back to the share text where files cannot be shared.
+  // The share card as an image, drawn on the device: the same clean card as the result
+  // screen, spread over four blocks with story-safe margins top and bottom, since the image
+  // travels alone when forwarded. Falls back to the share text where files cannot be shared.
   async function cardImage({ team, info, pct, profileLabel, reasons }) {
     const canvas = document.createElement('canvas');
     canvas.width = 1080;
     canvas.height = 1920;
     const g = canvas.getContext('2d');
-    g.fillStyle = info.color;
+    const bg = cardColor(info.color);
+    g.fillStyle = bg;
     g.fillRect(0, 0, 1080, 1920);
     g.fillStyle = '#fff';
     g.textAlign = 'center';
     const display = (size) => `700 ${size}px 'Barlow Condensed', sans-serif`;
-    g.font = display(64);
-    g.fillText(words().yourTeam.toUpperCase(), 540, 220);
-    // The white plate: some logos are the card's own color and would vanish on it.
+    // The mode's question, so a forwarded image still says what it is.
+    g.font = display(84);
+    g.fillText(words().title, 540, 280, 980);
+    // Identity: logo on its white plate (some logos are the card's own color and would
+    // vanish on it), name, the percent alone and large, the profile as a pill seal.
     g.beginPath();
-    g.roundRect(290, 290, 500, 500, 48);
+    g.roundRect(370, 400, 340, 340, 40);
     g.fill();
     try {
       const img = new Image();
       img.src = logoUrl(ctx, team);
       await img.decode();
-      g.drawImage(img, 340, 340, 400, 400);
+      g.drawImage(img, 400, 430, 280, 280);
     } catch {
-      g.fillStyle = info.color;
-      g.font = display(160);
+      g.fillStyle = bg;
+      g.font = display(140);
       g.fillText(team.id.toUpperCase(), 540, 620);
       g.fillStyle = '#fff';
     }
-    g.font = display(120);
-    g.fillText(fullName(team), 540, 950, 980);
-    g.font = display(96);
-    g.fillText(`${pct}${words().match}`, 540, 1080);
+    g.font = display(118);
+    g.fillText(fullName(team), 540, 860, 980);
+    g.font = display(170);
+    g.fillText(`${pct}%`, 540, 1020);
     g.font = '600 52px sans-serif';
-    g.fillText(words().profilePrefix + profileLabel, 540, 1180, 980);
-    g.fillText(words().fanbase({ nickname: info.nickname }), 540, 1260, 980);
-    g.font = '400 48px sans-serif';
-    reasons.forEach((reason, i) => g.fillText(reason, 540, 1400 + i * 76, 980));
+    const pill = Math.min(920, g.measureText(profileLabel).width + 96);
+    g.beginPath();
+    g.roundRect(540 - pill / 2, 1070, pill, 84, 42);
+    g.lineWidth = 3;
+    g.strokeStyle = 'rgb(255 255 255 / 0.65)';
+    g.stroke();
+    g.fillText(profileLabel, 540, 1128, pill - 48);
+    // Reasons with their checks, then the fanbase under a fine line.
+    g.font = '400 50px sans-serif';
+    reasons.forEach((reason, i) => g.fillText(`✓  ${reason}`, 540, 1290 + i * 78, 980));
+    g.fillStyle = 'rgb(255 255 255 / 0.35)';
+    g.fillRect(160, 1496, 760, 2);
+    g.fillStyle = '#fff';
+    g.font = '400 44px sans-serif';
+    g.fillText(words().fanbase({ nickname: info.nickname }), 540, 1568, 980);
+    // The invitation and the address back.
+    g.font = display(76);
+    g.fillText(words().yours, 540, 1712);
     g.font = display(56);
-    g.fillText('SUPERFAN', 540, 1760);
-    // The image travels alone when forwarded, so it carries the address back.
+    g.fillText('SUPERFAN', 540, 1792);
     g.font = '400 40px sans-serif';
     g.fillStyle = 'rgb(255 255 255 / 0.85)';
-    g.fillText('andresuman.github.io/superfan', 540, 1840);
+    g.fillText('andresuman.github.io/superfan', 540, 1856);
     return new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
   }
 

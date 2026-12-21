@@ -109,11 +109,8 @@ export default {
     yours: 'And yours?',
     back: 'Back',
     suspense: 'Your match is…',
-    yourTeam: 'Your match is',
-    match: '% match',
     alsoFit: 'Also a good fit for you',
     shareBtn: 'Share',
-    profilePrefix: 'Profile: ',
     whyMatch: 'Why this match?',
     fit: { strong: 'Strong fit', some: 'Some fit', none: 'No fit' },
     fanbase: ({ nickname }) => `The fanbase is called ${nickname}`,
@@ -162,7 +159,7 @@ export default {
       estilo: {
         text: 'What kind of game do you like to watch?',
         options: {
-          ataque: { text: 'Lots of points, high-flying offense', reason: 'A high-flying offense fits you' },
+          ataque: { text: 'Lots of points, high-flying offense', reason: 'High-flying offense, lots of points' },
           truncado: { text: 'A tight game, defense dominating', reason: 'You like defense dominating' },
           fisico: { text: 'A strong running game and big hits', reason: 'You like a physical game' },
           equilibrado: { text: 'Balanced, decided in the final seconds', reason: 'You like a game decided at the end' },
@@ -192,7 +189,7 @@ export default {
         options: {
           grande: { text: 'Big and famous', reason: 'You like a big, famous city' },
           operaria: { text: 'Hardworking and crazy about sports', reason: 'You like a hardworking, sports-crazy city' },
-          praia: { text: 'Beach, sun and heat', reason: 'Beach, sun and heat fit you' },
+          praia: { text: 'Beach, sun and heat', reason: 'Beach, sun and heat' },
           frio: { text: 'Cold, snow and tradition', reason: 'You like cold, snow and tradition' },
         },
       },
