@@ -169,7 +169,7 @@ export default {
         },
       },
       comida: {
-        text: 'O que você pediria?',
+        text: 'O que tem no seu prato?',
         options: {
           churrasco: { text: 'Churrasco, carne na brasa', reason: 'Churrasco é a sua cara' },
           frutos_do_mar: { text: 'Frutos do mar, comida da costa', reason: 'Frutos do mar são a sua cara' },
@@ -197,10 +197,10 @@ export default {
         },
       },
       popularidade: {
-        text: 'E o tamanho da torcida?',
+        text: 'Time popular ou achado escondido?',
         options: {
           popular: { text: 'Popular, fácil de acompanhar', reason: 'Você curte time popular, fácil de acompanhar' },
-          tanto_faz: { text: 'Tanto faz, o time me escolhe' },
+          tanto_faz: { text: 'Pra mim, tanto faz' },
           fugir: { text: 'Um achado escondido, clima de família', reason: 'Você curte um achado escondido' },
         },
       },

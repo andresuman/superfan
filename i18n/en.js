@@ -166,7 +166,7 @@ export default {
         },
       },
       comida: {
-        text: 'What would you order?',
+        text: "What's on your plate?",
         options: {
           churrasco: { text: 'Barbecue, meat on the grill', reason: 'Barbecue is your thing' },
           frutos_do_mar: { text: 'Seafood, food from the coast', reason: 'Seafood is your thing' },
@@ -194,10 +194,10 @@ export default {
         },
       },
       popularidade: {
-        text: 'And the size of the fanbase?',
+        text: 'Popular team or hidden gem?',
         options: {
           popular: { text: 'Popular, easy to follow', reason: 'You like a popular team, easy to follow' },
-          tanto_faz: { text: "Doesn't matter, the team picks me" },
+          tanto_faz: { text: 'Either way works for me' },
           fugir: { text: 'A hidden gem, close-knit fans', reason: 'You like a hidden gem' },
         },
       },
