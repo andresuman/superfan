@@ -23,7 +23,11 @@ const colorOf = (id) => {
 };
 const font = readFileSync(file('fonts/barlow-condensed-700.woff2')).toString('base64');
 const base = `@font-face{font-family:D;src:url(data:font/woff2;base64,${font})}*{margin:0;box-sizing:border-box}
-body{width:1200px;height:630px;font-family:-apple-system,Roboto,'Segoe UI',sans-serif;overflow:hidden}.d{font-family:D}.icon{width:1em;height:1em}`;
+body{width:1200px;height:630px;font-family:-apple-system,Roboto,'Segoe UI',sans-serif;overflow:hidden}.d{font-family:D}.icon{width:1em;height:1em}.line{white-space:nowrap}`;
+// Every phrase stays on one line: shrink only the line that would wrap, keeping English leading and
+// Portuguese readable as support, with the breathing room between them untouched.
+const fitLines = `<script>document.querySelectorAll('.line').forEach((el)=>{let size=parseFloat(el.dataset.size);while(el.scrollWidth>el.parentElement.clientWidth&&size>40){size-=2;el.style.fontSize=size+'px'}})</script>`;
+const line = (text, size, style = '') => `<div class="d line" data-size="${size}" style="font-size:${size}px;${style}">${text}</div>`;
 
 const named = (strings, league, key, id) => strings.leagues?.[league.id]?.[key]?.[id] ?? strings[key][id];
 const wordmark = (size) => `<div class="d" style="font-size:${size}px;letter-spacing:2px;display:flex;align-items:center">SUPER<span style="display:inline-block;margin-left:.1em;padding:.02em .14em 0;border-radius:.1em;background:#FFD43B;color:#15171a;line-height:1;transform:rotate(-4deg)">FAN</span></div>`;
@@ -38,13 +42,13 @@ const gamePage = (league, g) => {
   return `<style>${base}</style>
 <div style="height:100%;background:${colorOf(g.id)};color:#fff;position:relative;padding:60px 72px;display:flex;flex-direction:column">
   <div style="display:flex;justify-content:space-between;align-items:center">${wordmark(52)}
-    <div style="font-size:54px;display:flex;opacity:.9">${icon(league.icon)}</div></div>
+    <div style="width:104px;height:104px;border-radius:50%;background:#FFD43B;color:#15171a;font-size:92px;display:flex;align-items:center;justify-content:center">${icon(league.icon)}</div></div>
   <div style="position:absolute;right:-50px;top:70px;font-size:500px;opacity:.16;transform:rotate(-12deg)">${gameIcon(league, g.id)}</div>
   <div style="margin-top:auto">
-    <div class="d" style="font-size:${title.length > 18 ? 112 : 128}px;line-height:.98;white-space:nowrap">${title}</div>
-    <div class="d" style="font-size:72px;line-height:1.08;margin-top:26px;opacity:.92">${named(pt, league, 'gameTitles', g.id)}</div>
+    ${line(title, title.length > 18 ? 112 : 128, 'line-height:.98')}
+    ${line(named(pt, league, 'gameTitles', g.id), 72, 'line-height:1.08;margin-top:26px;opacity:.92')}
   </div>
-</div>`;
+</div>${fitLines}`;
 };
 
 // A league home preview: the wordmark, the sport in English (large) and Portuguese, and the sport icon.
@@ -52,10 +56,10 @@ const gamePage = (league, g) => {
 const homePage = (league) => `<style>${base}</style>
 <div style="height:100%;background:#f7f5f0;color:#15171a;padding:60px 72px;display:grid;grid-template-columns:1fr 300px;gap:48px;align-items:center">
   <div>${wordmark(60)}
-    <div class="d" style="font-size:124px;line-height:.98;margin-top:56px">${en.sports[league.sport].headline}</div>
-    <div class="d" style="font-size:72px;line-height:1.1;color:#4b4f56;margin-top:28px">${pt.sports[league.sport].headline}</div></div>
+    ${line(en.sports[league.sport].headline, 124, 'line-height:.98;margin-top:56px')}
+    ${line(pt.sports[league.sport].headline, 72, 'line-height:1.1;color:#4b4f56;margin-top:28px')}</div>
   <div style="font-size:300px;color:#15171a;display:flex;justify-content:center">${icon(league.icon)}</div>
-</div>`;
+</div>${fitLines}`;
 
 // The start page preview: the wordmark, the finder question in English (large) and Portuguese, the sport
 // icons and the one Free tag. No sport cards with text: the title names the quizzes.
@@ -65,13 +69,13 @@ const pickerPage = `<style>${base}</style>
   <div>
     <div style="display:flex;align-items:center;gap:28px">${wordmark(60)}
       <div style="background:#FFD43B;color:#15171a;border-radius:99px;padding:9px 22px;font-size:25px;font-weight:700;letter-spacing:.04em">Free · Grátis</div></div>
-    <div class="d" style="font-size:108px;line-height:.98;margin-top:48px">${en.finder.title}</div>
-    <div class="d" style="font-size:70px;line-height:1.1;color:#4b4f56;margin-top:28px">${pt.finder.title}</div>
+    ${line(en.finder.title, 108, 'line-height:.98;margin-top:48px')}
+    ${line(pt.finder.title, 70, 'line-height:1.1;color:#4b4f56;margin-top:28px')}
   </div>
   <div style="display:grid;gap:36px;justify-items:center">${sportsList
     .map((l) => `<div style="font-size:190px;color:#15171a;display:flex">${icon(l.icon)}</div>`)
     .join('')}</div>
-</div>`;
+</div>${fitLines}`;
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
