@@ -45,7 +45,7 @@ const ASKS = {
   conferences: { en: () => 'sort the teams into their divisions', pt: 'monte as divisões com os times' },
   divisions: { en: (n) => `name the division of each of the ${n} teams`, pt: 'acerte a divisão de cada time' },
   draft: { en: (n) => `name the team that drafted each of ${n} famous players`, pt: 'acerte quem draftou cada craque' },
-  'find-your-team': { en: () => 'answer ten questions and pick a team to root for', pt: 'responda dez perguntas e escolha um time pra torcer' },
+  'find-your-team': { en: () => 'answer ten questions and find the team that fits you', pt: 'responda dez perguntas e descubra o time com a sua cara' },
 };
 
 // A league's own wording for what a game asks (baseball says "ballpark").
@@ -71,13 +71,16 @@ function copyFor(league, sport, previewId, n) {
   }
   // The finder preview carries its subtitle, since it travels alone.
   const description = previewId === 'find-your-team'
-    ? `Ten questions, one team to call your own. · Dez perguntas, um time pra chamar de seu.`
+    ? `${finderLine(enStrings)} · ${finderLine(ptStrings)}`
     : `${words.en}: ${(LEAGUE_ASKS[league]?.[previewId] ?? ASKS[previewId]).en(n)}. · ${words.ptLong ?? words.pt}: ${ASKS[previewId].pt}.`;
   return {
     title: `${named(enStrings, league, 'gameTitles', previewId)} · ${named(ptStrings, league, 'gameTitles', previewId)}`,
     description,
   };
 }
+
+// The finder's one-line rule, as on its landing screen.
+const finderLine = (strings) => strings.gameDescriptions['find-your-team'];
 
 // A finder result page per team: the share link's preview names the challenger's team. The words
 // come from i18n and the league's finder data, like every other preview. A league whose finder
@@ -86,10 +89,14 @@ function copyFor(league, sport, previewId, n) {
 function finderCopy(league, team) {
   const nickname = JSON.parse(readFileSync(new URL(`leagues/${league}/finder.json`, root), 'utf8')).teams[team.id].nickname;
   const name = fullName(team);
-  const named = nickname ? `${name} (${nickname})` : name;
+  // The fanbase line reads as on the result card ("In the stands: Bills Mafia"), as its own sentence.
+  const stands = (strings) => {
+    const line = nickname && strings.leagues[league]?.finder?.fanbase?.({ nickname });
+    return line ? ` ${line}${/[.!?]$/.test(line) ? '' : '.'}` : '';
+  };
   return {
     title: `${name} · ${enStrings.finder.title} · ${ptStrings.finder.title}`,
-    description: `Ten questions, one team to call your own. This challenger landed on the ${named}. · Dez perguntas, um time pra chamar de seu. O match do seu desafiante foi o ${named}. E o seu?`,
+    description: `${finderLine(enStrings)} This challenger matched with the ${name}.${stands(enStrings)} · ${finderLine(ptStrings)} O match do seu desafiante foi o ${name}.${stands(ptStrings)} E o seu?`,
   };
 }
 

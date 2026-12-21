@@ -40,11 +40,14 @@ test('finder pages: one per team in both leagues, nickname only where the data h
     for (const team of teams)
       assert.ok(all[`${league}/find-your-team/${team.id}/index.html`], `${league}/${team.id} finder page`);
   }
-  // The NFL preview keeps the fanbase nickname; baseball has none to show.
-  assert.match(all['nfl/find-your-team/bal/index.html'], /Baltimore Ravens \(Ravens Flock\)/);
+  // The NFL preview carries the card's fanbase line, as its own sentence; baseball has none to show.
+  const ravens = all['nfl/find-your-team/bal/index.html'];
+  assert.match(ravens, /matched with the Baltimore Ravens\. In the stands: Ravens Flock\./);
+  assert.match(ravens, /foi o Baltimore Ravens\. Na arquibancada: Ravens Flock\. E o seu\?/);
+  assert.match(all['nfl/find-your-team/min/index.html'], /In the stands: Skol, Vikings! ·/);
   const orioles = all['mlb/find-your-team/bal/index.html'];
-  assert.match(orioles, /landed on the Baltimore Orioles\./);
-  assert.ok(!/landed on the Baltimore Orioles \(/.test(orioles), 'no nickname after the team');
+  assert.match(orioles, /matched with the Baltimore Orioles\. ·/);
+  assert.ok(!/stands|arquibancada/.test(orioles), 'no fanbase line in baseball');
   // The Athletics' official name has no place, in the preview as in the game.
-  assert.match(all['mlb/find-your-team/ath/index.html'], /<title>Athletics · Who should you root for\? · Para quem torcer\? · Superfan<\/title>/);
+  assert.match(all['mlb/find-your-team/ath/index.html'], /<title>Athletics · Which team fits you\? · Que time combina com você\? · Superfan<\/title>/);
 });

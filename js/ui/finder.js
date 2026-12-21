@@ -7,8 +7,9 @@ import { icon, gameIcon } from './icons.js';
 import { topBar, footer, wireChrome } from './chrome.js';
 import { teamLogo, wireLogos, logoUrl } from './logo.js';
 import { shareOrCopy } from '../share.js';
+import { saveMatch } from './records.js';
 
-// Who should you root for?: ten personality questions, one per screen, then a result card. The scoring data
+// Which team fits you?: ten questions of personality and taste, one per screen, then a result card. The scoring data
 // is the league's finder.json; the words are the league's finder strings in i18n, by question and option id.
 // Nothing here names a league: a league with no fanbase nickname in its data and strings (the MLB)
 // simply gets no fanbase line on the card or the share image. A challenge
@@ -62,16 +63,16 @@ export async function startFinder(ctx, game, slug = null) {
     );
   }
 
-  // Only the landing carries the top bar, like the challenge screens: it holds the
-  // language selector, and switching language re-renders the screen, which on a screen
-  // with state (questions, suspense, result) would wipe the answers. Those screens
+  // Only the landing carries the top bar and the footer, like the challenge screens: the bar
+  // holds the language selector, and switching language re-renders the screen, which on a
+  // screen with state (questions, suspense, result) would wipe the answers. Those screens
   // wear no chrome, exactly like a challenge run and its end screen.
   function shell(inner, chrome = false) {
     ctx.app.innerHTML = `
       <section class="screen finder game-${game.id}">
         ${chrome ? topBar(ctx) : ''}
         ${inner}
-        ${footer()}
+        ${chrome ? footer() : ''}
       </section>`;
     if (chrome) wireChrome(ctx, () => startFinder(ctx, game, slug));
     wireLogos(ctx.app);
@@ -178,12 +179,12 @@ export async function startFinder(ctx, game, slug = null) {
     const team = winner.team;
     const info = data.teams[team.id];
     const pct = matchPercent(winner.score);
+    saveMatch(ctx.league.id, team.id, pct);
     const profile = profileFor(data, winner);
     const rawProfile = words().profiles[profile.question][profile.option];
     const profileLabel = rawProfile.charAt(0).toUpperCase() + rawProfile.slice(1);
-    const reasons = topReasons(data, winner).map(
-      (r) => words().questions[r.question].options[r.option].reason,
-    );
+    // A reason is the answer itself, as the player just tapped it: short, parallel, recognizable.
+    const reasons = topReasons(data, winner).map((r) => words().questions[r.question].options[r.option].text);
     const also = [second, third]
       .map(
         (row) => `<li>${teamLogo(ctx, row.team, 'finder-logo-small')}<span>${esc(fullName(row.team))}</span></li>`,
@@ -304,18 +305,18 @@ export async function startFinder(ctx, game, slug = null) {
       g.fillStyle = '#fff';
     }
     fit(fullName(team), 110, display);
-    g.fillText(fullName(team), 540, 805);
+    g.fillText(fullName(team), 540, 800);
     g.font = display(160);
-    g.fillText(`${pct}%`, 540, 945);
+    g.fillText(`${pct}%`, 540, 965);
     const pillSize = fit(profileLabel, 52, (size) => `600 ${size}px sans-serif`, 824);
     const pill = g.measureText(profileLabel).width + 96;
     g.beginPath();
-    g.roundRect(540 - pill / 2, 990, pill, 80, 40);
+    g.roundRect(540 - pill / 2, 1005, pill, 80, 40);
     g.lineWidth = 3;
     g.strokeStyle = 'rgb(255 255 255 / 0.65)';
     g.stroke();
     g.font = `600 ${pillSize}px sans-serif`;
-    g.fillText(profileLabel, 540, 1044);
+    g.fillText(profileLabel, 540, 1059);
     // Reasons with their checks, all three at one size: the longest line sets it.
     const lines = reasons.map((reason) => `✓  ${reason}`);
     let reasonSize = 50;
@@ -326,8 +327,12 @@ export async function startFinder(ctx, game, slug = null) {
     }
     // Without a fanbase line the reasons sit a little lower, centered in the space the
     // line would take, so the four blocks stay balanced either way.
-    const reasonsY = info.nickname && words().fanbase ? 1195 : 1251;
-    lines.forEach((line, i) => g.fillText(line, 540, reasonsY + i * 72));
+    const reasonsY = info.nickname && words().fanbase ? 1205 : 1261;
+    // One block, centered as a whole, its lines aligned left so the checks stand in a column.
+    const left = 540 - Math.max(...lines.map((line) => g.measureText(line).width)) / 2;
+    g.textAlign = 'left';
+    lines.forEach((line, i) => g.fillText(line, left, reasonsY + i * 72));
+    g.textAlign = 'center';
     if (info.nickname && words().fanbase) {
       // The fanbase under a fine line.
       g.fillStyle = 'rgb(255 255 255 / 0.35)';
@@ -339,11 +344,30 @@ export async function startFinder(ctx, game, slug = null) {
     // The invitation and the address back, in full white: at 85% the address fell below
     // readable contrast on the brightest team colors.
     g.font = display(76);
-    g.fillText(words().yours, 540, 1560);
-    g.font = display(56);
-    g.fillText('SUPERFAN', 540, 1632);
+    g.fillText(words().yours, 540, 1545);
+    // The wordmark as on the site: SUPER, then FAN on the yellow sticker tag, tilted.
+    g.font = display(64);
+    const superWidth = g.measureText('SUPER').width;
+    const fanWidth = g.measureText('FAN').width;
+    const pad = 9;
+    const tagWidth = fanWidth + pad * 2;
+    const markLeft = 540 - (superWidth + 6 + tagWidth) / 2;
+    g.textAlign = 'left';
+    g.fillText('SUPER', markLeft, 1645);
+    g.save();
+    g.translate(markLeft + superWidth + 6 + tagWidth / 2, 1623);
+    g.rotate((-4 * Math.PI) / 180);
+    g.fillStyle = '#ffd43b';
+    g.beginPath();
+    g.roundRect(-tagWidth / 2, -36, tagWidth, 66, 6);
+    g.fill();
+    g.fillStyle = '#15171a';
+    g.textAlign = 'center';
+    g.fillText('FAN', 0, 22);
+    g.restore();
+    g.textAlign = 'center';
     g.font = '400 40px sans-serif';
-    g.fillText('andresuman.github.io/superfan', 540, 1692);
+    g.fillText('andresuman.github.io/superfan', 540, 1705);
     return new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
   }
 

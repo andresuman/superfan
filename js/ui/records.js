@@ -28,6 +28,20 @@ export function wasPlayed(leagueId, gameId) {
   return load(playedKey(leagueId, gameId)) === true;
 }
 
+// Which team fits you? keeps the last match per league, shown on the home banner's pill. A stored
+// match whose team is not in the league or whose percent is not sensible is ignored.
+const matchKey = (leagueId) => `match:${leagueId}`;
+
+export function lastMatch(leagueId, teams) {
+  const match = load(matchKey(leagueId));
+  const team = match && teams.find((t) => t.id === match.team);
+  return team && Number.isInteger(match.pct) && match.pct > 0 && match.pct < 100 ? { team, pct: match.pct } : null;
+}
+
+export function saveMatch(leagueId, teamId, pct) {
+  return save(matchKey(leagueId), { team: teamId, pct });
+}
+
 // Saves the result if it beats the best one. Returns true when a new record was really stored, including
 // on a first play. A 0 is never saved: it would show as "Best 0/32" on the home tile.
 export function saveResult(leagueId, gameId, result) {

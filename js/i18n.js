@@ -51,7 +51,7 @@ export function gameDescription(league, gameId) {
   return strings[current].leagues?.[league.id]?.gameDescriptions?.[gameId] ?? strings[current].gameDescriptions[gameId];
 }
 
-// Who should you root for? words for a league: the shared chrome (title, banner, fit labels)
+// Which team fits you? words for a league: the shared chrome (title, banner, fit labels)
 // plus the league's own questions, profiles and share text (`leagues.<league id>.finder`).
 // A league whose finder has no fanbase nickname simply has no `fanbase` string, and the
 // result card and share image leave that line out. `langStrings` is for tests, which read
