@@ -14,7 +14,7 @@ export default {
       // The NFL's own finder words: its questions, profiles and the
       // fanbase nickname line (baseball has none, so the MLB block below omits it).
       finder: {
-        fanbase: ({ nickname }) => `The fanbase is called ${nickname}`,
+        fanbase: ({ nickname }) => `In the stands: ${nickname}`,
         questions: {
           player: {
             text: 'Who would you be on the field?',
@@ -72,7 +72,7 @@ export default {
               seafood: { text: 'Seafood, food from the coast', reason: 'Seafood is your thing' },
               pizza: { text: 'Pizza, dough and cheese', reason: 'Pizza is your thing' },
               spicy: { text: 'Spicy food, full of flavor', reason: 'Spicy food is your thing' },
-              burger: { text: 'A loaded burger, done right', reason: 'A loaded burger is your thing' },
+              sandwich: { text: 'A loaded sandwich, done right', reason: 'A loaded sandwich is your thing' },
             },
           },
           values: {
@@ -89,7 +89,7 @@ export default {
             options: {
               big: { text: 'A big, famous city', reason: 'You like a big, famous city' },
               working: { text: 'A hardworking city, crazy about sports', reason: 'You like a hardworking, sports-crazy city' },
-              beach: { text: 'A beach city, sun and heat', reason: 'You like a beach city, sun and heat' },
+              sun: { text: 'Sun and heat all year round', reason: 'You like sun and heat all year round' },
               cold: { text: 'A cold city, snow and tradition', reason: 'You like a cold city, snow and tradition' },
             },
           },

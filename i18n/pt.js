@@ -17,7 +17,7 @@ export default {
       // The NFL's own finder words: its questions, profiles and the
       // fanbase nickname line (baseball has none, so the MLB block below omits it).
       finder: {
-        fanbase: ({ nickname }) => `A torcida se chama ${nickname}`,
+        fanbase: ({ nickname }) => `Na arquibancada: ${nickname}`,
         questions: {
           player: {
             text: 'Quem você seria em campo?',
@@ -75,7 +75,7 @@ export default {
               seafood: { text: 'Frutos do mar bem fresquinhos', reason: 'Frutos do mar são a sua cara' },
               pizza: { text: 'Pizza, massa e queijo', reason: 'Pizza é a sua cara' },
               spicy: { text: 'Comida apimentada, cheia de tempero', reason: 'Comida apimentada é a sua cara' },
-              burger: { text: 'Hambúrguer caprichado, bem servido', reason: 'Hambúrguer caprichado é a sua cara' },
+              sandwich: { text: 'Sanduíche caprichado, bem recheado', reason: 'Sanduíche caprichado é a sua cara' },
             },
           },
           values: {
@@ -92,7 +92,7 @@ export default {
             options: {
               big: { text: 'Cidade grande e famosa', reason: 'Você curte cidade grande e famosa' },
               working: { text: 'Cidade trabalhadora, apaixonada por esporte', reason: 'Você curte cidade trabalhadora, apaixonada por esporte' },
-              beach: { text: 'Cidade de praia, sol e calor', reason: 'Você curte cidade de praia, sol e calor' },
+              sun: { text: 'Sol e calor o ano todo', reason: 'Você curte sol e calor o ano todo' },
               cold: { text: 'Cidade fria, com neve e tradição', reason: 'Você curte cidade fria, com neve e tradição' },
             },
           },
