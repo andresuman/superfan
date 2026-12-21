@@ -81,7 +81,7 @@ function finderCopy(league, team) {
   const name = `${team.location} ${team.name}`;
   return {
     title: `${enStrings.finder.title}: ${name} · ${ptStrings.finder.title}`,
-    description: `Ten questions to find your team. This challenger landed on the ${name} (${nickname}). · Dez perguntas pra descobrir seu time. Quem desafiou caiu no ${name} (${nickname}).`,
+    description: `Ten questions to find your team. This challenger landed on the ${name} (${nickname}). · Dez perguntas pra descobrir seu time. O time do seu desafiante é o ${name} (${nickname}). E o seu?`,
   };
 }
 
