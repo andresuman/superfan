@@ -8,7 +8,7 @@ import { topBar, footer, wireChrome } from './chrome.js';
 import { teamLogo, wireLogos, logoUrl } from './logo.js';
 import { shareOrCopy } from '../share.js';
 
-// Find your team: ten personality questions, one per screen, then a result card. The scoring data
+// Who should you root for?: ten personality questions, one per screen, then a result card. The scoring data
 // is the league's finder.json; the words come from i18n by question and option id. A challenge
 // link names the challenger's team, either as #t=<team id> or as the last path segment (the
 // per-team entry pages, which carry that team's link preview).
