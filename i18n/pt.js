@@ -1,7 +1,12 @@
 // "seus 23 acertos", but "seu 1 acerto".
 const seus = (n) => (n === 1 ? 'seu 1 acerto' : `seus ${n} acertos`);
 
+// A division that does not carry its conference needs the word to read as one, as Brazilian media says it:
+// "Divisão do Atlântico", "Divisão do Pacífico", but "Divisão Sudeste" (alone, a region of Brazil).
+const fullDivision = (name) => (name.includes(' ') ? name : `${/co$/.test(name) ? 'Divisão do' : 'Divisão'} ${name}`);
+
 export default {
+  fullDivision,
   // What depends on the league's sport (league.json "sport").
   sports: {
     football: { name: 'Futebol americano', homeTitle: 'Superfan · Quiz de futebol americano', headline: 'Futebol americano' },
@@ -111,7 +116,7 @@ export default {
             text: 'O que toca no seu fone?',
             options: {
               country: { text: 'Country, violão e estrada' },
-              jazz: { text: 'Jazz, blues e soul, som com história' },
+              jazz: { text: 'Jazz e blues, som com história' },
               rock: { text: 'Rock, guitarra e atitude' },
               hip_hop: { text: 'Hip hop e trap, som da rua' },
               pop: { text: 'Pop de showzão' },
@@ -222,7 +227,7 @@ export default {
             text: 'O que toca no seu fone?',
             options: {
               country: { text: 'Country, violão e estrada' },
-              jazz: { text: 'Jazz, blues e soul, som com história' },
+              jazz: { text: 'Jazz e blues, som com história' },
               rock: { text: 'Rock, guitarra e atitude' },
               hip_hop: { text: 'Hip hop e trap, som da rua' },
               pop: { text: 'Pop de showzão' },
@@ -334,7 +339,7 @@ export default {
             text: 'O que toca no seu fone?',
             options: {
               country: { text: 'Country, violão e estrada' },
-              jazz: { text: 'Jazz, blues e soul, som com história' },
+              jazz: { text: 'Jazz e blues, som com história' },
               rock: { text: 'Rock, guitarra e atitude' },
               hip_hop: { text: 'Hip hop e trap, som da rua' },
               pop: { text: 'Pop de showzão' },
@@ -381,9 +386,7 @@ export default {
     label: (conference, n, of) => `${conference} · ${n} de ${of}`,
     first: 'Escolha um time',
     next: 'Escolha outro time',
-    // A division that does not carry its conference needs the word to read as one, as Brazilian media says it:
-    // "Divisão do Atlântico", "Divisão do Pacífico", but "Divisão Sudeste".
-    who: (division) => `Quem mais é da ${division.includes(' ') ? '' : /co$/.test(division) ? 'Divisão do ' : 'Divisão '}${division}?`,
+    who: (division) => `Quem mais é da ${fullDivision(division)}?`,
   },
   medals: { bronze: 'bronze', silver: 'prata', gold: 'ouro' },
   reactions: {

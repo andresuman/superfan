@@ -272,3 +272,16 @@ test('finder: fit speaks in words, heaviest first', () => {
   assert.equal(weights.length, 10);
   for (let i = 1; i < weights.length; i++) assert.ok(weights[i - 1].points >= weights[i].points);
 });
+
+test('the same answer carries the same emoji in every league', () => {
+  const emojis = {};
+  for (const id of ['nfl', 'mlb', 'nba']) {
+    const league = { id };
+    const { questions } = JSON.parse(readFileSync(new URL(`../leagues/${id}/finder.json`, import.meta.url)));
+    for (const q of questions)
+      for (const o of q.options) {
+        const { text } = finderText(league, pt).questions[q.id].options[o.id];
+        assert.equal(o.emoji, (emojis[text] ??= o.emoji), `${id}: ${text}`);
+      }
+  }
+});
