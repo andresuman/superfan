@@ -5,7 +5,7 @@
   "sport": "basketball",
   "icon": "basketball",
   "gameIcons": {
-    "teams": "sneaker"
+    "teams": "basketballJersey"
   },
   "games": ["teams", "cities", "stadiums", "conferences", "divisions", "draft", "find-your-team"],
   "conferences": [

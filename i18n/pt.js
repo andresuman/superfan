@@ -381,8 +381,9 @@ export default {
     label: (conference, n, of) => `${conference} · ${n} de ${of}`,
     first: 'Escolha um time',
     next: 'Escolha outro time',
-    // A division that does not carry its conference ("Atlântico") needs the word to read as one.
-    who: (division) => `Quem mais é da ${division.includes(' ') ? '' : 'Divisão '}${division}?`,
+    // A division that does not carry its conference needs the word to read as one, as Brazilian media says it:
+    // "Divisão do Atlântico", "Divisão do Pacífico", but "Divisão Sudeste".
+    who: (division) => `Quem mais é da ${division.includes(' ') ? '' : /co$/.test(division) ? 'Divisão do ' : 'Divisão '}${division}?`,
   },
   medals: { bronze: 'bronze', silver: 'prata', gold: 'ouro' },
   reactions: {
