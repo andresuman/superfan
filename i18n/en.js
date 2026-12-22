@@ -404,7 +404,7 @@ export default {
             options: {
               goals: { text: 'Lots of goals' },
               hits: { text: 'Physical hockey, big hits' },
-              speed: { text: 'Speed and fast breaks' },
+              speed: { text: 'Speed and breakaways' },
               defense: { text: 'Tight defense, a hot goalie' },
             },
           },
