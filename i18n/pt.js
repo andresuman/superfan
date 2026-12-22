@@ -77,7 +77,7 @@ export default {
               seafood: { text: 'Frutos do mar bem fresquinhos' },
               pizza: { text: 'Pizza, massa e queijo' },
               spicy: { text: 'Comida apimentada, cheia de tempero' },
-              sandwich: { text: 'Sanduíche caprichado, bem recheado' },
+              burger: { text: 'Hambúrguer ou sanduíche caprichado' },
             },
           },
           mascot: {
@@ -189,7 +189,7 @@ export default {
               seafood: { text: 'Frutos do mar bem fresquinhos' },
               pizza: { text: 'Pizza, massa e queijo' },
               spicy: { text: 'Comida apimentada, cheia de tempero' },
-              burger: { text: 'Hambúrguer caprichado, bem servido' },
+              burger: { text: 'Hambúrguer ou sanduíche caprichado' },
             },
           },
           values: {
@@ -301,7 +301,7 @@ export default {
               seafood: { text: 'Frutos do mar bem fresquinhos' },
               pizza: { text: 'Pizza, massa e queijo' },
               spicy: { text: 'Comida apimentada, cheia de tempero' },
-              burger: { text: 'Hambúrguer caprichado, bem servido' },
+              burger: { text: 'Hambúrguer ou sanduíche caprichado' },
             },
           },
           values: {

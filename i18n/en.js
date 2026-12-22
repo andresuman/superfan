@@ -74,7 +74,7 @@ export default {
               seafood: { text: 'Seafood, nice and fresh' },
               pizza: { text: 'Pizza, deep dish or thin crust' },
               spicy: { text: 'Spicy food, full of flavor' },
-              sandwich: { text: 'A loaded sandwich, done right' },
+              burger: { text: 'A loaded burger or sandwich' },
             },
           },
           mascot: {
@@ -188,7 +188,7 @@ export default {
               seafood: { text: 'Seafood, nice and fresh' },
               pizza: { text: 'Pizza, deep dish or thin crust' },
               spicy: { text: 'Spicy food, full of flavor' },
-              burger: { text: 'A loaded burger, done right' },
+              burger: { text: 'A loaded burger or sandwich' },
             },
           },
           values: {
@@ -300,7 +300,7 @@ export default {
               seafood: { text: 'Seafood, nice and fresh' },
               pizza: { text: 'Pizza, deep dish or thin crust' },
               spicy: { text: 'Spicy food, full of flavor' },
-              burger: { text: 'A loaded burger, done right' },
+              burger: { text: 'A loaded burger or sandwich' },
             },
           },
           values: {
