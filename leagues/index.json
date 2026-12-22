@@ -8,5 +8,10 @@
     "id": "mlb",
     "sport": "baseball",
     "icon": "baseball"
+  },
+  {
+    "id": "nba",
+    "sport": "basketball",
+    "icon": "basketball"
   }
 ]

@@ -4,7 +4,7 @@
 
 import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { games } from '../js/engine/games.js';
+import { gamesOf } from '../js/engine/games.js';
 import { fullName } from '../js/engine/teams.js';
 import enStrings from '../i18n/en.js';
 import ptStrings from '../i18n/pt.js';
@@ -23,6 +23,7 @@ const SPORTS = {
   football: { word: { en: 'football', pt: 'futebol americano' }, en: 'Football quiz', enA: 'A football quiz', pt: 'Quiz de futebol americano' },
   // "baseball" once in the Portuguese description too: Brazilians type both words when they search.
   baseball: { word: { en: 'baseball', pt: 'beisebol' }, en: 'Baseball quiz', enA: 'A baseball quiz', pt: 'Quiz de beisebol', ptLong: 'Quiz de beisebol (baseball)' },
+  basketball: { word: { en: 'basketball', pt: 'basquete' }, en: 'Basketball quiz', enA: 'A basketball quiz', pt: 'Quiz de basquete' },
 };
 
 // The start page (pick a sport): it names the sports (leagues/index.json), never a league or a game, so it stays
@@ -55,12 +56,13 @@ const LEAGUE_ASKS = {
 const named = (strings, league, key, id) => strings.leagues?.[league]?.[key]?.[id] ?? strings[key][id];
 const list = (items, and) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} ${and} ${items.at(-1)}`);
 
-function copyFor(league, sport, previewId, n) {
+function copyFor(league, info, previewId, n) {
   if (previewId === 'picker') return pickerCopy();
-  const words = SPORTS[sport];
+  const words = SPORTS[info.sport];
   if (previewId === 'home') {
     // The finder is not a knowledge game, so the home preview does not list it among the challenges.
-    const challenges = games.filter((g) => g.format !== 'finder');
+    const challenges = gamesOf(info).filter((g) => g.format !== 'finder');
+    if (!challenges.length) return { title: `Superfan · ${words.en} · ${words.pt}`, description: `${enStrings.finder.title} ${finderLine(enStrings)} · ${ptStrings.finder.title} ${finderLine(ptStrings)}` };
     const en = challenges.map((g) => (g.id === 'draft' ? 'the draft' : named(enStrings, league, 'games', g.id).toLowerCase()));
     const pt = challenges.map((g) => named(ptStrings, league, 'games', g.id).toLowerCase());
     return {
@@ -108,12 +110,12 @@ function preloads(rel, league) {
   ].join('\n');
 }
 
-function page({ depth, league, sport, previewId, path, teamCount, absolute = false, copy = null }) {
+function page({ depth, league, info, previewId, path, teamCount, absolute = false, copy = null }) {
   // Entry pages use relative asset paths from their own folder. The 404 page is different: GitHub Pages
   // serves it under whatever bad URL was asked for, so relative paths would resolve under that URL and
   // break. It uses absolute paths from the site root instead.
   const rel = absolute ? sitePath : '../'.repeat(depth);
-  const { title, description } = copy ?? copyFor(league, sport, previewId, teamCount);
+  const { title, description } = copy ?? copyFor(league, info, previewId, teamCount);
   const fullTitle = previewId === 'home' || previewId === 'picker' ? title : `${title} · Superfan`;
   return `<!doctype html>
 <html lang="en">
@@ -158,18 +160,16 @@ export function pages() {
   const leagues = readdirSync(new URL('leagues/', root), { withFileTypes: true }).filter((d) => d.isDirectory());
   for (const { name: league } of leagues) {
     const teamCount = JSON.parse(readFileSync(new URL(`leagues/${league}/teams.json`, root), 'utf8')).length;
-    const { sport } = JSON.parse(readFileSync(new URL(`leagues/${league}/league.json`, root), 'utf8'));
-    out[`${league}/index.html`] = page({ depth: 1, league, sport, previewId: 'home', path: `${league}/`, teamCount });
-    for (const game of games) {
-      // A game a league does not have (the finder, outside its leagues) gets no page there.
-      if (game.leagues && !game.leagues.includes(league)) continue;
-      out[`${league}/${game.id}/index.html`] = page({ depth: 2, league, sport, previewId: game.id, path: `${league}/${game.id}/`, teamCount });
+    const info = JSON.parse(readFileSync(new URL(`leagues/${league}/league.json`, root), 'utf8'));
+    out[`${league}/index.html`] = page({ depth: 1, league, info, previewId: 'home', path: `${league}/`, teamCount });
+    for (const game of gamesOf(info)) {
+      out[`${league}/${game.id}/index.html`] = page({ depth: 2, league, info, previewId: game.id, path: `${league}/${game.id}/`, teamCount });
       // The finder also gets one page per team, so a shared result previews that team.
       if (game.format === 'finder') {
         const teams = JSON.parse(readFileSync(new URL(`leagues/${league}/teams.json`, root), 'utf8'));
         for (const team of teams) {
           out[`${league}/${game.id}/${team.id}/index.html`] = page({
-            depth: 3, league, sport, previewId: game.id, path: `${league}/${game.id}/${team.id}/`, teamCount,
+            depth: 3, league, info, previewId: game.id, path: `${league}/${game.id}/${team.id}/`, teamCount,
             copy: finderCopy(team),
           });
         }

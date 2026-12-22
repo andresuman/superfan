@@ -318,11 +318,11 @@ h1:focus { outline: none; }
 
 /* Challenge */
 .dare { margin: auto 0; text-align: center; display: flex; flex-direction: column; align-items: center; }
-/* Flat: it is not tappable, unlike the home tiles. */
-.dare-card { width: 100%; background: var(--game); color: #fff; border-radius: var(--radius); padding: 1.1rem 1rem 1.2rem; margin-bottom: 1.4rem; }
-.dare-icon { font-size: 2.5rem; }
+/* No box: it is not tappable, and a filled one reads as a second button. */
+.dare-head { margin-bottom: 1.4rem; }
+.dare-icon { font-size: 2.5rem; color: var(--game); }
 .dare-game { font-family: var(--display); font-size: 2.1rem; line-height: 1; margin-top: 0.3rem; text-wrap: balance; }
-.dare-rule { margin-top: 0.4rem; text-wrap: balance; }
+.dare-rule { margin-top: 0.4rem; color: var(--muted); text-wrap: balance; }
 /* The finder's name is the longest: it follows the screen width, so it always fits one line. */
 .finder .dare-game { font-size: clamp(1.4rem, 7.2vw, 2.1rem); }
 .kicker { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.8rem; color: var(--muted); }
@@ -488,14 +488,14 @@ h1:focus { outline: none; }
     min-height: calc(clamp(2.2rem, 11vw, 3rem) * 2 + 0.45rem + clamp(3.5rem, 13dvh, 5.6rem));
   }
   .answers { gap: 0.5rem; }
-  .dare-card { padding: 0.8rem 0.9rem 0.9rem; margin-bottom: 0.9rem; }
+  .dare-head { margin-bottom: 0.9rem; }
   .dare-icon { font-size: 1.8rem; }
   .dare-game { font-size: 1.8rem; }
   .num { font-size: 3.4rem; }
   .dare-title { font-size: 1.6rem; margin-top: 0.5rem; }
   .finder-dare-logo, .finder .finder-dare-logo.logo-fallback { width: 3.6rem; height: 3.6rem; margin-top: 0.3rem; }
   .finder-dare-team { font-size: 1.7rem; margin-top: 0.3rem; }
-  .finder .dare-card { margin-bottom: 0.6rem; }
+  .finder .dare-head { margin-bottom: 0.6rem; }
   /* Board: two built divisions, the open one and the full grid still fit at 320×568. */
   .board-play .ask { margin-bottom: 0.45rem; }
   .row { height: 2.9rem; }

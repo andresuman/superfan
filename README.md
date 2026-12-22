@@ -10,7 +10,7 @@ Made by André Suman: [GitHub](https://github.com/andresuman) · [Instagram](htt
 
 ## Disclaimer
 
-Superfan is a free, educational fan project. It is not affiliated with, endorsed by or sponsored by the NFL, MLB or any team. Team names and logos are trademarks of their respective owners. For removal requests, contact andresuman@gmail.com.
+Superfan is a free, educational fan project. It is not affiliated with, endorsed by or sponsored by the NFL, MLB, NBA or any team. Team names and logos are trademarks of their respective owners. For removal requests, contact andresuman@gmail.com.
 
 ## Run locally
 
@@ -34,7 +34,8 @@ js/ui/                  screens (run.js: what both game formats share while a ru
 js/                     entry point, routing, storage, i18n, share
 i18n/                   UI strings (en, pt)
 leagues/                index.json (the leagues on the start page)
-leagues/<league>/       league.json, teams.json and finder.json (Which team fits you? data)
+leagues/<league>/       league.json (which games it has, conferences, icon), teams.json and
+                        finder.json (Which team fits you? data)
 assets/                 logos, link preview images, icon
 css/, fonts/
 tools/                  pages.js (entry pages), images.mjs (preview images, app icon PNGs),

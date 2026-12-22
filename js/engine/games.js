@@ -9,7 +9,6 @@ import { sample } from './random.js';
 // - answers: 'logos' shows the options as team logos in a 2×2 grid (default: names in stacked buttons);
 // - labels: 'division' shows answer labels as division names in the player's language;
 // - format: 'board' (Conferences) or 'finder' (Which team fits you?, a personality quiz with no score);
-//   a finder declares the leagues it exists in, since its questions are league data, not shared rules;
 // - endCard: the line under the missed answer on the end screen: 'context' (default: team, division, stadium),
 //   'division' (team and stadium, then the division's teams) or 'draft' (the player's pick).
 
@@ -75,9 +74,14 @@ export const games = [
     wrongOptions: (team, league) => league.teams.filter((t) => t.id !== team.id).map((t) => ({ key: t.id, label: t.name, team: t })),
   },
   // Not a knowledge game: ten personality questions land on a team. It has no level, no record and
-  // no tile; the home shows it as a banner (see home.js). Only leagues with finder data list it.
-  { id: 'find-your-team', format: 'finder', leagues: ['nfl', 'mlb'] },
+  // no tile; the home shows it as a banner (see home.js).
+  { id: 'find-your-team', format: 'finder' },
 ];
+
+// The games a league has (league.json "games"), always in the order above, whatever the order there.
+export function gamesOf(league) {
+  return games.filter((g) => league.games.includes(g.id));
+}
 
 export function findGame(id) {
   return games.find((g) => g.id === id);

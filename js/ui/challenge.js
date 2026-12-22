@@ -18,7 +18,7 @@ export function renderChallenge(ctx, game, challenge) {
     <section class="screen challenge game-${game.id}">
       ${topBar(ctx)}
       <div class="dare">
-        <div class="dare-card">
+        <div class="dare-head">
           ${gameIcon(ctx.league, game.id, 'dare-icon')}
           <h1 class="dare-game">${esc(gameTitle(ctx.league, game.id))}</h1>
           <p class="dare-rule">${esc(gameDescription(ctx.league, game.id))}</p>

@@ -1,0 +1,38 @@
+{
+  "id": "nba",
+  "name": "NBA",
+  "emoji": "🏀",
+  "sport": "basketball",
+  "icon": "basketball",
+  "games": ["find-your-team"],
+  "conferences": [
+    "East",
+    "West"
+  ],
+  "divisions": [
+    {
+      "name": "Atlantic",
+      "conference": "East"
+    },
+    {
+      "name": "Central",
+      "conference": "East"
+    },
+    {
+      "name": "Southeast",
+      "conference": "East"
+    },
+    {
+      "name": "Northwest",
+      "conference": "West"
+    },
+    {
+      "name": "Pacific",
+      "conference": "West"
+    },
+    {
+      "name": "Southwest",
+      "conference": "West"
+    }
+  ]
+}

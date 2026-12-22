@@ -1,5 +1,6 @@
 import { rankTeams, matchPercent, topReasons, profileFor, weightOf, weightsFor } from '../engine/finder.js';
 import { shuffle } from '../engine/random.js';
+import { gamesOf } from '../engine/games.js';
 import { fullName } from '../engine/teams.js';
 import { t, gameTitle, gameDescription, finderText } from '../i18n.js';
 import { esc, announce, setTitle, reducedMotion, toast } from './dom.js';
@@ -123,9 +124,10 @@ export async function startFinder(ctx, game, slug = null) {
   function showIntro() {
     reset();
     const sender = senderId && teamOf(senderId);
+    const challenges = gamesOf(ctx.league).length > 1; // a league may have only the finder
     shell(`
       <div class="dare">
-        <div class="dare-card">
+        <div class="dare-head">
           ${gameIcon(ctx.league, game.id, 'dare-icon')}
           <h1 class="dare-game">${esc(words().title)}</h1>
           <p class="dare-rule">${esc(gameDescription(ctx.league, game.id))}</p>
@@ -135,7 +137,7 @@ export async function startFinder(ctx, game, slug = null) {
         <p class="finder-dare-team">${esc(fullName(sender))}</p>
         <p class="dare-title">${esc(words().yours)}</p>` : ''}
         <button type="button" class="btn primary start" data-act="start">${esc(words().find)}</button>
-        <a class="link" href="${ctx.urlFor(ctx.league.id)}" data-nav>${esc(t().allGames)}</a>
+        <a class="link" href="${ctx.urlFor(ctx.league.id)}" data-nav>${esc(challenges ? t().allGames : t().home)}</a>
       </div>`, true);
     ctx.app.querySelector('[data-act="start"]').addEventListener('click', () => showQuestion(0));
   }
