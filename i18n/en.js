@@ -283,8 +283,8 @@ export default {
           style: {
             text: 'What kind of game do you like to watch?',
             options: {
-              threes: { text: 'A rain of threes' },
-              defense: { text: 'Tough defense, hard-fought' },
+              threes: { text: 'Threes raining down' },
+              defense: { text: 'Tough, hard-fought defense' },
               fast_break: { text: 'Fast breaks and dunks' },
               team_ball: { text: 'Quick passing, team basketball' },
             },
