@@ -40,7 +40,7 @@ function missedCard(ctx, game, run) {
           .map(esc)
           .join('\u00a0· ')}</p>`
       : '';
-  const line = card === 'draft' ? t().draftContext(team, fullName(team)) : card === 'division' ? placeLine(team) : contextLine(team, divisionName(team.division));
+  const line = card === 'draft' ? t().draftContext(team, fullName(team)) : card === 'division' ? placeLine(team) : contextLine(team, t().fullDivision(divisionName(team.division)));
   return `
     <div class="missed">
       ${teamLogo(ctx, team)}

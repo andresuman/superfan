@@ -1,4 +1,6 @@
 export default {
+  // On a line with no other clue, a division that does not carry its conference needs the word ("Atlantic Division").
+  fullDivision: (name) => (name.includes(' ') ? name : `${name} Division`),
   // What depends on the league's sport (league.json "sport").
   sports: {
     football: { name: 'Football', homeTitle: 'Superfan · Football quiz', headline: 'Football' },
@@ -108,7 +110,7 @@ export default {
             text: "What's playing in your headphones?",
             options: {
               country: { text: 'Country, guitar and the open road' },
-              jazz: { text: 'Jazz, blues and soul, music with history' },
+              jazz: { text: 'Jazz and blues, music with history' },
               rock: { text: 'Rock, guitar and attitude' },
               hip_hop: { text: 'Hip hop and trap, the sound of the streets' },
               pop: { text: 'Pop, with a big-show feel' },
@@ -221,7 +223,7 @@ export default {
             text: "What's playing in your headphones?",
             options: {
               country: { text: 'Country, guitar and the open road' },
-              jazz: { text: 'Jazz, blues and soul, music with history' },
+              jazz: { text: 'Jazz and blues, music with history' },
               rock: { text: 'Rock, guitar and attitude' },
               hip_hop: { text: 'Hip hop and trap, the sound of the streets' },
               pop: { text: 'Pop, with a big-show feel' },
@@ -287,7 +289,7 @@ export default {
           style: {
             text: 'What kind of game do you like to watch?',
             options: {
-              threes: { text: 'Threes raining down' },
+              threes: { text: 'Raining threes' },
               defense: { text: 'Tough, hard-fought defense' },
               fast_break: { text: 'Fast breaks and dunks' },
               team_ball: { text: 'Quick passing, team basketball' },
@@ -333,7 +335,7 @@ export default {
             text: "What's playing in your headphones?",
             options: {
               country: { text: 'Country, guitar and the open road' },
-              jazz: { text: 'Jazz, blues and soul, music with history' },
+              jazz: { text: 'Jazz and blues, music with history' },
               rock: { text: 'Rock, guitar and attitude' },
               hip_hop: { text: 'Hip hop and trap, the sound of the streets' },
               pop: { text: 'Pop, with a big-show feel' },

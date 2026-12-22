@@ -12,7 +12,7 @@ import { saveMatch } from './records.js';
 
 // Which team fits you?: ten questions of personality and taste, one per screen, then a result card. The scoring data
 // is the league's finder.json; the words are the league's finder strings in i18n, by question and option id.
-// Nothing here names a league: a league with no fanbase nickname in its data and strings (the MLB)
+// Nothing here names a league: a league with no fanbase nickname in its data and strings (the MLB, the NBA)
 // simply gets no fanbase line on the card or the share image. A shared
 // result link names the sender's team as its last path segment (the per-team entry pages, which
 // carry that team's link preview).
