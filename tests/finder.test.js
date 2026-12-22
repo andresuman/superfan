@@ -275,12 +275,10 @@ test('finder: fit speaks in words, heaviest first', () => {
 
 test('the same answer carries the same emoji in every league', () => {
   const emojis = {};
-  for (const id of ['nfl', 'mlb', 'nba']) {
-    const league = { id };
-    const { questions } = JSON.parse(readFileSync(new URL(`../leagues/${id}/finder.json`, import.meta.url)));
-    for (const q of questions)
+  for (const { id, data } of leagues) {
+    for (const q of data.questions)
       for (const o of q.options) {
-        const { text } = finderText(league, pt).questions[q.id].options[o.id];
+        const { text } = finderText({ id }, pt).questions[q.id].options[o.id];
         assert.equal(o.emoji, (emojis[text] ??= o.emoji), `${id}: ${text}`);
       }
   }

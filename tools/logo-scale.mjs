@@ -1,14 +1,15 @@
 // Works out each team's logoScale: logo files are squares, and a wide logo (Jets, Seahawks) fills less of its square
 // than a round one, so it looks smaller. The scale enlarges it by the square root of how much less of the square
 // its visible part (the box around its non-transparent pixels) covers than 80%, up to 1.3; under 1.05 it is left out.
-// Run after adding or replacing a logo: node tools/logo-scale.mjs [league] (prints the values) or with --write
+// Run after adding or replacing a logo: node tools/logo-scale.mjs <league> (prints the values) or with --write
 // (updates leagues/<league>/teams.json). Needs Playwright with Chromium (a development tool only).
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
-const league = process.argv.slice(2).find((a) => !a.startsWith('--')) ?? 'nfl';
+const league = process.argv.slice(2).find((a) => !a.startsWith('--')) ;
+if (!league) throw new Error('Say which league: node tools/logo-scale.mjs <league> [--write]');
 const write = process.argv.includes('--write');
 const root = new URL('../', import.meta.url);
 const teamsFile = new URL(`leagues/${league}/teams.json`, root);

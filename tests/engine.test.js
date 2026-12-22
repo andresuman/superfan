@@ -402,25 +402,6 @@ test('conferences: a full run is perfect, 32/32, with every tap timed', () => {
   }
 });
 
-test('a known NBA seed still gives the same runs', () => {
-  const nba = leagueOf('nba');
-  const first3 = (id) => newRun(findGame(id), nba, 'k9f2').questions.slice(0, 3).map((q) => [q.team.id, q.options.map((o) => o.key)]);
-  assert.deepEqual(first3('teams'), [['det', ['det', 'lal', 'chi', 'por']], ['lac', ['lac', 'nyk', 'sac', 'nop']], ['por', ['cle', 'cha', 'hou', 'por']]]);
-  assert.deepEqual(first3('cities'), [
-    ['det', ['Detroit', 'Portland', 'Indiana', 'Memphis']],
-    ['lac', ['Detroit', 'Indiana', 'Chicago', 'Los Angeles']],
-    ['por', ['Miami', 'Houston', 'Portland', 'Atlanta']],
-  ]);
-  assert.deepEqual(first3('divisions'), [
-    ['det', ['Atlantic', 'Southeast', 'Southwest', 'Central']],
-    ['lac', ['Atlantic', 'Pacific', 'Southwest', 'Central']],
-    ['por', ['Southwest', 'Pacific', 'Northwest', 'Southeast']],
-  ]);
-  for (const id of ['stadiums', 'draft']) assert.deepEqual(first3(id), first3('teams'), id);
-  const boards = newBoardRun(conferences, nba, 'k9f2').boards.map((b) => b.teams.slice(0, 4).map((t) => t.id));
-  assert.deepEqual(boards, [['atl', 'cha', 'chi', 'bkn'], ['lac', 'por', 'min', 'sas']]);
-});
-
 test('conferences: every division row holds only its own teams', () => {
   let run = newBoardRun(conferences, nfl, seed(6));
   run = place(run, remaining(run)[0].id, 100);
@@ -428,43 +409,62 @@ test('conferences: every division row holds only its own teams', () => {
 });
 
 // Challenge links replay a run from its seed. The run also depends on the order of teams.json and on each game's
-// option rules, so changing either silently changes old links. This test pins a known run: if it fails, the change
-// breaks every challenge link already shared (see README, "Challenge links").
-test('a known seed still gives the same runs (challenge links already shared keep working)', () => {
-  const first3 = (id) => newRun(findGame(id), nfl, 'k9f2').questions.slice(0, 3).map((q) => [q.team.id, q.options.map((o) => o.key)]);
-  assert.deepEqual(first3('teams'), [['pit', ['pit', 'sf', 'gb', 'jax']], ['phi', ['was', 'gb', 'phi', 'cle']], ['det', ['lar', 'sf', 'det', 'kc']]]);
-  assert.deepEqual(first3('cities'), [
-    ['pit', ['New England', 'Buffalo', 'Pittsburgh', 'Houston']],
-    ['phi', ['Philadelphia', 'Miami', 'New York', 'Minnesota']],
-    ['det', ['Tennessee', 'Detroit', 'Kansas City', 'Houston']],
-  ]);
-  assert.deepEqual(first3('divisions'), [
-    ['pit', ['AFC North', 'AFC East', 'NFC East', 'NFC North']],
-    ['phi', ['NFC West', 'NFC North', 'AFC North', 'NFC East']],
-    ['det', ['AFC South', 'NFC North', 'NFC East', 'AFC North']],
-  ]);
-  for (const id of ['stadiums', 'draft']) assert.deepEqual(first3(id), first3('teams'), id);
-  const boards = newBoardRun(conferences, nfl, 'k9f2').boards.map((b) => b.teams.slice(0, 4).map((t) => t.id));
-  assert.deepEqual(boards, [['nyj', 'bal', 'den', 'kc'], ['phi', 'car', 'det', 'no']]);
-});
+// option rules, so changing either silently changes old links. This pins a known run per league (the first three
+// questions and the first four logos of each board): if it fails, the change breaks every challenge link already
+// shared (see README, "Challenge links"). A new league adds its own row.
+const PINNED = {
+  nfl: {
+    teams: [['pit', ['pit', 'sf', 'gb', 'jax']], ['phi', ['was', 'gb', 'phi', 'cle']], ['det', ['lar', 'sf', 'det', 'kc']]],
+    cities: [
+      ['pit', ['New England', 'Buffalo', 'Pittsburgh', 'Houston']],
+      ['phi', ['Philadelphia', 'Miami', 'New York', 'Minnesota']],
+      ['det', ['Tennessee', 'Detroit', 'Kansas City', 'Houston']],
+    ],
+    divisions: [
+      ['pit', ['AFC North', 'AFC East', 'NFC East', 'NFC North']],
+      ['phi', ['NFC West', 'NFC North', 'AFC North', 'NFC East']],
+      ['det', ['AFC South', 'NFC North', 'NFC East', 'AFC North']],
+    ],
+    boards: [['nyj', 'bal', 'den', 'kc'], ['phi', 'car', 'det', 'no']],
+  },
+  mlb: {
+    teams: [['col', ['col', 'laa', 'bos', 'sf']], ['kc', ['kc', 'nyy', 'stl', 'nym']], ['sf', ['chc', 'bal', 'det', 'sf']]],
+    cities: [
+      ['col', ['Los Angeles', 'Colorado', 'Detroit', 'Kansas City']],
+      ['kc', ['Arizona', 'Miami', 'Colorado', 'Kansas City']],
+      ['sf', ['Chicago', 'San Francisco', 'St. Louis', 'New York']],
+    ],
+    divisions: [
+      ['col', ['NL East', 'AL East', 'NL Central', 'NL West']],
+      ['kc', ['AL East', 'AL Central', 'AL West', 'NL East']],
+      ['sf', ['NL Central', 'NL East', 'NL West', 'AL West']],
+    ],
+    boards: [['ath', 'cle', 'cws', 'bal'], ['col', 'sd', 'mil', 'stl']],
+  },
+  nba: {
+    teams: [['det', ['det', 'lal', 'chi', 'por']], ['lac', ['lac', 'nyk', 'sac', 'nop']], ['por', ['cle', 'cha', 'hou', 'por']]],
+    cities: [
+      ['det', ['Detroit', 'Portland', 'Indiana', 'Memphis']],
+      ['lac', ['Detroit', 'Indiana', 'Chicago', 'Los Angeles']],
+      ['por', ['Miami', 'Houston', 'Portland', 'Atlanta']],
+    ],
+    divisions: [
+      ['det', ['Atlantic', 'Southeast', 'Southwest', 'Central']],
+      ['lac', ['Atlantic', 'Pacific', 'Southwest', 'Central']],
+      ['por', ['Southwest', 'Pacific', 'Northwest', 'Southeast']],
+    ],
+    boards: [['atl', 'cha', 'chi', 'bkn'], ['lac', 'por', 'min', 'sas']],
+  },
+};
 
-test('a known MLB seed still gives the same runs', () => {
-  const mlb = leagueOf('mlb');
-  const first3 = (id) => newRun(findGame(id), mlb, 'k9f2').questions.slice(0, 3).map((q) => [q.team.id, q.options.map((o) => o.key)]);
-  assert.deepEqual(first3('teams'), [['col', ['col', 'laa', 'bos', 'sf']], ['kc', ['kc', 'nyy', 'stl', 'nym']], ['sf', ['chc', 'bal', 'det', 'sf']]]);
-  assert.deepEqual(first3('cities'), [
-    ['col', ['Los Angeles', 'Colorado', 'Detroit', 'Kansas City']],
-    ['kc', ['Arizona', 'Miami', 'Colorado', 'Kansas City']],
-    ['sf', ['Chicago', 'San Francisco', 'St. Louis', 'New York']],
-  ]);
-  assert.deepEqual(first3('divisions'), [
-    ['col', ['NL East', 'AL East', 'NL Central', 'NL West']],
-    ['kc', ['AL East', 'AL Central', 'AL West', 'NL East']],
-    ['sf', ['NL Central', 'NL East', 'NL West', 'AL West']],
-  ]);
-  for (const id of ['stadiums', 'draft']) assert.deepEqual(first3(id), first3('teams'), id);
-  const boards = newBoardRun(conferences, mlb, 'k9f2').boards.map((b) => b.teams.slice(0, 4).map((t) => t.id));
-  assert.deepEqual(boards, [['ath', 'cle', 'cws', 'bal'], ['col', 'sd', 'mil', 'stl']]);
+for (const league of leagues) test(`${league.id}: a known seed still gives the same runs (shared links keep working)`, () => {
+  const pinned = PINNED[league.id];
+  assert.ok(pinned, `${league.id} has no pinned run`);
+  const first3 = (id) => newRun(findGame(id), league, 'k9f2').questions.slice(0, 3).map((q) => [q.team.id, q.options.map((o) => o.key)]);
+  for (const id of ['teams', 'cities', 'divisions']) if (league.games.includes(id)) assert.deepEqual(first3(id), pinned[id], id);
+  for (const id of ['stadiums', 'draft']) if (league.games.includes(id)) assert.deepEqual(first3(id), pinned.teams, id);
+  if (!league.games.includes('conferences')) return;
+  assert.deepEqual(newBoardRun(conferences, league, 'k9f2').boards.map((b) => b.teams.slice(0, 4).map((t) => t.id)), pinned.boards);
 });
 
 // End and challenge screens: what they say, decided without the DOM.
@@ -525,7 +525,7 @@ test('every league: its sport has words in both languages, and any game name it 
     for (const strings of [en, pt]) {
       const sport = strings.sports[league.sport];
       assert.ok(sport?.headline && sport?.homeTitle, `${league.id}: no sport text for ${league.sport}`);
-      for (const key of ['games', 'gameTitles']) {
+      for (const key of ['games', 'gameTitles', 'gameDescriptions']) {
         for (const id of Object.keys(strings.leagues?.[league.id]?.[key] ?? {})) assert.ok(findGame(id), `${league.id}: unknown game ${id}`);
       }
     }
