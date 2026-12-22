@@ -238,6 +238,10 @@ export default {
       },
     },
     nba: {
+      games: { stadiums: 'Ginásios' },
+      gameTitles: { stadiums: 'Desafio dos Ginásios' },
+      gameDescriptions: { stadiums: 'Acerte quem joga em cada ginásio.' },
+      conferences: { East: 'Conferência Leste', West: 'Conferência Oeste' },
       // The NBA's own finder words. Like baseball, no `fanbase` string: not every team has a settled fanbase nickname.
       finder: {
         questions: {
@@ -350,7 +354,10 @@ export default {
   play: 'Jogar',
   new: 'NOVO',
   // Division names keep the conference and translate the direction: "AFC East" shows as "AFC Leste".
-  directions: { East: 'Leste', West: 'Oeste', North: 'Norte', South: 'Sul', Central: 'Central' },
+  directions: {
+    East: 'Leste', West: 'Oeste', North: 'Norte', South: 'Sul', Central: 'Central',
+    Atlantic: 'Atlântico', Pacific: 'Pacífico', Northwest: 'Noroeste', Southeast: 'Sudeste', Southwest: 'Sudoeste',
+  },
   levels: { easy: 'Fácil', medium: 'Médio', hard: 'Difícil' },
   games: { teams: 'Times', cities: 'Cidades', stadiums: 'Estádios', divisions: 'Divisões', conferences: 'Conferências', draft: 'Draft', 'find-your-team': 'Que time combina com você?' },
   gameTitles: { teams: 'Desafio dos Times', cities: 'Desafio das Cidades', stadiums: 'Desafio dos Estádios', divisions: 'Desafio das Divisões', conferences: 'Desafio das Conferências', draft: 'Desafio do Draft', 'find-your-team': 'Que time combina com você?' },
@@ -374,7 +381,8 @@ export default {
     label: (conference, n, of) => `${conference} · ${n} de ${of}`,
     first: 'Escolha um time',
     next: 'Escolha outro time',
-    who: (division) => `Quem mais é da ${division}?`,
+    // A division that does not carry its conference ("Atlântico") needs the word to read as one.
+    who: (division) => `Quem mais é da ${division.includes(' ') ? '' : 'Divisão '}${division}?`,
   },
   medals: { bronze: 'bronze', silver: 'prata', gold: 'ouro' },
   reactions: {

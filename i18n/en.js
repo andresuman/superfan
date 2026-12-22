@@ -237,6 +237,10 @@ export default {
       },
     },
     nba: {
+      games: { stadiums: 'Arenas' },
+      gameTitles: { stadiums: 'Arenas Challenge' },
+      gameDescriptions: { stadiums: 'Name the team that plays in each arena.' },
+      conferences: { East: 'Eastern Conference', West: 'Western Conference' },
       // The NBA's own finder words. Like baseball, no `fanbase` string: not every team has a settled fanbase nickname.
       finder: {
         questions: {
