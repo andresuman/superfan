@@ -269,7 +269,7 @@ test('the last finder match round-trips, and a bad one is ignored', (t) => {
 });
 
 test('every division direction has a Portuguese word', () => {
-  for (const d of nfl.divisions) assert.ok(pt.directions[d.name.split(' ').at(-1)], d.name);
+  for (const league of leagues) for (const d of league.divisions) assert.ok(pt.directions[d.name.split(' ').at(-1)], d.name);
   assert.equal(en.directions, undefined, 'English keeps the official names');
 });
 
@@ -402,6 +402,25 @@ test('conferences: a full run is perfect, 32/32, with every tap timed', () => {
   }
 });
 
+test('a known NBA seed still gives the same runs', () => {
+  const nba = leagueOf('nba');
+  const first3 = (id) => newRun(findGame(id), nba, 'k9f2').questions.slice(0, 3).map((q) => [q.team.id, q.options.map((o) => o.key)]);
+  assert.deepEqual(first3('teams'), [['det', ['det', 'lal', 'chi', 'por']], ['lac', ['lac', 'nyk', 'sac', 'nop']], ['por', ['cle', 'cha', 'hou', 'por']]]);
+  assert.deepEqual(first3('cities'), [
+    ['det', ['Detroit', 'Portland', 'Indiana', 'Memphis']],
+    ['lac', ['Detroit', 'Indiana', 'Chicago', 'Los Angeles']],
+    ['por', ['Miami', 'Houston', 'Portland', 'Atlanta']],
+  ]);
+  assert.deepEqual(first3('divisions'), [
+    ['det', ['Atlantic', 'Southeast', 'Southwest', 'Central']],
+    ['lac', ['Atlantic', 'Pacific', 'Southwest', 'Central']],
+    ['por', ['Southwest', 'Pacific', 'Northwest', 'Southeast']],
+  ]);
+  for (const id of ['stadiums', 'draft']) assert.deepEqual(first3(id), first3('teams'), id);
+  const boards = newBoardRun(conferences, nba, 'k9f2').boards.map((b) => b.teams.slice(0, 4).map((t) => t.id));
+  assert.deepEqual(boards, [['atl', 'cha', 'chi', 'bkn'], ['lac', 'por', 'min', 'sas']]);
+});
+
 test('conferences: every division row holds only its own teams', () => {
   let run = newBoardRun(conferences, nfl, seed(6));
   run = place(run, remaining(run)[0].id, 100);
@@ -519,6 +538,16 @@ test('cities: a state that contains the answer city is never a wrong option (Ast
   for (let n = 1; n <= 200; n++) {
     const q = newRun(cities, mlb, seed(n)).questions.find((x) => x.team.id === 'hou');
     assert.ok(!q.options.some((o) => o.key === 'Texas'), `seed ${n}`);
+  }
+});
+
+test('cities: "New York" is never a wrong option for the Nets (Brooklyn), nor "Golden State" for the other Californians', () => {
+  const nba = leagueOf('nba');
+  for (let n = 1; n <= 200; n++) {
+    for (const q of newRun(findGame('cities'), nba, seed(n)).questions) {
+      const wrong = { bkn: 'New York', lal: 'Golden State', lac: 'Golden State', sac: 'Golden State' }[q.team.id];
+      if (wrong) assert.ok(!q.options.some((o) => o.key === wrong), `seed ${n}: ${q.team.id}`);
+    }
   }
 });
 

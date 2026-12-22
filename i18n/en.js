@@ -74,7 +74,7 @@ export default {
               seafood: { text: 'Seafood, nice and fresh' },
               pizza: { text: 'Pizza, deep dish or thin crust' },
               spicy: { text: 'Spicy food, full of flavor' },
-              sandwich: { text: 'A loaded sandwich, done right' },
+              burger: { text: 'A loaded burger or sandwich' },
             },
           },
           mascot: {
@@ -188,7 +188,7 @@ export default {
               seafood: { text: 'Seafood, nice and fresh' },
               pizza: { text: 'Pizza, deep dish or thin crust' },
               spicy: { text: 'Spicy food, full of flavor' },
-              burger: { text: 'A loaded burger, done right' },
+              burger: { text: 'A loaded burger or sandwich' },
             },
           },
           values: {
@@ -237,6 +237,10 @@ export default {
       },
     },
     nba: {
+      games: { stadiums: 'Arenas' },
+      gameTitles: { stadiums: 'Arenas Challenge' },
+      gameDescriptions: { stadiums: 'Name the team that plays in each arena.' },
+      conferences: { East: 'Eastern Conference', West: 'Western Conference' },
       // The NBA's own finder words. Like baseball, no `fanbase` string: not every team has a settled fanbase nickname.
       finder: {
         questions: {
@@ -296,7 +300,7 @@ export default {
               seafood: { text: 'Seafood, nice and fresh' },
               pizza: { text: 'Pizza, deep dish or thin crust' },
               spicy: { text: 'Spicy food, full of flavor' },
-              burger: { text: 'A loaded burger, done right' },
+              burger: { text: 'A loaded burger or sandwich' },
             },
           },
           values: {

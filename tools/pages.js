@@ -48,9 +48,10 @@ const ASKS = {
   draft: { en: (n) => `name the team that drafted each of ${n} famous players`, pt: () => 'acerte quem draftou cada craque' },
 };
 
-// A league's own wording for what a game asks (baseball says "ballpark").
+// A league's own wording for what a game asks (baseball says "ballpark", basketball "arena").
 const LEAGUE_ASKS = {
   mlb: { stadiums: { en: () => 'name the team that plays in each ballpark' } },
+  nba: { stadiums: { en: () => 'name the team that plays in each arena', pt: () => 'acerte quem joga em cada ginásio' } },
 };
 
 const named = (strings, league, key, id) => strings.leagues?.[league]?.[key]?.[id] ?? strings[key][id];

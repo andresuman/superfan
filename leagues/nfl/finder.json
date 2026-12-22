@@ -166,8 +166,8 @@
      "reason": true
     },
     {
-     "id": "sandwich",
-     "emoji": "🥪",
+     "id": "burger",
+     "emoji": "🍔",
      "reason": true
     }
    ]
@@ -376,7 +376,7 @@
     },
     "food": {
      "spicy": 1.5,
-     "sandwich": 0.5
+     "burger": 0.5
     },
     "music": {
      "hip_hop": 3
@@ -613,7 +613,7 @@
      "roots": 2
     },
     "food": {
-     "sandwich": 1.5
+     "burger": 1.5
     }
    }
   },
@@ -728,7 +728,7 @@
      "working": 3
     },
     "food": {
-     "sandwich": 0.5
+     "burger": 0.5
     },
     "music": {
      "jazz": 3
@@ -765,7 +765,7 @@
      "cold": 3
     },
     "food": {
-     "sandwich": 1
+     "burger": 1
     },
     "mascot": {
      "roots": 2
@@ -839,7 +839,7 @@
      "working": 3
     },
     "food": {
-     "sandwich": 1.5
+     "burger": 1.5
     },
     "music": {
      "country": 0.5
@@ -1115,7 +1115,7 @@
      "cold": 3
     },
     "food": {
-     "sandwich": 1.5
+     "burger": 1.5
     },
     "music": {
      "pop": 1.5
@@ -1308,7 +1308,7 @@
      "working": 1.5
     },
     "food": {
-     "sandwich": 3,
+     "burger": 3,
      "pizza": 0.5
     },
     "music": {
@@ -1460,7 +1460,7 @@
     },
     "food": {
      "seafood": 1.5,
-     "sandwich": 1.5
+     "burger": 1.5
     },
     "music": {
      "pop": 0.5
@@ -1543,7 +1543,7 @@
      "big": 3
     },
     "food": {
-     "sandwich": 1.5
+     "burger": 1.5
     },
     "music": {
      "jazz": 2

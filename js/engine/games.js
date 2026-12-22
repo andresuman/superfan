@@ -28,7 +28,8 @@ export const games = [
     question: (team) => ({ text: team.name, team }),
     answer: (team) => ({ key: team.location, label: team.location }),
     // A place that contains the answer's city is no wrong answer: for the Astros (Houston), "Texas" (the Rangers'
-    // place, `region` TX) is left out. `region` marks a location that is a whole state.
+    // place, `region` TX) is left out, and so is "New York" for the Nets (Brooklyn). `region` marks a location that
+    // holds other teams' places.
     wrongOptions: (team, league) =>
       [...new Set(league.teams.filter((t) => t.region !== team.stadiumState).map((t) => t.location))]
         .filter((location) => location !== team.location)

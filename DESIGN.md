@@ -1,6 +1,6 @@
 # Superfan — Design
 
-Superfan is a set of quick, free, browser-based games that help sports fans learn their league and test what they know. One mode, Which team fits you?, is an affinity test of personality and taste: ten questions land on the team that fits. Any fan can play it without feeling pushed to switch teams, and whoever has no team yet leaves with a place to start. No login, no backend, mobile-first. Three sports today: football (NFL) and baseball (MLB), with the same six games and the same finder, and basketball (NBA), with the finder; a league is added as data, not new code.
+Superfan is a set of quick, free, browser-based games that help sports fans learn their league and test what they know. One mode, Which team fits you?, is an affinity test of personality and taste: ten questions land on the team that fits. Any fan can play it without feeling pushed to switch teams, and whoever has no team yet leaves with a place to start. No login, no backend, mobile-first. Three sports today, football (NFL), baseball (MLB) and basketball (NBA), with the same six games and the same finder; a league is added as data, not new code.
 
 This document is the source of truth for product and gameplay decisions. Keep it current: describe how things are, not how they got here.
 
@@ -173,10 +173,11 @@ All six are generated from the same league data. Each is a "challenge" with a on
 - **Options:** 4 locations.
 - The team's logo sits above its name; the name stays the question. Some logos hint at the answer (e.g. a city's initials); that is accepted in this easy game, since it also teaches the logos.
 - The answer is the location the team represents (a city, state or region, e.g. `Baltimore`, `Carolina`, `New England`); the context line shows where the stadium actually is (e.g. Patriots play in Foxborough; Giants and Jets play in New Jersey).
+- A place that contains the answer is never offered as a wrong option: no "Texas" for the Astros, no "New York" for the Nets (Brooklyn), no "Golden State" for the Lakers.
 - The Athletics' official name has no place since they left Oakland; their answer is "Sacramento", where they play until their move to Las Vegas.
 
 ### 3. Stadiums — Medium
-- **Name:** Stadiums Challenge / Desafio dos Estádios (in the MLB, in English: **Ballparks**, Ballparks Challenge, "Name the team that plays in each ballpark."). **Description:** "Name the team that plays in each stadium." / "Acerte quem joga em cada estádio."
+- **Name:** Stadiums Challenge / Desafio dos Estádios (in the MLB, in English: **Ballparks**, Ballparks Challenge, "Name the team that plays in each ballpark."; in the NBA **Arenas** / **Ginásios**, Arenas Challenge / Desafio dos Ginásios, "Name the team that plays in each arena." / "Acerte quem joga em cada ginásio."). **Description:** "Name the team that plays in each stadium." / "Acerte quem joga em cada estádio."
 - **Question:** "Who plays here?" / "Quem joga aqui?" and the stadium name.
 - **Options:** 4 teams.
 - For shared stadiums, only one of the sharing teams can appear among the options, so there is never more than one correct answer.
@@ -191,19 +192,20 @@ All six are generated from the same league data. Each is a "challenge" with a on
 ### 5. Conferences — Medium
 - **Name:** Conferences Challenge / Desafio das Conferências. In the MLB, where the two conferences are the leagues (AL and NL): **Leagues** / **Ligas**, Leagues Challenge / Desafio das Ligas; the board label names the league in full ("American League · 1 of 2" / "Liga Americana · 1 de 2"), while the rows keep the short division names ("AL East" / "AL Leste"). **Description:** "Sort the teams into their divisions." / "Monte as divisões com os times."
 - A board game: one board per conference, the player builds its divisions from the logos (see Board flow).
-- The divisions come from the data, so a league with another number of conferences or divisions works the same: the MLB has two boards of 15 logos, each with three divisions of 5.
+- The divisions come from the data, so a league with another number of conferences or divisions works the same: the MLB and the NBA have two boards of 15 logos, each with three divisions of 5. In the NBA the board label is the full conference ("Eastern Conference" / "Conferência Leste"), and since its division names don't carry the conference, the Portuguese prompt adds the word: "Who else is in the Atlantic?" / "Quem mais é da Divisão do Atlântico?" (and "do Pacífico", but "Divisão Sudeste", as Brazilian media says them).
 
 ### 6. Draft — Hard
 - **Name:** Draft Challenge / Desafio do Draft. **Description:** "Name the team that drafted each star." / "Acerte quem draftou cada craque."
 - **Question:** "Who drafted him?" / "Quem draftou?", the player's name, and below it the position, year and overall pick: `QB · 2000 · No. 199 overall` / `QB · 2000 · 199ª escolha geral`, kept on one line. The overall pick only, no round. The position is the one the player is known for (his career position, not always the one he was drafted at), with pitchers as `P`.
 - **Options:** 4 team logos in a 2×2 grid.
 - One player per team (each team once per run, as in the other games), from the `draft` field in the data. The list follows three rules: the team drafted him under its current name and city (so the answer is always the team as the app shows it, with no relocations or renames); the team that picked him kept him (a team that traded up to make the pick counts; a player picked and traded away the same day, like Eli Manning, does not); he is well known, mixing legends and current players. No trivia text: only the player, position, year and pick.
+- In the NBA, stars traded right after the pick are out by the same rules (Kobe Bryant, Dirk Nowitzki, Luka Dončić, Trae Young). The Nets have no well-known pick since Brooklyn, so theirs is Brook Lopez, drafted as the New Jersey Nets.
 - In the MLB, two teams have no well-known player drafted under today's name and city, so the rule is the team's nickname instead: Athletics (Nick Kurtz, drafted as the Oakland Athletics), Marlins (Christian Yelich, as the Florida Marlins). The answer is today's team; the end line names the team that made the pick (`draft.team`). Many baseball stars were never drafted (international signings), so the MLB list mixes legends and current players among those who were.
 - The end screen's context line: `Brett Favre · QB · Atlanta Falcons · 1991, No. 33 overall` / `1991, 33ª escolha geral`.
 
 ## Data
 
-`leagues/index.json` lists the leagues on the start page, in order, with their sport and icon. One file per league: `leagues/<league>/teams.json`, plus `leagues/<league>/league.json` for league-level structure (`games`, conferences, divisions, display name, emoji, sport and sport icon, and `gameIcons` when a game's icon differs in that sport: the MLB's Teams tile is a baseball cap). The sport sets the words that name it (the home headline, link previews); a league can also give a game its own name in the UI language files (`leagues.<league>.games` / `.gameTitles`), when the league calls the thing differently.
+`leagues/index.json` lists the leagues on the start page, in order, with their sport and icon. One file per league: `leagues/<league>/teams.json`, plus `leagues/<league>/league.json` for league-level structure (`games`, conferences, divisions, display name, emoji, sport and sport icon, and `gameIcons` when a game's icon differs in that sport: the MLB's Teams tile is a baseball cap, the NBA's a basketball jersey). The sport sets the words that name it (the home headline, link previews); a league can also give a game its own name in the UI language files (`leagues.<league>.games` / `.gameTitles`), when the league calls the thing differently.
 
 Each team entry:
 
@@ -220,7 +222,7 @@ Each team entry:
 | `sharedStadiumWith` | Team `id`, if the stadium is shared |
 | `colors` | Main colors as hex values, in order (at least 2): the first is the color the team is best known by (e.g. black for the Steelers and Saints) |
 | `fullName` | The full name when it is not place and name (optional; the Athletics, whose official name has no place) |
-| `region` | The state's abbreviation when `location` is a whole state (optional; e.g. Texas: `TX`). Cities never offers that state as a wrong option for a team that plays in it (no "Texas" for the Astros) |
+| `region` | The state's abbreviation when `location` contains other teams' places (optional; e.g. Texas: `TX`, New York for the Nets: `NY`). Cities never offers it as a wrong option for a team that plays in that state |
 | `logo` | Logo file name (optional) |
 | `logoScale` | How much to enlarge the logo so it looks as big as the others (optional, up to 1.3): a wide logo fills less of its square file than a round one |
 | `draft` | For the Draft game: `player`, `position` (abbreviation, e.g. `QB`), `year` and overall `pick` of one player the team drafted under its current name and city, and kept |
@@ -243,14 +245,14 @@ Stadium names and team details change. Review the data against official team and
 - All UI strings live in one file per language.
 - Portuguese copy is gender-neutral when it talks about people (e.g. "O match de quem te mandou", not "do seu amigo").
 - Team, location and stadium names always use their official English names, in both languages. Only UI text is translated, including game and level names.
-- Division names keep the conference and translate the direction in Portuguese ("AFC East" shows as "AFC Leste"; also Oeste, Norte, Sul, Central; "AL Central" stays), as Brazilian sports media says them, so players don't translate East/West in their head mid-run. The data keeps the official names.
+- Division names keep the conference and translate the direction in Portuguese ("AFC East" shows as "AFC Leste"; also Oeste, Norte, Sul, Central, and the NBA's Atlântico, Pacífico, Noroeste, Sudeste, Sudoeste; "AL Central" stays), as Brazilian sports media says them, so players don't translate East/West in their head mid-run. The data keeps the official names.
 
 ## Look and feel
 
 - Light theme only. Warm off-white background (`#F7F5F0`) and near-black text (`#15171A`), with warm neutrals for muted text (`#6A665E`) and chips (`#EDE9E1`). That warm gray is only for things that are not tappable: anything tappable is filled with a color, or white with an outline (the about panel's **Close**: a black outline, since the panel belongs to no game). Cards and buttons have 12 px corners.
 - Each game has its own color, used for its tile, its buttons and its icon on the challenge screen: Teams orange `#C2410C`, Cities purple `#9A3BB0`, Stadiums blue `#1971C2`, Conferences navy `#1F3A5F`, Divisions teal `#0B7285`, Draft violet `#6741D9`, also used for the progress bar fill. Which team fits you? has its own blue, `#1864AB`. The six are one family: five hues of similar lightness and one deep navy, placed in the grid so that neighbours stay distinct with common color blindness too. The brand does not follow the games or the sports. The wordmark is "SUPER" in ink (white on a color) and "FAN" on a yellow tag (`#FFD43B`, ink letters) tilted by −4°, like a sticker stuck on by hand; the yellow is the same as the NEW sticker, which stays straight. The app icon is the ink "S" in the display font on that yellow, straight (`assets/icon.svg`, plus 180 px and 512 px PNGs for home-screen shortcuts). Sport icons are ink. Game colors never use green or red, which mean right (`#178045`) and wrong (`#C92A2A`).
 - Medals: gold `#C9962B`, silver `#9AA3AE`, bronze `#B0703A`. The bronze and silver ticks inside the progress bar use darker tones (`#B87333`, `#7A8087`) so they show on the light track.
-- Icons from Phosphor Icons (fill style, MIT license); only the icons used are copied into the project. Game icons: football helmet (Teams; a baseball cap in the MLB), map pin (Cities), ticket (Stadiums), tree structure (Divisions), four squares (Conferences), ID card (Draft), pennant (Which team fits you?).
+- Icons from Phosphor Icons (fill style, MIT license); only the icons used are copied into the project. Game icons: football helmet (Teams; a baseball cap in the MLB, a basketball jersey in the NBA, the one icon drawn for this project, in the same style, since Phosphor has none), map pin (Cities), ticket (Stadiums), tree structure (Divisions), four squares (Conferences), ID card (Draft), pennant (Which team fits you?).
 - The system font for text. Scores, time and headings use a condensed display font (Barlow Condensed Bold, Latin subset with Portuguese accents, self-hosted). Numbers that change use tabular figures, so they don't jump.
 - **Teams jersey stripes:** a wide band about 90 px tall with rounded corners: the primary color, with a band of the secondary color across the middle edged by thin white pinstripes, and a faint outline so light colors hold on the background. The location is written above the band, never on it. The band is always full-width: the subject spans the whole column, so the band never changes width with the name.
 

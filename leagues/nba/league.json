@@ -4,7 +4,10 @@
   "emoji": "🏀",
   "sport": "basketball",
   "icon": "basketball",
-  "games": ["find-your-team"],
+  "gameIcons": {
+    "teams": "basketballJersey"
+  },
+  "games": ["teams", "cities", "stadiums", "conferences", "divisions", "draft", "find-your-team"],
   "conferences": [
     "East",
     "West"
