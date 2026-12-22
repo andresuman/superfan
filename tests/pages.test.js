@@ -1,9 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { pages } from '../tools/pages.js';
 
 const root = new URL('../', import.meta.url);
+const read = (path) => JSON.parse(readFileSync(new URL(path, root), 'utf8'));
+const leagues = readdirSync(new URL('leagues/', root), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
 
 test('entry pages are up to date (run: node tools/pages.js)', () => {
   for (const [path, html] of Object.entries(pages())) {
@@ -22,7 +24,7 @@ test('every preview image exists', () => {
 test('no league trademark in page titles or previews', () => {
   for (const html of Object.values(pages())) {
     const meta = html.match(/<title>.*<\/title>|content="[^"]*"/g).join(' ');
-    assert.ok(!/\bNFL\b|\bMLB\b|Super Bowl/.test(meta), meta);
+    assert.ok(!/\bNFL\b|\bMLB\b|\bNBA\b|Super Bowl/.test(meta), meta);
   }
 });
 
@@ -32,10 +34,11 @@ test('every page shows a retry message if the app fails to download', () => {
   }
 });
 
-test('finder pages: one per team in both leagues, the match first in both languages', () => {
+test('finder pages: one per team in every league that has the finder, the match first in both languages', () => {
   const all = pages();
-  for (const league of ['nfl', 'mlb']) {
-    const teams = JSON.parse(readFileSync(new URL(`leagues/${league}/teams.json`, root), 'utf8'));
+  for (const league of leagues) {
+    if (!read(`leagues/${league}/league.json`).games.includes('find-your-team')) continue;
+    const teams = read(`leagues/${league}/teams.json`);
     assert.ok(all[`${league}/find-your-team/index.html`], `${league} finder page`);
     for (const team of teams)
       assert.ok(all[`${league}/find-your-team/${team.id}/index.html`], `${league}/${team.id} finder page`);

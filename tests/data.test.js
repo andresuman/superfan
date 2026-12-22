@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { icon } from '../js/ui/icons.js';
-import { findGame } from '../js/engine/games.js';
+import { findGame, gamesOf } from '../js/engine/games.js';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => JSON.parse(readFileSync(new URL(path, root), 'utf8'));
@@ -24,7 +24,7 @@ for (const league of leagues) {
   });
 
   // The Draft game needs every team's pick: a player drafted by the team under its current name and city.
-  test(`${league}: every team has a draft pick in a sensible shape`, () => {
+  if (info.games.includes('draft')) test(`${league}: every team has a draft pick in a sensible shape`, () => {
     for (const t of teams) {
       const d = t.draft;
       assert.ok(d, `${t.id} has no draft pick`);
@@ -34,6 +34,10 @@ for (const league of leagues) {
       assert.ok(Number.isInteger(d.pick) && d.pick > 0 && d.pick < 500, `${t.id}: pick`);
     }
     assert.equal(new Set(teams.map((t) => t.draft.player)).size, teams.length, 'a player appears twice');
+  });
+
+  test(`${league}: its games exist, once each`, () => {
+    assert.equal(gamesOf(info).length, info.games.length);
   });
 
   test(`${league}: a logo scale, when present, is a small enlargement`, () => {

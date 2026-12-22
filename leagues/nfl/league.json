@@ -4,6 +4,7 @@
   "emoji": "🏈",
   "sport": "football",
   "icon": "football",
+  "games": ["teams", "cities", "stadiums", "conferences", "divisions", "draft", "find-your-team"],
   "conferences": [
     "AFC",
     "NFC"

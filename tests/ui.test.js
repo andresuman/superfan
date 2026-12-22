@@ -553,3 +553,17 @@ test('the wordmark goes one level up: the league home to the start page, a landi
   assert.match(topBar(ctx, null), /class="wordmark" href="\/"/);
   assert.match(topBar(ctx), /class="wordmark" href="\/nfl\/"/);
 });
+
+test('a league with only the finder: the home is the banner alone, the landing links home', async () => {
+  const league = { ...nfl, games: ['find-your-team'] };
+  const home = fakeApp();
+  renderHome({ ...ctxFor(home).ctx, league });
+  assert.match(home.html, /finder-banner/);
+  assert.doesNotMatch(home.html, /class="tiles"|section-label/);
+  const landing = { innerHTML: '', querySelector: () => elementStub(), querySelectorAll: () => [] };
+  globalThis.location = { hash: '' };
+  globalThis.fetch = async () => ({ ok: true, json: async () => read('leagues/nfl/finder.json') });
+  await startFinder({ ...ctxFor(home).ctx, league, app: landing, live: () => true }, findGame('find-your-team'));
+  assert.match(landing.innerHTML, /data-nav>Home</);
+  assert.doesNotMatch(landing.innerHTML, /See all challenges/);
+});

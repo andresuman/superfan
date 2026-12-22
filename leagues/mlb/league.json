@@ -7,6 +7,7 @@
   "gameIcons": {
     "teams": "baseballCap"
   },
+  "games": ["teams", "cities", "stadiums", "conferences", "divisions", "draft", "find-your-team"],
   "conferences": [
     "AL",
     "NL"

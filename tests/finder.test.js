@@ -1,8 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { rankTeams, matchPercent, topReasons, profileFor, weightOf, weightsFor } from '../js/engine/finder.js';
-import { findGame } from '../js/engine/games.js';
 import en from '../i18n/en.js';
 import pt from '../i18n/pt.js';
 
@@ -16,7 +15,7 @@ const { finderText } = await import('../js/i18n.js');
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
 
-// Which team fits you? exists in both leagues. The NFL keeps its fanbase nickname line;
+// Which team fits you?, league by league. The NFL keeps its fanbase nickname line;
 // baseball has none, so the MLB data carries no nickname and its strings no fanbase line.
 // biggest: the largest fanbases in Brazil (football: the league's own Brazilian survey) or, where no
 // Brazilian ranking exists (baseball), worldwide. DESIGN asks them to win at least an even share.
@@ -29,8 +28,10 @@ const leagues = [
   teams: read(`leagues/${league.id}/teams.json`),
 }));
 
-test('finder: the game lists both leagues', () => {
-  assert.deepEqual(findGame('find-your-team').leagues, ['nfl', 'mlb']);
+test('finder: every league that has it is tested here', () => {
+  const withFinder = readdirSync(new URL('../leagues/', import.meta.url), { withFileTypes: true })
+    .filter((d) => d.isDirectory() && read(`leagues/${d.name}/league.json`).games.includes('find-your-team'));
+  assert.deepEqual(withFinder.map((d) => d.name).sort(), leagues.map((l) => l.id).sort());
 });
 
 for (const { id, fanbase, biggest, data, teams } of leagues) {
@@ -191,7 +192,7 @@ test('finder share text names the team and the percent, never a league', () => {
     for (const lang of [pt, en]) {
       const sentence = finderText(league, lang).share({ team, pct: 86 });
       assert.ok(sentence.includes(`${team}, 86%`), sentence);
-      assert.ok(!/\bNFL\b|\bMLB\b|Super Bowl|World Series/.test(sentence.replace(team, '')), sentence);
+      assert.ok(!/\bNFL\b|\bMLB\b|\bNBA\b|Super Bowl|World Series/.test(sentence.replace(team, '')), sentence);
     }
   }
   assert.equal(finderText({ id: 'nfl' }, pt).share({ team: 'Baltimore Ravens', pct: 86 }), 'Meu match no Superfan: Baltimore Ravens, 86%! E o seu?');

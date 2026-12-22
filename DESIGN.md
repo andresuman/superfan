@@ -21,7 +21,7 @@ Superfan (brand)
     └── Game (Teams, Cities, Stadiums, Conferences, Divisions, Draft, Which team fits you?)
 ```
 
-- One game engine shared by all leagues. A league is a data folder. Which team fits you? is the exception that proves it: its questions are one league's data (`leagues/<league>/finder.json`, with the words under `leagues.<league>.finder` in the language files), so only a league with that data shows it. Both leagues have it today, each with its own ten questions; the screens, the banner and the result card are the same.
+- One game engine shared by all leagues. A league is a data folder. Which team fits you? is the exception that proves it: its questions are one league's data (`leagues/<league>/finder.json`, with the words under `leagues.<league>.finder` in the language files), so only a league with that data has it. A league lists its games (`games` in `league.json`), so it can start with only the finder: its home is then the banner alone, with no "Challenges" label, and the finder's landing links to "Home" / "Início" instead of "See all challenges". Both leagues have it today, each with its own ten questions; the screens, the banner and the result card are the same.
 - Nothing assumes a team count. The NFL has 32 teams, MLB 30; the goal is always "all teams".
 - The site's root is a start page where the player picks a sport (see Start page); each sport leads to its league's home.
 - The sport sets the words: "futebol americano" / "football" and "beisebol" / "baseball" (the Portuguese spelling, as Brazilian media writes it; game terms like pitcher stay in English).
@@ -203,7 +203,7 @@ All six are generated from the same league data. Each is a "challenge" with a on
 
 ## Data
 
-`leagues/index.json` lists the leagues on the start page, in order, with their sport and icon. One file per league: `leagues/<league>/teams.json`, plus `leagues/<league>/league.json` for league-level structure (conferences, divisions, display name, emoji, sport and sport icon, and `gameIcons` when a game's icon differs in that sport: the MLB's Teams tile is a baseball cap). The sport sets the words that name it (the home headline, link previews); a league can also give a game its own name in the UI language files (`leagues.<league>.games` / `.gameTitles`), when the league calls the thing differently.
+`leagues/index.json` lists the leagues on the start page, in order, with their sport and icon. One file per league: `leagues/<league>/teams.json`, plus `leagues/<league>/league.json` for league-level structure (`games`, conferences, divisions, display name, emoji, sport and sport icon, and `gameIcons` when a game's icon differs in that sport: the MLB's Teams tile is a baseball cap). The sport sets the words that name it (the home headline, link previews); a league can also give a game its own name in the UI language files (`leagues.<league>.games` / `.gameTitles`), when the league calls the thing differently.
 
 Each team entry:
 

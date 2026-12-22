@@ -6,7 +6,7 @@
 
 import { readFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { games } from '../js/engine/games.js';
+import { gamesOf } from '../js/engine/games.js';
 import { icon, gameIcon } from '../js/ui/icons.js';
 import en from '../i18n/en.js';
 import pt from '../i18n/pt.js';
@@ -46,22 +46,22 @@ const gamePage = (league, g) => {
 
 // The home preview: the headline in both languages, the free tag, and the home in its order: the finder banner on top,
 // then the game tiles, with no logos.
-const finder = games.find((g) => g.format === 'finder');
-const homePage = (league) => `<style>${base}</style>
+const isFinder = (g) => g.format === 'finder';
+const homePage = (league, finder = gamesOf(league).find(isFinder)) => `<style>${base}</style>
 <div style="height:100%;background:#f7f5f0;color:#15171a;padding:40px 72px;display:grid;grid-template-columns:1fr 480px;gap:56px;align-items:center">
   <div><div class="d" style="font-size:60px;letter-spacing:2px;display:flex;align-items:center">SUPER<span style="display:inline-block;margin-left:.1em;padding:.02em .14em 0;border-radius:.1em;background:#FFD43B;color:#15171a;line-height:1;transform:rotate(-4deg)">FAN</span></div>
     <div class="d" style="font-size:84px;line-height:1;margin-top:28px"><span style="font-size:.9em;vertical-align:-.08em">${icon(league.icon)}</span> ${en.sports[league.sport].headline}</div>
     <div class="d" style="font-size:44px;line-height:1.05;color:#4b4f56;margin-top:18px">${pt.sports[league.sport].headline}</div>
     <div style="display:inline-block;margin-top:34px;background:#FFD43B;color:#15171a;border-radius:99px;padding:10px 24px;font-size:26px;font-weight:700;letter-spacing:.04em">Free · Grátis</div></div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">${
-    finder && finder.leagues.includes(league.id)
+    finder
       ? `
     <div style="grid-column:1/-1;position:relative;overflow:hidden;background:${colorOf(finder.id)};color:#fff;border-radius:28px;height:96px;padding:0 24px;display:flex;align-items:center;box-shadow:0 6px 0 rgba(0,0,0,.18)">
       <div style="position:absolute;right:-6px;top:-14px;font-size:130px;opacity:.16;transform:rotate(-12deg);display:flex">${gameIcon(league, finder.id)}</div>
       <div class="d" style="font-size:44px;line-height:1;position:relative">${en.finder.title}</div></div>`
       : ''
-  }${games
-    .filter((g) => g.format !== 'finder')
+  }${gamesOf(league)
+    .filter((g) => !isFinder(g))
     .map(
       (g) => `
     <div style="background:${colorOf(g.id)};color:#fff;border-radius:28px;height:128px;padding:16px 18px;display:flex;flex-direction:column;box-shadow:0 6px 0 rgba(0,0,0,.18)">
@@ -100,7 +100,7 @@ const leagueIds = readdirSync(file('leagues/'), { withFileTypes: true }).filter(
 for (const id of leagueIds) {
   const league = JSON.parse(readFileSync(file(`leagues/${id}/league.json`), 'utf8'));
   mkdirSync(file(`assets/og/${id}/`), { recursive: true });
-  for (const [name, html] of [['home', homePage(league)], ...games.filter((g) => !g.leagues || g.leagues.includes(id)).map((g) => [g.id, gamePage(league, g)])]) {
+  for (const [name, html] of [['home', homePage(league)], ...gamesOf(league).map((g) => [g.id, gamePage(league, g)])]) {
     await page.setContent(html);
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: file(`assets/og/${id}/${name}.png`).pathname });

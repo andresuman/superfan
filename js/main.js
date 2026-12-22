@@ -1,4 +1,4 @@
-import { findGame } from './engine/games.js';
+import { gamesOf } from './engine/games.js';
 import { parseChallenge } from './engine/challenge.js';
 import { renderHome } from './ui/home.js';
 import { startRun } from './ui/play.js';
@@ -95,10 +95,8 @@ export async function render() {
     return renderLoadError(app, render);
   }
   if (!live()) return;
-  const found = league && gameId && findGame(gameId);
-  // A game this league does not have (the finder, outside its leagues) is an unknown game here.
-  const game = found && (!found.leagues || found.leagues.includes(league.id)) ? found : null;
-  // An unknown game shows the league home, with the home's address.
+  const game = league && gamesOf(league).find((g) => g.id === gameId);
+  // An unknown game, or one this league does not have, shows the league home, with the home's address.
   if (league && gameId && !game) history.replaceState(null, '', urlFor(league.id));
   const ctx = { app, root, league, navigate, urlFor, render, live };
   window.scrollTo(0, 0);

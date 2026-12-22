@@ -1,4 +1,4 @@
-import { games } from '../engine/games.js';
+import { gamesOf } from '../engine/games.js';
 import { medalFor, formatTime } from '../engine/results.js';
 import { t, sportText, gameName } from '../i18n.js';
 import { esc, setTitle } from './dom.js';
@@ -43,8 +43,9 @@ export function renderHome(ctx) {
   // white pill: "Find out" until a first result, then the last match ("Titans · 80%"; no logo, as
   // nowhere on the home). The banner already says what it is, so it links with #play and skips the
   // landing screen.
+  const games = gamesOf(league);
   const tiles = games.filter((g) => g.format !== 'finder');
-  const finder = games.find((g) => g.format === 'finder' && g.leagues.includes(league.id));
+  const finder = games.find((g) => g.format === 'finder');
   const bests = tiles.map((g) => bestFor(league.id, g.id, total));
   // NEW until the first finished run, even one that scored 0.
   const fresh = tiles.map((g, i) => !bests[i] && !wasPlayed(league.id, g.id));
@@ -64,7 +65,7 @@ export function renderHome(ctx) {
         ${gameIcon(league, finder.id, 'finder-banner-bg')}
         <span class="finder-banner-text"><strong>${esc(t().finder.title)}</strong>${matchPill}</span>
       </a>` : ''}
-      <h2 class="section-label">${esc(t().challenges)}</h2>
+      ${tiles.length ? `<h2 class="section-label">${esc(t().challenges)}</h2>
       <nav class="tiles">
         ${tiles
           .map(
@@ -78,7 +79,7 @@ export function renderHome(ctx) {
           </a>`,
           )
           .join('')}
-      </nav>
+      </nav>` : ''}
       ${footer()}
     </section>`;
   wireChrome(ctx, () => renderHome(ctx));
