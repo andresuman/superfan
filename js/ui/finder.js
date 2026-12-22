@@ -213,7 +213,7 @@ export async function startFinder(ctx, game, slug = null) {
     const [winner, second, third] = rows;
     const team = winner.team;
     const info = data.teams[team.id];
-    const pct = matchPercent(winner.score);
+    const pct = matchPercent(data, winner);
     saveMatch(ctx.league.id, team.id, pct);
     const profile = profileFor(data, winner);
     const rawProfile = words().profiles[profile.question][profile.option];

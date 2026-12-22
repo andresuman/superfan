@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { rankTeams, matchPercent, topReasons, profileFor, weightOf, weightsFor } from '../js/engine/finder.js';
+import { seededRandom } from '../js/engine/random.js';
+import { rankTeams, matchPercent, maxScore, topReasons, profileFor, weightOf, weightsFor } from '../js/engine/finder.js';
 import en from '../i18n/en.js';
 import pt from '../i18n/pt.js';
 
@@ -101,8 +102,8 @@ for (const { id, fanbase, biggest, data, teams } of leagues) {
       const sample = Object.fromEntries(data.questions.map((q, i) => [q.id, optionIds[i][Math.floor(next() * optionIds[i].length)]]));
       const [winner] = rankTeams(data, teams, sample);
       assert.ok(teamIds.includes(winner.team.id));
-      const pct = matchPercent(winner.score);
-      assert.ok(pct >= 55 && pct <= 99, `pct ${pct}`);
+      const pct = matchPercent(data, winner);
+      assert.ok(pct >= 60 && pct <= 99, `pct ${pct}`);
     }
   });
 
@@ -253,11 +254,29 @@ test('finder: a tie breaks by the tiebreak questions, then by name', () => {
   assert.deepEqual(rows.map((r) => r.team.id), ['tre', 'two', 'one']);
 });
 
-test('finder: match percent rescales and caps', () => {
-  assert.equal(matchPercent(0), 55);
-  assert.equal(matchPercent(12), 85);
-  assert.equal(matchPercent(12.5), 86);
-  assert.equal(matchPercent(30), 99);
+test('finder: match percent is the share of the team\'s own maximum, from 60 to 99', () => {
+  const data = {
+    questions: [{ id: 'a', options: [{ id: 'x' }, { id: 'y' }] }, { id: 'b', options: [{ id: 'x' }, { id: 'y' }] }],
+    teams: { t: { points: { a: { x: 3, y: 1 }, b: { y: 1 } } } },
+  };
+  const pct = (score) => matchPercent(data, { team: { id: 't' }, score });
+  assert.equal(maxScore(data, 't'), 4);
+  assert.deepEqual([0, 2, 3, 4].map(pct), [60, 80, 89, 99]);
+});
+
+test('finder: the percent reads the same in every league, and 99% is rare', () => {
+  const random = seededRandom('k9f2');
+  const medians = [];
+  for (const { id, data, teams } of leagues) {
+    const pcts = Array.from({ length: 5000 }, () => {
+      const answers = Object.fromEntries(data.questions.map((q) => [q.id, q.options[Math.floor(random() * q.options.length)].id]));
+      return matchPercent(data, rankTeams(data, teams, answers)[0]);
+    }).sort((a, b) => a - b);
+    medians.push(pcts[2500]);
+    assert.ok(pcts.filter((p) => p === 99).length <= 5, `${id}: 99% is not rare`);
+    for (const team of teams) assert.equal(matchPercent(data, { team, score: maxScore(data, team.id) }), 99, `${id} ${team.id}: its ideal fan`);
+  }
+  assert.ok(Math.max(...medians) - Math.min(...medians) <= 3, `medians ${medians}`);
 });
 
 test('finder: fit speaks in words, heaviest first', () => {

@@ -33,9 +33,15 @@ export function rankTeams(data, teams, answers) {
   return rows;
 }
 
-// The match shown on the result card: a friendly rescale of the winning score, never 100.
-export function matchPercent(score) {
-  return Math.min(99, Math.round(55 + 2.5 * score));
+// The most points a team can get: its best answer to every question.
+export function maxScore(data, teamId) {
+  return data.questions.reduce((sum, q) => sum + Math.max(...q.options.map((o) => pointsFor(data, teamId, q.id, o.id))), 0);
+}
+
+// The match shown on the result card: how close the answers are to the winner's ideal fan, on a friendly scale from 60
+// to 99. Measured against the team's own maximum, so it means the same in every league, whatever its points add up to.
+export function matchPercent(data, row) {
+  return Math.round(60 + (39 * row.score) / maxScore(data, row.team.id));
 }
 
 // The three answers that counted most for the winner, among the options that carry a reason
