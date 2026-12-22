@@ -10,10 +10,9 @@ import { gamesOf } from '../js/engine/games.js';
 import { icon, gameIcon } from '../js/ui/icons.js';
 import en from '../i18n/en.js';
 import pt from '../i18n/pt.js';
+import { SPORTS } from './pages.js';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
-// The quiz's name per sport (league.json "sport"), in both languages: previews are bilingual.
-const QUIZ = { football: 'Football quiz · Quiz de futebol americano', baseball: 'Baseball quiz · Quiz de beisebol', basketball: 'Basketball quiz · Quiz de basquete' };
 const root = new URL('../', import.meta.url);
 const file = (path) => new URL(path, root);
 
@@ -38,7 +37,7 @@ const gamePage = (league, g) => {
   <div style="display:flex;justify-content:space-between;align-items:center"><div class="d" style="font-size:52px;letter-spacing:2px;display:flex;align-items:center">SUPER<span style="display:inline-block;margin-left:.1em;padding:.02em .14em 0;border-radius:.1em;background:#FFD43B;color:#15171a;line-height:1;transform:rotate(-4deg)">FAN</span></div>
     <div style="background:rgba(255,255,255,.16);border-radius:99px;padding:10px 24px;font-size:26px;font-weight:700;letter-spacing:.04em">Free · Grátis</div></div>
   <div style="position:absolute;right:-50px;top:70px;font-size:500px;opacity:.16;transform:rotate(-12deg)">${gameIcon(league, g.id)}</div>
-  <div style="margin-top:auto;font-size:30px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85;display:flex;align-items:center;gap:14px"><span style="font-size:34px;display:inline-flex">${icon(league.icon)}</span> ${QUIZ[league.sport]}</div>
+  <div style="margin-top:auto;font-size:30px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85;display:flex;align-items:center;gap:14px"><span style="font-size:34px;display:inline-flex">${icon(league.icon)}</span> ${['en', 'pt'].map((lang) => SPORTS[league.sport][lang]).join(' · ')}</div>
   <div class="d" style="font-size:${title.length > 18 ? 116 : 132}px;line-height:.95;margin-top:14px;white-space:nowrap">${title}</div>
   <div class="d" style="font-size:56px;line-height:1;margin-top:8px;opacity:.85">${named(pt, league, 'gameTitles', g.id)}</div>
 </div>`;

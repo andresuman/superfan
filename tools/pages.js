@@ -19,7 +19,7 @@ const root = new URL('../', import.meta.url);
 
 // Preview text is bilingual with English leading (a preview cannot follow the receiver's language). Game names and
 // challenge titles come from i18n, with a league's own names (MLB "Leagues"); the sport sets the quiz's name.
-const SPORTS = {
+export const SPORTS = {
   football: { word: { en: 'football', pt: 'futebol americano' }, en: 'Football quiz', enA: 'A football quiz', pt: 'Quiz de futebol americano' },
   // "baseball" once in the Portuguese description too: Brazilians type both words when they search.
   baseball: { word: { en: 'baseball', pt: 'beisebol' }, en: 'Baseball quiz', enA: 'A baseball quiz', pt: 'Quiz de beisebol', ptLong: 'Quiz de beisebol (baseball)' },
@@ -38,21 +38,22 @@ function pickerCopy() {
   };
 }
 
-// What each game asks, after "<Sport> quiz:". n: the league's team count.
-const ASKS = {
-  teams: { en: (n) => `name all ${n} teams from their city and colors`, pt: (n) => `acerte os ${n} times pela cidade e pelas cores` },
-  cities: { en: (n) => `name where each of the ${n} teams is from`, pt: () => 'acerte de onde é cada time' },
-  stadiums: { en: () => 'name the team that plays in each stadium', pt: () => 'acerte quem joga em cada estádio' },
-  conferences: { en: () => 'sort the teams into their divisions', pt: () => 'monte as divisões com os times' },
-  divisions: { en: (n) => `name the division of each of the ${n} teams`, pt: () => 'acerte a divisão de cada time' },
-  draft: { en: (n) => `name the team that drafted each of ${n} famous players`, pt: () => 'acerte quem draftou cada craque' },
+// What a preview says a game asks, after "<Sport> quiz:". It is the game's one-line description in the league's own words
+// (i18n), except where the team count says more. n: the league's team count.
+const COUNTED_ASKS = {
+  en: {
+    teams: (n) => `name all ${n} teams from their city and colors`,
+    cities: (n) => `name where each of the ${n} teams is from`,
+    divisions: (n) => `name the division of each of the ${n} teams`,
+    draft: (n) => `name the team that drafted each of ${n} famous players`,
+  },
+  pt: { teams: (n) => `acerte os ${n} times pela cidade e pelas cores` },
 };
 
-// A league's own wording for what a game asks (baseball says "ballpark", basketball "arena").
-const LEAGUE_ASKS = {
-  mlb: { stadiums: { en: () => 'name the team that plays in each ballpark' } },
-  nba: { stadiums: { en: () => 'name the team that plays in each arena', pt: () => 'acerte quem joga em cada ginásio' } },
-};
+function ask(strings, lang, league, id, n) {
+  const line = named(strings, league, 'gameDescriptions', id).replace(/\.$/, '');
+  return COUNTED_ASKS[lang][id]?.(n) ?? line[0].toLowerCase() + line.slice(1);
+}
 
 const named = (strings, league, key, id) => strings.leagues?.[league]?.[key]?.[id] ?? strings[key][id];
 const list = (items, and) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} ${and} ${items.at(-1)}`);
@@ -74,7 +75,7 @@ function copyFor(league, info, previewId, n) {
   // The finder preview carries its subtitle, since it travels alone.
   const description = previewId === 'find-your-team'
     ? `${finderLine(enStrings)} · ${finderLine(ptStrings)}`
-    : `${words.en}: ${(LEAGUE_ASKS[league]?.[previewId] ?? ASKS[previewId]).en(n)}. · ${words.ptLong ?? words.pt}: ${ASKS[previewId].pt(n)}.`;
+    : `${words.en}: ${ask(enStrings, 'en', league, previewId, n)}. · ${words.ptLong ?? words.pt}: ${ask(ptStrings, 'pt', league, previewId, n)}.`;
   return {
     title: `${named(enStrings, league, 'gameTitles', previewId)} · ${named(ptStrings, league, 'gameTitles', previewId)}`,
     description,

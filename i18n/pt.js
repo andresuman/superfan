@@ -243,9 +243,9 @@ export default {
       },
     },
     nba: {
-      games: { stadiums: 'Ginásios' },
-      gameTitles: { stadiums: 'Desafio dos Ginásios' },
-      gameDescriptions: { stadiums: 'Acerte quem joga em cada ginásio.' },
+      games: { stadiums: 'Arenas' },
+      gameTitles: { stadiums: 'Desafio das Arenas' },
+      gameDescriptions: { stadiums: 'Acerte quem joga em cada arena.' },
       conferences: { East: 'Conferência Leste', West: 'Conferência Oeste' },
       // The NBA's own finder words. Like baseball, no `fanbase` string: not every team has a settled fanbase nickname.
       finder: {
@@ -314,7 +314,7 @@ export default {
             options: {
               trophies: { text: 'Títulos na prateleira' },
               history: { text: 'História longa, raiz de verdade' },
-              crowd: { text: 'Ginásio cheio, torcida que empurra' },
+              crowd: { text: 'Arena cheia, torcida que empurra' },
               rising: { text: 'Time subindo, futuro promissor' },
             },
           },
@@ -350,7 +350,7 @@ export default {
           player: { clutch: 'quem decide', playmaker: 'cérebro do time', wall: 'paredão', heart: 'coração do time' },
           identity: { traditional: 'fã de camisa pesada', modern: 'puro estilo', hometown: 'fã da cidade', underdog: 'fã do azarão' },
           rooting: { dynasty: 'só título interessa', first_title: 'sonha com o 1º título', loyal: 'sempre presente', show: 'fã do show' },
-          values: { trophies: 'coleção de títulos', history: 'fã raiz', crowd: 'fã de ginásio cheio', rising: 'olho no futuro' },
+          values: { trophies: 'coleção de títulos', history: 'fã raiz', crowd: 'fã de arena cheia', rising: 'olho no futuro' },
         },
       },
     },

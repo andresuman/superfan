@@ -2,6 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { pages } from '../tools/pages.js';
+import en from '../i18n/en.js';
+import pt from '../i18n/pt.js';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => JSON.parse(readFileSync(new URL(path, root), 'utf8'));
@@ -24,8 +26,20 @@ test('every preview image exists', () => {
 test('no league trademark in page titles or previews', () => {
   for (const html of Object.values(pages())) {
     const meta = html.match(/<title>.*<\/title>|content="[^"]*"/g).join(' ');
-    assert.ok(!/\bNFL\b|\bMLB\b|\bNBA\b|Super Bowl/.test(meta), meta);
+    for (const name of [...leagues.map((l) => read(`leagues/${l}/league.json`).name), 'Super Bowl'])
+      assert.ok(!new RegExp(`\\b${name}\\b`).test(meta), meta);
   }
+});
+
+test('the disclaimers name every league', () => {
+  const texts = [en.aboutText[0], pt.aboutText[0], readFileSync(new URL('README.md', root), 'utf8'), readFileSync(new URL('DESIGN.md', root), 'utf8').split('## Disclaimer')[1]];
+  for (const l of leagues) for (const text of texts) assert.match(text, new RegExp(`\\b${read(`leagues/${l}/league.json`).name}\\b`));
+});
+
+test("a preview uses the league's own words for a game, in both languages", () => {
+  const all = pages();
+  assert.match(all['mlb/stadiums/index.html'], /plays in each ballpark\. · Quiz de beisebol \(baseball\): acerte quem joga em cada estádio\./);
+  assert.match(all['nba/stadiums/index.html'], /plays in each arena\. · Quiz de basquete: acerte quem joga em cada arena\./);
 });
 
 test('every page shows a retry message if the app fails to download', () => {

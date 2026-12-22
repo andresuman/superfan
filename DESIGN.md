@@ -1,6 +1,6 @@
 # Superfan — Design
 
-Superfan is a set of quick, free, browser-based games that help sports fans learn their league and test what they know. One mode, Which team fits you?, is an affinity test of personality and taste: ten questions land on the team that fits. Any fan can play it without feeling pushed to switch teams, and whoever has no team yet leaves with a place to start. No login, no backend, mobile-first. Three sports today, football (NFL), baseball (MLB) and basketball (NBA), with the same six games and the same finder; a league is added as data, not new code.
+Superfan is a set of quick, free, browser-based games that help sports fans learn their league and test what they know. One mode, Which team fits you?, is an affinity test of personality and taste: ten questions land on the team that fits. Any fan can play it without feeling pushed to switch teams, and whoever has no team yet leaves with a place to start. No login, no backend, mobile-first. Three sports today, football (NFL), baseball (MLB) and basketball (NBA), with the same six games and the same finder; a league is added as data, not new code (README, "Adding a league").
 
 This document is the source of truth for product and gameplay decisions. Keep it current: describe how things are, not how they got here.
 
@@ -39,7 +39,7 @@ Superfan (brand)
 It should feel like a game hub, not an app menu.
 
 - Superfan wordmark, with the language toggle (`PT | EN` in that fixed order, plain text, the current language in bold) at the top right.
-- A headline starting with the league's sport icon (in ink; it comes from `league.json`), naming just the sport: "Football" / "Futebol americano", "Baseball" / "Beisebol". It does not say "challenge": the finder banner is not one, so the headline must not frame everything under it as a challenge. The sport stays in the words too: the icon is not read by screen readers and "football" alone is ambiguous outside the US. The Superfan wordmark itself stays sport-neutral.
+- A headline starting with the league's sport icon (in ink; it comes from `league.json`), naming just the sport: "Football" / "Futebol americano", "Baseball" / "Beisebol", "Basketball" / "Basquete". It does not say "challenge": the finder banner is not one, so the headline must not frame everything under it as a challenge. The sport stays in the words too: the icon is not read by screen readers and "football" alone is ambiguous outside the US. The Superfan wordmark itself stays sport-neutral.
 - The league's games as colored tiles, two per row, in difficulty order: Teams and Cities (Easy), Stadiums and Conferences (Medium), Divisions and Draft (Hard), under a small "Challenges" / "Desafios" section label. The tiles grow with the screen up to a limit, so tall screens get compact game cards rather than tall posters; any free space goes above the footer. Each tile has:
   - the level, in condensed capitals plus three drawn dots: **EASY ●○○**, **MEDIUM ●●○**, **HARD ●●●**;
   - the game's icon, large and faded in the background (only once: no second small icon);
@@ -115,7 +115,7 @@ An affinity quiz of personality and taste, not a knowledge game, and not a push 
   - Bronze: one third
   - Silver: two thirds
   - Gold: all teams
-  - Thresholds are rounded down (NFL: 10, 21 and 32; MLB: 10, 20 and 30).
+  - Thresholds are rounded down (NFL: 10, 21 and 32; MLB and NBA: 10, 20 and 30).
 - Gold records show time, e.g. `🥇 32/32 1:48` on the home tile, so experienced fans compete on speed.
 
 ## Sharing
@@ -177,7 +177,7 @@ All six are generated from the same league data. Each is a "challenge" with a on
 - The Athletics' official name has no place since they left Oakland; their answer is "Sacramento", where they play until their move to Las Vegas.
 
 ### 3. Stadiums — Medium
-- **Name:** Stadiums Challenge / Desafio dos Estádios (in the MLB, in English: **Ballparks**, Ballparks Challenge, "Name the team that plays in each ballpark."; in the NBA **Arenas** / **Ginásios**, Arenas Challenge / Desafio dos Ginásios, "Name the team that plays in each arena." / "Acerte quem joga em cada ginásio."). **Description:** "Name the team that plays in each stadium." / "Acerte quem joga em cada estádio."
+- **Name:** Stadiums Challenge / Desafio dos Estádios (in the MLB, in English: **Ballparks**, Ballparks Challenge, "Name the team that plays in each ballpark."; in the NBA **Arenas** in both languages, Arenas Challenge / Desafio das Arenas, "Name the team that plays in each arena." / "Acerte quem joga em cada arena."). **Description:** "Name the team that plays in each stadium." / "Acerte quem joga em cada estádio."
 - **Question:** "Who plays here?" / "Quem joga aqui?" and the stadium name.
 - **Options:** 4 teams.
 - For shared stadiums, only one of the sharing teams can appear among the options, so there is never more than one correct answer.
@@ -233,7 +233,7 @@ Stadium names and team details change. Review the data against official team and
 
 - Logos appear only inside the games: on the finder result card (on a white plate) and its landing from a shared result link (straight on the light background), with the team name always beside it and its two runner-up rows, in answer feedback, to identify the correct team, and in the Cities and Divisions questions, above the team name (the name always stays), on the Conferences board and as the Draft answers, where the logos are the game (each is read by its full team name to screen readers). Never on the home screen, in the Superfan brand, icon, link previews or promotion.
 - Logo files live in their own folder (`assets/logos/<league>/`), separate from code and data, so they can be removed on request without affecting anything else.
-- A logo is the mark fans know at a glance: the NFL's helmet logos, and in the MLB mostly the cap marks ("NY", "TB"), which MLB itself uses on scoreboards and standings.
+- A logo is the mark fans know at a glance: the NFL's helmet logos, and in the MLB mostly the cap marks ("NY", "TB"), which MLB itself uses on scoreboards and standings; in the NBA, each team's current primary logo.
 - The game must work without logos: if an image is missing, show a circle with the team's colors and abbreviation.
 - A short disclaimer is in the footer of the home and challenge screens (where people arrive from a shared link), linking to the full text.
 - The project is free and non-commercial. Adding ads, sponsorship or paid features requires revisiting the use of logos first.
