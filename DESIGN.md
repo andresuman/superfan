@@ -1,6 +1,6 @@
 # Superfan — Design
 
-Superfan is a set of quick, free, browser-based games that help sports fans learn their league and test what they know. One mode, Which team fits you?, is an affinity test of personality and taste: ten questions land on the team that fits. Any fan can play it without feeling pushed to switch teams, and whoever has no team yet leaves with a place to start. No login, no backend, mobile-first. Three sports today, football (NFL), baseball (MLB) and basketball (NBA), with the same six games and the same finder; a league is added as data, not new code (README, "Adding a league").
+Superfan is a set of quick, free, browser-based games that help sports fans learn their league and test what they know. One mode, Which team fits you?, is an affinity test of personality and taste: ten questions land on the team that fits. Any fan can play it without feeling pushed to switch teams, and whoever has no team yet leaves with a place to start. No login, no backend, mobile-first. Four sports today, football (NFL), baseball (MLB), basketball (NBA) and hockey (NHL), with the same six games and the same finder; a league is added as data, not new code (README, "Adding a league").
 
 This document is the source of truth for product and gameplay decisions. Keep it current: describe how things are, not how they got here.
 
@@ -17,19 +17,19 @@ This document is the source of truth for product and gameplay decisions. Keep it
 
 ```
 Superfan (brand)
-└── League (NFL, MLB, NBA, …)
+└── League (NFL, MLB, NBA, NHL, …)
     └── Game (Teams, Cities, Stadiums, Conferences, Divisions, Draft, Which team fits you?)
 ```
 
 - One game engine shared by all leagues. A league is a data folder. Which team fits you? is the exception that proves it: its questions are one league's data (`leagues/<league>/finder.json`, with the words under `leagues.<league>.finder` in the language files), so only a league with that data has it. A league lists its games (`games` in `league.json`), so it can start with only the finder: its home is then the banner alone, with no "Challenges" label, and the finder's landing links to "Home" / "Início" instead of "See all challenges". All three have it today, each with its own ten questions; the screens, the banner and the result card are the same.
-- Nothing assumes a team count. The NFL has 32 teams, MLB and the NBA 30; the goal is always "all teams".
+- Nothing assumes a team count. The NFL and the NHL have 32 teams, MLB and the NBA 30; the goal is always "all teams".
 - The site's root is a start page where the player picks a sport (see Start page); each sport leads to its league's home.
-- The sport sets the words: "futebol americano" / "football", "beisebol" / "baseball" and "basquete" / "basketball" (the Portuguese spelling, as Brazilian media writes it; game terms like pitcher stay in English).
+- The sport sets the words: "futebol americano" / "football", "beisebol" / "baseball", "basquete" / "basketball" and "hóquei" / "hockey" (the Portuguese spelling, as Brazilian media writes it; game terms like pitcher stay in English).
 - Every league and game has its own URL, e.g. `/nfl/` and `/nfl/divisions/`. Each is a small static entry page with its own link preview (see Sharing) that boots the same app.
 
 ## Start page
 
-- The Superfan wordmark with the language toggle, then "Pick your sport" / "Escolha seu esporte" and one white card per sport, with the sport's icon (in ink, so no sport takes the brand's color) and name, and a small caret: "Football" / "Futebol americano", "Baseball" / "Beisebol" and "Basketball" / "Basquete". Sport names only: never a league's name or logo.
+- The Superfan wordmark with the language toggle, then "Pick your sport" / "Escolha seu esporte" and one white card per sport, with the sport's icon (in ink, so no sport takes the brand's color) and name, and a small caret: "Football" / "Futebol americano", "Baseball" / "Beisebol", "Basketball" / "Basquete" and "Hockey" / "Hóquei". Sport names only: never a league's name or logo.
 - Each card opens its league's home. The footer and about panel are the same as on the home.
 - Its link preview is bilingual too: "Pick your sport · Escolha seu esporte", with a card per sport.
 - An unknown address (a league that does not exist) lands here.
@@ -39,7 +39,7 @@ Superfan (brand)
 It should feel like a game hub, not an app menu.
 
 - Superfan wordmark, with the language toggle (`PT | EN` in that fixed order, plain text, the current language in bold) at the top right.
-- A headline starting with the league's sport icon (in ink; it comes from `league.json`), naming just the sport: "Football" / "Futebol americano", "Baseball" / "Beisebol", "Basketball" / "Basquete". It does not say "challenge": the finder banner is not one, so the headline must not frame everything under it as a challenge. The sport stays in the words too: the icon is not read by screen readers and "football" alone is ambiguous outside the US. The Superfan wordmark itself stays sport-neutral.
+- A headline starting with the league's sport icon (in ink; it comes from `league.json`), naming just the sport: "Football" / "Futebol americano", "Baseball" / "Beisebol", "Basketball" / "Basquete", "Hockey" / "Hóquei". It does not say "challenge": the finder banner is not one, so the headline must not frame everything under it as a challenge. The sport stays in the words too: the icon is not read by screen readers and "football" alone is ambiguous outside the US. The Superfan wordmark itself stays sport-neutral.
 - The league's games as colored tiles, two per row, in difficulty order: Teams and Cities (Easy), Stadiums and Conferences (Medium), Divisions and Draft (Hard), under a small "Challenges" / "Desafios" section label. The tiles grow with the screen up to a limit, so tall screens get compact game cards rather than tall posters; any free space goes above the footer. Each tile has:
   - the level, in condensed capitals plus three drawn dots: **EASY ●○○**, **MEDIUM ●●○**, **HARD ●●●**;
   - the game's icon, large and faded in the background (only once: no second small icon);
@@ -116,7 +116,7 @@ An affinity quiz of personality and taste, not a knowledge game, and not a push 
   - Bronze: one third
   - Silver: two thirds
   - Gold: all teams
-  - Thresholds are rounded down (NFL: 10, 21 and 32; MLB and NBA: 10, 20 and 30).
+  - Thresholds are rounded down (NFL and NHL: 10, 21 and 32; MLB and NBA: 10, 20 and 30).
 - Gold records show time, e.g. `🥇 32/32 1:48` on the home tile, so experienced fans compete on speed.
 
 ## Sharing
@@ -178,7 +178,7 @@ All six are generated from the same league data. Each is a "challenge" with a on
 - The Athletics' official name has no place since they left Oakland; their answer is "Sacramento", where they play until their move to Las Vegas.
 
 ### 3. Stadiums — Medium
-- **Name:** Stadiums Challenge / Desafio dos Estádios (in the MLB, in English: **Ballparks**, Ballparks Challenge, "Name the team that plays in each ballpark."; in the NBA **Arenas** in both languages, Arenas Challenge / Desafio das Arenas, "Name the team that plays in each arena." / "Acerte quem joga em cada arena."). **Description:** "Name the team that plays in each stadium." / "Acerte quem joga em cada estádio."
+- **Name:** Stadiums Challenge / Desafio dos Estádios (in the MLB, in English: **Ballparks**, Ballparks Challenge, "Name the team that plays in each ballpark."; in the NBA and the NHL **Arenas** in both languages, Arenas Challenge / Desafio das Arenas, "Name the team that plays in each arena." / "Acerte quem joga em cada arena."). **Description:** "Name the team that plays in each stadium." / "Acerte quem joga em cada estádio."
 - **Question:** "Who plays here?" / "Quem joga aqui?" and the stadium name.
 - **Options:** 4 teams.
 - For shared stadiums, only one of the sharing teams can appear among the options, so there is never more than one correct answer.
@@ -193,7 +193,7 @@ All six are generated from the same league data. Each is a "challenge" with a on
 ### 5. Conferences — Medium
 - **Name:** Conferences Challenge / Desafio das Conferências. In the MLB, where the two conferences are the leagues (AL and NL): **Leagues** / **Ligas**, Leagues Challenge / Desafio das Ligas; the board label names the league in full ("American League · 1 of 2" / "Liga Americana · 1 de 2"), while the rows keep the short division names ("AL East" / "AL Leste"). **Description:** "Sort the teams into their divisions." / "Monte as divisões com os times."
 - A board game: one board per conference, the player builds its divisions from the logos (see Board flow).
-- The divisions come from the data, so a league with another number of conferences or divisions works the same: the MLB and the NBA have two boards of 15 logos, each with three divisions of 5. In the NBA the board label is the full conference ("Eastern Conference" / "Conferência Leste"), and since its division names don't carry the conference, the Portuguese prompt adds the word: "Who else is in the Atlantic?" / "Quem mais é da Divisão do Atlântico?" (and "do Pacífico", but "Divisão Sudeste", as Brazilian media says them).
+- The divisions come from the data, so a league with another number of conferences or divisions works the same: the MLB and the NBA have two boards of 15 logos, each with three divisions of 5; the NHL has two boards of 16, each with two divisions of 8. In a division of more than five the name goes on top of its logos instead of beside them, so the logos stay readable at 320 px. In the NBA and the NHL the board label is the full conference ("Eastern Conference" / "Conferência Leste"), and since its division names don't carry the conference, the Portuguese prompt adds the word: "Who else is in the Atlantic?" / "Quem mais é da Divisão do Atlântico?" (and "do Pacífico", but "Divisão Sudeste" and "Divisão Metropolitana", as Brazilian media says them).
 
 ### 6. Draft — Hard
 - **Name:** Draft Challenge / Desafio do Draft. **Description:** "Name the team that drafted each star." / "Acerte quem draftou cada craque."
@@ -201,12 +201,13 @@ All six are generated from the same league data. Each is a "challenge" with a on
 - **Options:** 4 team logos in a 2×2 grid.
 - One player per team (each team once per run, as in the other games), from the `draft` field in the data. The list follows three rules: the team drafted him under its current name and city (so the answer is always the team as the app shows it, with no relocations or renames); the team that picked him kept him (a team that traded up to make the pick counts; a player picked and traded away the same day, like Eli Manning, does not); he is well known, mixing legends and current players. No trivia text: only the player, position, year and pick.
 - In the NBA, stars traded right after the pick are out by the same rules (Kobe Bryant, Dirk Nowitzki, Luka Dončić, Trae Young). The Nets have no well-known pick since Brooklyn, so theirs is Brook Lopez, drafted as the New Jersey Nets.
+- In the NHL, the same nickname rule covers Ryan Getzlaf, drafted as the Mighty Ducks of Anaheim, and Tij Iginla, drafted by the Utah Hockey Club before it became the Mammoth: Utah has only drafted since 2024, so its pick is its first ever. Wayne Gretzky was never drafted.
 - In the MLB, two teams have no well-known player drafted under today's name and city, so the rule is the team's nickname instead: Athletics (Nick Kurtz, drafted as the Oakland Athletics), Marlins (Christian Yelich, as the Florida Marlins). The answer is today's team; the end line names the team that made the pick (`draft.team`). Many baseball stars were never drafted (international signings), so the MLB list mixes legends and current players among those who were.
 - The end screen's context line: `Brett Favre · QB · Atlanta Falcons · 1991, No. 33 overall` / `1991, 33ª escolha geral`.
 
 ## Data
 
-`leagues/index.json` lists the leagues on the start page, in order, with their sport and icon. One file per league: `leagues/<league>/teams.json`, plus `leagues/<league>/league.json` for league-level structure (`games`, conferences, divisions, display name, emoji, sport and sport icon, and `gameIcons` when a game's icon differs in that sport: the MLB's Teams tile is a baseball cap, the NBA's a basketball jersey). The sport sets the words that name it (the home headline, link previews); a league can also give a game its own name in the UI language files (`leagues.<league>.games` / `.gameTitles`), when the league calls the thing differently.
+`leagues/index.json` lists the leagues on the start page, in order, with their sport and icon. One file per league: `leagues/<league>/teams.json`, plus `leagues/<league>/league.json` for league-level structure (`games`, conferences, divisions, display name, emoji, sport and sport icon, and `gameIcons` when a game's icon differs in that sport: the MLB's Teams tile is a baseball cap, the NBA's a basketball jersey, the NHL's an ice skate). The sport sets the words that name it (the home headline, link previews); a league can also give a game its own name in the UI language files (`leagues.<league>.games` / `.gameTitles`), when the league calls the thing differently.
 
 Each team entry:
 
@@ -234,7 +235,7 @@ Stadium names and team details change. Review the data against official team and
 
 - Logos appear only inside the games: on the finder result card (on a white plate) and its landing from a shared result link (straight on the light background), with the team name always beside it and its two runner-up rows, in answer feedback, to identify the correct team, and in the Cities and Divisions questions, above the team name (the name always stays), on the Conferences board and as the Draft answers, where the logos are the game (each is read by its full team name to screen readers). Never on the home screen, in the Superfan brand, icon, link previews or promotion.
 - Logo files live in their own folder (`assets/logos/<league>/`), separate from code and data, so they can be removed on request without affecting anything else.
-- A logo is the mark fans know at a glance: the NFL's helmet logos, and in the MLB mostly the cap marks ("NY", "TB"), which MLB itself uses on scoreboards and standings; in the NBA, each team's current primary logo.
+- A logo is the mark fans know at a glance: the NFL's helmet logos, and in the MLB mostly the cap marks ("NY", "TB"), which MLB itself uses on scoreboards and standings; in the NBA and the NHL, each team's current primary logo.
 - The game must work without logos: if an image is missing, show a circle with the team's colors and abbreviation.
 - A short disclaimer is in the footer of the home and challenge screens (where people arrive from a shared link), linking to the full text.
 - The project is free and non-commercial. Adding ads, sponsorship or paid features requires revisiting the use of logos first.
@@ -246,14 +247,14 @@ Stadium names and team details change. Review the data against official team and
 - All UI strings live in one file per language.
 - Portuguese copy is gender-neutral when it talks about people (e.g. "O match de quem te mandou", not "do seu amigo").
 - Team, location and stadium names always use their official English names, in both languages. Only UI text is translated, including game and level names.
-- Division names keep the conference and translate the direction in Portuguese ("AFC East" shows as "AFC Leste"; also Oeste, Norte, Sul, Central, and the NBA's Atlântico, Pacífico, Noroeste, Sudeste, Sudoeste; "AL Central" stays), as Brazilian sports media says them, so players don't translate East/West in their head mid-run. The data keeps the official names.
+- Division names keep the conference and translate the direction in Portuguese ("AFC East" shows as "AFC Leste"; also Oeste, Norte, Sul, Central, the NBA's Atlântico, Pacífico, Noroeste, Sudeste, Sudoeste, and the NHL's Metropolitana; "AL Central" stays), as Brazilian sports media says them, so players don't translate East/West in their head mid-run. The data keeps the official names.
 
 ## Look and feel
 
 - Light theme only. Warm off-white background (`#F7F5F0`) and near-black text (`#15171A`), with warm neutrals for muted text (`#6A665E`) and chips (`#EDE9E1`). That warm gray is only for things that are not tappable: anything tappable is filled with a color, or white with an outline (the about panel's **Close**: a black outline, since the panel belongs to no game). Cards and buttons have 12 px corners.
 - Each game has its own color, used for its tile, its buttons and its icon on the challenge screen: Teams orange `#C2410C`, Cities purple `#9A3BB0`, Stadiums blue `#1971C2`, Conferences navy `#1F3A5F`, Divisions teal `#0B7285`, Draft violet `#6741D9`, also used for the progress bar fill. Which team fits you? has its own blue, `#1864AB`. The six are one family: five hues of similar lightness and one deep navy, placed in the grid so that neighbours stay distinct with common color blindness too. The brand does not follow the games or the sports. The wordmark is "SUPER" in ink (white on a color) and "FAN" on a yellow tag (`#FFD43B`, ink letters) tilted by −4°, like a sticker stuck on by hand; the yellow is the same as the NEW sticker, which stays straight. The app icon is the ink "S" in the display font on that yellow, straight (`assets/icon.svg`, plus 180 px and 512 px PNGs for home-screen shortcuts). Sport icons are ink. Game colors never use green or red, which mean right (`#178045`) and wrong (`#C92A2A`).
 - Medals show as their emoji. Where a medal needs a color: silver `#7A8087`, dark enough for the light background (the bar's tick and the score's flash), bronze `#B87333` for the tick and `#B0703A` for the flash, and gold `#C9962B` in the gold screen's confetti.
-- Icons from Phosphor Icons (fill style, MIT license); only the icons used are copied into the project. Game icons: football helmet (Teams; a baseball cap in the MLB, a basketball jersey in the NBA, the one icon drawn for this project, in the same style, since Phosphor has none), map pin (Cities), ticket (Stadiums), tree structure (Divisions), four squares (Conferences), ID card (Draft), pennant (Which team fits you?).
+- Icons from Phosphor Icons (fill style, MIT license); only the icons used are copied into the project. Game icons: football helmet (Teams; a baseball cap in the MLB, a basketball jersey in the NBA and an ice skate in the NHL, both drawn for this project, in the same style, since Phosphor has neither), map pin (Cities), ticket (Stadiums), tree structure (Divisions), four squares (Conferences), ID card (Draft), pennant (Which team fits you?).
 - The system font for text. Scores, time and headings use a condensed display font (Barlow Condensed Bold, Latin subset with Portuguese accents, self-hosted). Numbers that change use tabular figures, so they don't jump.
 - **Teams jersey stripes:** a wide band about 90 px tall with rounded corners: the primary color, with a band of the secondary color across the middle edged by thin white pinstripes, and a faint outline so light colors hold on the background. The location is written above the band, never on it. The band is always full-width: the subject spans the whole column, so the band never changes width with the name.
 
@@ -278,6 +279,6 @@ Stadium names and team details change. Review the data against official team and
 
 ## Disclaimer (README and game "about")
 
-Superfan is a free, educational fan project. It is not affiliated with, endorsed by or sponsored by the NFL, MLB, NBA or any team. Team names and logos are trademarks of their respective owners. For removal requests, contact andresuman@gmail.com.
+Superfan is a free, educational fan project. It is not affiliated with, endorsed by or sponsored by the NFL, MLB, NBA, NHL or any team. Team names and logos are trademarks of their respective owners. For removal requests, contact andresuman@gmail.com.
 
 Avoid league trademarks in the product name and promotion (e.g. "NFL", "Gameday", "RedZone", "Super Bowl").

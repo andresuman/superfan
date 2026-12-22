@@ -10,7 +10,7 @@ Made by André Suman: [GitHub](https://github.com/andresuman) · [Instagram](htt
 
 ## Disclaimer
 
-Superfan is a free, educational fan project. It is not affiliated with, endorsed by or sponsored by the NFL, MLB, NBA or any team. Team names and logos are trademarks of their respective owners. For removal requests, contact andresuman@gmail.com.
+Superfan is a free, educational fan project. It is not affiliated with, endorsed by or sponsored by the NFL, MLB, NBA, NHL or any team. Team names and logos are trademarks of their respective owners. For removal requests, contact andresuman@gmail.com.
 
 ## Run locally
 
@@ -63,10 +63,10 @@ A league is data and words; the code only changes if the league breaks an assump
 **1. Choose the games.** Which of the six make sense for the league, and does it fit the app?
 
 - Conferences and Divisions need conferences and divisions. Teams without a division are not supported yet: the data tests require one, and the end screen of Cities, Stadiums and Teams shows it.
-- A Conferences board fits 320×568 with up to 16 logos and divisions of up to 5. Divisions of 8 (the NHL's shape) work, but their logos shrink to about 19 px in the division row at 320 px: it needs a new row layout first.
+- A Conferences board fits 320×568 with up to 16 logos and divisions of up to 8 (above 5, the division's name goes on top of its logos).
 - Draft needs one well-known player per team, drafted and kept by that team under its current name.
 - Promotion and relegation change the teams every season, and with them every challenge link already shared (see Challenge links).
-- The start page shows a sport per card, by the sport's name only. A second league of the same sport needs a name of its own that is not a trademark.
+- The start page shows a sport per card, by the sport's name only. A second league of the same sport needs a name of its own that is not a trademark. Four cards fill a 320×568 screen and the start page's preview image: a fifth sport needs both rearranged.
 
 **2. Data**, in `leagues/<league>/` (fields in DESIGN, "Data"; copy the shape of the league that is most alike):
 
@@ -85,7 +85,7 @@ A league is data and words; the code only changes if the league breaks an assump
 
 **4. Finder**, `finder.json` plus `leagues.<league>.finder` in the language files:
 
-- Ten questions. Those that are not about the sport repeat the other leagues' words and emojis exactly; only the ones about the game itself (player, style) are new. Words follow DESIGN's rules (gender-neutral, no player names, nothing that expires).
+- Ten questions. Those that are not about the sport repeat the other leagues' words and emojis exactly; only the ones about the game itself (player, style) are new, and a color no team wears gives its place to one that some do (hockey has teal, not purple). Words follow DESIGN's rules (gender-neutral, no player names, nothing that expires).
 - Weights follow "Finder weights" above. Write them from what each team is, then adjust the shares; restore any obvious trait an adjustment removed (red for the Bulls).
 - Add the league to the list in `tests/finder.test.js` with the teams most popular in Brazil, and have the weights reviewed by someone who knows the sport.
 

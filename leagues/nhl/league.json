@@ -1,0 +1,33 @@
+{
+  "id": "nhl",
+  "name": "NHL",
+  "emoji": "🏒",
+  "sport": "hockey",
+  "icon": "hockey",
+  "gameIcons": {
+    "teams": "iceSkate"
+  },
+  "games": ["teams", "cities", "stadiums", "conferences", "divisions", "draft", "find-your-team"],
+  "conferences": [
+    "East",
+    "West"
+  ],
+  "divisions": [
+    {
+      "name": "Atlantic",
+      "conference": "East"
+    },
+    {
+      "name": "Metropolitan",
+      "conference": "East"
+    },
+    {
+      "name": "Central",
+      "conference": "West"
+    },
+    {
+      "name": "Pacific",
+      "conference": "West"
+    }
+  ]
+}
