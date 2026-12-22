@@ -63,6 +63,8 @@ h1:focus { outline: none; }
 .wordmark { display: inline-flex; align-items: center; font-family: var(--display); font-weight: 700; font-size: 1.65rem; letter-spacing: 0.02em; }
 /* The brand: "FAN" on a yellow tag, tilted like a sticker stuck on by hand. It is no sport's color and no game's. */
 .wordmark .tag { display: inline-block; margin-left: 0.1em; padding: 0.02em 0.14em 0; border-radius: 0.1em; background: var(--sticker); color: var(--ink); line-height: 1; transform: rotate(-4deg); }
+a.wordmark { position: relative; }
+a.wordmark::after { content: ''; position: absolute; inset: -0.4rem 0; } /* 48 px touch target */
 .lang { position: relative; min-height: 2.5rem; padding: 0 0.5rem; border: 0; background: none; font-size: 0.8rem; color: var(--muted); }
 .lang b { color: var(--ink); font-weight: 800; }
 .lang::after { content: ''; position: absolute; inset: -0.25rem 0; } /* 48 px touch target */
@@ -509,7 +511,7 @@ h1:focus { outline: none; }
   .finder-question { gap: 0.7rem; padding: 0.4rem 0; }
   .finder-ask { font-size: 1.7rem; }
   .finder-options { gap: 0.45rem; }
-  .finder-option { min-height: 2.9rem; padding: 0.35rem 0.8rem; font-size: 1rem; }
+  .finder-option { min-height: 3rem; padding: 0.35rem 0.8rem; font-size: 1rem; }
   .finder-chip { width: 1.3rem; height: 1.3rem; }
   .finder-back-row { min-height: 2.6rem; }
   .finder-back { min-height: 2.6rem; }
