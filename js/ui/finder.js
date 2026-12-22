@@ -127,7 +127,7 @@ export async function startFinder(ctx, game, slug = null) {
     const challenges = gamesOf(ctx.league).length > 1; // a league may have only the finder
     shell(`
       <div class="dare">
-        <div class="dare-card">
+        <div class="dare-head">
           ${gameIcon(ctx.league, game.id, 'dare-icon')}
           <h1 class="dare-game">${esc(words().title)}</h1>
           <p class="dare-rule">${esc(gameDescription(ctx.league, game.id))}</p>
