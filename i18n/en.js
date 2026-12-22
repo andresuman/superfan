@@ -6,6 +6,7 @@ export default {
     football: { name: 'Football', homeTitle: 'Superfan · Football quiz', headline: 'Football' },
     basketball: { name: 'Basketball', homeTitle: 'Superfan · Basketball quiz', headline: 'Basketball' },
     baseball: { name: 'Baseball', homeTitle: 'Superfan · Baseball quiz', headline: 'Baseball' },
+    hockey: { name: 'Hockey', homeTitle: 'Superfan · Hockey quiz', headline: 'Hockey' },
   },
   // The start page, where the player picks a sport.
   picker: { homeTitle: 'Superfan · Pick your sport', headline: 'Pick your sport', others: 'Sports' },
@@ -350,6 +351,118 @@ export default {
         },
       },
     },
+    nhl: {
+      games: { stadiums: 'Arenas' },
+      gameTitles: { stadiums: 'Arenas Challenge' },
+      gameDescriptions: { stadiums: 'Name the team that plays in each arena.' },
+      conferences: { East: 'Eastern Conference', West: 'Western Conference' },
+      // The NHL's own finder words. Like baseball, no `fanbase` string.
+      finder: {
+        questions: {
+          player: {
+            text: 'Who would you be on the ice?',
+            options: {
+              clutch: { text: 'The one who scores the winning goal' },
+              playmaker: { text: 'The one with the perfect pass' },
+              wall: { text: 'The wall in goal' },
+              heart: { text: 'The heart of the team' },
+            },
+          },
+          identity: {
+            text: 'What kind of team fits you?',
+            options: {
+              traditional: { text: 'Traditional, a name that carries weight' },
+              modern: { text: 'Modern, full of style' },
+              hometown: { text: 'The city\'s team, fans who never leave' },
+              underdog: { text: 'A lovable underdog, fans who believe' },
+            },
+          },
+          rooting: {
+            text: 'How do you like to root for a team?',
+            options: {
+              dynasty: { text: 'Winning all the time, titles every year' },
+              first_title: { text: 'Rooting for the first title' },
+              loyal: { text: 'Always there, win or lose' },
+              show: { text: 'A show on the ice, fun to watch' },
+            },
+          },
+          colors: {
+            text: 'What color jersey would you wear?',
+            options: {
+              red: { text: 'Red' },
+              orange: { text: 'Orange' },
+              gold: { text: 'Yellow or gold' },
+              green: { text: 'Green' },
+              teal: { text: 'Teal' },
+              blue: { text: 'Blue' },
+              black: { text: 'Black' },
+              silver: { text: 'Silver' },
+            },
+          },
+          style: {
+            text: 'What kind of game do you like to watch?',
+            options: {
+              goals: { text: 'Lots of goals' },
+              hits: { text: 'Physical hockey, big hits' },
+              speed: { text: 'Speed and breakaways' },
+              defense: { text: 'Tight defense, a hot goalie' },
+            },
+          },
+          food: {
+            text: "What's on your plate?",
+            options: {
+              barbecue: { text: 'Barbecue, meat on the grill' },
+              seafood: { text: 'Seafood, nice and fresh' },
+              pizza: { text: 'Pizza, deep dish or thin crust' },
+              spicy: { text: 'Spicy food, full of flavor' },
+              burger: { text: 'A loaded burger or sandwich' },
+            },
+          },
+          values: {
+            text: 'What matters most to you?',
+            options: {
+              trophies: { text: 'Titles on the shelf' },
+              history: { text: 'A long history, real roots' },
+              crowd: { text: 'A packed arena, a crowd that lifts the team' },
+              rising: { text: 'A team on the rise, a bright future' },
+            },
+          },
+          city: {
+            text: 'Which city fits you?',
+            options: {
+              big: { text: 'A big, famous city' },
+              working: { text: 'A hardworking city, crazy about sports' },
+              sun: { text: 'Sun and heat all year round' },
+              cold: { text: 'A cold city, with snow and tradition' },
+            },
+          },
+          popularity: {
+            text: 'Popular team or under the radar?',
+            options: {
+              popular: { text: 'Popular, lots of fans to root with' },
+              hidden_gem: { text: 'Under the radar, close-knit fans' },
+              either: { text: 'Either way works for me' },
+            },
+          },
+          music: {
+            text: "What's playing in your headphones?",
+            options: {
+              country: { text: 'Country, guitar and the open road' },
+              jazz: { text: 'Jazz and blues, music with history' },
+              rock: { text: 'Rock, guitar and attitude' },
+              hip_hop: { text: 'Hip hop and trap, the sound of the streets' },
+              pop: { text: 'Pop, with a big-show feel' },
+            },
+          },
+        },
+        profiles: {
+          player: { clutch: 'clutch player', playmaker: 'running the show', wall: 'the wall', heart: 'heart of the team' },
+          identity: { traditional: 'all about tradition', modern: 'pure style', hometown: 'hometown fan', underdog: 'underdog believer' },
+          rooting: { dynasty: 'only titles matter', first_title: 'chasing a first title', loyal: 'always there', show: 'here for the show' },
+          values: { trophies: 'titles on the shelf', history: 'old-school fan', crowd: 'loves a packed arena', rising: 'eyes on the future' },
+        },
+      },
+    },
   },
   best: (score) => `Best ${score}`,
   play: 'Play',
@@ -461,7 +574,7 @@ export default {
   aboutTitle: 'About Superfan',
   close: 'Close',
   aboutText: [
-    'Superfan is a free, educational fan project. It is not affiliated with, endorsed by or sponsored by the NFL, MLB, NBA or any team. Team names and logos are trademarks of their respective owners.',
+    'Superfan is a free, educational fan project. It is not affiliated with, endorsed by or sponsored by the NFL, MLB, NBA, NHL or any team. Team names and logos are trademarks of their respective owners.',
     'For removal requests, contact andresuman@gmail.com.',
     'Visits are counted anonymously, without cookies. Your best scores and matches stay on this device.',
     'Icons: Phosphor Icons (MIT). Font: Barlow Condensed (SIL Open Font License).',

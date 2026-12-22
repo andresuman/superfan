@@ -78,12 +78,12 @@ const pickerPage = `<style>${base}</style>
     <div class="d" style="font-size:96px;line-height:1;margin-top:28px">${en.picker.headline}</div>
     <div class="d" style="font-size:52px;line-height:1.05;color:#4b4f56;margin-top:18px">${pt.picker.headline}</div>
     <div style="display:inline-block;margin-top:34px;background:#FFD43B;color:#15171a;border-radius:99px;padding:10px 24px;font-size:26px;font-weight:700;letter-spacing:.04em">Free · Grátis</div></div>
-  <div style="display:grid;gap:22px">${sportsList
+  <div style="display:grid;gap:18px">${sportsList
     .map(
       (l) => `
-    <div style="background:#fff;border-radius:28px;height:150px;padding:0 36px;display:flex;align-items:center;gap:28px;box-shadow:inset 0 0 0 3px #e6e2d9,0 6px 0 rgba(60,40,20,.14)">
-      <div style="font-size:84px;color:#15171a;display:flex">${icon(l.icon)}</div>
-      <div><div class="d" style="font-size:60px;line-height:1">${en.sports[l.sport].name}</div><div class="d" style="font-size:38px;line-height:1;color:#6a665e;margin-top:6px;white-space:nowrap">${pt.sports[l.sport].name}</div></div></div>`,
+    <div style="background:#fff;border-radius:28px;height:114px;padding:0 32px;display:flex;align-items:center;gap:28px;box-shadow:inset 0 0 0 3px #e6e2d9,0 6px 0 rgba(60,40,20,.14)">
+      <div style="font-size:66px;color:#15171a;display:flex">${icon(l.icon)}</div>
+      <div><div class="d" style="font-size:46px;line-height:1">${en.sports[l.sport].name}</div><div class="d" style="font-size:30px;line-height:1;color:#6a665e;margin-top:4px;white-space:nowrap">${pt.sports[l.sport].name}</div></div></div>`,
     )
     .join('')}</div>
 </div>`;

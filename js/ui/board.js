@@ -90,11 +90,13 @@ export function startBoard(ctx, game, challenge = null) {
   function rowHtml(row) {
     const size = currentBoard(state.run).teams.filter((tm) => tm.division === row.division).length;
     const full = row.teams.length === size;
+    // Above five logos, the name goes on top of them, so they keep a readable size on a narrow phone.
+    const stacked = size > 5 ? ' stacked' : '';
     const slots = Array.from({ length: size }, (_, i) => {
       const team = row.teams[i];
       return team ? `<span class="slot" data-id="${esc(team.id)}">${teamLogo(ctx, team)}</span>` : '<span class="slot empty"></span>';
     }).join('');
-    return `<div class="row ${full ? 'done' : 'open'}" data-division="${esc(row.division)}"><span class="row-name">${esc(divisionName(row.division))}</span><span class="slots" style="--slots:${size}">${slots}</span></div>`;
+    return `<div class="row ${full ? 'done' : 'open'}${stacked}" data-division="${esc(row.division)}"><span class="row-name">${esc(divisionName(row.division))}</span><span class="slots" style="--slots:${size}">${slots}</span></div>`;
   }
 
   function renderRows(fresh = null) {

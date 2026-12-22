@@ -13,5 +13,10 @@
     "id": "nba",
     "sport": "basketball",
     "icon": "basketball"
+  },
+  {
+    "id": "nhl",
+    "sport": "hockey",
+    "icon": "hockey"
   }
 ]

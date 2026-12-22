@@ -12,6 +12,7 @@ export default {
     football: { name: 'Futebol americano', homeTitle: 'Superfan · Quiz de futebol americano', headline: 'Futebol americano' },
     basketball: { name: 'Basquete', homeTitle: 'Superfan · Quiz de basquete', headline: 'Basquete' },
     baseball: { name: 'Beisebol', homeTitle: 'Superfan · Quiz de beisebol', headline: 'Beisebol' },
+    hockey: { name: 'Hóquei', homeTitle: 'Superfan · Quiz de hóquei', headline: 'Hóquei' },
   },
   // The start page, where the player picks a sport.
   picker: { homeTitle: 'Superfan · Escolha seu esporte', headline: 'Escolha seu esporte', others: 'Esportes' },
@@ -354,6 +355,118 @@ export default {
         },
       },
     },
+    nhl: {
+      games: { stadiums: 'Arenas' },
+      gameTitles: { stadiums: 'Desafio das Arenas' },
+      gameDescriptions: { stadiums: 'Acerte quem joga em cada arena.' },
+      conferences: { East: 'Conferência Leste', West: 'Conferência Oeste' },
+      // The NHL's own finder words. Like baseball, no `fanbase` string.
+      finder: {
+        questions: {
+          player: {
+            text: 'Quem você seria no gelo?',
+            options: {
+              clutch: { text: 'Quem faz o gol decisivo' },
+              playmaker: { text: 'Quem dá o passe perfeito' },
+              wall: { text: 'O paredão no gol' },
+              heart: { text: 'O coração do time' },
+            },
+          },
+          identity: {
+            text: 'Que tipo de time combina com você?',
+            options: {
+              traditional: { text: 'Tradicional, camisa pesada' },
+              modern: { text: 'Moderno, cheio de estilo' },
+              hometown: { text: 'Time da cidade, torcida que não abandona' },
+              underdog: { text: 'Azarão simpático, torcida que acredita' },
+            },
+          },
+          rooting: {
+            text: 'Como você gosta de torcer?',
+            options: {
+              dynasty: { text: 'Ganhar sempre e se acostumar com títulos' },
+              first_title: { text: 'Torcer pelo primeiro título' },
+              loyal: { text: 'Sempre presente, ganhando ou perdendo' },
+              show: { text: 'Show no gelo, jogo bonito de ver' },
+            },
+          },
+          colors: {
+            text: 'Que cor de camisa você vestiria?',
+            options: {
+              red: { text: 'Vermelho' },
+              orange: { text: 'Laranja' },
+              gold: { text: 'Amarelo ou dourado' },
+              green: { text: 'Verde' },
+              teal: { text: 'Turquesa' },
+              blue: { text: 'Azul' },
+              black: { text: 'Preto' },
+              silver: { text: 'Prata' },
+            },
+          },
+          style: {
+            text: 'Que jogo você gosta de ver?',
+            options: {
+              goals: { text: 'Chuva de gols' },
+              hits: { text: 'Jogo físico, trombada na borda' },
+              speed: { text: 'Velocidade e contra-ataque' },
+              defense: { text: 'Defesa fechada, goleiro inspirado' },
+            },
+          },
+          food: {
+            text: 'O que tem no seu prato?',
+            options: {
+              barbecue: { text: 'Churrasco, carne na brasa' },
+              seafood: { text: 'Frutos do mar bem fresquinhos' },
+              pizza: { text: 'Pizza, massa e queijo' },
+              spicy: { text: 'Comida apimentada, cheia de tempero' },
+              burger: { text: 'Hambúrguer ou sanduíche caprichado' },
+            },
+          },
+          values: {
+            text: 'O que pesa mais pra você?',
+            options: {
+              trophies: { text: 'Títulos na prateleira' },
+              history: { text: 'História longa, raiz de verdade' },
+              crowd: { text: 'Arena cheia, torcida que empurra' },
+              rising: { text: 'Time subindo, futuro promissor' },
+            },
+          },
+          city: {
+            text: 'Que cidade combina com você?',
+            options: {
+              big: { text: 'Cidade grande e famosa' },
+              working: { text: 'Cidade trabalhadora, apaixonada por esporte' },
+              sun: { text: 'Sol e calor o ano todo' },
+              cold: { text: 'Cidade fria, com neve e tradição' },
+            },
+          },
+          popularity: {
+            text: 'Time popular ou menos badalado?',
+            options: {
+              popular: { text: 'Popular, muita gente torcendo junto' },
+              hidden_gem: { text: 'Menos badalado, torcida unida' },
+              either: { text: 'Pra mim, tanto faz' },
+            },
+          },
+          music: {
+            text: 'O que toca no seu fone?',
+            options: {
+              country: { text: 'Country, violão e estrada' },
+              jazz: { text: 'Jazz e blues, som com história' },
+              rock: { text: 'Rock, guitarra e atitude' },
+              hip_hop: { text: 'Hip hop e trap, som da rua' },
+              pop: { text: 'Pop de showzão' },
+            },
+          },
+        },
+        profiles: {
+          player: { clutch: 'quem decide', playmaker: 'cérebro do time', wall: 'paredão', heart: 'coração do time' },
+          identity: { traditional: 'fã de camisa pesada', modern: 'puro estilo', hometown: 'fã da cidade', underdog: 'fã do azarão' },
+          rooting: { dynasty: 'só título interessa', first_title: 'sonha com o 1º título', loyal: 'sempre presente', show: 'fã do show' },
+          values: { trophies: 'coleção de títulos', history: 'fã raiz', crowd: 'fã de arena cheia', rising: 'olho no futuro' },
+        },
+      },
+    },
   },
   best: (score) => `Recorde ${score}`,
   play: 'Jogar',
@@ -361,7 +474,7 @@ export default {
   // Division names keep the conference and translate the direction: "AFC East" shows as "AFC Leste".
   directions: {
     East: 'Leste', West: 'Oeste', North: 'Norte', South: 'Sul', Central: 'Central',
-    Atlantic: 'Atlântico', Pacific: 'Pacífico', Northwest: 'Noroeste', Southeast: 'Sudeste', Southwest: 'Sudoeste',
+    Atlantic: 'Atlântico', Metropolitan: 'Metropolitana', Pacific: 'Pacífico', Northwest: 'Noroeste', Southeast: 'Sudeste', Southwest: 'Sudoeste',
   },
   levels: { easy: 'Fácil', medium: 'Médio', hard: 'Difícil' },
   games: { teams: 'Times', cities: 'Cidades', stadiums: 'Estádios', divisions: 'Divisões', conferences: 'Conferências', draft: 'Draft', 'find-your-team': 'Que time combina com você?' },
@@ -470,7 +583,7 @@ export default {
   aboutTitle: 'Sobre o Superfan',
   close: 'Fechar',
   aboutText: [
-    'O Superfan é um projeto de fã, gratuito e educativo. Não tem vínculo, endosso ou patrocínio da NFL, da MLB, da NBA ou de qualquer time. Nomes e logos dos times são marcas de seus donos.',
+    'O Superfan é um projeto de fã, gratuito e educativo. Não tem vínculo, endosso ou patrocínio da NFL, da MLB, da NBA, da NHL ou de qualquer time. Nomes e logos dos times são marcas de seus donos.',
     'Para pedidos de remoção, escreva para andresuman@gmail.com.',
     'As visitas são contadas de forma anônima, sem cookies. Seus recordes e matches ficam só neste aparelho.',
     'Ícones: Phosphor Icons (MIT). Fonte: Barlow Condensed (SIL Open Font License).',

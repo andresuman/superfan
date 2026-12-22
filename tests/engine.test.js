@@ -455,6 +455,20 @@ const PINNED = {
     ],
     boards: [['atl', 'cha', 'chi', 'bkn'], ['lac', 'por', 'min', 'sas']],
   },
+  nhl: {
+    teams: [['tor', ['tor', 'utah', 'fla', 'mtl']], ['tb', ['wsh', 'fla', 'tb', 'col']], ['edm', ['nyr', 'utah', 'edm', 'nj']]],
+    cities: [
+      ['tor', ['San Jose', 'Seattle', 'Carolina', 'Toronto']],
+      ['tb', ['Pittsburgh', 'Tampa Bay', 'Minnesota', 'Vancouver']],
+      ['edm', ['St. Louis', 'Ottawa', 'Utah', 'Edmonton']],
+    ],
+    divisions: [
+      ['tor', ['Metropolitan', 'Central', 'Atlantic', 'Pacific']],
+      ['tb', ['Central', 'Metropolitan', 'Pacific', 'Atlantic']],
+      ['edm', ['Atlantic', 'Pacific', 'Central', 'Metropolitan']],
+    ],
+    boards: [['tb', 'bos', 'det', 'nyi'], ['stl', 'chi', 'edm', 'sea']],
+  },
 };
 
 for (const league of leagues) test(`${league.id}: a known seed still gives the same runs (shared links keep working)`, () => {
