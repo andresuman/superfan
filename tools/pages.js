@@ -23,6 +23,7 @@ const SPORTS = {
   football: { word: { en: 'football', pt: 'futebol americano' }, en: 'Football quiz', enA: 'A football quiz', pt: 'Quiz de futebol americano' },
   // "baseball" once in the Portuguese description too: Brazilians type both words when they search.
   baseball: { word: { en: 'baseball', pt: 'beisebol' }, en: 'Baseball quiz', enA: 'A baseball quiz', pt: 'Quiz de beisebol', ptLong: 'Quiz de beisebol (baseball)' },
+  basketball: { word: { en: 'basketball', pt: 'basquete' }, en: 'Basketball quiz', enA: 'A basketball quiz', pt: 'Quiz de basquete' },
 };
 
 // The start page (pick a sport): it names the sports (leagues/index.json), never a league or a game, so it stays

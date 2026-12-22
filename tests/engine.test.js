@@ -34,7 +34,7 @@ const alsoRight = {
   draft: (team, o) => o.key === team.id,
 };
 
-for (const league of leagues) for (const game of questionGames) {
+for (const league of leagues) for (const game of questionGames.filter((g) => league.games.includes(g.id))) {
   test(`${league.id} ${game.id}: every team once, 4 distinct options, exactly one right answer (500 runs)`, () => {
     for (let n = 1; n <= 500; n++) {
       const run = newRun(game, league, seed(n));

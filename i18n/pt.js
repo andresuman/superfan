@@ -5,6 +5,7 @@ export default {
   // What depends on the league's sport (league.json "sport").
   sports: {
     football: { name: 'Futebol americano', homeTitle: 'Superfan · Quiz de futebol americano', headline: 'Futebol americano' },
+    basketball: { name: 'Basquete', homeTitle: 'Superfan · Quiz de basquete', headline: 'Basquete' },
     baseball: { name: 'Beisebol', homeTitle: 'Superfan · Quiz de beisebol', headline: 'Beisebol' },
   },
   // The start page, where the player picks a sport.
@@ -236,6 +237,114 @@ export default {
         },
       },
     },
+    nba: {
+      // The NBA's own finder words. Like baseball, no `fanbase` string: not every team has a settled fanbase nickname.
+      finder: {
+        questions: {
+          player: {
+            text: 'Quem você seria em quadra?',
+            options: {
+              clutch: { text: 'Quem decide no último segundo' },
+              playmaker: { text: 'Quem faz o time jogar' },
+              wall: { text: 'O paredão do garrafão' },
+              heart: { text: 'O coração do time' },
+            },
+          },
+          identity: {
+            text: 'Que tipo de time combina com você?',
+            options: {
+              traditional: { text: 'Tradicional, camisa pesada' },
+              modern: { text: 'Moderno, cheio de estilo' },
+              hometown: { text: 'Time da cidade, torcida que não abandona' },
+              underdog: { text: 'Azarão simpático, torcida que acredita' },
+            },
+          },
+          rooting: {
+            text: 'Como você gosta de torcer?',
+            options: {
+              dynasty: { text: 'Ganhar sempre e se acostumar com títulos' },
+              first_title: { text: 'Torcer pelo primeiro título' },
+              loyal: { text: 'Sempre presente, ganhando ou perdendo' },
+              show: { text: 'Show em quadra, jogo bonito de ver' },
+            },
+          },
+          colors: {
+            text: 'Que cor de camisa você vestiria?',
+            options: {
+              red: { text: 'Vermelho' },
+              orange: { text: 'Laranja' },
+              gold: { text: 'Amarelo ou dourado' },
+              green: { text: 'Verde' },
+              blue: { text: 'Azul' },
+              purple: { text: 'Roxo' },
+              black: { text: 'Preto' },
+              silver: { text: 'Prata' },
+            },
+          },
+          style: {
+            text: 'Que jogo você gosta de ver?',
+            options: {
+              threes: { text: 'Chuva de bolas de três' },
+              defense: { text: 'Defesa forte, jogo duro' },
+              fast_break: { text: 'Contra-ataque e enterradas' },
+              team_ball: { text: 'Passe rápido, jogo coletivo' },
+            },
+          },
+          food: {
+            text: 'O que tem no seu prato?',
+            options: {
+              barbecue: { text: 'Churrasco, carne na brasa' },
+              seafood: { text: 'Frutos do mar bem fresquinhos' },
+              pizza: { text: 'Pizza, massa e queijo' },
+              spicy: { text: 'Comida apimentada, cheia de tempero' },
+              burger: { text: 'Hambúrguer caprichado, bem servido' },
+            },
+          },
+          values: {
+            text: 'O que pesa mais pra você?',
+            options: {
+              trophies: { text: 'Títulos na prateleira' },
+              history: { text: 'História longa, raiz de verdade' },
+              crowd: { text: 'Ginásio cheio, torcida que empurra' },
+              rising: { text: 'Time subindo, futuro promissor' },
+            },
+          },
+          city: {
+            text: 'Que cidade combina com você?',
+            options: {
+              big: { text: 'Cidade grande e famosa' },
+              working: { text: 'Cidade trabalhadora, apaixonada por esporte' },
+              sun: { text: 'Sol e calor o ano todo' },
+              cold: { text: 'Cidade fria, com neve e tradição' },
+            },
+          },
+          popularity: {
+            text: 'Time popular ou menos badalado?',
+            options: {
+              popular: { text: 'Popular, muita gente torcendo junto' },
+              hidden_gem: { text: 'Menos badalado, torcida unida' },
+              either: { text: 'Pra mim, tanto faz' },
+            },
+          },
+          music: {
+            text: 'O que toca no seu fone?',
+            options: {
+              country: { text: 'Country, violão e estrada' },
+              jazz: { text: 'Jazz, blues e soul, som com história' },
+              rock: { text: 'Rock, guitarra e atitude' },
+              hip_hop: { text: 'Hip hop e trap, som da rua' },
+              pop: { text: 'Pop de showzão' },
+            },
+          },
+        },
+        profiles: {
+          player: { clutch: 'quem decide', playmaker: 'cérebro do time', wall: 'paredão', heart: 'coração do time' },
+          identity: { traditional: 'fã de camisa pesada', modern: 'puro estilo', hometown: 'fã da cidade', underdog: 'fã do azarão' },
+          rooting: { dynasty: 'só título interessa', first_title: 'sonha com o 1º título', loyal: 'sempre presente', show: 'fã do show' },
+          values: { trophies: 'coleção de títulos', history: 'fã raiz', crowd: 'fã de ginásio cheio', rising: 'olho no futuro' },
+        },
+      },
+    },
   },
   best: (score) => `Recorde ${score}`,
   play: 'Jogar',
@@ -349,7 +458,7 @@ export default {
   aboutTitle: 'Sobre o Superfan',
   close: 'Fechar',
   aboutText: [
-    'O Superfan é um projeto de fã, gratuito e educativo. Não tem vínculo, endosso ou patrocínio da NFL, da MLB ou de qualquer time. Nomes e logos dos times são marcas de seus donos.',
+    'O Superfan é um projeto de fã, gratuito e educativo. Não tem vínculo, endosso ou patrocínio da NFL, da MLB, da NBA ou de qualquer time. Nomes e logos dos times são marcas de seus donos.',
     'Para pedidos de remoção, escreva para andresuman@gmail.com.',
     'As visitas são contadas de forma anônima, sem cookies. Seus recordes e matches ficam só neste aparelho.',
     'Ícones: Phosphor Icons (MIT). Fonte: Barlow Condensed (SIL Open Font License).',

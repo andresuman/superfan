@@ -10,7 +10,7 @@ Made by André Suman: [GitHub](https://github.com/andresuman) · [Instagram](htt
 
 ## Disclaimer
 
-Superfan is a free, educational fan project. It is not affiliated with, endorsed by or sponsored by the NFL, MLB or any team. Team names and logos are trademarks of their respective owners. For removal requests, contact andresuman@gmail.com.
+Superfan is a free, educational fan project. It is not affiliated with, endorsed by or sponsored by the NFL, MLB, NBA or any team. Team names and logos are trademarks of their respective owners. For removal requests, contact andresuman@gmail.com.
 
 ## Run locally
 

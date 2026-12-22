@@ -13,7 +13,7 @@ import pt from '../i18n/pt.js';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 // The quiz's name per sport (league.json "sport"), in both languages: previews are bilingual.
-const QUIZ = { football: 'Football quiz · Quiz de futebol americano', baseball: 'Baseball quiz · Quiz de beisebol' };
+const QUIZ = { football: 'Football quiz · Quiz de futebol americano', baseball: 'Baseball quiz · Quiz de beisebol', basketball: 'Basketball quiz · Quiz de basquete' };
 const root = new URL('../', import.meta.url);
 const file = (path) => new URL(path, root);
 
@@ -56,8 +56,8 @@ const homePage = (league, finder = gamesOf(league).find(isFinder)) => `<style>${
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">${
     finder
       ? `
-    <div style="grid-column:1/-1;position:relative;overflow:hidden;background:${colorOf(finder.id)};color:#fff;border-radius:28px;height:96px;padding:0 24px;display:flex;align-items:center;box-shadow:0 6px 0 rgba(0,0,0,.18)">
-      <div style="position:absolute;right:-6px;top:-14px;font-size:130px;opacity:.16;transform:rotate(-12deg);display:flex">${gameIcon(league, finder.id)}</div>
+    <div style="grid-column:1/-1;position:relative;overflow:hidden;background:${colorOf(finder.id)};color:#fff;border-radius:28px;height:${gamesOf(league).length > 1 ? 96 : 220}px;padding:0 24px;display:flex;align-items:center;box-shadow:0 6px 0 rgba(0,0,0,.18)">
+      <div style="position:absolute;right:-6px;top:50%;margin-top:-62px;font-size:130px;opacity:.16;transform:rotate(-12deg);display:flex">${gameIcon(league, finder.id)}</div>
       <div class="d" style="font-size:44px;line-height:1;position:relative">${en.finder.title}</div></div>`
       : ''
   }${gamesOf(league)
@@ -82,7 +82,7 @@ const pickerPage = `<style>${base}</style>
   <div style="display:grid;gap:22px">${sportsList
     .map(
       (l) => `
-    <div style="background:#fff;border-radius:28px;height:170px;padding:0 36px;display:flex;align-items:center;gap:28px;box-shadow:inset 0 0 0 3px #e6e2d9,0 6px 0 rgba(60,40,20,.14)">
+    <div style="background:#fff;border-radius:28px;height:150px;padding:0 36px;display:flex;align-items:center;gap:28px;box-shadow:inset 0 0 0 3px #e6e2d9,0 6px 0 rgba(60,40,20,.14)">
       <div style="font-size:84px;color:#15171a;display:flex">${icon(l.icon)}</div>
       <div><div class="d" style="font-size:60px;line-height:1">${en.sports[l.sport].name}</div><div class="d" style="font-size:38px;line-height:1;color:#6a665e;margin-top:6px;white-space:nowrap">${pt.sports[l.sport].name}</div></div></div>`,
     )
